@@ -1,0 +1,69 @@
+{
+  "capturedUtc": "2026-08-02",
+  "clientVersion": "20260730",
+  "serverVersion": "comms-messages.web-server_20260730.00_p0",
+  "baseUrl": "https://www.gstatic.com/_/messagesweb/_/js/k=messagesweb.mw.en_US.uMtR9zMXOZA.O/am=BIgAZwAQAAAB/d=1/rs=AIp04d_VYdA3QcoCZt6314-qIWcbLyjfbw",
+  "bundleUrlFile": "https://www.gstatic.com/_/messagesweb/_/js/k=messagesweb.mw.en_US.uMtR9zMXOZA.O/am=BIgAZwAQAAAB/d=1/rs=AIp04d_VYdA3QcoCZt6314-qIWcbLyjfbw/m=mw_b",
+  "note": "Bundle URL embeds a content hash and CHANGES every Google build. Rediscover it from the page: fetch https://messages.google.com/web/ and read the single <script src>.",
+  "readsRaw": [
+    "mw_pair.js",
+    "mw_rcs_chat.js",
+    "mw_cloud_store_module.js",
+    "messagesweb-mw_b.js"
+  ],
+  "readsPretty": [
+    "messagesweb-mw_b.js",
+    "mw_bootstrap.js",
+    "mw_bugle.js",
+    "mw_pnl.js"
+  ],
+  "prettyNote": "The oracle navigates a beautified copy of four modules. A mismatch on a pretty/ hash means a different beautifier, not a different bundle; the raw hashes are what pin Google's bytes.",
+  "modules": {
+    "messagesweb-mw_b.js": {
+      "sha256": "c14100370b899fe5d2e653fe991f299607869e97d939959b01223bbbc1b0b258",
+      "bytes": 1310344
+    },
+    "mw_bootstrap.js": {
+      "sha256": "707e675d25a3a0f15ec8cb859933f6c4d6767eef28b0ebf84f24da93acb1969f",
+      "bytes": 1476983
+    },
+    "mw_bugle.js": {
+      "sha256": "b9f7d0077aa4087d329f029b83cf2f285c186f8bec70c5f00d5743b8e00f02aa",
+      "bytes": 1418139
+    },
+    "mw_cloud_store_module.js": {
+      "sha256": "c15a41f77760c896a4a83f70876181f6c1e9f0b38a9bd5bb1b9a8d71fafd8be5",
+      "bytes": 1733733
+    },
+    "mw_pair.js": {
+      "sha256": "b9778377dc52410a3ae7e834b495cbd1f230fb188259e51b91b507a2524039a7",
+      "bytes": 1915276
+    },
+    "mw_pnl.js": {
+      "sha256": "640818ea2306e3ef416d7e018b22aea52dcf1861f213ea8e74bafe60632e6655",
+      "bytes": 1570031
+    },
+    "mw_rcs_chat.js": {
+      "sha256": "74bcf8bbe371e3df5ccfe28ab4e40ad570d50244c2471c151720800beec982de",
+      "bytes": 1416012
+    }
+  },
+  "pretty": {
+    "messagesweb-mw_b.js": {
+      "sha256": "6469c1b363f527e52a9f760d3be7d4f13bf204099efee1e0e45e5ef9dae8a753",
+      "bytes": 2652381
+    },
+    "mw_bootstrap.js": {
+      "sha256": "26de7eaf569a6459cd4ec6a93ae2ffffccff3e0cbb7cdf3508c85b26faace0ab",
+      "bytes": 2941260
+    },
+    "mw_bugle.js": {
+      "sha256": "3b9cf3895a46abbf3b89777fbda445fbf12fea974b57d800a153fc8d4aa2bc3d",
+      "bytes": 2849946
+    },
+    "mw_pnl.js": {
+      "sha256": "d6b1ef2ef436deae7396491aa9700f59d022de89344e02187913a0b61c1c3193",
+      "bytes": 3067840
+    }
+  }
+}

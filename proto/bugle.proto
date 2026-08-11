@@ -1,0 +1,4218 @@
+// @protocol  generated from Google's client — DO NOT EDIT
+//
+// Source: build/union-all.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names.json
+// Regenerate: node tools/gen-protocol.js
+//
+// Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
+// protobuf compiler emitted. Message and field NAMES are a separate question: each carries
+// its provenance in a trailing comment.
+//
+//   [stub]        named by a service method path in Google's client. Exact.
+//   [accessor]    named by a surviving unminified accessor. Exact.
+//   [recovered]   a name survived in the bundle. Strong.
+//   [chosen]      a human picked it. Judgment.
+//   [override]    the overlay deliberately renamed this field over the recovery. The name's
+//                 provenance is the override; its evidence is in the field's note above it.
+//   [placeholder] nothing named it. Unknown, not uninteresting.
+
+syntax = "proto3";
+
+package bugle;
+
+// mza  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_mza {
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.Tr  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_Tr {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  bool f5 = 5;  // [placeholder] descriptor-only
+  bool f6 = 6;  // [placeholder] descriptor-only
+  bool f7 = 7;  // [placeholder] descriptor-only
+  bool f8 = 8;  // [placeholder] descriptor-only
+  bool f9 = 9;  // [placeholder] descriptor-only
+  bool f10 = 10;  // [placeholder] descriptor-only
+  bool f11 = 11;  // [placeholder] descriptor-only
+  bool f12 = 12;  // [placeholder] descriptor-only
+  bool f13 = 13;  // [placeholder] descriptor-only
+  bool f14 = 14;  // [placeholder] descriptor-only
+  bool f15 = 15;  // [placeholder] descriptor-only
+  bool f16 = 16;  // [placeholder] descriptor-only
+  bool f17 = 17;  // [placeholder] descriptor-only
+  bool f18 = 18;  // [placeholder] descriptor-only
+  bool f19 = 19;  // [placeholder] descriptor-only
+  bool f20 = 20;  // [placeholder] descriptor-only
+  bool f21 = 21;  // [placeholder] descriptor-only
+  bool f22 = 22;  // [placeholder] descriptor-only
+  bool f23 = 23;  // [placeholder] descriptor-only
+  bool f24 = 24;  // [placeholder] descriptor-only
+  bool f25 = 25;  // [placeholder] descriptor-only
+  bool f26 = 26;  // [placeholder] descriptor-only
+  bool f27 = 27;  // [placeholder] descriptor-only
+  bool f28 = 28;  // [placeholder] descriptor-only
+  bool f29 = 29;  // [placeholder] descriptor-only
+  bool f30 = 30;  // [placeholder] descriptor-only
+  bool f31 = 31;  // [placeholder] descriptor-only
+  bool f32 = 32;  // [placeholder] descriptor-only
+  bool f33 = 33;  // [placeholder] descriptor-only
+  bool f34 = 34;  // [placeholder] descriptor-only
+  bool f35 = 35;  // [placeholder] descriptor-only
+}
+
+// _.bAa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action23Response {
+  bool f2 = 2;  // [placeholder] descriptor-only
+}
+
+// wAa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_wAa {
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.RAa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action26Response {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.VAa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_VAa {
+  repeated string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.YAa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action29Response {
+  repeated M_ZAa_f1 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.VBa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_VBa {
+  repeated M_Rr f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  M_Sr f5 = 5;  // [placeholder] descriptor-only
+}
+
+// _.uCa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_uCa {
+  repeated M_tCa f2 = 2;  // [placeholder] descriptor-only
+}
+
+// FCa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_FCa {
+}
+
+// _.GCa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action31Response {
+  bool f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.LCa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action19Response {
+  bool f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.WCa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_WCa {
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  bool f5 = 5;  // [placeholder] descriptor-only
+  int32 f6 = 6;  // [placeholder] descriptor-only
+  int32 f7 = 7;  // [placeholder] descriptor-only
+}
+
+// _.iDa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action1Response {
+  repeated Conversation f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  M_cDa f5 = 5;  // [placeholder] descriptor-only
+}
+
+// _.Ps  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_Ps {
+  M_zAa f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.mDa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action33Response {
+  repeated string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.ADa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_ADa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// VDa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_VDa {
+}
+
+// _.dEa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action3Response {
+  string f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  M_as f4 = 4;  // [placeholder] descriptor-only
+}
+
+// pEa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_pEa {
+}
+
+// _.qEa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action32Response {
+  M_rEa f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.uEa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_uEa {
+  M_tCa f2 = 2;  // [placeholder] descriptor-only
+  M_Sr f3 = 3;  // [placeholder] descriptor-only
+}
+
+// wEa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_wEa {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// JEa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_JEa {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// LEa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_LEa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  bool f5 = 5;  // [placeholder] descriptor-only
+  int32 f6 = 6;  // [placeholder] descriptor-only
+}
+
+// _.ct  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_ct {
+  string f1 = 1;  // [placeholder] descriptor-only
+  M_LEa f2 = 2;  // [placeholder] descriptor-only
+  int64 f3 = 3;  // [placeholder] descriptor-only
+  M_UEa f4 = 4;  // [placeholder] descriptor-only
+  uint32 f5 = 5;  // [placeholder] descriptor-only
+  uint32 f6 = 6;  // [placeholder] descriptor-only
+}
+
+// _.WEa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action44Response {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  M_UEa f5 = 5;  // [placeholder] descriptor-only
+  uint32 f6 = 6;  // [placeholder] descriptor-only
+  uint32 f7 = 7;  // [placeholder] descriptor-only
+  bytes f8 = 8;  // [placeholder] descriptor-only
+}
+
+// ZEa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_ZEa {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+  bytes f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+}
+
+// nsa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_nsa {
+  bytes f1 = 1;  // [placeholder] descriptor-only
+}
+
+// TUa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_TUa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  repeated M_TUa_f3 f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+}
+
+// _.UUa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_UUa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  bytes f4 = 4;  // [placeholder] descriptor-only
+}
+
+// _.UA  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_UA {
+  oneof value {
+    M_eWa_f1 f1 = 1;  // [placeholder] descriptor-only
+    M_eWa_f2 f2 = 2;  // [placeholder] descriptor-only
+    M_eWa_f3 f3 = 3;  // [placeholder] descriptor-only
+    M_eWa_f4 f4 = 4;  // [placeholder] descriptor-only
+    M_eWa_f5 f5 = 5;  // [placeholder] descriptor-only
+    // message of unrecovered type — kept as an opaque slot
+    bytes f6 = 6;  // [placeholder] descriptor-only
+    M_eWa_f7 f7 = 7;  // [placeholder] descriptor-only
+    M_eWa_f8 f8 = 8;  // [placeholder] descriptor-only
+    M_eWa_f9 f9 = 9;  // [placeholder] descriptor-only
+  }
+}
+
+// _.bB  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_bB {
+  repeated M_jWa_f1 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// C3a  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_C3a {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  M_D3a_f2 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.Qgb  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_Qgb {
+  int64 f1 = 1;  // [placeholder] descriptor-only
+  repeated string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.dkb  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_dkb {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.mJ  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_mJ {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  bool f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  string f7 = 7;  // [placeholder] descriptor-only
+  bool f8 = 8;  // [placeholder] descriptor-only
+  int32 f9 = 9;  // [placeholder] descriptor-only
+  bool f10 = 10;  // [placeholder] descriptor-only
+  int32 f11 = 11;  // [placeholder] descriptor-only
+  int64 f12 = 12;  // [placeholder] descriptor-only
+  M_Ekb_f13 f13 = 13;  // [placeholder] descriptor-only
+  string f14 = 14;  // [placeholder] descriptor-only
+  bytes f15 = 15;  // [placeholder] descriptor-only
+}
+
+// _.nJ  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_nJ {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  bool f5 = 5;  // [placeholder] descriptor-only
+  bool f6 = 6;  // [placeholder] descriptor-only
+  bool f7 = 7;  // [placeholder] descriptor-only
+  bool f8 = 8;  // [placeholder] descriptor-only
+  bool f9 = 9;  // [placeholder] descriptor-only
+  bool f10 = 10;  // [placeholder] descriptor-only
+  string f11 = 11;  // [placeholder] descriptor-only
+  bool f12 = 12;  // [placeholder] descriptor-only
+  repeated string f13 = 13;  // [placeholder] descriptor-only
+  string f14 = 14;  // [placeholder] descriptor-only
+  bool f15 = 15;  // [placeholder] descriptor-only
+  bool f16 = 16;  // [placeholder] descriptor-only
+  bool f17 = 17;  // [placeholder] descriptor-only
+  bool f18 = 18;  // [placeholder] descriptor-only
+  bool f19 = 19;  // [placeholder] descriptor-only
+  repeated string f20 = 20;  // [placeholder] descriptor-only
+  bool f21 = 21;  // [placeholder] descriptor-only
+  repeated string f22 = 22;  // [placeholder] descriptor-only
+  bool f23 = 23;  // [placeholder] descriptor-only
+  repeated string f24 = 24;  // [placeholder] descriptor-only
+  bool f25 = 25;  // [placeholder] descriptor-only
+  int64 f26 = 26;  // [placeholder] descriptor-only
+}
+
+// _.dFa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_dFa {
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// p$a  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_p_a {
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  int64 f3 = 3;  // [placeholder] descriptor-only
+  int64 f5 = 5;  // [placeholder] descriptor-only
+}
+
+// Vr  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_Vr {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  bytes f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  M_yza f5 = 5;  // [placeholder] descriptor-only
+}
+
+// xBa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_xBa {
+  M_pBa f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.Xza  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_Xza {
+  repeated Conversation f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.oCa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_oCa {
+  repeated string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// ms_f4  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_ms_f4 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  M_Bza f5 = 5;  // [placeholder] descriptor-only
+}
+
+// ms_f33  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_ms_f33 {
+  M_as f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// ms_f38  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_ms_f38 {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// GBa_f101  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GBa_f101 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  M_GBa_f101_f100 f100 = 100;  // [placeholder] descriptor-only
+}
+
+// Js_f21  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Js_f21 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  M_Js_f21_f3 f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  M_vs f5 = 5;  // [placeholder] descriptor-only
+  M_as f6 = 6;  // [placeholder] descriptor-only
+}
+
+// rCa_f6  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_rCa_f6 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// rCa_f9  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_rCa_f9 {
+  int64 f1 = 1;  // [placeholder] descriptor-only
+  M_jCa f2 = 2;  // [placeholder] descriptor-only
+}
+
+// xCa_f6  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_xCa_f6 {
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.AEa_f7  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_AEa_f7 {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.et_f11  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_et_f11 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.et_f20  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_et_f20 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  int32 f5 = 5;  // [placeholder] descriptor-only
+  int64 f6 = 6;  // [placeholder] descriptor-only
+}
+
+// _.CGa_f13  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_CGa_f13 {
+  repeated M_HBa f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.CGa_f14  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_CGa_f14 {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  int32 f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  repeated string f7 = 7;  // [placeholder] descriptor-only
+}
+
+// _.CGa_f16  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_CGa_f16 {
+  repeated string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.Yy_f5  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Yy_f5 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// WUa_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_WUa_f2 {
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+}
+
+// WUa_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_WUa_f3 {
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// WUa_f4  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_WUa_f4 {
+  bytes f1 = 1;  // [placeholder] descriptor-only
+}
+
+// gua_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_gua_f1 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  uint32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.Bkb_f10  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Bkb_f10 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.Bkb_f12  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Bkb_f12 {
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.Bkb_f13  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Bkb_f13 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  oneof value {
+    M_Bkb_f13_f3 f3 = 3;  // [placeholder] descriptor-only
+    M_hkb f4 = 4;  // [placeholder] descriptor-only
+    M_Bkb_f13_f5 f5 = 5;  // [placeholder] descriptor-only
+  }
+}
+
+// _.Bkb_f14  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Bkb_f14 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  M_IEa f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.Bkb_f15  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Bkb_f15 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+}
+
+// _.Bkb_f16  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Bkb_f16 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.Bkb_f17  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Bkb_f17 {
+  M_qkb f1 = 1;  // [placeholder] descriptor-only
+  repeated M_qkb f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// ZAa_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_ZAa_f1 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  M_Vr f2 = 2;  // [placeholder] descriptor-only
+}
+
+// TUa_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_TUa_f3 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+}
+
+// eWa_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_eWa_f1 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  int64 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// eWa_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_eWa_f2 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  int64 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// eWa_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_eWa_f3 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  repeated M_eWa_f3_f2 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// eWa_f4  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_eWa_f4 {
+  Id f1 = 1;  // [placeholder] descriptor-only
+  M_KSa f2 = 2;  // [placeholder] descriptor-only
+  Id f3 = 3;  // [placeholder] descriptor-only
+  bytes f4 = 4;  // [placeholder] descriptor-only
+}
+
+// eWa_f5  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_eWa_f5 {
+  Id f1 = 1;  // [placeholder] descriptor-only
+}
+
+// eWa_f7  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_eWa_f7 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// eWa_f8  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_eWa_f8 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  int64 f3 = 3;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f4 = 4;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f5 = 5;  // [placeholder] descriptor-only
+  M_eWa_f8_f6 f6 = 6;  // [placeholder] descriptor-only
+}
+
+// eWa_f9  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_eWa_f9 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f3 = 3;  // [placeholder] descriptor-only
+  M_MRa f4 = 4;  // [placeholder] descriptor-only
+  M_eWa_f9_f5 f5 = 5;  // [placeholder] descriptor-only
+}
+
+// jWa_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jWa_f1 {
+  string f8 = 8;  // [placeholder] descriptor-only
+  string f10 = 10;  // [placeholder] descriptor-only
+  M_jWa_f1_f11 f11 = 11;  // [placeholder] descriptor-only
+  oneof value {
+    M_jWa_f1_f1 f1 = 1;  // [placeholder] descriptor-only
+    M_jWa_f1_f2 f2 = 2;  // [placeholder] descriptor-only
+    M_jWa_f1_f3 f3 = 3;  // [placeholder] descriptor-only
+    M_jWa_f1_f4 f4 = 4;  // [placeholder] descriptor-only
+    M_jWa_f1_f5 f5 = 5;  // [placeholder] descriptor-only
+    // message of unrecovered type — kept as an opaque slot
+    bytes f6 = 6;  // [placeholder] descriptor-only
+    M_jWa_f1_f7 f7 = 7;  // [placeholder] descriptor-only
+    M_jWa_f1_f9 f9 = 9;  // [placeholder] descriptor-only
+    M_jWa_f1_f12 f12 = 12;  // [placeholder] descriptor-only
+    M_jWa_f1_f15 f15 = 15;  // [placeholder] descriptor-only
+  }
+}
+
+// D3a_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_D3a_f2 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  bytes f3 = 3;  // [placeholder] descriptor-only
+  bytes f4 = 4;  // [placeholder] descriptor-only
+}
+
+// _.Ekb_f13  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Ekb_f13 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+}
+
+// fs_f21  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_fs_f21 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.ls_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_ls_f2 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// is_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_is_f3 {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+}
+
+// Hza_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Hza_f3 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  M_Gza f3 = 3;  // [placeholder] descriptor-only
+}
+
+// Kza_f5  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Kza_f5 {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// GBa_f101_f100  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GBa_f101_f100 {
+  M_GBa_f101_f100_f100 f100 = 100;  // [placeholder] descriptor-only
+  M_GBa_f101_f100_f101 f101 = 101;  // [placeholder] descriptor-only
+  M_GBa_f101_f100_f102 f102 = 102;  // [placeholder] descriptor-only
+  oneof value {
+    M_GBa_f101_f100_f200 f200 = 200;  // [placeholder] descriptor-only
+    M_GBa_f101_f100_f201 f201 = 201;  // [placeholder] descriptor-only
+    // message of unrecovered type — kept as an opaque slot
+    bytes f202 = 202;  // [placeholder] descriptor-only
+    M_GBa_f101_f100_f203 f203 = 203;  // [placeholder] descriptor-only
+  }
+}
+
+// Bza_f7  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Bza_f7 {
+  repeated string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// sBa_f4  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_sBa_f4 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+}
+
+// sBa_f5  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_sBa_f5 {
+  M_oBa f1 = 1;  // [placeholder] descriptor-only
+  M_pBa f2 = 2;  // [placeholder] descriptor-only
+}
+
+// sBa_f6  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_sBa_f6 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// Js_f21_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Js_f21_f3 {
+  M_Js_f21_f3_f1 f1 = 1;  // [placeholder] descriptor-only
+  M_Js_f21_f3_f2 f2 = 2;  // [placeholder] descriptor-only
+  M_Js_f21_f3_f3 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// mBa_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_mBa_f1 {
+  int64 f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// xza_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_xza_f3 {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+}
+
+// xza_f5  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_xza_f5 {
+  bool f1 = 1;  // [placeholder] descriptor-only
+}
+
+// xza_f8  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_xza_f8 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// oEa_f4  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_oEa_f4 {
+  M_oEa_f4_f1 f1 = 1;  // [placeholder] descriptor-only
+  M_oEa_f4_f2 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  int64 f4 = 4;  // [placeholder] descriptor-only
+  int32 f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+}
+
+// jGa_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jGa_f3 {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  M_jGa_f3_f2 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+}
+
+// jGa_f4  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jGa_f4 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  int64 f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  int32 f6 = 6;  // [placeholder] descriptor-only
+  int32 f7 = 7;  // [placeholder] descriptor-only
+  int32 f8 = 8;  // [placeholder] descriptor-only
+  M_ft f9 = 9;  // [placeholder] descriptor-only
+}
+
+// _.Bkb_f13_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Bkb_f13_f3 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  M_Bkb_f13_f3_f2 f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.Bkb_f13_f5  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Bkb_f13_f5 {
+  // unrecognised wire descriptor "_.aza"
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "_.aza"
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// eWa_f3_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_eWa_f3_f2 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+}
+
+// eWa_f8_f6  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_eWa_f8_f6 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// eWa_f9_f5  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_eWa_f9_f5 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// jWa_f1_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jWa_f1_f1 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  M_jWa_f1_f1_f3 f3 = 3;  // [placeholder] descriptor-only
+  uint64 f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  repeated string f7 = 7;  // [placeholder] descriptor-only
+  repeated string f8 = 8;  // [placeholder] descriptor-only
+  string f9 = 9;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f10 = 10;  // [placeholder] descriptor-only
+  repeated M_vs f11 = 11;  // [placeholder] descriptor-only
+  M_vs f12 = 12;  // [placeholder] descriptor-only
+  int32 f13 = 13;  // [placeholder] descriptor-only
+  repeated string f14 = 14;  // [placeholder] descriptor-only
+  int32 f15 = 15;  // [placeholder] descriptor-only
+  bool f16 = 16;  // [placeholder] descriptor-only
+}
+
+// jWa_f1_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jWa_f1_f2 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  uint64 f4 = 4;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f10 = 10;  // [placeholder] descriptor-only
+  repeated M_vs f11 = 11;  // [placeholder] descriptor-only
+  M_vs f12 = 12;  // [placeholder] descriptor-only
+  int32 f13 = 13;  // [placeholder] descriptor-only
+  bool f14 = 14;  // [placeholder] descriptor-only
+  repeated string f15 = 15;  // [placeholder] descriptor-only
+  repeated string f16 = 16;  // [placeholder] descriptor-only
+}
+
+// jWa_f1_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jWa_f1_f3 {
+  M_vs f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  int32 f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+}
+
+// jWa_f1_f4  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jWa_f1_f4 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  uint64 f3 = 3;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f4 = 4;  // [placeholder] descriptor-only
+  repeated M_vs f5 = 5;  // [placeholder] descriptor-only
+  M_vs f6 = 6;  // [placeholder] descriptor-only
+  int32 f7 = 7;  // [placeholder] descriptor-only
+  bool f8 = 8;  // [placeholder] descriptor-only
+}
+
+// jWa_f1_f5  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jWa_f1_f5 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  M_vs f4 = 4;  // [placeholder] descriptor-only
+  uint64 f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  repeated string f7 = 7;  // [placeholder] descriptor-only
+}
+
+// jWa_f1_f7  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jWa_f1_f7 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  uint64 f3 = 3;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f4 = 4;  // [placeholder] descriptor-only
+  repeated M_vs f5 = 5;  // [placeholder] descriptor-only
+  M_vs f6 = 6;  // [placeholder] descriptor-only
+  int32 f7 = 7;  // [placeholder] descriptor-only
+  bool f8 = 8;  // [placeholder] descriptor-only
+}
+
+// jWa_f1_f9  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jWa_f1_f9 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f3 = 3;  // [placeholder] descriptor-only
+  repeated M_vs f4 = 4;  // [placeholder] descriptor-only
+}
+
+// jWa_f1_f11  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jWa_f1_f11 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+}
+
+// jWa_f1_f12  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jWa_f1_f12 {
+  int64 f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// jWa_f1_f15  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jWa_f1_f15 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  M_vs f2 = 2;  // [placeholder] descriptor-only
+}
+
+// GBa_f101_f100_f100  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GBa_f101_f100_f100 {
+  oneof value {
+    // message of unrecovered type — kept as an opaque slot
+    bytes f200 = 200;  // [placeholder] descriptor-only
+    M_GBa_f101_f100_f100_f201 f201 = 201;  // [placeholder] descriptor-only
+    M_GBa_f101_f100_f100_f202 f202 = 202;  // [placeholder] descriptor-only
+  }
+}
+
+// GBa_f101_f100_f101  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GBa_f101_f100_f101 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  int64 f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  M_vs f5 = 5;  // [placeholder] descriptor-only
+  // message of unrecovered type — kept as an opaque slot
+  bytes f200 = 200;  // [placeholder] descriptor-only
+}
+
+// GBa_f101_f100_f102  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GBa_f101_f100_f102 {
+  repeated M_GBa_f101_f100_f102_f1 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// GBa_f101_f100_f200  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GBa_f101_f100_f200 {
+  oneof value {
+    // message of unrecovered type — kept as an opaque slot
+    bytes f100 = 100;  // [placeholder] descriptor-only
+    // message of unrecovered type — kept as an opaque slot
+    bytes f101 = 101;  // [placeholder] descriptor-only
+  }
+}
+
+// GBa_f101_f100_f201  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GBa_f101_f100_f201 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+}
+
+// GBa_f101_f100_f203  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GBa_f101_f100_f203 {
+  oneof value {
+    // message of unrecovered type — kept as an opaque slot
+    bytes f100 = 100;  // [placeholder] descriptor-only
+    // message of unrecovered type — kept as an opaque slot
+    bytes f101 = 101;  // [placeholder] descriptor-only
+  }
+}
+
+// oBa_f15  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_oBa_f15 {
+  string f15 = 15;  // [placeholder] descriptor-only
+  bytes f16 = 16;  // [placeholder] descriptor-only
+  string f17 = 17;  // [placeholder] descriptor-only
+}
+
+// Js_f21_f3_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Js_f21_f3_f1 {
+  oneof value {
+    string f1 = 1;  // [placeholder] descriptor-only
+    int32 f2 = 2;  // [placeholder] descriptor-only
+    M_Js_f21_f3_f1_f3 f3 = 3;  // [placeholder] descriptor-only
+  }
+}
+
+// Js_f21_f3_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Js_f21_f3_f2 {
+  oneof value {
+    string f1 = 1;  // [placeholder] descriptor-only
+    int32 f2 = 2;  // [placeholder] descriptor-only
+    M_Js_f21_f3_f2_f3 f3 = 3;  // [placeholder] descriptor-only
+  }
+}
+
+// Js_f21_f3_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Js_f21_f3_f3 {
+  oneof value {
+    M_Js_f21_f3_f3_f1 f1 = 1;  // [placeholder] descriptor-only
+    M_Js_f21_f3_f3_f2 f2 = 2;  // [placeholder] descriptor-only
+  }
+}
+
+// oEa_f4_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_oEa_f4_f1 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  bool f5 = 5;  // [placeholder] descriptor-only
+  int32 f6 = 6;  // [placeholder] descriptor-only
+}
+
+// oEa_f4_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_oEa_f4_f2 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  int64 f4 = 4;  // [placeholder] descriptor-only
+  int32 f5 = 5;  // [placeholder] descriptor-only
+  bool f6 = 6;  // [placeholder] descriptor-only
+  bool f7 = 7;  // [placeholder] descriptor-only
+  int32 f8 = 8;  // [placeholder] descriptor-only
+}
+
+// jGa_f3_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jGa_f3_f2 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+}
+
+// _.Bkb_f13_f3_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Bkb_f13_f3_f2 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+}
+
+// IEa_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f2 {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// IEa_f6  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f6 {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  string f7 = 7;  // [placeholder] descriptor-only
+}
+
+// IEa_f8  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f8 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  M_EEa f2 = 2;  // [placeholder] descriptor-only
+  M_IEa_f8_f3 f3 = 3;  // [placeholder] descriptor-only
+  M_HEa f4 = 4;  // [placeholder] descriptor-only
+}
+
+// IEa_f9  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f9 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// IEa_f10  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f10 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  M_kza f2 = 2;  // [placeholder] descriptor-only
+  M_iza f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  int64 f5 = 5;  // [placeholder] descriptor-only
+  repeated string f6 = 6;  // [placeholder] descriptor-only
+  M_jza f7 = 7;  // [placeholder] descriptor-only
+}
+
+// IEa_f11  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f11 {
+  M_IEa_f11_f1 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// IEa_f13  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f13 {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// IEa_f14  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f14 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  M_IEa_f14_f2 f2 = 2;  // [placeholder] descriptor-only
+  M_IEa_f14_f3 f3 = 3;  // [placeholder] descriptor-only
+  M_FEa f4 = 4;  // [placeholder] descriptor-only
+  M_GEa f5 = 5;  // [placeholder] descriptor-only
+  M_IEa_f14_f6 f6 = 6;  // [placeholder] descriptor-only
+  M_IEa_f14_f7 f7 = 7;  // [placeholder] descriptor-only
+  M_FEa f8 = 8;  // [placeholder] descriptor-only
+  M_FEa f9 = 9;  // [placeholder] descriptor-only
+  M_GEa f10 = 10;  // [placeholder] descriptor-only
+}
+
+// IEa_f15  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f15 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// IEa_f18  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f18 {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// IEa_f19  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f19 {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// IEa_f21  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f21 {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// IEa_f22  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f22 {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// IEa_f23  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f23 {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// jWa_f1_f1_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jWa_f1_f1_f3 {
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f2 = 2;  // [placeholder] descriptor-only
+}
+
+// GBa_f101_f100_f100_f201  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GBa_f101_f100_f100_f201 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// GBa_f101_f100_f100_f202  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GBa_f101_f100_f100_f202 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// GBa_f101_f100_f102_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GBa_f101_f100_f102_f1 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "_.qr"
+  bytes f4 = 4;  // [placeholder] descriptor-only
+  int32 f5 = 5;  // [placeholder] descriptor-only
+  int32 f6 = 6;  // [placeholder] descriptor-only
+  int64 f7 = 7;  // [placeholder] descriptor-only
+}
+
+// Js_f21_f3_f1_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Js_f21_f3_f1_f3 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// Js_f21_f3_f2_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Js_f21_f3_f2_f3 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// Js_f21_f3_f3_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Js_f21_f3_f3_f1 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  M_Js_f21_f3_f3_f1_f11 f11 = 11;  // [placeholder] descriptor-only
+}
+
+// Js_f21_f3_f3_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Js_f21_f3_f3_f2 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  oneof value {
+    string f11 = 11;  // [placeholder] descriptor-only
+    M_Js_f21_f3_f3_f2_f12 f12 = 12;  // [placeholder] descriptor-only
+  }
+}
+
+// kza_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_kza_f1 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  oneof value {
+    string f2 = 2;  // [placeholder] descriptor-only
+    M_iza f3 = 3;  // [placeholder] descriptor-only
+    string f4 = 4;  // [placeholder] descriptor-only
+    M_kza_f1_f5 f5 = 5;  // [placeholder] descriptor-only
+    string f6 = 6;  // [placeholder] descriptor-only
+  }
+}
+
+// EEa_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_EEa_f1 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  string f7 = 7;  // [placeholder] descriptor-only
+}
+
+// EEa_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_EEa_f2 {
+  string f9 = 9;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f10 = 10;  // [placeholder] descriptor-only
+  string f11 = 11;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "_.rr"
+  bytes f12 = 12;  // [placeholder] descriptor-only
+  M_DEa f13 = 13;  // [placeholder] descriptor-only
+  repeated string f14 = 14;  // [placeholder] descriptor-only
+}
+
+// EEa_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_EEa_f3 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  M_DEa f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+}
+
+// EEa_f4  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_EEa_f4 {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// IEa_f8_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f8_f3 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  int64 f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+}
+
+// IEa_f11_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f11_f1 {
+  int64 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// IEa_f14_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f14_f2 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// IEa_f14_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f14_f3 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// IEa_f14_f6  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f14_f6 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// IEa_f14_f7  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa_f14_f7 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// Js_f21_f3_f3_f1_f11  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Js_f21_f3_f3_f1_f11 {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// Js_f21_f3_f3_f2_f12  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Js_f21_f3_f3_f2_f12 {
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+  int64 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// kza_f1_f5  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_kza_f1_f5 {
+  repeated M_kza_f1_f5_f1 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// iza_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_iza_f2 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+}
+
+// iza_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_iza_f3 {
+  repeated M_iza_f3_f1 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// jza_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jza_f3 {
+  repeated M_jza_f3_f1 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// jza_f4  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jza_f4 {
+  repeated M_jza_f4_f1 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// jza_f8  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jza_f8 {
+  repeated M_jza_f8_f1 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// kza_f1_f5_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_kza_f1_f5_f1 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  oneof value {
+    M_iza f2 = 2;  // [placeholder] descriptor-only
+    string f3 = 3;  // [placeholder] descriptor-only
+    M_jza f4 = 4;  // [placeholder] descriptor-only
+  }
+}
+
+// hza_f6  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_hza_f6 {
+  M_hza_f6_f1 f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f100 = 100;  // [placeholder] descriptor-only
+  string f200 = 200;  // [placeholder] descriptor-only
+  string f300 = 300;  // [placeholder] descriptor-only
+  string f400 = 400;  // [placeholder] descriptor-only
+}
+
+// hza_f8  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_hza_f8 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// iza_f3_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_iza_f3_f1 {
+  // message of unrecovered type — kept as an opaque slot
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// jza_f3_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jza_f3_f1 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  M_Pr f2 = 2;  // [placeholder] descriptor-only
+  repeated string f3 = 3;  // [placeholder] descriptor-only
+  int64 f4 = 4;  // [placeholder] descriptor-only
+  int32 f5 = 5;  // [placeholder] descriptor-only
+}
+
+// jza_f4_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jza_f4_f1 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  M_jza_f4_f1_f3 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// jza_f8_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jza_f8_f1 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  repeated string f3 = 3;  // [placeholder] descriptor-only
+  int64 f4 = 4;  // [placeholder] descriptor-only
+}
+
+// hza_f6_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_hza_f6_f1 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  int32 f5 = 5;  // [placeholder] descriptor-only
+  int32 f6 = 6;  // [placeholder] descriptor-only
+  int32 f7 = 7;  // [placeholder] descriptor-only
+  int32 f8 = 8;  // [placeholder] descriptor-only
+  int32 f9 = 9;  // [placeholder] descriptor-only
+  bool f10 = 10;  // [placeholder] descriptor-only
+  int32 f11 = 11;  // [placeholder] descriptor-only
+  // message of unrecovered type — kept as an opaque slot
+  bytes f12 = 12;  // [placeholder] descriptor-only
+  M_hza_f6_f1_f13 f13 = 13;  // [placeholder] descriptor-only
+  int32 f14 = 14;  // [placeholder] descriptor-only
+  M_hza_f6_f1_f15 f15 = 15;  // [placeholder] descriptor-only
+  int32 f16 = 16;  // [placeholder] descriptor-only
+}
+
+// jza_f4_f1_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jza_f4_f1_f3 {
+  M_Pr f1 = 1;  // [placeholder] descriptor-only
+}
+
+// hza_f6_f1_f13  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_hza_f6_f1_f13 {
+  M_hza_f6_f1_f13_f1 f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// hza_f6_f1_f15  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_hza_f6_f1_f15 {
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// hza_f6_f1_f13_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_hza_f6_f1_f13_f1 {
+  int64 f1 = 1;  // [placeholder] descriptor-only
+  sfixed32 f2 = 2;  // [placeholder] descriptor-only
+  sfixed32 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.Fyc_f5  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Fyc_f5 {
+  repeated Id f1 = 1;  // [placeholder] descriptor-only
+}
+
+// p9b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_p9b {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// q9b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_q9b {
+  M_vs f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.t9b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_t9b {
+  bool f1 = 1;  // [placeholder] descriptor-only
+}
+
+// kDc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_kDc {
+  // unrecognised wire descriptor "_.qr"
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "_.qr"
+  bytes f3 = 3;  // [placeholder] descriptor-only
+}
+
+// oDc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_oDc {
+  repeated string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// WBc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_WBc {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// b9b_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_b9b_f1 {
+  string f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  oneof value {
+    string f1 = 1;  // [placeholder] descriptor-only
+    string f5 = 5;  // [placeholder] descriptor-only
+  }
+}
+
+// h9b_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_h9b_f3 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// h9b_f4  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_h9b_f4 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  oneof value {
+    M_h9b_f4_f2 f2 = 2;  // [placeholder] descriptor-only
+    string f3 = 3;  // [placeholder] descriptor-only
+  }
+}
+
+// h9b_f4_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_h9b_f4_f2 {
+  repeated string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// HTc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_HTc {
+  M_LTc_f1 f1 = 1;  // [placeholder] descriptor-only
+  repeated M_LTc_f2 f2 = 2;  // [placeholder] descriptor-only
+  int64 f3 = 3;  // [placeholder] descriptor-only
+  int64 f4 = 4;  // [placeholder] descriptor-only
+}
+
+// _.FGc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_FGc {
+  repeated M_GGc_f1 f1 = 1;  // [placeholder] descriptor-only
+  repeated M_GGc_f2 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// LTc_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_LTc_f1 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// LTc_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_LTc_f2 {
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f2 = 2;  // [placeholder] descriptor-only
+  repeated string f3 = 3;  // [placeholder] descriptor-only
+  M_LTc_f2_f4 f4 = 4;  // [placeholder] descriptor-only
+  uint64 f7 = 7;  // [placeholder] descriptor-only
+  repeated M_LTc_f2_f8 f8 = 8;  // [placeholder] descriptor-only
+}
+
+// _.GGc_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GGc_f1 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.GGc_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GGc_f2 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// LTc_f2_f4  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_LTc_f2_f4 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+}
+
+// LTc_f2_f8  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_LTc_f2_f8 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.DGc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_DGc {
+  bytes data = 2;  // [accessor] accessor
+}
+
+// G8  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_G8 {
+  // message E8, which is not in the recovered graph — kept as an opaque slot
+  bytes name = 1;  // [accessor] accessor
+  // message E8, which is not in the recovered graph — kept as an opaque slot
+  bytes f2 = 2;  // [placeholder] accessor
+  int32 type = 3;  // [accessor] accessor
+}
+
+// vRc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_vRc {
+  // no wire type recovered
+  bytes f1 = 1;  // [placeholder] accessor
+}
+
+// ERc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_ERc {
+  // message DRc, which is not in the recovered graph — kept as an opaque slot
+  bytes f6 = 6;  // [placeholder] accessor
+  int64 conversationId = 27;  // [accessor] accessor
+}
+
+// IRc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_IRc {
+  Id id = 1;  // [accessor] accessor
+  int32 state = 2;  // [accessor] accessor
+}
+
+// SRc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_SRc {
+  string name = 1;  // [accessor] accessor
+  // message RRc, which is not in the recovered graph — kept as an opaque slot
+  bytes f12 = 12;  // [placeholder] accessor
+  // message QRc, which is not in the recovered graph — kept as an opaque slot
+  bytes f13 = 13;  // [placeholder] accessor
+}
+
+// TRc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_TRc {
+  string name = 2;  // [accessor] accessor
+  string f3 = 3;  // [placeholder] accessor
+}
+
+// kTc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_kTc {
+  Id destinationId = 2;  // [accessor] accessor
+}
+
+// xTc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_xTc {
+  int32 type = 2;  // [accessor] accessor
+}
+
+// zTc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_zTc {
+  int32 type = 1;  // [accessor] accessor
+}
+
+// ATc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_ATc {
+  string name = 1;  // [accessor] accessor
+  string f2 = 2;  // [placeholder] accessor
+}
+
+// g7b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_g7b {
+  // message f7b, which is not in the recovered graph — kept as an opaque slot
+  bytes metadata = 1;  // [accessor] accessor
+  string f2 = 2;  // [placeholder] accessor
+  // no wire type recovered
+  bytes type = 3;  // [accessor] accessor
+  // no wire type recovered
+  bytes f6 = 6;  // [placeholder] accessor
+}
+
+// _.h7b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_h7b {
+  // message f7b, which is not in the recovered graph — kept as an opaque slot
+  bytes metadata = 1;  // [accessor] accessor
+  // no wire type recovered
+  bytes f2 = 2;  // [placeholder] accessor
+  // no wire type recovered
+  bytes givenName = 4;  // [accessor] accessor
+  // no wire type recovered
+  bytes familyName = 5;  // [accessor] accessor
+  // no wire type recovered
+  bytes f21 = 21;  // [placeholder] accessor
+}
+
+// i7b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_i7b {
+  // no wire type recovered
+  bytes id = 2;  // [accessor] accessor
+}
+
+// _.k7b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_k7b {
+  // message f7b, which is not in the recovered graph — kept as an opaque slot
+  bytes metadata = 1;  // [accessor] accessor
+  string f2 = 2;  // [placeholder] accessor
+  // no wire type recovered
+  bytes type = 3;  // [accessor] accessor
+}
+
+// _.l7b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_l7b {
+  // message f7b, which is not in the recovered graph — kept as an opaque slot
+  bytes metadata = 1;  // [accessor] accessor
+  // no wire type recovered
+  bytes f2 = 2;  // [placeholder] accessor
+}
+
+// _.w7b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_w7b {
+  int32 f2 = 2;  // [placeholder] accessor
+}
+
+// D7b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_D7b {
+  // no wire type recovered
+  bytes size = 1;  // [accessor] accessor
+  // no wire type recovered
+  bytes f7 = 7;  // [placeholder] accessor
+  string token = 24;  // [accessor] accessor
+}
+
+// _.TAb  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_TAb {
+  int64 seconds = 1;  // [accessor] accessor
+}
+
+// B8b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_B8b {
+  int32 type = 1;  // [accessor] accessor
+}
+
+// F8b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_F8b {
+  // no wire type recovered
+  bytes f1 = 1;  // [placeholder] accessor
+}
+
+// M8b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_M8b {
+  string token = 3;  // [accessor] accessor
+  // no wire type recovered
+  bytes f4 = 4;  // [placeholder] accessor
+  string path = 7;  // [accessor] accessor
+  // message L8b, which is not in the recovered graph — kept as an opaque slot
+  bytes f15 = 15;  // [placeholder] accessor
+}
+
+// _.aY  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_aY {
+  M_b9b_f1 f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  int64 f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] both
+  bool f6 = 6;  // [placeholder] descriptor-only
+}
+
+// d9b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_d9b {
+  // no wire type recovered
+  bytes f1 = 1;  // [placeholder] accessor
+}
+
+// _.i9b  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_i9b {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  M_h9b_f3 f3 = 3;  // [placeholder] descriptor-only
+  M_h9b_f4 f4 = 4;  // [placeholder] descriptor-only
+  repeated string f5 = 5;  // [placeholder] both
+  bool f6 = 6;  // [placeholder] descriptor-only
+  string f7 = 7;  // [placeholder] descriptor-only
+  string f8 = 8;  // [placeholder] descriptor-only
+  int32 f9 = 9;  // [placeholder] descriptor-only
+  int32 f10 = 10;  // [placeholder] descriptor-only
+  int32 f11 = 11;  // [placeholder] descriptor-only
+  bool f12 = 12;  // [placeholder] descriptor-only
+  string f13 = 13;  // [placeholder] descriptor-only
+  string f14 = 14;  // [placeholder] descriptor-only
+  int64 f15 = 15;  // [placeholder] descriptor-only
+  int32 f16 = 16;  // [placeholder] descriptor-only
+  int64 f17 = 17;  // [placeholder] descriptor-only
+  bool f18 = 18;  // [placeholder] descriptor-only
+  int32 f19 = 19;  // [placeholder] descriptor-only
+}
+
+// MCc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_MCc {
+  int32 f1 = 1;  // [placeholder] accessor
+  string f2 = 2;  // [placeholder] accessor
+}
+
+// NCc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_NCc {
+  int32 f1 = 1;  // [placeholder] accessor
+}
+
+// HCc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_HCc {
+  int32 f1 = 1;  // [placeholder] accessor
+  string f2 = 2;  // [placeholder] accessor
+}
+
+// _.JCc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_JCc {
+  int32 f1 = 1;  // [placeholder] accessor
+  string conversationId = 6;  // [accessor] accessor
+}
+
+// Nac  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Nac {
+  int32 type = 1;  // [accessor] accessor
+}
+
+// Xac  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Xac {
+  int32 type = 1;  // [accessor] accessor
+}
+
+// Yac  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Yac {
+  bytes conversationId = 2;  // [accessor] accessor
+}
+
+// _.Or  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Or {
+  string typeName = 1;  // [accessor] accessor
+  bytes f2 = 2;  // [placeholder] accessor
+}
+
+// hza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_hza {
+  string f2 = 2;  // [placeholder] descriptor-only
+  M_hza f4 = 4;  // [placeholder] descriptor-only
+  M_hza_f6 f6 = 6;  // [placeholder] descriptor-only
+  repeated M_hza_f8 f8 = 8;  // [placeholder] descriptor-only
+  string f9 = 9;  // [placeholder] descriptor-only
+  string f10 = 10;  // [placeholder] descriptor-only
+}
+
+// iza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_iza {
+  M_hza f1 = 1;  // [placeholder] descriptor-only
+  repeated M_iza_f2 f2 = 2;  // [placeholder] descriptor-only
+  M_iza_f3 f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+}
+
+// Pr  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Pr {
+  string f1 = 1;  // [placeholder] descriptor-only
+  // message of unrecovered type — kept as an opaque slot
+  bytes f2 = 2;  // [placeholder] descriptor-only
+}
+
+// jza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jza {
+  M_Pr f2 = 2;  // [placeholder] descriptor-only
+  M_jza_f3 f3 = 3;  // [placeholder] descriptor-only
+  M_jza_f4 f4 = 4;  // [placeholder] descriptor-only
+  int32 f6 = 6;  // [placeholder] descriptor-only
+  M_jza_f8 f8 = 8;  // [placeholder] descriptor-only
+  int32 f10 = 10;  // [placeholder] descriptor-only
+}
+
+// kza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_kza {
+  repeated M_kza_f1 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  M_Pr f3 = 3;  // [placeholder] descriptor-only
+  M_Pr f4 = 4;  // [placeholder] descriptor-only
+  bool f5 = 5;  // [placeholder] descriptor-only
+  bool f6 = 6;  // [placeholder] descriptor-only
+}
+
+// zya  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_zya {
+  int32 type = 2;  // [accessor] accessor
+}
+
+// _.Qr  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Qr {
+  int32 type = 1;  // [accessor] accessor
+  string f4 = 4;  // [placeholder] accessor
+}
+
+// Rr  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Rr {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+}
+
+// _.gp  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_gp {
+  int32 type = 1;  // [accessor] accessor
+  // no wire type recovered
+  bytes id = 2;  // [accessor] accessor
+}
+
+// Sr  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Sr {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.nza  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_nza {
+  string conversationId = 2;  // [accessor] both
+  repeated M_Rr f3 = 3;  // [placeholder] descriptor-only
+  M_Rr f4 = 4;  // [placeholder] descriptor-only
+  M_Sr f5 = 5;  // [placeholder] descriptor-only
+  bool f6 = 6;  // [placeholder] descriptor-only
+}
+
+// _.pza  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action20Response {
+  int32 f2 = 2;  // [placeholder] both
+}
+
+// xza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_xza {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  M_xza_f3 f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  M_xza_f5 f5 = 5;  // [placeholder] descriptor-only
+  bool f6 = 6;  // [placeholder] descriptor-only
+  bool f7 = 7;  // [placeholder] descriptor-only
+  M_xza_f8 f8 = 8;  // [placeholder] descriptor-only
+}
+
+// yza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_yza {
+  int64 f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.Xr  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_Xr {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] both
+  repeated M_Rr f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  M_Vr f5 = 5;  // [placeholder] both
+  bool f6 = 6;  // [placeholder] descriptor-only
+  string f7 = 7;  // [placeholder] descriptor-only
+  string f8 = 8;  // [placeholder] descriptor-only
+  string f9 = 9;  // [placeholder] descriptor-only
+  bool f10 = 10;  // [placeholder] descriptor-only
+  string f11 = 11;  // [placeholder] descriptor-only
+}
+
+// _.Zr  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Zr {
+  int32 f2 = 2;  // [placeholder] accessor
+}
+
+// Bza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Bza {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  bool f6 = 6;  // [placeholder] descriptor-only
+  M_Bza_f7 f7 = 7;  // [placeholder] descriptor-only
+  int32 f8 = 8;  // [placeholder] descriptor-only
+}
+
+// _.Cza  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Cza {
+  int32 type = 3;  // [accessor] accessor
+}
+
+// Dza  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Dza {
+  // no wire type recovered
+  bytes f1 = 1;  // [placeholder] accessor
+}
+
+// Eza  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Eza {
+  // no wire type recovered
+  bytes f1 = 1;  // [placeholder] accessor
+}
+
+// Gza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Gza {
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  bytes f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  sfixed32 f5 = 5;  // [placeholder] descriptor-only
+}
+
+// Hza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Hza {
+  string f1 = 1;  // [placeholder] descriptor-only
+  M_Gza f2 = 2;  // [placeholder] descriptor-only
+  M_Hza_f3 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// Kza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Kza {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f3 = 3;  // [placeholder] descriptor-only
+  M_Hza f4 = 4;  // [placeholder] descriptor-only
+  M_Kza_f5 f5 = 5;  // [placeholder] descriptor-only
+}
+
+// _.as  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_as {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.bs  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_bs {
+  int32 type = 1;  // [accessor] accessor
+  string id = 2;  // [accessor] accessor
+}
+
+// cs  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_cs {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.ds  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_ds {
+  string f1 = 1;  // [placeholder] accessor
+}
+
+// _.es  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_es {
+  M_bs f1 = 1;  // [placeholder] accessor
+  M_Vr f4 = 4;  // [placeholder] accessor
+}
+
+// fs  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_fs {
+  M_cs f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  M_Vr f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  bool f6 = 6;  // [placeholder] descriptor-only
+  M_Sr f7 = 7;  // [placeholder] descriptor-only
+  bool f8 = 8;  // [placeholder] descriptor-only
+  string f9 = 9;  // [placeholder] descriptor-only
+  string f10 = 10;  // [placeholder] descriptor-only
+  bool f11 = 11;  // [placeholder] descriptor-only
+  bool f12 = 12;  // [placeholder] descriptor-only
+  int32 f13 = 13;  // [placeholder] descriptor-only
+  int32 f14 = 14;  // [placeholder] descriptor-only
+  string f15 = 15;  // [placeholder] descriptor-only
+  bool f16 = 16;  // [placeholder] descriptor-only
+  bool f17 = 17;  // [placeholder] descriptor-only
+  bool f18 = 18;  // [placeholder] descriptor-only
+  int32 f19 = 19;  // [placeholder] descriptor-only
+  int32 f20 = 20;  // [placeholder] descriptor-only
+  M_fs_f21 f21 = 21;  // [placeholder] descriptor-only
+}
+
+// Qza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Qza {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// Rza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Rza {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// Sza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Sza {
+  M_Sr f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  int32 f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  string f7 = 7;  // [placeholder] descriptor-only
+  bool f8 = 8;  // [placeholder] descriptor-only
+}
+
+// is  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_is {
+  M_is_f3 f3 = 3;  // [placeholder] descriptor-only
+  M_Sza f5 = 5;  // [placeholder] descriptor-only
+  bool f6 = 6;  // [placeholder] descriptor-only
+  M_Qza f7 = 7;  // [placeholder] descriptor-only
+  string f8 = 8;  // [placeholder] descriptor-only
+  string f9 = 9;  // [placeholder] descriptor-only
+}
+
+// _.ks  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Conversation {
+  string conversationId = 1;  // [accessor] both
+  string f2 = 2;  // [placeholder] descriptor-only
+  M_ms_f4 f4 = 4;  // [placeholder] descriptor-only
+  int64 f5 = 5;  // [placeholder] descriptor-only
+  int32 f6 = 6;  // [placeholder] descriptor-only
+  bool f7 = 7;  // [placeholder] descriptor-only
+  M_Vr f9 = 9;  // [placeholder] both
+  bool f10 = 10;  // [placeholder] descriptor-only
+  string f11 = 11;  // [placeholder] descriptor-only
+  int32 f12 = 12;  // [placeholder] both
+  bool f13 = 13;  // [placeholder] descriptor-only
+  bool f14 = 14;  // [placeholder] descriptor-only
+  string f15 = 15;  // [placeholder] descriptor-only
+  string f16 = 16;  // [placeholder] descriptor-only
+  string f17 = 17;  // [placeholder] descriptor-only
+  int32 f18 = 18;  // [placeholder] descriptor-only
+  M_Sza f19 = 19;  // [placeholder] descriptor-only
+  repeated M_fs f20 = 20;  // [placeholder] descriptor-only
+  repeated string f21 = 21;  // [placeholder] descriptor-only
+  int32 type = 22;  // [accessor] both
+  string f23 = 23;  // [placeholder] descriptor-only
+  bool f24 = 24;  // [placeholder] descriptor-only
+  M_Rza f25 = 25;  // [placeholder] descriptor-only
+  bool f26 = 26;  // [placeholder] descriptor-only
+  M_Qza f27 = 27;  // [placeholder] descriptor-only
+  int64 f28 = 28;  // [placeholder] descriptor-only
+  bool f29 = 29;  // [placeholder] descriptor-only
+  bool f30 = 30;  // [placeholder] descriptor-only
+  M_ls f31 = 31;  // [placeholder] both
+  M_is f32 = 32;  // [placeholder] descriptor-only
+  M_ms_f33 f33 = 33;  // [placeholder] descriptor-only
+  string f34 = 34;  // [placeholder] descriptor-only
+  M_as f35 = 35;  // [placeholder] descriptor-only
+  M_Hza f36 = 36;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f37 = 37;  // [placeholder] descriptor-only
+  M_ms_f38 leavingUnwantedGroupBannerSettings = 38;  // [accessor] both
+  M_Kza f39 = 39;  // [placeholder] descriptor-only
+}
+
+// _.ls  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_ls {
+  string f1 = 1;  // [placeholder] descriptor-only
+  M_ls_f2 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.Tza  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_Tza {
+  string conversationId = 1;  // [accessor] both
+  repeated M_fs f2 = 2;  // [placeholder] both
+}
+
+// _.Vza  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Vza {
+  int32 error = 1;  // [accessor] accessor
+}
+
+// Wza  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Wza {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// eAa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_eAa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// fAa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_fAa {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  bool f5 = 5;  // [placeholder] descriptor-only
+  bool f6 = 6;  // [placeholder] descriptor-only
+  bool f7 = 7;  // [placeholder] descriptor-only
+  bool f8 = 8;  // [placeholder] descriptor-only
+  bool f9 = 9;  // [placeholder] descriptor-only
+  bool f10 = 10;  // [placeholder] descriptor-only
+  bool f11 = 11;  // [placeholder] descriptor-only
+  bool f12 = 12;  // [placeholder] descriptor-only
+  string f13 = 13;  // [placeholder] descriptor-only
+  bool f14 = 14;  // [placeholder] descriptor-only
+  repeated string f15 = 15;  // [placeholder] descriptor-only
+  string f16 = 16;  // [placeholder] descriptor-only
+  repeated string f17 = 17;  // [placeholder] descriptor-only
+  bool f18 = 18;  // [placeholder] descriptor-only
+  repeated string f19 = 19;  // [placeholder] descriptor-only
+  bool f20 = 20;  // [placeholder] descriptor-only
+  repeated string f21 = 21;  // [placeholder] descriptor-only
+  bool f22 = 22;  // [placeholder] descriptor-only
+  int64 f23 = 23;  // [placeholder] descriptor-only
+}
+
+// _.gAa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_gAa {
+  string f1 = 1;  // [placeholder] both
+  int32 f2 = 2;  // [placeholder] both
+  bytes f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  bytes f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] both
+}
+
+// nAa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_nAa {
+  int32 code = 1;  // [accessor] accessor
+  string message_ = 3;  // [accessor] accessor
+}
+
+// _.oAa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_oAa {
+  string f1 = 1;  // [placeholder] both
+  M_qAa f2 = 2;  // [placeholder] descriptor-only
+  int64 f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  bytes f5 = 5;  // [placeholder] descriptor-only
+  bool f6 = 6;  // [placeholder] descriptor-only
+  int32 f7 = 7;  // [placeholder] descriptor-only
+  bytes f8 = 8;  // [placeholder] descriptor-only
+  bool f9 = 9;  // [placeholder] descriptor-only
+  bytes f10 = 10;  // [placeholder] descriptor-only
+  bytes f11 = 11;  // [placeholder] descriptor-only
+}
+
+// _.pAa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_pAa {
+  // unrecognised wire descriptor "unknown"
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  // message of unrecovered type — kept as an opaque slot
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  // message of unrecovered type — kept as an opaque slot
+  bytes f3 = 3;  // [placeholder] descriptor-only
+  // message of unrecovered type — kept as an opaque slot
+  bytes f4 = 4;  // [placeholder] descriptor-only
+  // message of unrecovered type — kept as an opaque slot
+  bytes f5 = 5;  // [placeholder] descriptor-only
+}
+
+// qAa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_qAa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  M_pAa f5 = 5;  // [placeholder] descriptor-only
+  int32 f6 = 6;  // [placeholder] descriptor-only
+}
+
+// zAa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_zAa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.EAa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action53Response {
+  repeated M_Xr f2 = 2;  // [placeholder] both
+}
+
+// _.HAa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_HAa {
+  // message _.$o, which is not in the recovered graph — kept as an opaque slot
+  bytes conversationId = 1;  // [accessor] accessor
+}
+
+// NAa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_NAa {
+  // message _.$o, which is not in the recovered graph — kept as an opaque slot
+  bytes conversationId = 1;  // [accessor] accessor
+}
+
+// _.PAa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_PAa {
+  M_Rr f1 = 1;  // [placeholder] descriptor-only
+  M_Sr f2 = 2;  // [placeholder] descriptor-only
+  M_ls f3 = 3;  // [placeholder] both
+}
+
+// XAa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_XAa {
+  M_Vr f2 = 2;  // [placeholder] accessor
+}
+
+// aBa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_aBa {
+  string conversationId = 1;  // [accessor] both
+  M_ls f2 = 2;  // [placeholder] both
+}
+
+// _.dBa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_dBa {
+  string conversationId = 2;  // [accessor] both
+}
+
+// _.fBa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action21Response {
+  string conversationId = 2;  // [accessor] both
+  int32 type = 3;  // [accessor] both
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  bool f5 = 5;  // [placeholder] descriptor-only
+  int32 f6 = 6;  // [placeholder] both
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f7 = 7;  // [placeholder] descriptor-only
+  M_Kza f8 = 8;  // [placeholder] descriptor-only
+}
+
+// kBa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_kBa {
+  int64 start = 1;  // [accessor] accessor
+  int64 f2 = 2;  // [placeholder] accessor
+}
+
+// mBa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_mBa {
+  repeated M_mBa_f1 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// nBa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_nBa {
+  int64 duration = 13;  // [accessor] accessor
+}
+
+// oBa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_oBa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  bytes f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  int64 f5 = 5;  // [placeholder] descriptor-only
+  M_yza f6 = 6;  // [placeholder] descriptor-only
+  bytes f7 = 7;  // [placeholder] descriptor-only
+  bool f8 = 8;  // [placeholder] descriptor-only
+  string f9 = 9;  // [placeholder] descriptor-only
+  bool f10 = 10;  // [placeholder] descriptor-only
+  bytes f11 = 11;  // [placeholder] descriptor-only
+  bytes f12 = 12;  // [placeholder] descriptor-only
+  int64 f13 = 13;  // [placeholder] descriptor-only
+  string f14 = 14;  // [placeholder] descriptor-only
+  M_oBa_f15 f15 = 15;  // [placeholder] descriptor-only
+}
+
+// pBa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_pBa {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// rBa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_rBa {
+  int32 type = 2;  // [accessor] accessor
+}
+
+// sBa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_sBa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  oneof value {
+    M_pBa f2 = 2;  // [placeholder] descriptor-only
+    M_oBa f3 = 3;  // [placeholder] descriptor-only
+    M_sBa_f4 f4 = 4;  // [placeholder] descriptor-only
+    M_sBa_f5 f5 = 5;  // [placeholder] descriptor-only
+    M_sBa_f6 f6 = 6;  // [placeholder] descriptor-only
+  }
+}
+
+// uBa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_uBa {
+  repeated string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// ABa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_ABa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+}
+
+// BBa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_BBa {
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.vs  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_vs {
+  int64 seconds = 1;  // [accessor] both
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// DBa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_DBa {
+  string f1 = 1;  // [placeholder] both
+  int32 type = 2;  // [accessor] both
+  M_GBa_f101 f101 = 101;  // [placeholder] descriptor-only
+}
+
+// _.ys  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_ys {
+  M_DBa f1 = 1;  // [placeholder] accessor
+  // no wire type recovered
+  bytes participantInternalId = 2;  // [accessor] accessor
+}
+
+// HBa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_HBa {
+  M_DBa f1 = 1;  // [placeholder] descriptor-only
+  repeated string f2 = 2;  // [placeholder] descriptor-only
+  repeated M_cs f3 = 3;  // [placeholder] descriptor-only
+}
+
+// IBa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_IBa {
+  string f1 = 1;  // [placeholder] accessor
+  string f2 = 2;  // [placeholder] accessor
+}
+
+// JBa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_JBa {
+  M_IBa f3 = 3;  // [placeholder] accessor
+}
+
+// OBa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_OBa {
+  int32 type = 1;  // [accessor] accessor
+}
+
+// Cs  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Cs {
+  M_OBa f1 = 1;  // [placeholder] accessor
+}
+
+// QBa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_QBa {
+  M_JBa header = 1;  // [accessor] accessor
+  M_Cs f3 = 3;  // [placeholder] accessor
+}
+
+// _.Is  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Message {
+  string f1 = 1;  // [placeholder] descriptor-only
+  M_eAa f3 = 3;  // [placeholder] descriptor-only
+  M_Bza f4 = 4;  // [placeholder] descriptor-only
+  int64 f5 = 5;  // [placeholder] descriptor-only
+  M_xBa content = 6;  // [accessor] both
+  string conversationId = 7;  // [accessor] both
+  M_cs f8 = 8;  // [placeholder] descriptor-only
+  string f9 = 9;  // [placeholder] descriptor-only
+  repeated M_sBa f10 = 10;  // [placeholder] descriptor-only
+  int32 type = 11;  // [accessor] both
+  string f12 = 12;  // [placeholder] descriptor-only
+  M_ABa f13 = 13;  // [placeholder] descriptor-only
+  string f14 = 14;  // [placeholder] descriptor-only
+  bool f15 = 15;  // [placeholder] descriptor-only
+  bool f16 = 16;  // [placeholder] descriptor-only
+  M_BBa f17 = 17;  // [placeholder] descriptor-only
+  int32 f18 = 18;  // [placeholder] descriptor-only
+  repeated M_HBa f19 = 19;  // [placeholder] descriptor-only
+  bool f20 = 20;  // [placeholder] descriptor-only
+  M_Js_f21 f21 = 21;  // [placeholder] descriptor-only
+  M_uBa f22 = 22;  // [placeholder] descriptor-only
+  M_ls f23 = 23;  // [placeholder] both
+  M_as f24 = 24;  // [placeholder] descriptor-only
+  M_fs f25 = 25;  // [placeholder] descriptor-only
+  bool f26 = 26;  // [placeholder] descriptor-only
+  M_mBa f27 = 27;  // [placeholder] descriptor-only
+}
+
+// _.$Ba  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action9Response {
+  Conversation f2 = 2;  // [placeholder] both
+  int32 f3 = 3;  // [placeholder] both
+}
+
+// dCa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_dCa {
+  repeated string participantInternalId = 1;  // [accessor] both
+}
+
+// eCa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_eCa {
+  string participantInternalId = 1;  // [accessor] accessor
+  M_Vr f2 = 2;  // [placeholder] accessor
+}
+
+// iCa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_iCa {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// jCa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jCa {
+  bool f3 = 3;  // [placeholder] descriptor-only
+  int64 f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  bool f7 = 7;  // [placeholder] descriptor-only
+}
+
+// lCa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_lCa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+}
+
+// mCa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_mCa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  uint32 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.Ks  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message MessagePush {
+  // UpdateEvents case 3 (the message event) carries its message batch here: reader `Wg` L17874, shape {2: repeated Message, 3: string} case 3, descriptor `nCa` L17813). Element type bugle.Message resolves to the recovered class _.wz (via: recovered) — it IS in the graph, named by Google's bundle. Under --derived-only _.wz emits only its recovered field, so this batches a skeleton Message; the generator flags that at the emit site (HOLLOW REFERENCE). (recovery said repeated Message)
+  repeated bugle.Message data = 2;  // [override] both
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// qCa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_qCa {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  bool f5 = 5;  // [placeholder] descriptor-only
+  bytes f6 = 6;  // [placeholder] descriptor-only
+  string f7 = 7;  // [placeholder] descriptor-only
+  string f8 = 8;  // [placeholder] descriptor-only
+}
+
+// _.Ms  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message SettingsPush {
+  repeated M_is f2 = 2;  // [placeholder] both
+  M_fAa f3 = 3;  // [placeholder] descriptor-only
+  M_qCa f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  M_rCa_f6 f6 = 6;  // [placeholder] descriptor-only
+  bool f7 = 7;  // [placeholder] descriptor-only
+  M_xza f8 = 8;  // [placeholder] descriptor-only
+  M_rCa_f9 f9 = 9;  // [placeholder] descriptor-only
+  M_Tr f10 = 10;  // [placeholder] descriptor-only
+  int32 f11 = 11;  // [placeholder] descriptor-only
+}
+
+// sCa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_sCa {
+  string conversationId = 1;  // [accessor] accessor
+  M_bs f2 = 2;  // [placeholder] accessor
+  // no wire type recovered
+  bytes f4 = 4;  // [placeholder] accessor
+}
+
+// tCa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_tCa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  M_cs f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+  M_ls f4 = 4;  // [placeholder] descriptor-only
+}
+
+// _.wCa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_wCa {
+  int32 type = 2;  // [accessor] accessor
+}
+
+// _.Os  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message ServerEventUnion {
+  oneof event {
+    // inherited type bugle.ConversationEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 2 is the conversation event: accessor `Bf` L17871, handler `ica` L62510, payload {2: repeated Conversation} case 2). Payload type carried as measured structure so the oneof case stays discriminated.
+    bytes conversation = 2;  // [override] both
+    MessagePush message_ = 3;  // [accessor] both
+    // inherited type bugle.TypingEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 4 is the typing event: descriptor `vCa` L17857, accessor `_.uCa` L17852, handler `Ceb` L61216; its payload carries a typing bool case 4, item 4). Payload type carried as measured structure so the oneof case stays discriminated.
+    bytes typing = 4;  // [override] descriptor-only
+    SettingsPush settings = 5;  // [accessor] both
+    // inherited type bugle.UserAlertEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 6 is the user-alert event: `getType` = alertType via `_.wCa` L17859; dedup keys `user_alert:battery` / `user_alert:data_connection` case 6, L62458-62459). Payload type carried as measured structure so the oneof case stays discriminated.
+    bytes userAlert = 6;  // [override] descriptor-only
+    // inherited type bugle.BrowserPresenceCheckEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 7 is the browser-presence check, answered with action 17 ACK_BROWSER_PRESENCE: descriptor `iCa` L17793, handler `Beb` L61208 case 7,. Payload type carried as measured structure so the oneof case stays discriminated.
+    bytes browserPresenceCheck = 7;  // [override] descriptor-only
+    M_Tza f8 = 8;  // [placeholder] both
+    Action21Response f9 = 9;  // [placeholder] descriptor-only
+    M_zAa favoriteStickerPacks = 10;  // [accessor] both
+    M_oCa recentStickers = 11;  // [accessor] both
+    M_jCa f12 = 12;  // [placeholder] descriptor-only
+    M_mCa f13 = 13;  // [placeholder] descriptor-only
+    // inherited type bugle.EmptyMarker is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 14 is the unpair push ("Unpair G pairing"), empty payload; arrives UNENCRYPTED because the session keys are meaningless once revoked case 14 L62483-62486,.
+    bytes unpaired = 14;  // [override] descriptor-only
+    // inherited type bugle.AccountChangeEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 15 is the account-change event: handler `kCa` L62487-62494, payload {1: email, 2: bool} case 15). Payload type carried as measured structure so the oneof case stays discriminated.
+    bytes accountChange = 15;  // [override] descriptor-only
+  }
+}
+
+// _.JCa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_JCa {
+  string conversationId = 2;  // [accessor] both
+  M_Sr f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.ZCa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action6Response {
+  repeated M_Xr f2 = 2;  // [placeholder] both
+  string f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  int32 f5 = 5;  // [placeholder] descriptor-only
+}
+
+// bDa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_bDa {
+  string conversationId = 1;  // [accessor] accessor
+}
+
+// cDa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_cDa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.fDa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_fDa {
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] both
+  M_cDa f5 = 5;  // [placeholder] descriptor-only
+}
+
+// qDa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_qDa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.sDa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_sDa {
+  string conversationId = 2;  // [accessor] accessor
+  // no wire type recovered
+  bytes f6 = 6;  // [placeholder] accessor
+}
+
+// _.wDa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action2Response {
+  repeated Message f2 = 2;  // [placeholder] both
+  string f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  M_qDa f5 = 5;  // [placeholder] descriptor-only
+}
+
+// _.CDa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action28Response {
+  repeated M_Xr f1 = 1;  // [placeholder] both
+}
+
+// _.FDa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_FDa {
+  string conversationId = 2;  // [accessor] both
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// HDa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_HDa {
+  int32 f2 = 2;  // [placeholder] both
+  bool f3 = 3;  // [placeholder] descriptor-only
+}
+
+// MDa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_MDa {
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] both
+  bytes f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.SDa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action52Response {
+  repeated M_Xr f2 = 2;  // [placeholder] both
+  string f3 = 3;  // [placeholder] descriptor-only
+  int64 f4 = 4;  // [placeholder] descriptor-only
+}
+
+// XDa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_XDa {
+  // no wire type recovered
+  bytes f1 = 1;  // [placeholder] accessor
+  M_bs f2 = 2;  // [placeholder] accessor
+}
+
+// aEa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_aEa {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// bEa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_bEa {
+  string f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  M_ls f5 = 5;  // [placeholder] both
+}
+
+// _.Qs  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_Qs {
+  string conversationId = 2;  // [accessor] both
+  Message content = 3;  // [accessor] both
+  M_Sr f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  bool f6 = 6;  // [placeholder] descriptor-only
+  string f7 = 7;  // [placeholder] descriptor-only
+  M_aEa f8 = 8;  // [placeholder] descriptor-only
+}
+
+// _.gEa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_gEa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  M_DBa f2 = 2;  // [placeholder] both
+  int32 f3 = 3;  // [placeholder] both
+  M_Sr f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+}
+
+// _.iEa  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action38Response {
+  int32 f1 = 1;  // [placeholder] both
+}
+
+// lEa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_lEa {
+  repeated M_is f2 = 2;  // [placeholder] both
+  M_fAa f3 = 3;  // [placeholder] descriptor-only
+  M_qCa f4 = 4;  // [placeholder] descriptor-only
+}
+
+// Rs  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Rs {
+  int64 conversationId = 4;  // [accessor] accessor
+}
+
+// oEa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_oEa {
+  M_fs f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  M_oEa_f4 f4 = 4;  // [placeholder] descriptor-only
+}
+
+// _.rEa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_rEa {
+  repeated string f4 = 4;  // [placeholder] descriptor-only
+  repeated string f5 = 5;  // [placeholder] descriptor-only
+  repeated string f6 = 6;  // [placeholder] descriptor-only
+  repeated string f7 = 7;  // [placeholder] descriptor-only
+}
+
+// _.zEa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_zEa {
+  Conversation f1 = 1;  // [placeholder] both
+  int32 f2 = 2;  // [placeholder] both
+  string conversationId = 3;  // [accessor] both
+  M_ls f6 = 6;  // [placeholder] both
+  int32 f8 = 8;  // [placeholder] descriptor-only
+  oneof value {
+    M_oEa f5 = 5;  // [placeholder] both
+    M_AEa_f7 f7 = 7;  // [placeholder] descriptor-only
+  }
+}
+
+// _.Ys  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Action15Response {
+  bool f1 = 1;  // [placeholder] descriptor-only
+  oneof value {
+    M_oEa f3 = 3;  // [placeholder] both
+    M_Wza f4 = 4;  // [placeholder] descriptor-only
+  }
+}
+
+// _.DEa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_DEa {
+  // unrecognised wire descriptor "_.aza"
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "_.aza"
+  bytes f2 = 2;  // [placeholder] descriptor-only
+}
+
+// EEa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_EEa {
+  M_EEa_f1 f1 = 1;  // [placeholder] descriptor-only
+  M_EEa_f2 f2 = 2;  // [placeholder] descriptor-only
+  M_EEa_f3 f3 = 3;  // [placeholder] descriptor-only
+  M_EEa_f4 f4 = 4;  // [placeholder] descriptor-only
+}
+
+// FEa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_FEa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// GEa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GEa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// HEa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_HEa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// IEa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_IEa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  string f12 = 12;  // [placeholder] descriptor-only
+  int32 f20 = 20;  // [placeholder] descriptor-only
+  oneof value {
+    M_IEa_f2 f2 = 2;  // [placeholder] descriptor-only
+    M_kza f5 = 5;  // [placeholder] descriptor-only
+    M_IEa_f6 f6 = 6;  // [placeholder] descriptor-only
+    M_EEa f7 = 7;  // [placeholder] descriptor-only
+    M_IEa_f8 f8 = 8;  // [placeholder] descriptor-only
+    M_IEa_f9 f9 = 9;  // [placeholder] descriptor-only
+    M_IEa_f10 f10 = 10;  // [placeholder] descriptor-only
+    M_IEa_f11 f11 = 11;  // [placeholder] descriptor-only
+    M_IEa_f13 f13 = 13;  // [placeholder] descriptor-only
+    M_IEa_f14 f14 = 14;  // [placeholder] descriptor-only
+    M_IEa_f15 f15 = 15;  // [placeholder] descriptor-only
+    // message of unrecovered type — kept as an opaque slot
+    bytes f16 = 16;  // [placeholder] descriptor-only
+    M_HEa f17 = 17;  // [placeholder] descriptor-only
+    M_IEa_f18 f18 = 18;  // [placeholder] descriptor-only
+    M_IEa_f19 f19 = 19;  // [placeholder] descriptor-only
+    M_IEa_f21 f21 = 21;  // [placeholder] descriptor-only
+    M_IEa_f22 f22 = 22;  // [placeholder] descriptor-only
+    M_IEa_f23 f23 = 23;  // [placeholder] descriptor-only
+  }
+}
+
+// UEa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_UEa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+}
+
+// pFa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_pFa {
+  string id = 1;  // [accessor] both
+  repeated M_Rr f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] both
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  bool f7 = 7;  // [placeholder] descriptor-only
+  bool f8 = 8;  // [placeholder] descriptor-only
+  string f9 = 9;  // [placeholder] descriptor-only
+  int64 f10 = 10;  // [placeholder] descriptor-only
+}
+
+// sFa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_sFa {
+  int32 type = 1;  // [accessor] accessor
+}
+
+// wFa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_wFa {
+  M_bs f1 = 1;  // [placeholder] accessor
+  string f3 = 3;  // [placeholder] accessor
+  string conversationId = 8;  // [accessor] accessor
+  string f13 = 13;  // [placeholder] accessor
+}
+
+// _.dt  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_dt {
+  string id = 1;  // [accessor] both
+  string f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  bool f5 = 5;  // [placeholder] descriptor-only
+  bool f6 = 6;  // [placeholder] descriptor-only
+  bool f7 = 7;  // [placeholder] descriptor-only
+  bool f8 = 8;  // [placeholder] descriptor-only
+  bool f9 = 9;  // [placeholder] descriptor-only
+  bool f10 = 10;  // [placeholder] descriptor-only
+  M_et_f11 f11 = 11;  // [placeholder] descriptor-only
+  string f12 = 12;  // [placeholder] descriptor-only
+  string f13 = 13;  // [placeholder] descriptor-only
+  string name = 14;  // [accessor] both
+  repeated M_wFa f15 = 15;  // [placeholder] both
+  repeated string f16 = 16;  // [placeholder] descriptor-only
+  string f17 = 17;  // [placeholder] both
+  int32 f18 = 18;  // [placeholder] descriptor-only
+  string f19 = 19;  // [placeholder] both
+  M_et_f20 f20 = 20;  // [placeholder] descriptor-only
+  int32 f21 = 21;  // [placeholder] both
+  int32 type = 22;  // [accessor] both
+  int64 f23 = 23;  // [placeholder] descriptor-only
+  int64 f24 = 24;  // [placeholder] descriptor-only
+  string f25 = 25;  // [placeholder] descriptor-only
+  M_Rza f26 = 26;  // [placeholder] descriptor-only
+  bool f27 = 27;  // [placeholder] descriptor-only
+  bool f28 = 28;  // [placeholder] descriptor-only
+  bool f29 = 29;  // [placeholder] descriptor-only
+  M_ls f30 = 30;  // [placeholder] both
+  int32 f31 = 31;  // [placeholder] descriptor-only
+  M_as f32 = 32;  // [placeholder] descriptor-only
+}
+
+// _.ft  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_ft {
+  string f1 = 1;  // [placeholder] descriptor-only
+  bytes data = 2;  // [accessor] both
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.aGa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_aGa {
+  // no wire type recovered
+  bytes duration = 8;  // [accessor] accessor
+  M_ft f9 = 9;  // [placeholder] accessor
+}
+
+// _.iGa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_iGa {
+  int32 type = 2;  // [accessor] accessor
+}
+
+// kGa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_kGa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  M_jGa f5 = 5;  // [placeholder] descriptor-only
+  int32 f6 = 6;  // [placeholder] descriptor-only
+  string f7 = 7;  // [placeholder] descriptor-only
+  string f8 = 8;  // [placeholder] descriptor-only
+  bytes f9 = 9;  // [placeholder] descriptor-only
+  bool f10 = 10;  // [placeholder] descriptor-only
+}
+
+// jGa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_jGa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  oneof value {
+    M_jGa_f3 f3 = 3;  // [placeholder] descriptor-only
+    M_jGa_f4 f4 = 4;  // [placeholder] descriptor-only
+    M_kGa f5 = 5;  // [placeholder] descriptor-only
+  }
+}
+
+// _.lGa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_lGa {
+  int32 type = 5;  // [accessor] accessor
+}
+
+// _.BGa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_BGa {
+  string conversationId = 1;  // [accessor] both
+  string id = 2;  // [accessor] both
+  bool f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  repeated M_jGa f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  int32 f7 = 7;  // [placeholder] both
+  string f8 = 8;  // [placeholder] descriptor-only
+  int64 f9 = 9;  // [placeholder] descriptor-only
+  int32 type = 10;  // [accessor] both
+  int32 f11 = 11;  // [placeholder] descriptor-only
+  string f12 = 12;  // [placeholder] descriptor-only
+  M_CGa_f13 f13 = 13;  // [placeholder] descriptor-only
+  M_CGa_f14 f14 = 14;  // [placeholder] descriptor-only
+  int32 f15 = 15;  // [placeholder] descriptor-only
+  M_CGa_f16 f16 = 16;  // [placeholder] descriptor-only
+}
+
+// _.ht  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_ht {
+  string id = 1;  // [accessor] both
+  string f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+  bool f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] both
+  int32 f6 = 6;  // [placeholder] descriptor-only
+  int32 type = 7;  // [accessor] both
+  string f8 = 8;  // [placeholder] descriptor-only
+}
+
+// zQa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_zQa {
+  // no wire type recovered
+  bytes name = 1;  // [accessor] accessor
+}
+
+// _.Vl  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Vl {
+  int32 f2 = 2;  // [placeholder] accessor
+  // no wire type recovered
+  bytes f7 = 7;  // [placeholder] accessor
+  bool f8 = 8;  // [placeholder] accessor
+  int32 f9 = 9;  // [placeholder] accessor
+  string f10 = 10;  // [placeholder] accessor
+}
+
+// _.Py  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_Py {
+  int32 code = 1;  // [accessor] both
+  string message_ = 2;  // [accessor] both
+  repeated M_Pr f3 = 3;  // [placeholder] descriptor-only
+}
+
+// IRa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_IRa {
+  int32 type = 1;  // [accessor] accessor
+}
+
+// LRa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_LRa {
+  int32 node = 8;  // [accessor] accessor
+}
+
+// MRa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_MRa {
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  int32 f5 = 5;  // [placeholder] descriptor-only
+  int32 f7 = 7;  // [placeholder] descriptor-only
+  int32 f8 = 8;  // [placeholder] descriptor-only
+  int32 f9 = 9;  // [placeholder] descriptor-only
+  string f10 = 10;  // [placeholder] descriptor-only
+  int32 f11 = 11;  // [placeholder] descriptor-only
+  string f12 = 12;  // [placeholder] descriptor-only
+  M_Pr f16 = 16;  // [placeholder] descriptor-only
+  oneof value {
+    int32 f13 = 13;  // [placeholder] descriptor-only
+    int32 f14 = 14;  // [placeholder] descriptor-only
+    int32 f15 = 15;  // [placeholder] descriptor-only
+  }
+}
+
+// _.Xy  [recovered]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message Id {
+  // int64, not the int32 its accessor implies: `_.Xy.getType` reads field 1 with the enum accessor `_.xn(this,1)`:230), yet setting 5758281087324383437 through Google's own int64 setter on this class reads back intact, so the accessor truncates a genuine int64. Only the WIDTH is corrected here; the NAME stays the accessor's own `type`. The prior `userId` had no bundle support. (recovery said int32)
+  int64 type = 1;  // [accessor] both
+  string id = 2;  // [accessor] both
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  M_Yy_f5 f5 = 5;  // [placeholder] descriptor-only
+  bytes f6 = 6;  // [placeholder] descriptor-only
+}
+
+// _.$y  [recovered]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message Header {
+  // AuthMessage (`_.$y`) field 1 is the request-correlation id the client writes in `Xi` — confirmed at:226, from the setters at mw_b:37652-37662 and the reader at mw_b:38254-38270. Recovered as an unnamed string. (recovery said string)
+  string requestId = 1;  // [override] accessor
+}
+
+// WRa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_WRa {
+  int32 type = 1;  // [accessor] both
+  string id = 2;  // [accessor] both
+}
+
+// _.ZRa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_ZRa {
+  int32 type = 1;  // [accessor] accessor
+}
+
+// _.fSa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_fSa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.ySa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_ySa {
+  string f1 = 1;  // [placeholder] accessor
+}
+
+// _.wz  [chosen]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message TachyonEnvelope {
+  bytes message_ = 12;  // [accessor] accessor
+}
+
+// KSa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_KSa {
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// msa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_msa {
+  int32 type = 1;  // [accessor] both
+  M_WUa_f2 f2 = 2;  // [placeholder] descriptor-only
+  M_WUa_f3 f3 = 3;  // [placeholder] descriptor-only
+  M_WUa_f4 f4 = 4;  // [placeholder] descriptor-only
+}
+
+// _.WA  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_WA {
+  int32 f1 = 1;  // [placeholder] accessor
+  string conversationId = 2;  // [accessor] accessor
+}
+
+// _.XA  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_XA {
+  // no wire type recovered
+  bytes f2 = 2;  // [placeholder] accessor
+}
+
+// _.YA  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_YA {
+  int32 f1 = 1;  // [placeholder] accessor
+  string f2 = 2;  // [placeholder] accessor
+  string conversationId = 9;  // [accessor] accessor
+}
+
+// _.ZA  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_ZA {
+  int32 f1 = 1;  // [placeholder] accessor
+  string f2 = 2;  // [placeholder] accessor
+}
+
+// _.$A  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M__A {
+  string f10 = 10;  // [placeholder] accessor
+}
+
+// nWa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_nWa {
+  int32 f2 = 2;  // [placeholder] accessor
+}
+
+// fva  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_fva {
+  int32 f1 = 1;  // [placeholder] accessor
+}
+
+// Mta  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Mta {
+  // no wire type recovered
+  bytes f1 = 1;  // [placeholder] accessor
+  string f5 = 5;  // [placeholder] accessor
+}
+
+// qWa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_qWa {
+  string f1 = 1;  // [placeholder] accessor
+}
+
+// sWa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_sWa {
+  string f1 = 1;  // [placeholder] accessor
+  int32 f4 = 4;  // [placeholder] accessor
+}
+
+// Kta  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Kta {
+  int32 f1 = 1;  // [placeholder] accessor
+}
+
+// Nta  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Nta {
+  string f1 = 1;  // [placeholder] accessor
+  int32 f2 = 2;  // [placeholder] accessor
+}
+
+// _.fo  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_fo {
+  int32 f2 = 2;  // [placeholder] accessor
+}
+
+// _.JWa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_JWa {
+  string f2 = 2;  // [placeholder] accessor
+  string f3 = 3;  // [placeholder] accessor
+  string f4 = 4;  // [placeholder] accessor
+}
+
+// _.pC  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_pC {
+  // message S2a, which is not in the recovered graph — kept as an opaque slot
+  bytes metadata = 2;  // [accessor] accessor
+}
+
+// _.T2a  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_T2a {
+  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
+  Header header = 1;  // [accessor] accessor
+}
+
+// _.V2a  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_V2a {
+  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
+  Header header = 1;  // [accessor] accessor
+}
+
+// _.X2a  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_X2a {
+  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
+  Header header = 1;  // [accessor] accessor
+}
+
+// gua  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_gua {
+  M_gua_f1 params = 1;  // [accessor] both
+  uint32 f2 = 2;  // [placeholder] descriptor-only
+  uint32 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// hua  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_hua {
+  bytes f2 = 2;  // [placeholder] accessor
+}
+
+// A3a  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_A3a {
+  int32 type = 1;  // [accessor] accessor
+}
+
+// f6a  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_f6a {
+  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
+  Header header = 1;  // [accessor] accessor
+  // message RegisterRefreshResponse_field9, which is not in the recovered graph — kept as an opaque slot
+  bytes f2 = 2;  // [placeholder] accessor
+}
+
+// B6a  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_B6a {
+  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
+  Header header = 1;  // [accessor] accessor
+  Id conversationId = 2;  // [accessor] accessor
+}
+
+// K7a  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_K7a {
+  int32 f1 = 1;  // [placeholder] accessor
+}
+
+// W7a  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_W7a {
+  string f2 = 2;  // [placeholder] accessor
+}
+
+// _.$D  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M__D {
+  // no wire type recovered
+  bytes f2 = 2;  // [placeholder] accessor
+  // no wire type recovered
+  bytes f3 = 3;  // [placeholder] accessor
+}
+
+// Y7a  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Y7a {
+  // enum on the wire; the compiler inlines its constants, so no value names survive
+  int32 f2 = 2;  // [placeholder] accessor
+  int64 f4 = 4;  // [placeholder] accessor
+}
+
+// m8a  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_m8a {
+  // no wire type recovered
+  bytes f2 = 2;  // [placeholder] accessor
+}
+
+// n8a  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_n8a {
+  // no wire type recovered
+  bytes name = 2;  // [accessor] accessor
+}
+
+// xfb  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_xfb {
+  int32 code = 1;  // [accessor] accessor
+}
+
+// Efb  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Efb {
+  M_nAa f2 = 2;  // [placeholder] accessor
+}
+
+// Ffb  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Ffb {
+  int32 service_ = 1;  // [accessor] accessor
+}
+
+// Gfb  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Gfb {
+  M_Efb context = 1;  // [accessor] accessor
+}
+
+// _.aJ  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_aJ {
+  bytes content = 1;  // [accessor] both
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.bJ  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_bJ {
+  int32 f1 = 1;  // [placeholder] both
+}
+
+// _.hJ  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_hJ {
+  int64 duration = 11;  // [accessor] accessor
+}
+
+// hkb  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_hkb {
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  int64 f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  bytes f7 = 7;  // [placeholder] descriptor-only
+  int32 f8 = 8;  // [placeholder] descriptor-only
+  int64 f9 = 9;  // [placeholder] descriptor-only
+  int64 f10 = 10;  // [placeholder] descriptor-only
+  int64 f11 = 11;  // [placeholder] descriptor-only
+  bytes f12 = 12;  // [placeholder] descriptor-only
+}
+
+// _.iJ  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_iJ {
+  int32 f1 = 1;  // [placeholder] both
+  bool f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+}
+
+// kkb  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_kkb {
+  int32 code = 1;  // [accessor] accessor
+}
+
+// _.nkb  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_nkb {
+  int32 type = 2;  // [accessor] accessor
+}
+
+// qkb  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_qkb {
+  int64 f3 = 3;  // [placeholder] descriptor-only
+  oneof value {
+    string f1 = 1;  // [placeholder] descriptor-only
+    // message of unrecovered type — kept as an opaque slot
+    bytes f2 = 2;  // [placeholder] descriptor-only
+  }
+}
+
+// _.lJ  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_lJ {
+  string conversationId = 1;  // [accessor] both
+  string id = 2;  // [accessor] both
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] both
+  int64 f6 = 6;  // [placeholder] descriptor-only
+  int32 type = 7;  // [accessor] both
+  int32 f8 = 8;  // [placeholder] descriptor-only
+  int32 f9 = 9;  // [placeholder] descriptor-only
+  M_Bkb_f10 f10 = 10;  // [placeholder] descriptor-only
+  M_kkb error = 11;  // [accessor] both
+  M_Bkb_f12 f12 = 12;  // [placeholder] descriptor-only
+  repeated M_Bkb_f13 f13 = 13;  // [placeholder] descriptor-only
+  repeated M_Bkb_f14 f14 = 14;  // [placeholder] descriptor-only
+  repeated M_Bkb_f15 f15 = 15;  // [placeholder] descriptor-only
+  M_Bkb_f16 f16 = 16;  // [placeholder] descriptor-only
+  M_Bkb_f17 f17 = 17;  // [placeholder] descriptor-only
+  bool f18 = 18;  // [placeholder] descriptor-only
+  string f19 = 19;  // [placeholder] descriptor-only
+  int64 f20 = 20;  // [placeholder] descriptor-only
+  string f21 = 21;  // [placeholder] descriptor-only
+  string f22 = 22;  // [placeholder] descriptor-only
+}
+
+// _.Ckb  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_Ckb {
+  int32 f1 = 1;  // [placeholder] both
+}
+
+// _.tJ  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_tJ {
+  int32 type = 2;  // [accessor] accessor
+}
+
+// _.vJ  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_vJ {
+  string f8 = 8;  // [placeholder] accessor
+}
+
+// _.SJ  [recovered]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message HeaderSJ {
+  string f2 = 2;  // [placeholder] accessor
+}
+
+// ldc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_ldc {
+  M_dt f1 = 1;  // [placeholder] accessor
+  M_ht f2 = 2;  // [placeholder] accessor
+}
+
+// uyc  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_uyc {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  M_fSa f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+}
+
+// vyc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_vyc {
+  bytes content = 1;  // [accessor] both
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.yyc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_yyc {
+  M_uyc f1 = 1;  // [placeholder] descriptor-only
+  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
+  Header header = 2;  // [accessor] both
+}
+
+// _.Dyc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_Dyc {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
+  Header header = 2;  // [accessor] both
+  M_vyc f6 = 6;  // [placeholder] both
+  oneof value {
+    Id f3 = 3;  // [placeholder] descriptor-only
+    Id f4 = 4;  // [placeholder] descriptor-only
+    M_Fyc_f5 f5 = 5;  // [placeholder] descriptor-only
+  }
+}
+
+// Yyc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from a generated descriptor bound at class definition.
+message M_Yyc {
+  M_uyc f1 = 1;  // [placeholder] descriptor-only
+  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
+  Header header = 2;  // [accessor] both
+}
+
+// gzc  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_gzc {
+  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
+  Header header = 1;  // [accessor] accessor
+}
+
+// vAa  [placeholder]
+// Defined inline inside a response-codec wrapper, so the class has no name of its
+// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
+// message, which is why the runtime probe cannot confirm this one by name.
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_vAa {
+}
+
+// OAa  [chosen]
+// Defined inline inside a response-codec wrapper, so the class has no name of its
+// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
+// message, which is why the runtime probe cannot confirm this one by name.
+// Structure from accessor call sites; no generated descriptor was bound.
+message Action56Response {
+}
+
+// bBa  [chosen]
+// Defined inline inside a response-codec wrapper, so the class has no name of its
+// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
+// message, which is why the runtime probe cannot confirm this one by name.
+// Structure from accessor call sites; no generated descriptor was bound.
+message Action43Response {
+}
+
+// UBa  [chosen]
+// Defined inline inside a response-codec wrapper, so the class has no name of its
+// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
+// message, which is why the runtime probe cannot confirm this one by name.
+// Structure from accessor call sites; no generated descriptor was bound.
+message Action36Response {
+  string message_ = 1;  // [accessor] accessor
+}
+
+// fCa  [chosen]
+// Defined inline inside a response-codec wrapper, so the class has no name of its
+// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
+// message, which is why the runtime probe cannot confirm this one by name.
+// Structure from accessor call sites; no generated descriptor was bound.
+message Action37Response {
+}
+
+// ECa  [chosen]
+// Defined inline inside a response-codec wrapper, so the class has no name of its
+// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
+// message, which is why the runtime probe cannot confirm this one by name.
+// Structure from accessor call sites; no generated descriptor was bound.
+message Action49Response {
+}
+
+// RCa  [chosen]
+// Defined inline inside a response-codec wrapper, so the class has no name of its
+// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
+// message, which is why the runtime probe cannot confirm this one by name.
+// Structure from accessor call sites; no generated descriptor was bound.
+message Action50Response {
+}
+
+// WDa  [chosen]
+// Defined inline inside a response-codec wrapper, so the class has no name of its
+// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
+// message, which is why the runtime probe cannot confirm this one by name.
+// Structure from accessor call sites; no generated descriptor was bound.
+message Action48Response {
+}
+
+// ZDa  [chosen]
+// Defined inline inside a response-codec wrapper, so the class has no name of its
+// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
+// message, which is why the runtime probe cannot confirm this one by name.
+// Structure from accessor call sites; no generated descriptor was bound.
+message Action54Response {
+  int32 f1 = 1;  // [placeholder] accessor
+}
+
+// xEa  [chosen]
+// Defined inline inside a response-codec wrapper, so the class has no name of its
+// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
+// message, which is why the runtime probe cannot confirm this one by name.
+// Structure from accessor call sites; no generated descriptor was bound.
+message Action46Response {
+}
+
+// KEa  [chosen]
+// Defined inline inside a response-codec wrapper, so the class has no name of its
+// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
+// message, which is why the runtime probe cannot confirm this one by name.
+// Structure from accessor call sites; no generated descriptor was bound.
+message Action47Response {
+}
+
+// FGa  [placeholder]
+// Defined inline inside a response-codec wrapper, so the class has no name of its
+// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
+// message, which is why the runtime probe cannot confirm this one by name.
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_FGa {
+}
+
+// izc  [placeholder]
+// Defined inline inside a response-codec wrapper, so the class has no name of its
+// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
+// message, which is why the runtime probe cannot confirm this one by name.
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_izc {
+}

@@ -1,0 +1,296 @@
+// Structure Google's descriptors do not describe, established by running the live account. See PROVENANCE.md.
+//
+// This package is deliberately OUTSIDE `proto/` and generates to `src/measured/gen/`, never
+// `src/protocol/gen/`. The tree there holds only shapes derived from Google's own descriptors; the
+// shapes here are established by live measurement instead, and the two are kept apart so a measured shape
+// never sits inside the descriptor-derived tree and blurs which is which.
+
+syntax = "proto3";
+
+package gmeasured;
+
+// The relay auth header.
+//
+// `bugle.Header` (`_.$y`) recovers from the bundle with ONE field, `requestId`, so the recovered
+// shape cannot authenticate and this library could not connect without this. All four field numbers are in
+// the bundle after all: the setters over `_.$y` name each one (`mw_b:37652-37663`), and each was
+// live-verified when a request carrying them was accepted by the relay.
+//
+// FALSIFIER: remove field 6 and the relay rejects the request; empty field 7 and the relay answers
+// HTTP 501, gRPC 12 UNIMPLEMENTED.
+message AuthHeader {
+  // `QRa = _.p(a, 1, b)`, string, mw_b:37652. A UUID, measured at 36 bytes.
+  string request_id = 1;
+
+  // `_.Zy = _.p(a, 3, b)`, string, mw_b:37655. The network discriminator, measured at 6 bytes;
+  // `GDitto` and `Bugle` are both accepted and the choice was shown not to matter.
+  string network = 3;
+
+  // `RRa = _.Xq(a, 6, b)`, bytes, mw_b:37658. The Tachyon bearer token, measured at 104 bytes. Its
+  // absence is rejected by the relay.
+  bytes tachyon_auth_token = 6;
+
+  // `SRa = _.U(a, 7, b)`, a SUBMESSAGE, mw_b:37661 — not bytes. pblite renders a bytes field as a
+  // base64 STRING and a submessage as a nested ARRAY, so the earlier `bytes` declaration put a shape
+  // on the wire Google never sends. The relay rejects an empty one with HTTP 501, gRPC 12
+  // UNIMPLEMENTED. Load-bearing: this must stay a message type, never `bytes`.
+  ConfigVersion config_version = 7;
+}
+
+// The client version the header declares.
+//
+// `Xi` mints it on EVERY header via `SRa(new _.$y, this.Za)` (mw_b:38256), and `this.Za` is the
+// `TACHYON_CLIENT_INFO` provider `_.UC` (mw_b:51029-51038), which builds an `LRa` (mw_b:37614).
+// Registration dispatches on it: a populated version is HTTP 200, an empty one HTTP 501, gRPC 12
+// UNIMPLEMENTED. Observed live on the wire: `[null,null,2026,7,30,null,4,null,6]`.
+//
+// The fields carry placeholder names. Nothing in the bundle names them — `_.lo` and `_.ko` are
+// generic pblite setters, not accessors — and a placeholder beats a borrowed name. Fields
+// 7 and 9 are set through Google's enum setter `_.ko` (`_.Jb` asserts "enum"), but their enum type
+// and members are unrecovered, so they are declared int32 here, which is pblite-identical to an enum
+// (both emit a bare number).
+message ConfigVersion {
+  // `_.lo(b, 3, version[0])`, int32, mw_b:51035. Observed 2026.
+  int32 f3 = 3;
+
+  // `_.lo(b, 4, version[1])`, int32, mw_b:51036. Observed 7.
+  int32 f4 = 4;
+
+  // `_.lo(b, 5, version[2])`, int32, mw_b:51037. Observed 30.
+  int32 f5 = 5;
+
+  // `_.ko(b, 7, 4)`, an enum declared int32, mw_b:51033. The constant 4 is in the bundle.
+  int32 f7 = 7;
+
+  // `_.ko(b, 9, 6)`, an enum declared int32, mw_b:51034. The constant 6 is in the bundle.
+  int32 f9 = 9;
+}
+
+// GET_CONVERSATION's response (action 43).
+//
+// the descriptor tree's `Action43Response` is an EMPTY stub: the recovery produced the response codec's name
+// (`bBa`) but none of its fields, so every byte the relay sent landed in `$unknown` and the read
+// looked like it worked while returning nothing.
+//
+// Measured on the live account: the response is a single length-delimited field 1 whose contents are
+// a serialised `bugle.Conversation` (the inner bytes open with field 1 = the conversation id and
+// field 2 = the participant list, matching what LIST_CONVERSATIONS returns for the same thread).
+//
+// Field 1 is typed `bytes` rather than importing the descriptor tree, so this package stays free of cross-package
+// dependencies exactly as the other measured messages do. A length-delimited field is identical on
+// the wire either way, and the caller decodes the payload with the descriptor tree's own `Conversation` schema —
+// so the derived shape still does the real work and only the ENVELOPE is measured.
+//
+// FALSIFIER: if field 1's payload stops decoding as a Conversation, this envelope is wrong.
+message GetConversationResponse {
+  bytes conversation = 1;
+}
+
+// DELETE_MESSAGE (action 23), measured from a captured request body.
+//
+// the descriptor tree records no request shape for this action, and structure alone cannot pick one: five derived
+// messages are `{2: string}` and nothing distinguishes them. So the shape is carried here rather than
+// asserted about a placeholder that may belong to something else entirely.
+//
+// The prior open implementation models the same single field at the same number, and the captured value is a
+// message id this library had itself created moments earlier.
+//
+// FALSIFIER: a delete that returns success and leaves the message in the thread.
+message DeleteMessageRequest {
+  string message_id = 2;
+}
+
+// GET_FULL_SIZE_MEDIA (action 36), measured from a captured request body.
+//
+// Two ids, both strings. The first was always a message id. The second was recorded here as
+// unidentified — "plausibly the attachment or part, but nothing observed says so" — and it is now
+// settled: it is the enclosing PART's id. Google's client reads it at `M_sBa` field 1 for every media
+// kind it renders, and live part ids ("16757", "16778") match the requested attachments exactly. The
+// two 5-character ids also account for the whole 14-byte plaintext seen on two captured requests.
+message GetFullSizeMediaRequest {
+  string message_id = 1;
+  string part_id = 2;
+}
+
+// GET_FULL_SIZE_MEDIA's response (action 36).
+//
+// Field 1 is typed `bytes`, NOT the `string` the recovered `bugle.Action36Response` accessor names:
+// the client reads it as a submessage (`_.T(this, _.Is, 1)`, and `_.Is` reads conversationId at field
+// 7, which is `Message`), and decoding a nested message through a string mangles every byte over 0x7f.
+// Same shape and same reasoning as `GetConversationResponse`.
+//
+// The reply does NOT carry resolved media — it echoes the requested part still empty, and the handle
+// appears on a later read. See `getFullSizeMedia`.
+//
+// FALSIFIER: field 1 stops decoding as a Message.
+message GetFullSizeMediaResponse {
+  bytes message = 1;
+}
+
+// The three list reads, and their pagination cursor.
+//
+// Google builds these requests from call-site locals no descriptor recovery can resolve, so their field
+// numbers could not be read off the bundle directly. Captures of Google's own client confirm every one,
+// so they are MEASURED here from live traffic — a test asserts the encodings match what was verified.
+//
+// FALSIFIER for each: the read returns an empty result while the account plainly has data, which is how
+// a wrong field number shows up in proto3 (silently accepted, nothing matched).
+
+// Pagination cursor, echoed back from a list response to fetch the next page.
+// Measured: {1: "19126", 2: 1785342331524} on a paged LIST_MESSAGES.
+message Cursor {
+  string last_item_id = 1;
+  int64 last_item_timestamp_millis = 2;
+}
+
+// LIST_CONVERSATIONS (action 1). Measured: {2: 25, 4: 1}.
+// Field 4 selects the folder: 1 inbox, 2 archive.
+message ListConversationsRequest {
+  int32 count = 2;
+  int32 folder = 4;
+  Cursor cursor = 5;
+}
+
+// LIST_MESSAGES (action 2). Measured: {2: "100", 3: 50, 6: {…}}, and with a cursor at field 5.
+//
+// Field 6 names the thread the same way UPDATE_CONVERSATION does: a participant address for a
+// 1:1, a nested group id for a group. This library omits it and the read works, so it is optional here — carried
+// as an optional field rather than dropped, because the real client always sends it.
+message ListMessagesRequest {
+  string conversation_id = 2;
+  int64 count = 3;
+  Cursor cursor = 5;
+  ListTarget target = 6;
+}
+
+// Field 6's two forms. Exclusive in every capture seen: a 1:1 carries the address, a group the group id.
+message ListTarget {
+  string conversation_id = 1;
+  GroupRef group = 2;
+  string participant_address = 3;
+}
+
+message GroupRef {
+  string group_id = 1;
+}
+
+// LIST_CONTACTS (action 6). Measured: {5: 1, 6: 350, 7: 50}.
+// Three opaque numbers. The reference sent the same values and did not say what they mean either, and
+// nothing observed explains them, so they keep positional names.
+message ListContactsRequest {
+  int32 f5 = 5;
+  int32 f6 = 6;
+  int32 f7 = 7;
+}
+
+// NOTIFY_DITTO_ACTIVITY (action 22). Measured: {2: 1}. Two bytes.
+// The last action whose shape structure could not settle — ten the descriptor tree messages fit `{2: varint}`.
+message NotifyActivityRequest {
+  bool active = 2;
+}
+
+// No thumbnail request here on purpose. Actions 29 and 37 DO have derived shapes (`M_VAa`, `M_dCa`), and
+// `M_dCa` even carries a recovered accessor name, `participantInternalId`. Both are `repeated string` at
+// field 1, and the captures send one id per request — which encodes identically to a one-element repeated
+// field, so they confirm the derived shape rather than contradicting it. Measuring a shape the descriptor tree already
+// describes would spend provenance for nothing (the mistake was written about).
+
+// ── Media upload and download ──────────────────────────────────────────────────────────────────────
+//
+// These four shapes are recovered from the BUNDLE by hand, the same provenance as
+// `AuthHeader` above: the descriptor tree's recovery produced only hollow stubs for them (`M_Dyc` and `M_yyc` keep one
+// field each, `M_tyc` did not survive at all), so the generated schemas cannot carry the structure. The
+// field maps come from ``, and, every row of which cites bundle line numbers
+// and carries `confirmed` status.
+//
+// They live here rather than in `proto/` because the descriptor tree holds only what the recovery emits, and here
+// rather than being called derived because a hand reading of minified JS is weaker evidence than a
+// generated descriptor. Live round-trips upgrade them.
+
+// `_.Yy` (authentication.Device), as this library already writes it in the SendMessage envelope's field 1.
+//
+// FIELD 1 IS A VARINT, not a string. this library calls it `userId` and holds it as a decimal string, which is
+// correct for pblite — JSON carries a number and a numeric string identically enough that the relay accepts
+// either. Binary protobuf does not forgive it: a string writes length-delimited where the server expects a
+// varint, and the upload's phase 2 answers HTTP 400 with an empty body and no hint.
+//
+// records the descriptor as {1 enum type, 2/3/4 string, 5 message, 6 bytes} with
+// `getType` reading field 1 — an enum, not an id. The captured value is 16.
+message Device {
+  int32 type = 1;
+  string source_id = 2;
+  string network = 3;
+}
+
+// `_.tyc`. The upload response's media info AND the download request's attachment info are ONE proto —
+// the same message type is used for both directions (spec.
+message MediaInfo {
+  string media_id = 1;
+  // Enum. Written as 1 on every download request observed; echoed by the upload response.
+  int32 media_type = 2;
+}
+
+// `_.Dyc`, phase 1 of the upload. Field 3 is one arm of a three-way oneof (3/4/5); only arm 3 is ever
+// written, and only when field 1 is 1 (spec. Arms 4 and 5 are `could not determine`, so absent.
+message StartMediaUploadRequest {
+  int32 upload_type = 1;
+  AuthHeader header = 2;
+  Device device = 3;
+}
+
+// `_.yyc`. Field 2 is a response header the client ignores, so it is not modelled.
+message UploadMediaResponse {
+  MediaInfo media = 1;
+}
+
+// `Yyc`, the download request. Rides in the `X-Goog-Download-Metadata` header, standard base64.
+message DownloadAttachmentRequest {
+  MediaInfo info = 1;
+  AuthHeader header = 2;
+}
+
+// ── Starting a conversation ────────────────────────────────────────────────────────────────────────
+//
+// Measured from a capture of Google's client starting a thread with a number that had none.
+// the descriptor tree records no request shape for action 9, so this is the only description this library has.
+
+// A recipient. Fields 2 and 3 both carried the SAME E.164 number in the capture; nothing observed says what
+// distinguishes them, so both are set from one value and neither gets a semantic name.
+//
+// Field 1 was 7. The prior open implementation models this field and calls it `mysteriousInt`, having no idea either.
+// this library sends the observed 7 and claims nothing about why.
+message ContactNumber {
+  int32 f1 = 1;
+  string number = 2;
+  string number_again = 3;
+}
+
+// The four-byte constant `{1: 2, 2: 1}` that rides on send, reaction, typing and get-or-create.
+//
+// the descriptor tree types it `M_Sr` and the spec reads it as a SIM selector. this library has never varied it and has no evidence
+// for what either number means, so it is carried as observed rather than parameterised.
+message SimSelector {
+  int32 f1 = 1;
+  int32 f2 = 2;
+}
+
+// GET_OR_CREATE_CONVERSATION (action 9). Measured: {2: {1:7, 2:E164, 3:E164}, 5: {1:2, 2:1}}.
+//
+// The reference models fields 3 and 4 as an RCS group name and a create-group flag. Neither appeared in the
+// capture, which was a single recipient, so neither is here — an unobserved field is not this library's to send.
+message GetOrCreateConversationRequest {
+  repeated ContactNumber numbers = 2;
+  SimSelector sim = 5;
+}
+
+// GET_OR_CREATE_CONVERSATION's response (action 9). Measured: {2: <Conversation>, 3: varint}.
+//
+// Field 2 is typed `bytes` so this package keeps no dependency on the descriptor tree, exactly as
+// `GetConversationResponse` does; the caller decodes the payload with Google's own derived `Conversation`.
+// Field 3 is a varint whose meaning is unobserved.
+//
+// FALSIFIER: field 2 stops decoding as a Conversation.
+message GetOrCreateConversationResponse {
+  bytes conversation = 2;
+}
+

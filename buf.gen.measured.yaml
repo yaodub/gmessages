@@ -1,0 +1,9 @@
+version: v2
+inputs:
+  - directory: proto-measured
+plugins:
+  - local: protoc-gen-es
+    out: src/measured/gen
+    opt:
+      - target=ts
+      - import_extension=js

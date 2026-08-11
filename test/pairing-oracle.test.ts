@@ -1,0 +1,323 @@
+// The pairing handshake's shapes, checked against Google's own binary serializer.
+//
+// Same probe as `descriptor-oracle.test.ts` — plant one type-appropriate value in one slot, ask
+// Google to serialize, read the tag back — applied to the UKEY2 messages the pairing exchange is
+// built from. It lives in its own file for one reason: these descriptors are reached differently.
+//
+// The main suite drives off `proto/manifest.json`, whose every entry names a descriptor ARRAY. Two
+// of the pairing messages have no such name: Closure inlined their descriptor directly into the
+// `Ctor.prototype.ha = Ad([...])` call, so there is no variable to look up. What those classes do
+// have is `ha()` itself, the serializer built from that inline descriptor, which is if anything the
+// stronger oracle — it is the function the client actually serializes with, not a reconstruction.
+//
+// So a root here is either a descriptor array or a class, and the class route calls `ha()`. Both end
+// in protobuf bytes carrying a tag per field, which is the only thing the assertions read.
+//
+// Nothing in this file implements pairing. It establishes what the shapes ARE, so that whatever
+// implements them later is checked against Google rather than against a single capture.
+//
+// Coordinates: `_.VEa`, `UEa`, `TUa`, `VUa`, `nsa`, `WUa`, `cz`, `aFa` and `_.n`/`_.zd` are minified
+// names into one build and move whenever Google rebuilds. A failure to resolve one means re-point the
+// name; it is not evidence the protocol changed.
+
+import { describe, expect, test } from "vitest";
+import { loadOracle } from "./js-oracle.js";
+
+const VARINT = 0;
+const DELIMITED = 2;
+
+/** What planting each probe value should produce, per declared wire type. */
+const EXPECT: Record<string, { probe: string; wt: number }> = {
+  bytes: { probe: "delimited", wt: DELIMITED },
+  string: { probe: "delimited", wt: DELIMITED },
+  bool: { probe: "varint", wt: VARINT },
+  int32: { probe: "varint", wt: VARINT },
+  int64: { probe: "varint", wt: VARINT },
+  enum: { probe: "varint", wt: VARINT },
+  message: { probe: "message", wt: DELIMITED },
+  "repeated message": { probe: "rep-message", wt: DELIMITED },
+};
+
+// Factories, not constants: Google's kernel stamps state flags onto a nested array it serializes,
+// so a shared literal comes back marked and every later probe reusing it emits nothing.
+const PROBES: [string, () => unknown][] = [
+  ["varint", () => 1],
+  ["delimited", () => "s"],
+  ["message", () => []],
+  ["rep-message", () => [[]]],
+];
+
+interface Tag {
+  num: number;
+  wt: number;
+  body?: Uint8Array;
+}
+
+function readTags(b: Uint8Array): Tag[] {
+  const out: Tag[] = [];
+  let i = 0;
+  const varint = (): number => {
+    let shift = 0;
+    let value = 0;
+    for (;;) {
+      const byte = b[i++];
+      if (byte === undefined) return value;
+      value += (byte & 0x7f) * 2 ** shift;
+      if (!(byte & 0x80)) return value;
+      shift += 7;
+    }
+  };
+  while (i < b.length) {
+    const tag = varint();
+    const num = Math.floor(tag / 8);
+    const wt = tag % 8;
+    if (wt === VARINT) {
+      varint();
+      out.push({ num, wt });
+    } else if (wt === 1) {
+      i += 8;
+      out.push({ num, wt });
+    } else if (wt === 5) {
+      i += 4;
+      out.push({ num, wt });
+    } else if (wt === DELIMITED) {
+      const len = varint();
+      out.push({ num, wt, body: b.slice(i, i + len) });
+      i += len;
+    } else {
+      break;
+    }
+  }
+  return out;
+}
+
+/**
+ * The UKEY2 messages the pairing exchange sends, and the shape recovered for each.
+ *
+ * `root` is a descriptor array name, or `class:Name` to serialize through that class's own `ha()`.
+ * `hops` walks into an inlined submessage descriptor, with `repeatedHops` naming the hops whose
+ * parent field is repeated — a repeated slot holds a LIST, so planting a bare submessage there
+ * makes Google read the nested field 1 as the whole first element and the probe reports a mismatch
+ * that is its own fault.
+ */
+interface PairingMessage {
+  name: string;
+  root: string;
+  hops?: number[];
+  repeatedHops?: number[];
+  fields: Record<number, string>;
+}
+
+const MESSAGES: PairingMessage[] = [
+  // The outer container, and the only message in this file that a request actually sends whole.
+  // Actions 44 and 45 both send it; only 44 populates fields 5 and 6, which are the two version
+  // proposals the client pins to 1. Verifying it here is the only way those two slots get checked at
+  // all, since no action the library implements carries them.
+  {
+    name: "GaiaPairingRequestContainer",
+    root: "_.VEa",
+    fields: { 1: "string", 2: "message", 3: "int64", 4: "message", 5: "int32", 6: "int32" },
+  },
+
+  // The wrapper every handshake message travels in. Type 2 is CLIENT_INIT and 4 is CLIENT_FINISH,
+  // which is how actions 44 and 45 are told apart on the wire.
+  { name: "Ukey2Message", root: "UEa", fields: { 1: "enum", 2: "bytes" } },
+
+  // Two messages from the sign-in call that PRECEDES the handshake. That call is what mints a token
+  // from cookies alone, so it is the real entry point to pairing rather than the handshake itself.
+  //
+  // The request message it wraps these in has NO binary descriptor and serializes through `toJSON()`,
+  // which means the sign-in body travels as pblite rather than protobuf. So only the parts with real
+  // descriptors are checkable here, and the outer request is not one of them.
+  { name: "SignIn.DeviceId", root: "cz", fields: { 1: "int32", 2: "string" } },
+  { name: "SignIn.Nonce", root: "aFa", fields: { 1: "bool", 2: "int64", 3: "bytes", 4: "bool" } },
+
+  // Action 44's inner message. The client's own builder plants exactly these: version 1, a 32-byte
+  // random, and the literal "AES_256_CBC-HMAC_SHA256" — with field 3 carrying the commitment.
+  {
+    name: "Ukey2ClientInit",
+    root: "class:TUa",
+    fields: { 1: "int32", 2: "bytes", 3: "repeated message", 4: "string" },
+  },
+  { name: "Ukey2ClientInit.CipherCommitment", root: "class:TUa", hops: [3], repeatedHops: [3], fields: { 1: "enum", 2: "bytes" } },
+
+  // The reply. The client REFUSES it unless field 1 is 1, field 2 is 32 bytes and field 3 is 100,
+  // so those constants are pinned by Google's own validator rather than by observation.
+  { name: "Ukey2ServerInit", root: "VUa", fields: { 1: "int32", 2: "bytes", 3: "enum", 4: "bytes" } },
+
+  // Action 45's inner message: the client's public key, and nothing else.
+  { name: "Ukey2ClientFinished", root: "class:nsa", fields: { 1: "bytes" } },
+
+  // The key itself. Only field 2 is ever populated here, since the handshake cipher is P-256.
+  { name: "GenericPublicKey", root: "WUa", fields: { 1: "enum", 2: "message", 3: "message", 4: "message" } },
+  { name: "EcP256PublicKey", root: "WUa", hops: [2], fields: { 1: "bytes", 2: "bytes" } },
+];
+
+interface Finding {
+  message: string;
+  detail: string;
+}
+
+function runProbes(): { checked: number; findings: Finding[] } {
+  const oracle = loadOracle();
+  const Base = oracle.exports.n as new (a: unknown[]) => unknown;
+  const serializerFor = oracle.exports.zd as (d: unknown) => (m: unknown) => Uint8Array;
+
+  const findings: Finding[] = [];
+  let checked = 0;
+
+  for (const entry of MESSAGES) {
+    const hops = entry.hops ?? [];
+    const repeated = new Set(entry.repeatedHops ?? []);
+
+    let serialize: (backing: unknown[]) => Uint8Array;
+    if (entry.root.startsWith("class:")) {
+      const name = entry.root.slice("class:".length);
+      const Ctor = oracle.local<{ prototype: { ha: () => Uint8Array } }>(name);
+      const ha = Ctor.prototype.ha;
+      if (typeof ha !== "function") {
+        findings.push({ message: entry.name, detail: `class ${name} has no 'ha' serializer` });
+        continue;
+      }
+      serialize = (backing) => ha.call(new (Ctor as unknown as new (a: unknown[]) => object)(backing));
+    } else {
+      // A descriptor may be an export or a module-local, and the `_.` prefix is how the bundle's own
+      // source distinguishes them. Stripping it and trying exports first mirrors the main suite.
+      const bare = entry.root.startsWith("_.") ? entry.root.slice(2) : entry.root;
+      let descriptor: unknown;
+      try {
+        descriptor = (oracle.exports as Record<string, unknown>)[bare] ?? oracle.local<unknown>(bare);
+      } catch {
+        descriptor = undefined;
+      }
+      if (!Array.isArray(descriptor)) {
+        findings.push({ message: entry.name, detail: `descriptor '${entry.root}' is not an array` });
+        continue;
+      }
+      const fn = serializerFor(descriptor);
+      serialize = (backing) => fn(new Base(backing));
+    }
+
+    const probeAt = (field: number, value: unknown): Tag[] => {
+      let level: unknown[] = [];
+      level[field - 1] = value;
+      for (let i = hops.length - 1; i >= 0; i--) {
+        const outer: unknown[] = [];
+        outer[hops[i]! - 1] = repeated.has(hops[i]!) ? [level] : level;
+        level = outer;
+      }
+      let bytes: Uint8Array;
+      try {
+        bytes = serialize(level);
+      } catch {
+        return [];
+      }
+      let tags = readTags(bytes);
+      for (const hop of hops) {
+        const found = tags.find((t) => t.num === hop);
+        if (!found?.body) return [];
+        tags = readTags(found.body);
+      }
+      return tags;
+    };
+
+    const observe = (field: number): { probe: string; wt: number } | null => {
+      for (const [label, make] of PROBES) {
+        const tags = probeAt(field, make());
+        if (!tags.length || !tags.every((t) => t.num === field)) continue;
+        return { probe: label, wt: tags[0]!.wt };
+      }
+      return null;
+    };
+
+    const nums = Object.keys(entry.fields).map(Number);
+    const highest = Math.max(...nums);
+    // Past the highest recovered field too, so "these are all the fields there are" is under test
+    // rather than assumed.
+    for (let field = 1; field <= highest + 3; field++) {
+      const wire = entry.fields[field];
+      const expected = wire === undefined ? undefined : EXPECT[wire];
+      if (wire !== undefined && expected === undefined) {
+        findings.push({ message: entry.name, detail: `field ${field}: '${wire}' is not a wire type this probe knows` });
+        continue;
+      }
+      const seen = observe(field);
+      if (expected === undefined) {
+        if (seen) {
+          findings.push({
+            message: entry.name,
+            detail: `field ${field}: not recovered, but Google serializes it as ${seen.probe}/wt${seen.wt}`,
+          });
+        }
+        continue;
+      }
+      checked++;
+      if (!seen) {
+        findings.push({ message: entry.name, detail: `field ${field}: recovered as ${wire}, Google serializes nothing` });
+      } else if (seen.probe !== expected.probe || seen.wt !== expected.wt) {
+        findings.push({
+          message: entry.name,
+          detail:
+            `field ${field}: recovered as ${wire} (expected ${expected.probe}/wt${expected.wt}), ` +
+            `Google says ${seen.probe}/wt${seen.wt}`,
+        });
+      }
+    }
+  }
+  return { checked, findings };
+}
+
+describe("the pairing handshake's shapes against Google's binary serializer", () => {
+  const result = runProbes();
+
+  // eslint-disable-next-line no-console
+  console.log(
+    `[pairing-oracle] messages=${MESSAGES.length} fields=${result.checked} ` +
+      `mismatched=${result.findings.length}`,
+  );
+
+  test("every recovered pairing field agrees with Google on number and wire type", () => {
+    expect(result.findings.map((f) => `${f.message} ${f.detail}`)).toEqual([]);
+  });
+
+  test("the probe reaches every pairing message", () => {
+    expect(result.checked).toBeGreaterThanOrEqual(31);
+  });
+
+  test("the client's own builder plants what the wire showed", () => {
+    // Independent of the probe: run Google's ClientInit constructor and read what it produced. It
+    // is the same message action 44 carried, so agreement here ties the recovered shape to a live
+    // capture without either being derived from the other.
+    const oracle = loadOracle();
+    const clientInit = oracle.local<() => { ha: () => Uint8Array }>("Ura")();
+    const tags = readTags(clientInit.ha());
+    const shape = tags.map((t) => `${t.num}:${t.wt}`).join(",");
+    expect(shape).toBe("1:0,2:2,4:2"); // version varint, random bytes, next_protocol string
+    const random = tags.find((t) => t.num === 2)?.body;
+    expect(random?.length).toBe(32);
+    const nextProtocol = tags.find((t) => t.num === 4)?.body;
+    expect(Buffer.from(nextProtocol!).toString("utf8")).toBe("AES_256_CBC-HMAC_SHA256");
+  });
+
+  test("the probe is sensitive to a wrong field number and a wrong wire type", () => {
+    // Non-vacuousness against the pairing descriptors themselves. ServerInit field 1 is int32,
+    // field 2 is bytes, and field 5 does not exist; if the probe could not tell these apart every
+    // assertion above would pass for free.
+    const oracle = loadOracle();
+    const Base = oracle.exports.n as new (a: unknown[]) => unknown;
+    const serialize = (oracle.exports.zd as (d: unknown) => (m: unknown) => Uint8Array)(
+      oracle.local<unknown[]>("VUa"),
+    );
+    const at = (field: number, value: unknown): string => {
+      const arr: unknown[] = [];
+      arr[field - 1] = value;
+      return readTags(serialize(new Base(arr)))
+        .map((t) => `${t.num}:${t.wt}`)
+        .join(",");
+    };
+    expect(at(1, 1)).toBe("1:0"); // version -> varint
+    expect(at(2, "s")).toBe("2:2"); // random -> length-delimited
+    expect(at(2, 1)).toBe(""); // a bytes slot is not a varint
+    expect(at(5, 1)).toBe(""); // field 5 is not declared
+  });
+});

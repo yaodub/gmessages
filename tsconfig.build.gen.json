@@ -1,0 +1,15 @@
+{
+  // Second build pass: recompile the GENERATED files with comments stripped, overwriting the first
+  // pass's output for them. Their comments are extraction bookkeeping — provenance annotations
+  // meaningful to the maintainer and noise (or worse, a methodology leak) to a consumer who hovers
+  // them. `operations.ts` is generated too and carries `mw_bugle:*` byte offsets into Google's bundle,
+  // which PROVENANCE notes go stale on every Google rebuild; it lives beside the gen trees rather than
+  // inside them, so it is named explicitly. The hand-written .d.ts keep their comments; these do not.
+  // All of these import only `@bufbuild/protobuf` and each other, so compiling them in isolation
+  // resolves cleanly.
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "removeComments": true
+  },
+  "include": ["src/protocol/gen/**/*.ts", "src/measured/gen/**/*.ts", "src/protocol/operations.ts"]
+}

@@ -1,0 +1,24 @@
+// @protocol  the pblite binary-slot marker
+//
+// pblite is the HTTP-body codec for this protocol: a message becomes a JSON array indexed by
+// field number. Most fields expand into nested arrays, but some do not — they are marshalled to
+// BINARY protobuf and base64'd into a single opaque slot. Nothing in the descriptor distinguishes
+// the two, so the distinction is carried here as a field option and set deliberately in the
+// overlay.
+//
+// The option is local to our codegen. It is never serialized, never sent, and never parsed by
+// anyone else, so its name and extension number are ours to choose and are deliberately not the
+// ones the Go reference uses. What IS a protocol fact is which fields behave this way, and that
+// is verified against Google's own serializer in the wire differential.
+
+syntax = "proto3";
+
+package gmopt;
+
+import "google/protobuf/descriptor.proto";
+
+extend google.protobuf.FieldOptions {
+  // When true, this field occupies ONE pblite slot holding base64 of its binary protobuf
+  // encoding, rather than expanding into a nested array.
+  optional bool binary_slot = 50000;
+}

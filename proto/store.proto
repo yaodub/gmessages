@@ -1,0 +1,408 @@
+// @protocol  generated from Google's client — DO NOT EDIT
+//
+// Source: build/union-all.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names.json
+// Regenerate: node tools/gen-protocol.js
+//
+// Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
+// protobuf compiler emitted. Message and field NAMES are a separate question: each carries
+// its provenance in a trailing comment.
+//
+//   [stub]        named by a service method path in Google's client. Exact.
+//   [accessor]    named by a surviving unminified accessor. Exact.
+//   [recovered]   a name survived in the bundle. Strong.
+//   [chosen]      a human picked it. Judgment.
+//   [override]    the overlay deliberately renamed this field over the recovery. The name's
+//                 provenance is the override; its evidence is in the field's note above it.
+//   [placeholder] nothing named it. Unknown, not uninteresting.
+
+syntax = "proto3";
+
+package store;
+
+import "bugle.proto";
+
+// _.fB  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message UpdatePayloadPartResponse {
+  int64 size = 7;  // [accessor] accessor
+}
+
+// _.pJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message UpdateConversationResponse {
+  string conversationId = 1;  // [accessor] accessor
+  string f2 = 2;  // [placeholder] accessor
+}
+
+// _.DJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message UpdateObjectResponse {
+  string f1 = 1;  // [placeholder] accessor
+  string conversationId = 11;  // [accessor] accessor
+}
+
+// _.FJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message GetParticipantResponse {
+  string f1 = 1;  // [placeholder] accessor
+}
+
+// _.GJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message UpdateBoxResponse {
+  string f1 = 1;  // [placeholder] accessor
+}
+
+// _.HJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message GetFileResponse {
+  string f1 = 1;  // [placeholder] accessor
+  string name = 2;  // [accessor] accessor
+  string f11 = 11;  // [placeholder] accessor
+  string conversationId = 12;  // [accessor] accessor
+}
+
+// _.IJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message BatchDeleteFilesResponse {
+  repeated bugle.M_Py f1 = 1;  // [placeholder] accessor
+}
+
+// _.JJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message BatchGetParticipantsResponse {
+  repeated GetParticipantResponse f1 = 1;  // [placeholder] accessor
+  repeated bugle.M_Py f2 = 2;  // [placeholder] accessor
+}
+
+// _.KJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message BatchUpdateObjectsFlagsResponse {
+  repeated bugle.M_Py f1 = 1;  // [placeholder] accessor
+}
+
+// _.Okb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message ListBoxEventsResponse {
+  // no wire type recovered
+  bytes f4 = 4;  // [placeholder] accessor
+}
+
+// _.LJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message ListConversationObjectsResponse {
+  repeated UpdateObjectResponse f1 = 1;  // [placeholder] accessor
+  // no wire type recovered
+  bytes f3 = 3;  // [placeholder] accessor
+}
+
+// _.MJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message ListConversationsResponse {
+  // no wire type recovered
+  bytes f1 = 1;  // [placeholder] accessor
+  // no wire type recovered
+  bytes f3 = 3;  // [placeholder] accessor
+}
+
+// _.NJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message ListObjectsResponse {
+  repeated UpdateObjectResponse f1 = 1;  // [placeholder] accessor
+  // no wire type recovered
+  bytes f3 = 3;  // [placeholder] accessor
+}
+
+// _.OJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message ListParticipantsResponse {
+  repeated GetParticipantResponse f1 = 1;  // [placeholder] accessor
+  // no wire type recovered
+  bytes f3 = 3;  // [placeholder] accessor
+}
+
+// _.TJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message CreateObjectRequest {
+  UpdateObjectResponse f1 = 1;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.Wkb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message BatchDeleteFilesRequest {
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.Ykb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message BatchGetObjectsByCorrelationIdsRequest {
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.Zkb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message BatchGetObjectsByCorrelationIdsResponse {
+  repeated UpdateObjectResponse f1 = 1;  // [placeholder] accessor
+  repeated bugle.M_Py f2 = 2;  // [placeholder] accessor
+}
+
+// _.alb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message BatchGetParticipantsRequest {
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.clb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message BatchUpdateObjectsFlagsRequest {
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.elb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message CreateConversationRequest {
+  UpdateConversationResponse f1 = 1;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.glb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message CreateFileRequest {
+  GetFileResponse file = 1;  // [accessor] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.jlb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message CreateParticipantRequest {
+  GetParticipantResponse participant = 1;  // [accessor] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.llb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message DeleteConversationRequest {
+  string conversationId = 1;  // [accessor] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.nlb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message DeleteFileRequest {
+  string f1 = 1;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.UJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message DeleteObjectRequest {
+  string f1 = 1;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.qlb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message DeleteParticipantRequest {
+  string f1 = 1;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.slb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message ExportUserDataReferenceRequest {
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 1;  // [accessor] accessor
+}
+
+// _.VJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message GetBoxRequest {
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.WJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message GetConversationRequest {
+  string conversationId = 1;  // [accessor] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.wlb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message GetFileRequest {
+  string f1 = 1;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.XJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message GetObjectRequest {
+  string f1 = 1;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.zlb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message GetParticipantRequest {
+  string f1 = 1;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.Blb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message GetPayloadPartRequest {
+  string f1 = 1;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.Dlb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message ListBoxEventsRequest {
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.YJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message ListConversationObjectsRequest {
+  string conversationId = 1;  // [accessor] accessor
+  // no wire type recovered
+  bytes f7 = 7;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.ZJ  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message ListConversationsRequest {
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.$J  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message ListObjectsRequest {
+  // no wire type recovered
+  bytes f8 = 8;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.aK  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message ListParticipantsRequest {
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.Jlb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message RecoverBoxRequest {
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.Llb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message ResetBoxRequest {
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.bK  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message UpdateBoxRequest {
+  UpdateBoxResponse f1 = 1;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.Olb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message UpdateConversationRequest {
+  UpdateConversationResponse f1 = 1;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.Qlb  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message UpdateObjectRequest {
+  UpdateObjectResponse f1 = 1;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}
+
+// _.cK  [stub]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message UpdatePayloadPartRequest {
+  string f1 = 1;  // [placeholder] accessor
+  UpdatePayloadPartResponse f2 = 2;  // [placeholder] accessor
+  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+  bugle.Header header = 999;  // [accessor] accessor
+}

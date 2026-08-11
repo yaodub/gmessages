@@ -1,0 +1,24 @@
+# Google's client bundle is NOT redistributed. `capture/` holds it locally so the oracle suites can run;
+# only the manifest — URLs, versions, SHA-256 per module — is committed. See PROVENANCE.md.
+capture/*
+!capture/MANIFEST.json
+
+# Credential files. QUICKSTART has the operator create these in the repo root; they hold master Google
+# session cookies and the Tachyon token — account-wide, not Messages-scoped. The `*.tmp` forms are the
+# atomic-write temp files, which carry the same content. NEVER commit any of them.
+cookies*.json*
+session*.json*
+
+node_modules/
+dist/
+docs-api/
+coverage/
+*.tsbuildinfo
+
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# pack artifacts
+*.tgz

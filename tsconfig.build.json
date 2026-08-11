@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    "declaration": true,
+    // No maps: they would resolve into `src`, which is not published.
+    "declarationMap": false,
+    "sourceMap": false,
+    "rootDir": "src",
+    // Comments ship — in the JS, and in the .d.ts where they matter: the provenance notes ARE the API
+    // documentation a consumer hovers. Stripping them here once made the library's best asset invisible.
+    "removeComments": false
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["test/**"]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  // The two entry points mirror package.json `exports` exactly, so the generated site shows the same
+  // surface a consumer can import — internals (codecs, transport, correlation) never appear.
+  "entryPoints": ["src/index.ts", "src/pairing/index.ts"],
+  "out": "docs-api",
+  "excludeExternals": true,
+  "excludeInternal": true,
+  "includeVersion": true,
+  "readme": "README.md",
+  // The buf-generated trees carry `@generated from message ...` on every symbol; teach the parser the
+  // tag rather than drowning real warnings in "unknown block tag" noise. The list REPLACES TypeDoc's
+  // defaults, so the defaults this codebase actually uses are restated.
+  "blockTags": ["@param", "@returns", "@remarks", "@example", "@deprecated", "@see", "@defaultValue", "@throws", "@generated", "@module", "@packageDocumentation"],
+  // No git remote exists yet; link sources straight to the published repo instead of asking git.
+  "disableGit": true,
+  "sourceLinkTemplate": "https://github.com/yaodub/gmessages/blob/main/{path}#L{line}",
+  // Doc coverage as a property, same philosophy as the test suite's other guards: a new export with no
+  // doc comment is a warning here and a failed run under `docs:check` (--treatValidationWarningsAsErrors).
+  "validation": {
+    "notExported": true,
+    "invalidLink": true,
+    "notDocumented": true
+  },
+  // TOP-LEVEL exports only. Requiring a comment on every interface property manufactures boilerplate
+  // ("`status` — the status"), and this tree's comment rule is the opposite: a comment states a
+  // load-bearing constraint or it does not exist. Properties still render fully typed either way, and
+  // the ones with something to say already say it.
+  "requiredToBeDocumented": ["Class", "Interface", "Enum", "Function", "Variable", "TypeAlias"],
+  // Generated protobuf messages referenced by deliberate raw escape hatches (`ConversationSummary.raw`,
+  // `messagesOf`'s update union, `describeMessage`'s input). They stay unexported on purpose: exporting
+  // them would pull the minified-named generated tree into the public surface. A consumer who needs one
+  // reaches it structurally through the value that carries it.
+  "intentionallyNotExported": [
+    "Action21Response", "AuthHeader", "Conversation", "Cursor", "M_Tza", "M_Xr", "M_ZAa_f1",
+    "M_jCa", "M_mCa", "M_oCa", "M_zAa", "Message", "MessagePush", "SettingsPush",
+    // Internal plumbing reachable only through a public type's structural shape — the dispatcher's
+    // wiring, the framing primitives, the rotation source type. Exporting them would widen the surface
+    // to no consumer's benefit; a caller reaches what it needs through the value that carries it.
+    "AdvanceOutcome", "readUpdate", "DeviceIdentity", "UpdateOneof", "BlockCase", "RawFrame",
+    "DecodeStage", "DispatchDeps", "IssueOptions", "StripJar"
+  ]
+}

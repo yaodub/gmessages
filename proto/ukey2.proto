@@ -1,0 +1,83 @@
+// @protocol  HAND-AUTHORED, unlike its neighbours — this file is not emitted by tools/gen-protocol.js
+//
+// The UKEY2 key exchange the Gaia pairing handshake runs on. Actions 44 and 45 each carry one of
+// these wrapped in a GaiaPairingRequestContainer.
+//
+// Field numbers and wire types are read off the descriptor arrays Google's own protobuf compiler
+// emitted, and are asserted against Google's binary serializer in test/pairing-oracle.test.ts —
+// 25 fields, 0 mismatched. The descriptors are `UEa`, `TUa`, `VUa`, `nsa`, `WUa` and `_.VEa`.
+//
+// NAMES are a separate question from numbers, and every one here is justified by behaviour observed
+// in Google's client rather than adopted from anywhere:
+//
+//   version           the client's validator throws unless this is 1
+//   random            `crypto.getRandomValues(new Uint8Array(32))`, and the validator requires 32
+//   cipher_commitment SHA-512 over the serialized client-finished message
+//   handshake_cipher  the validator requires exactly 100, which pairs SHA-512 with P-256
+//   next_protocol     the literal string "AES_256_CBC-HMAC_SHA256"
+//   public_key        a serialized GenericPublicKey, built from a JWK export of an ECDH P-256 key
+//   x / y             the two JWK coordinates, each prefixed with a 0x00 byte before serialization
+//
+// The CLIENT_INIT = 2 / CLIENT_FINISH = 4 values are measured: a live action-44 body carried 2, and
+// the client's own finished-message builder plants 4.
+
+syntax = "proto3";
+
+package ukey2;
+
+// The wrapper every handshake message travels in. `message_data` is a serialized member of this
+// file, chosen by `message_type`.
+message Ukey2Message {
+  enum Type {
+    TYPE_UNSPECIFIED = 0;
+    ALERT = 1;
+    CLIENT_INIT = 2;
+    SERVER_INIT = 3;
+    CLIENT_FINISH = 4;
+  }
+  Type message_type = 1;
+  bytes message_data = 2;
+}
+
+// Action 44's inner message.
+message Ukey2ClientInit {
+  int32 version = 1;
+  bytes random = 2;
+  repeated CipherCommitment cipher_commitments = 3;
+  string next_protocol = 4;
+}
+
+// The commitment binds the client to the finished message it will send later, so a server cannot
+// steer the client onto a weaker key after seeing its choice.
+message CipherCommitment {
+  int32 handshake_cipher = 1;
+  bytes commitment = 2;
+}
+
+// The reply to action 44. The client rejects it unless version is 1, random is 32 bytes,
+// handshake_cipher is 100, and public_key is present.
+message Ukey2ServerInit {
+  int32 version = 1;
+  bytes random = 2;
+  int32 handshake_cipher = 3;
+  bytes public_key = 4;
+}
+
+// Action 45's inner message: the client's public key and nothing else.
+message Ukey2ClientFinished {
+  bytes public_key = 1;
+}
+
+// Fields 3 and 4 exist in the descriptor and are never populated on this path, because the
+// handshake cipher is always P-256. They are declared so the shape stays faithful.
+message GenericPublicKey {
+  int32 type = 1;
+  EcP256PublicKey ec_p256_public_key = 2;
+  bytes rsa2048_public_key = 3;
+  bytes dh2048_public_key = 4;
+}
+
+message EcP256PublicKey {
+  bytes x = 1;
+  bytes y = 2;
+}

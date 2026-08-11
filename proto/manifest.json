@@ -1,0 +1,6872 @@
+{
+  "generatedFrom": "build/union-all.json",
+  "overlay": "gm/overlay/names.json",
+  "messages": {
+    "mza": {
+      "package": "bugle",
+      "name": "M_mza",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "2": "string"
+      }
+    },
+    "_.Tr": {
+      "package": "bugle",
+      "name": "M_Tr",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "sza"
+      ],
+      "descriptorFields": {
+        "1": "bool",
+        "2": "bool",
+        "3": "bool",
+        "4": "bool",
+        "5": "bool",
+        "6": "bool",
+        "7": "bool",
+        "8": "bool",
+        "9": "bool",
+        "10": "bool",
+        "11": "bool",
+        "12": "bool",
+        "13": "bool",
+        "14": "bool",
+        "15": "bool",
+        "16": "bool",
+        "17": "bool",
+        "18": "bool",
+        "19": "bool",
+        "20": "bool",
+        "21": "bool",
+        "22": "bool",
+        "23": "bool",
+        "24": "bool",
+        "25": "bool",
+        "26": "bool",
+        "27": "bool",
+        "28": "bool",
+        "29": "bool",
+        "30": "bool",
+        "31": "bool",
+        "32": "bool",
+        "33": "bool",
+        "34": "bool",
+        "35": "bool"
+      }
+    },
+    "_.bAa": {
+      "package": "bugle",
+      "name": "Action23Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "cAa"
+      ],
+      "descriptorFields": {
+        "2": "bool"
+      }
+    },
+    "wAa": {
+      "package": "bugle",
+      "name": "M_wAa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "2": "string"
+      }
+    },
+    "_.RAa": {
+      "package": "bugle",
+      "name": "Action26Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "SAa"
+      ],
+      "descriptorFields": {
+        "1": "bool",
+        "2": "bool"
+      }
+    },
+    "_.VAa": {
+      "package": "bugle",
+      "name": "M_VAa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.WAa"
+      ],
+      "descriptorFields": {
+        "1": "repeated string"
+      }
+    },
+    "_.YAa": {
+      "package": "bugle",
+      "name": "Action29Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "ZAa"
+      ],
+      "descriptorFields": {
+        "1": "repeated message"
+      }
+    },
+    "_.VBa": {
+      "package": "bugle",
+      "name": "M_VBa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.ZBa"
+      ],
+      "descriptorFields": {
+        "2": "repeated message",
+        "3": "string",
+        "4": "bool",
+        "5": "message"
+      }
+    },
+    "_.uCa": {
+      "package": "bugle",
+      "name": "M_uCa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "vCa"
+      ],
+      "descriptorFields": {
+        "2": "repeated message"
+      }
+    },
+    "FCa": {
+      "package": "bugle",
+      "name": "M_FCa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.GCa": {
+      "package": "bugle",
+      "name": "Action31Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "HCa"
+      ],
+      "descriptorFields": {
+        "1": "bool"
+      }
+    },
+    "_.LCa": {
+      "package": "bugle",
+      "name": "Action19Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "MCa"
+      ],
+      "descriptorFields": {
+        "2": "bool"
+      }
+    },
+    "_.WCa": {
+      "package": "bugle",
+      "name": "M_WCa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.YCa"
+      ],
+      "descriptorFields": {
+        "2": "int32",
+        "3": "string",
+        "4": "string",
+        "5": "bool",
+        "6": "int32",
+        "7": "int32"
+      }
+    },
+    "_.iDa": {
+      "package": "bugle",
+      "name": "Action1Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "jDa"
+      ],
+      "descriptorFields": {
+        "2": "repeated message",
+        "3": "string",
+        "4": "int32",
+        "5": "message"
+      }
+    },
+    "_.Ps": {
+      "package": "bugle",
+      "name": "M_Ps",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.lDa"
+      ],
+      "descriptorFields": {
+        "2": "message"
+      }
+    },
+    "_.mDa": {
+      "package": "bugle",
+      "name": "Action33Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "nDa"
+      ],
+      "descriptorFields": {
+        "1": "repeated string"
+      }
+    },
+    "_.ADa": {
+      "package": "bugle",
+      "name": "M_ADa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.BDa"
+      ],
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "VDa": {
+      "package": "bugle",
+      "name": "M_VDa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.dEa": {
+      "package": "bugle",
+      "name": "Action3Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "eEa"
+      ],
+      "descriptorFields": {
+        "2": "string",
+        "3": "int32",
+        "4": "message"
+      }
+    },
+    "pEa": {
+      "package": "bugle",
+      "name": "M_pEa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.qEa": {
+      "package": "bugle",
+      "name": "Action32Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "sEa"
+      ],
+      "descriptorFields": {
+        "2": "message"
+      }
+    },
+    "_.uEa": {
+      "package": "bugle",
+      "name": "M_uEa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.vEa"
+      ],
+      "descriptorFields": {
+        "2": "message",
+        "3": "message"
+      }
+    },
+    "wEa": {
+      "package": "bugle",
+      "name": "M_wEa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "JEa": {
+      "package": "bugle",
+      "name": "M_JEa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "LEa": {
+      "package": "bugle",
+      "name": "M_LEa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "TEa"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32",
+        "3": "string",
+        "4": "string",
+        "5": "bool",
+        "6": "int32"
+      }
+    },
+    "_.ct": {
+      "package": "bugle",
+      "name": "M_ct",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.VEa"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "message",
+        "3": "int64",
+        "4": "message",
+        "5": "uint32",
+        "6": "uint32"
+      }
+    },
+    "_.WEa": {
+      "package": "bugle",
+      "name": "Action44Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "XEa"
+      ],
+      "descriptorFields": {
+        "1": "int32",
+        "2": "int32",
+        "3": "bool",
+        "4": "string",
+        "5": "message",
+        "6": "uint32",
+        "7": "uint32",
+        "8": "bytes"
+      }
+    },
+    "ZEa": {
+      "package": "bugle",
+      "name": "M_ZEa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "aFa"
+      ],
+      "descriptorFields": {
+        "1": "bool",
+        "2": "int64",
+        "3": "bytes",
+        "4": "bool"
+      }
+    },
+    "nsa": {
+      "package": "bugle",
+      "name": "M_nsa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "bytes"
+      }
+    },
+    "TUa": {
+      "package": "bugle",
+      "name": "M_TUa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "bytes",
+        "3": "repeated message",
+        "4": "string"
+      }
+    },
+    "_.UUa": {
+      "package": "bugle",
+      "name": "M_UUa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "VUa"
+      ],
+      "descriptorFields": {
+        "1": "int32",
+        "2": "bytes",
+        "3": "int32",
+        "4": "bytes"
+      }
+    },
+    "_.UA": {
+      "package": "bugle",
+      "name": "M_UA",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "eWa"
+      ],
+      "descriptorFields": {
+        "1": "message",
+        "2": "message",
+        "3": "message",
+        "4": "message",
+        "5": "message",
+        "6": "message",
+        "7": "message",
+        "8": "message",
+        "9": "message"
+      },
+      "opaqueFields": [
+        6
+      ]
+    },
+    "_.bB": {
+      "package": "bugle",
+      "name": "M_bB",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "jWa"
+      ],
+      "descriptorFields": {
+        "1": "repeated message"
+      }
+    },
+    "C3a": {
+      "package": "bugle",
+      "name": "M_C3a",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "D3a"
+      ],
+      "descriptorFields": {
+        "1": "int32",
+        "2": "message"
+      }
+    },
+    "_.Qgb": {
+      "package": "bugle",
+      "name": "M_Qgb",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "Rgb"
+      ],
+      "descriptorFields": {
+        "1": "int64",
+        "2": "repeated string"
+      }
+    },
+    "_.dkb": {
+      "package": "bugle",
+      "name": "M_dkb",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.ekb"
+      ],
+      "descriptorFields": {
+        "1": "int32",
+        "2": "bytes",
+        "3": "int32"
+      }
+    },
+    "_.mJ": {
+      "package": "bugle",
+      "name": "M_mJ",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.Ekb"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "string",
+        "4": "string",
+        "5": "bool",
+        "6": "string",
+        "7": "string",
+        "8": "bool",
+        "9": "int32",
+        "10": "bool",
+        "11": "int32",
+        "12": "int64",
+        "13": "message",
+        "14": "string",
+        "15": "bytes"
+      }
+    },
+    "_.nJ": {
+      "package": "bugle",
+      "name": "M_nJ",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.Fkb"
+      ],
+      "descriptorFields": {
+        "1": "bool",
+        "2": "bool",
+        "3": "bool",
+        "4": "bool",
+        "5": "bool",
+        "6": "bool",
+        "7": "bool",
+        "8": "bool",
+        "9": "bool",
+        "10": "bool",
+        "11": "string",
+        "12": "bool",
+        "13": "repeated string",
+        "14": "string",
+        "15": "bool",
+        "16": "bool",
+        "17": "bool",
+        "18": "bool",
+        "19": "bool",
+        "20": "repeated string",
+        "21": "bool",
+        "22": "repeated string",
+        "23": "bool",
+        "24": "repeated string",
+        "25": "bool",
+        "26": "int64"
+      }
+    },
+    "_.dFa": {
+      "package": "bugle",
+      "name": "M_dFa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.eFa"
+      ],
+      "descriptorFields": {
+        "1": "bytes",
+        "2": "string"
+      }
+    },
+    "p$a": {
+      "package": "bugle",
+      "name": "M_p_a",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "q$a"
+      ],
+      "descriptorFields": {
+        "1": "bytes",
+        "2": "string",
+        "3": "int64",
+        "5": "int64"
+      }
+    },
+    "Vr": {
+      "package": "bugle",
+      "name": "M_Vr",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "Wr"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "bytes",
+        "4": "int32",
+        "5": "message"
+      }
+    },
+    "xBa": {
+      "package": "bugle",
+      "name": "M_xBa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "yBa"
+      ],
+      "descriptorFields": {
+        "1": "message"
+      }
+    },
+    "_.Xza": {
+      "package": "bugle",
+      "name": "M_Xza",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "Yza"
+      ],
+      "descriptorFields": {
+        "2": "repeated message",
+        "3": "string"
+      }
+    },
+    "_.oCa": {
+      "package": "bugle",
+      "name": "M_oCa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "pCa"
+      ],
+      "descriptorFields": {
+        "1": "repeated string"
+      }
+    },
+    "ms_f4": {
+      "package": "bugle",
+      "name": "M_ms_f4",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "ms",
+        4
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "bool",
+        "3": "int32",
+        "4": "string",
+        "5": "message"
+      }
+    },
+    "ms_f33": {
+      "package": "bugle",
+      "name": "M_ms_f33",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "ms",
+        33
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message",
+        "2": "int64"
+      }
+    },
+    "ms_f38": {
+      "package": "bugle",
+      "name": "M_ms_f38",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "ms",
+        38
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "bool",
+        "2": "string"
+      }
+    },
+    "GBa_f101": {
+      "package": "bugle",
+      "name": "M_GBa_f101",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "GBa",
+        101
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "string",
+        "4": "bool",
+        "100": "message"
+      }
+    },
+    "Js_f21": {
+      "package": "bugle",
+      "name": "M_Js_f21",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Js",
+        21
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "message",
+        "4": "int32",
+        "5": "message",
+        "6": "message"
+      }
+    },
+    "rCa_f6": {
+      "package": "bugle",
+      "name": "M_rCa_f6",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "rCa",
+        6
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "rCa_f9": {
+      "package": "bugle",
+      "name": "M_rCa_f9",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "rCa",
+        9
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int64",
+        "2": "message"
+      }
+    },
+    "xCa_f6": {
+      "package": "bugle",
+      "name": "M_xCa_f6",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "xCa",
+        6
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "2": "int32"
+      }
+    },
+    "_.AEa_f7": {
+      "package": "bugle",
+      "name": "M_AEa_f7",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.AEa",
+        7
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "_.et_f11": {
+      "package": "bugle",
+      "name": "M_et_f11",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.et",
+        11
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int64"
+      }
+    },
+    "_.et_f20": {
+      "package": "bugle",
+      "name": "M_et_f20",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.et",
+        20
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "string",
+        "4": "bool",
+        "5": "int32",
+        "6": "int64"
+      }
+    },
+    "_.CGa_f13": {
+      "package": "bugle",
+      "name": "M_CGa_f13",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.CGa",
+        13
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "repeated message"
+      }
+    },
+    "_.CGa_f14": {
+      "package": "bugle",
+      "name": "M_CGa_f14",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.CGa",
+        14
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "bool",
+        "2": "string",
+        "3": "string",
+        "4": "bool",
+        "5": "int32",
+        "6": "string",
+        "7": "repeated string"
+      }
+    },
+    "_.CGa_f16": {
+      "package": "bugle",
+      "name": "M_CGa_f16",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.CGa",
+        16
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "repeated string"
+      }
+    },
+    "_.Yy_f5": {
+      "package": "bugle",
+      "name": "M_Yy_f5",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.Yy",
+        5
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32"
+      }
+    },
+    "WUa_f2": {
+      "package": "bugle",
+      "name": "M_WUa_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "WUa",
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "bytes",
+        "2": "bytes"
+      }
+    },
+    "WUa_f3": {
+      "package": "bugle",
+      "name": "M_WUa_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "WUa",
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "bytes",
+        "2": "int32"
+      }
+    },
+    "WUa_f4": {
+      "package": "bugle",
+      "name": "M_WUa_f4",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "WUa",
+        4
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "bytes"
+      }
+    },
+    "gua_f1": {
+      "package": "bugle",
+      "name": "M_gua_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "uint32"
+      }
+    },
+    "_.Bkb_f10": {
+      "package": "bugle",
+      "name": "M_Bkb_f10",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.Bkb",
+        10
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string"
+      }
+    },
+    "_.Bkb_f12": {
+      "package": "bugle",
+      "name": "M_Bkb_f12",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.Bkb",
+        12
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "repeated"
+      },
+      "opaqueFields": [
+        1
+      ]
+    },
+    "_.Bkb_f13": {
+      "package": "bugle",
+      "name": "M_Bkb_f13",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.Bkb",
+        13
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32",
+        "3": "message",
+        "4": "message",
+        "5": "message"
+      }
+    },
+    "_.Bkb_f14": {
+      "package": "bugle",
+      "name": "M_Bkb_f14",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.Bkb",
+        14
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "message"
+      }
+    },
+    "_.Bkb_f15": {
+      "package": "bugle",
+      "name": "M_Bkb_f15",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.Bkb",
+        15
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "int32",
+        "4": "string"
+      }
+    },
+    "_.Bkb_f16": {
+      "package": "bugle",
+      "name": "M_Bkb_f16",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.Bkb",
+        16
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "string"
+      }
+    },
+    "_.Bkb_f17": {
+      "package": "bugle",
+      "name": "M_Bkb_f17",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.Bkb",
+        17
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message",
+        "2": "repeated message",
+        "3": "string"
+      }
+    },
+    "ZAa_f1": {
+      "package": "bugle",
+      "name": "M_ZAa_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "ZAa",
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "message"
+      }
+    },
+    "TUa_f3": {
+      "package": "bugle",
+      "name": "M_TUa_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "bytes"
+      }
+    },
+    "eWa_f1": {
+      "package": "bugle",
+      "name": "M_eWa_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "eWa",
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "int64"
+      }
+    },
+    "eWa_f2": {
+      "package": "bugle",
+      "name": "M_eWa_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "eWa",
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "int64"
+      }
+    },
+    "eWa_f3": {
+      "package": "bugle",
+      "name": "M_eWa_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "eWa",
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "repeated message",
+        "3": "string"
+      }
+    },
+    "eWa_f4": {
+      "package": "bugle",
+      "name": "M_eWa_f4",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "eWa",
+        4
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message",
+        "2": "message",
+        "3": "message",
+        "4": "bytes"
+      }
+    },
+    "eWa_f5": {
+      "package": "bugle",
+      "name": "M_eWa_f5",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "eWa",
+        5
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message"
+      }
+    },
+    "eWa_f7": {
+      "package": "bugle",
+      "name": "M_eWa_f7",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "eWa",
+        7
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "int64"
+      }
+    },
+    "eWa_f8": {
+      "package": "bugle",
+      "name": "M_eWa_f8",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "eWa",
+        8
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "int64",
+        "4": "repeated",
+        "5": "repeated",
+        "6": "message"
+      },
+      "opaqueFields": [
+        4,
+        5
+      ]
+    },
+    "eWa_f9": {
+      "package": "bugle",
+      "name": "M_eWa_f9",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "eWa",
+        9
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "repeated",
+        "4": "message",
+        "5": "message"
+      },
+      "opaqueFields": [
+        3
+      ]
+    },
+    "jWa_f1": {
+      "package": "bugle",
+      "name": "M_jWa_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jWa",
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message",
+        "2": "message",
+        "3": "message",
+        "4": "message",
+        "5": "message",
+        "6": "message",
+        "7": "message",
+        "8": "string",
+        "9": "message",
+        "10": "string",
+        "11": "message",
+        "12": "message",
+        "15": "message"
+      },
+      "opaqueFields": [
+        6
+      ]
+    },
+    "D3a_f2": {
+      "package": "bugle",
+      "name": "M_D3a_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "D3a",
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "bytes",
+        "3": "bytes",
+        "4": "bytes"
+      }
+    },
+    "_.Ekb_f13": {
+      "package": "bugle",
+      "name": "M_Ekb_f13",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.Ekb",
+        13
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32",
+        "3": "int32",
+        "4": "string",
+        "5": "string"
+      }
+    },
+    "fs_f21": {
+      "package": "bugle",
+      "name": "M_fs_f21",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "fs",
+        21
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "string"
+      }
+    },
+    "_.ls_f2": {
+      "package": "bugle",
+      "name": "M_ls_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.ls",
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string"
+      }
+    },
+    "is_f3": {
+      "package": "bugle",
+      "name": "M_is_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "is",
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "bool",
+        "2": "bool",
+        "3": "bool"
+      }
+    },
+    "Hza_f3": {
+      "package": "bugle",
+      "name": "M_Hza_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Hza",
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "message"
+      }
+    },
+    "Kza_f5": {
+      "package": "bugle",
+      "name": "M_Kza_f5",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Kza",
+        5
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "bool",
+        "2": "int64"
+      }
+    },
+    "GBa_f101_f100": {
+      "package": "bugle",
+      "name": "M_GBa_f101_f100",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "GBa",
+        101,
+        100
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "100": "message",
+        "101": "message",
+        "102": "message",
+        "200": "message",
+        "201": "message",
+        "202": "message",
+        "203": "message"
+      },
+      "opaqueFields": [
+        202
+      ]
+    },
+    "Bza_f7": {
+      "package": "bugle",
+      "name": "M_Bza_f7",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Bza",
+        7
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "repeated string"
+      }
+    },
+    "sBa_f4": {
+      "package": "bugle",
+      "name": "M_sBa_f4",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "sBa",
+        4
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "string",
+        "4": "string",
+        "5": "string"
+      }
+    },
+    "sBa_f5": {
+      "package": "bugle",
+      "name": "M_sBa_f5",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "sBa",
+        5
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message",
+        "2": "message"
+      }
+    },
+    "sBa_f6": {
+      "package": "bugle",
+      "name": "M_sBa_f6",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "sBa",
+        6
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32"
+      }
+    },
+    "Js_f21_f3": {
+      "package": "bugle",
+      "name": "M_Js_f21_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Js",
+        21,
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message",
+        "2": "message",
+        "3": "message"
+      }
+    },
+    "mBa_f1": {
+      "package": "bugle",
+      "name": "M_mBa_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "mBa",
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int64",
+        "2": "int64",
+        "3": "string"
+      }
+    },
+    "xza_f3": {
+      "package": "bugle",
+      "name": "M_xza_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "xza",
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "bool",
+        "2": "bool",
+        "3": "bool",
+        "4": "bool"
+      }
+    },
+    "xza_f5": {
+      "package": "bugle",
+      "name": "M_xza_f5",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "xza",
+        5
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "bool"
+      }
+    },
+    "xza_f8": {
+      "package": "bugle",
+      "name": "M_xza_f8",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "xza",
+        8
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int64"
+      }
+    },
+    "oEa_f4": {
+      "package": "bugle",
+      "name": "M_oEa_f4",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "oEa",
+        4
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message",
+        "2": "message",
+        "3": "string",
+        "4": "int64",
+        "5": "int32",
+        "6": "string"
+      }
+    },
+    "jGa_f3": {
+      "package": "bugle",
+      "name": "M_jGa_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jGa",
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "bool",
+        "2": "message",
+        "3": "string",
+        "4": "string",
+        "5": "string"
+      }
+    },
+    "jGa_f4": {
+      "package": "bugle",
+      "name": "M_jGa_f4",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jGa",
+        4
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "int64",
+        "4": "string",
+        "5": "string",
+        "6": "int32",
+        "7": "int32",
+        "8": "int32",
+        "9": "message"
+      }
+    },
+    "_.Bkb_f13_f3": {
+      "package": "bugle",
+      "name": "M_Bkb_f13_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.Bkb",
+        13,
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "message",
+        "3": "bool"
+      }
+    },
+    "_.Bkb_f13_f5": {
+      "package": "bugle",
+      "name": "M_Bkb_f13_f5",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.Bkb",
+        13,
+        5
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "_.aza",
+        "2": "_.aza",
+        "3": "string"
+      },
+      "opaqueFields": [
+        1,
+        2
+      ]
+    },
+    "eWa_f3_f2": {
+      "package": "bugle",
+      "name": "M_eWa_f3_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "eWa",
+        3,
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32",
+        "3": "string",
+        "4": "string"
+      }
+    },
+    "eWa_f8_f6": {
+      "package": "bugle",
+      "name": "M_eWa_f8_f6",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "eWa",
+        8,
+        6
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "eWa_f9_f5": {
+      "package": "bugle",
+      "name": "M_eWa_f9_f5",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "eWa",
+        9,
+        5
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "int32"
+      }
+    },
+    "jWa_f1_f1": {
+      "package": "bugle",
+      "name": "M_jWa_f1_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jWa",
+        1,
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "message",
+        "4": "uint64",
+        "5": "string",
+        "6": "string",
+        "7": "repeated string",
+        "8": "repeated string",
+        "9": "string",
+        "10": "repeated",
+        "11": "repeated message",
+        "12": "message",
+        "13": "int32",
+        "14": "repeated string",
+        "15": "int32",
+        "16": "bool"
+      },
+      "opaqueFields": [
+        10
+      ]
+    },
+    "jWa_f1_f2": {
+      "package": "bugle",
+      "name": "M_jWa_f1_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jWa",
+        1,
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "int32",
+        "4": "uint64",
+        "10": "repeated",
+        "11": "repeated message",
+        "12": "message",
+        "13": "int32",
+        "14": "bool",
+        "15": "repeated string",
+        "16": "repeated string"
+      },
+      "opaqueFields": [
+        10
+      ]
+    },
+    "jWa_f1_f3": {
+      "package": "bugle",
+      "name": "M_jWa_f1_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jWa",
+        1,
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message",
+        "2": "int32",
+        "3": "string",
+        "4": "string",
+        "5": "int32",
+        "6": "string"
+      }
+    },
+    "jWa_f1_f4": {
+      "package": "bugle",
+      "name": "M_jWa_f1_f4",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jWa",
+        1,
+        4
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "uint64",
+        "4": "repeated",
+        "5": "repeated message",
+        "6": "message",
+        "7": "int32",
+        "8": "bool"
+      },
+      "opaqueFields": [
+        4
+      ]
+    },
+    "jWa_f1_f5": {
+      "package": "bugle",
+      "name": "M_jWa_f1_f5",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jWa",
+        1,
+        5
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "int32",
+        "4": "message",
+        "5": "uint64",
+        "6": "string",
+        "7": "repeated string"
+      }
+    },
+    "jWa_f1_f7": {
+      "package": "bugle",
+      "name": "M_jWa_f1_f7",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jWa",
+        1,
+        7
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "uint64",
+        "4": "repeated",
+        "5": "repeated message",
+        "6": "message",
+        "7": "int32",
+        "8": "bool"
+      },
+      "opaqueFields": [
+        4
+      ]
+    },
+    "jWa_f1_f9": {
+      "package": "bugle",
+      "name": "M_jWa_f1_f9",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jWa",
+        1,
+        9
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "repeated",
+        "4": "repeated message"
+      },
+      "opaqueFields": [
+        3
+      ]
+    },
+    "jWa_f1_f11": {
+      "package": "bugle",
+      "name": "M_jWa_f1_f11",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jWa",
+        1,
+        11
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "int32",
+        "4": "int32"
+      }
+    },
+    "jWa_f1_f12": {
+      "package": "bugle",
+      "name": "M_jWa_f1_f12",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jWa",
+        1,
+        12
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int64",
+        "2": "int64",
+        "3": "int32"
+      }
+    },
+    "jWa_f1_f15": {
+      "package": "bugle",
+      "name": "M_jWa_f1_f15",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jWa",
+        1,
+        15
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "message"
+      }
+    },
+    "GBa_f101_f100_f100": {
+      "package": "bugle",
+      "name": "M_GBa_f101_f100_f100",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "GBa",
+        101,
+        100,
+        100
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "200": "message",
+        "201": "message",
+        "202": "message"
+      },
+      "opaqueFields": [
+        200
+      ]
+    },
+    "GBa_f101_f100_f101": {
+      "package": "bugle",
+      "name": "M_GBa_f101_f100_f101",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "GBa",
+        101,
+        100,
+        101
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "int64",
+        "4": "string",
+        "5": "message",
+        "200": "message"
+      },
+      "opaqueFields": [
+        200
+      ]
+    },
+    "GBa_f101_f100_f102": {
+      "package": "bugle",
+      "name": "M_GBa_f101_f100_f102",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "GBa",
+        101,
+        100,
+        102
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "repeated message"
+      }
+    },
+    "GBa_f101_f100_f200": {
+      "package": "bugle",
+      "name": "M_GBa_f101_f100_f200",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "GBa",
+        101,
+        100,
+        200
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "100": "message",
+        "101": "message"
+      },
+      "opaqueFields": [
+        100,
+        101
+      ]
+    },
+    "GBa_f101_f100_f201": {
+      "package": "bugle",
+      "name": "M_GBa_f101_f100_f201",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "GBa",
+        101,
+        100,
+        201
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "int32",
+        "3": "int32",
+        "4": "bool",
+        "5": "string"
+      }
+    },
+    "GBa_f101_f100_f203": {
+      "package": "bugle",
+      "name": "M_GBa_f101_f100_f203",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "GBa",
+        101,
+        100,
+        203
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "100": "message",
+        "101": "message"
+      },
+      "opaqueFields": [
+        100,
+        101
+      ]
+    },
+    "oBa_f15": {
+      "package": "bugle",
+      "name": "M_oBa_f15",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "oBa",
+        15
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "15": "string",
+        "16": "bytes",
+        "17": "string"
+      }
+    },
+    "Js_f21_f3_f1": {
+      "package": "bugle",
+      "name": "M_Js_f21_f3_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Js",
+        21,
+        3,
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32",
+        "3": "message"
+      }
+    },
+    "Js_f21_f3_f2": {
+      "package": "bugle",
+      "name": "M_Js_f21_f3_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Js",
+        21,
+        3,
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32",
+        "3": "message"
+      }
+    },
+    "Js_f21_f3_f3": {
+      "package": "bugle",
+      "name": "M_Js_f21_f3_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Js",
+        21,
+        3,
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message",
+        "2": "message"
+      }
+    },
+    "oEa_f4_f1": {
+      "package": "bugle",
+      "name": "M_oEa_f4_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "oEa",
+        4,
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "bool",
+        "3": "int32",
+        "4": "bool",
+        "5": "bool",
+        "6": "int32"
+      }
+    },
+    "oEa_f4_f2": {
+      "package": "bugle",
+      "name": "M_oEa_f4_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "oEa",
+        4,
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "bool",
+        "3": "int32",
+        "4": "int64",
+        "5": "int32",
+        "6": "bool",
+        "7": "bool",
+        "8": "int32"
+      }
+    },
+    "jGa_f3_f2": {
+      "package": "bugle",
+      "name": "M_jGa_f3_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jGa",
+        3,
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int64",
+        "3": "string",
+        "4": "string",
+        "5": "string",
+        "6": "string"
+      }
+    },
+    "_.Bkb_f13_f3_f2": {
+      "package": "bugle",
+      "name": "M_Bkb_f13_f3_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.Bkb",
+        13,
+        3,
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int64",
+        "3": "string",
+        "4": "string",
+        "5": "string",
+        "6": "string"
+      }
+    },
+    "IEa_f2": {
+      "package": "bugle",
+      "name": "M_IEa_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "IEa_f6": {
+      "package": "bugle",
+      "name": "M_IEa_f6",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        6
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "bool",
+        "2": "string",
+        "3": "string",
+        "4": "string",
+        "5": "string",
+        "6": "string",
+        "7": "string"
+      }
+    },
+    "IEa_f8": {
+      "package": "bugle",
+      "name": "M_IEa_f8",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        8
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "message",
+        "3": "message",
+        "4": "message"
+      }
+    },
+    "IEa_f9": {
+      "package": "bugle",
+      "name": "M_IEa_f9",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        9
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "string"
+      }
+    },
+    "IEa_f10": {
+      "package": "bugle",
+      "name": "M_IEa_f10",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        10
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "message",
+        "3": "message",
+        "4": "int32",
+        "5": "int64",
+        "6": "repeated string",
+        "7": "message"
+      }
+    },
+    "IEa_f11": {
+      "package": "bugle",
+      "name": "M_IEa_f11",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        11
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message"
+      }
+    },
+    "IEa_f13": {
+      "package": "bugle",
+      "name": "M_IEa_f13",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        13
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "IEa_f14": {
+      "package": "bugle",
+      "name": "M_IEa_f14",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        14
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "message",
+        "3": "message",
+        "4": "message",
+        "5": "message",
+        "6": "message",
+        "7": "message",
+        "8": "message",
+        "9": "message",
+        "10": "message"
+      }
+    },
+    "IEa_f15": {
+      "package": "bugle",
+      "name": "M_IEa_f15",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        15
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "int32"
+      }
+    },
+    "IEa_f18": {
+      "package": "bugle",
+      "name": "M_IEa_f18",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        18
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "IEa_f19": {
+      "package": "bugle",
+      "name": "M_IEa_f19",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        19
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "IEa_f21": {
+      "package": "bugle",
+      "name": "M_IEa_f21",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        21
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "IEa_f22": {
+      "package": "bugle",
+      "name": "M_IEa_f22",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        22
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "IEa_f23": {
+      "package": "bugle",
+      "name": "M_IEa_f23",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        23
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "jWa_f1_f1_f3": {
+      "package": "bugle",
+      "name": "M_jWa_f1_f1_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jWa",
+        1,
+        1,
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "2": "repeated"
+      },
+      "opaqueFields": [
+        2
+      ]
+    },
+    "GBa_f101_f100_f100_f201": {
+      "package": "bugle",
+      "name": "M_GBa_f101_f100_f100_f201",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "GBa",
+        101,
+        100,
+        100,
+        201
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32"
+      }
+    },
+    "GBa_f101_f100_f100_f202": {
+      "package": "bugle",
+      "name": "M_GBa_f101_f100_f100_f202",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "GBa",
+        101,
+        100,
+        100,
+        202
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "GBa_f101_f100_f102_f1": {
+      "package": "bugle",
+      "name": "M_GBa_f101_f100_f102_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "GBa",
+        101,
+        100,
+        102,
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "string",
+        "4": "_.qr",
+        "5": "int32",
+        "6": "int32",
+        "7": "int64"
+      },
+      "opaqueFields": [
+        4
+      ]
+    },
+    "Js_f21_f3_f1_f3": {
+      "package": "bugle",
+      "name": "M_Js_f21_f3_f1_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Js",
+        21,
+        3,
+        1,
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string"
+      }
+    },
+    "Js_f21_f3_f2_f3": {
+      "package": "bugle",
+      "name": "M_Js_f21_f3_f2_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Js",
+        21,
+        3,
+        2,
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string"
+      }
+    },
+    "Js_f21_f3_f3_f1": {
+      "package": "bugle",
+      "name": "M_Js_f21_f3_f3_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Js",
+        21,
+        3,
+        3,
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "11": "message"
+      }
+    },
+    "Js_f21_f3_f3_f2": {
+      "package": "bugle",
+      "name": "M_Js_f21_f3_f3_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Js",
+        21,
+        3,
+        3,
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "11": "string",
+        "12": "message"
+      }
+    },
+    "kza_f1": {
+      "package": "bugle",
+      "name": "M_kza_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "kza",
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "message",
+        "4": "string",
+        "5": "message",
+        "6": "string"
+      }
+    },
+    "EEa_f1": {
+      "package": "bugle",
+      "name": "M_EEa_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "EEa",
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "string",
+        "4": "string",
+        "5": "string",
+        "6": "string",
+        "7": "string"
+      }
+    },
+    "EEa_f2": {
+      "package": "bugle",
+      "name": "M_EEa_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "EEa",
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "9": "string",
+        "10": "repeated",
+        "11": "string",
+        "12": "_.rr",
+        "13": "message",
+        "14": "repeated string"
+      },
+      "opaqueFields": [
+        10,
+        12
+      ]
+    },
+    "EEa_f3": {
+      "package": "bugle",
+      "name": "M_EEa_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "EEa",
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "message",
+        "3": "string",
+        "4": "string"
+      }
+    },
+    "EEa_f4": {
+      "package": "bugle",
+      "name": "M_EEa_f4",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "EEa",
+        4
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "IEa_f8_f3": {
+      "package": "bugle",
+      "name": "M_IEa_f8_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        8,
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "string",
+        "4": "int64",
+        "5": "string",
+        "6": "string"
+      }
+    },
+    "IEa_f11_f1": {
+      "package": "bugle",
+      "name": "M_IEa_f11_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        11,
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int64",
+        "2": "string"
+      }
+    },
+    "IEa_f14_f2": {
+      "package": "bugle",
+      "name": "M_IEa_f14_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        14,
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "IEa_f14_f3": {
+      "package": "bugle",
+      "name": "M_IEa_f14_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        14,
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "IEa_f14_f6": {
+      "package": "bugle",
+      "name": "M_IEa_f14_f6",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        14,
+        6
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "IEa_f14_f7": {
+      "package": "bugle",
+      "name": "M_IEa_f14_f7",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa",
+        14,
+        7
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "Js_f21_f3_f3_f1_f11": {
+      "package": "bugle",
+      "name": "M_Js_f21_f3_f3_f1_f11",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Js",
+        21,
+        3,
+        3,
+        1,
+        11
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "Js_f21_f3_f3_f2_f12": {
+      "package": "bugle",
+      "name": "M_Js_f21_f3_f3_f2_f12",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Js",
+        21,
+        3,
+        3,
+        2,
+        12
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "bytes",
+        "2": "int64",
+        "3": "int64"
+      }
+    },
+    "kza_f1_f5": {
+      "package": "bugle",
+      "name": "M_kza_f1_f5",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "kza",
+        1,
+        5
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "repeated message"
+      }
+    },
+    "iza_f2": {
+      "package": "bugle",
+      "name": "M_iza_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "iza",
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "bytes",
+        "3": "bool"
+      }
+    },
+    "iza_f3": {
+      "package": "bugle",
+      "name": "M_iza_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "iza",
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "repeated message"
+      }
+    },
+    "jza_f3": {
+      "package": "bugle",
+      "name": "M_jza_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jza",
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "repeated message"
+      }
+    },
+    "jza_f4": {
+      "package": "bugle",
+      "name": "M_jza_f4",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jza",
+        4
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "repeated message"
+      }
+    },
+    "jza_f8": {
+      "package": "bugle",
+      "name": "M_jza_f8",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jza",
+        8
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "repeated message"
+      }
+    },
+    "kza_f1_f5_f1": {
+      "package": "bugle",
+      "name": "M_kza_f1_f5_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "kza",
+        1,
+        5,
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "message",
+        "3": "string",
+        "4": "message"
+      }
+    },
+    "hza_f6": {
+      "package": "bugle",
+      "name": "M_hza_f6",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "hza",
+        6
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message",
+        "2": "bool",
+        "3": "int32",
+        "4": "string",
+        "5": "string",
+        "100": "string",
+        "200": "string",
+        "300": "string",
+        "400": "string"
+      }
+    },
+    "hza_f8": {
+      "package": "bugle",
+      "name": "M_hza_f8",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "hza",
+        8
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32"
+      }
+    },
+    "iza_f3_f1": {
+      "package": "bugle",
+      "name": "M_iza_f3_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "iza",
+        3,
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "2": "message",
+        "3": "string"
+      },
+      "opaqueFields": [
+        2
+      ]
+    },
+    "jza_f3_f1": {
+      "package": "bugle",
+      "name": "M_jza_f3_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jza",
+        3,
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "message",
+        "3": "repeated string",
+        "4": "int64",
+        "5": "int32"
+      }
+    },
+    "jza_f4_f1": {
+      "package": "bugle",
+      "name": "M_jza_f4_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jza",
+        4,
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32",
+        "3": "message"
+      }
+    },
+    "jza_f8_f1": {
+      "package": "bugle",
+      "name": "M_jza_f8_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jza",
+        8,
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "bytes",
+        "3": "repeated string",
+        "4": "int64"
+      }
+    },
+    "hza_f6_f1": {
+      "package": "bugle",
+      "name": "M_hza_f6_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "hza",
+        6,
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "int32",
+        "5": "int32",
+        "6": "int32",
+        "7": "int32",
+        "8": "int32",
+        "9": "int32",
+        "10": "bool",
+        "11": "int32",
+        "12": "message",
+        "13": "message",
+        "14": "int32",
+        "15": "message",
+        "16": "int32"
+      },
+      "opaqueFields": [
+        12
+      ]
+    },
+    "jza_f4_f1_f3": {
+      "package": "bugle",
+      "name": "M_jza_f4_f1_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jza",
+        4,
+        1,
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message"
+      }
+    },
+    "hza_f6_f1_f13": {
+      "package": "bugle",
+      "name": "M_hza_f6_f1_f13",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "hza",
+        6,
+        1,
+        13
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "message",
+        "2": "int64"
+      }
+    },
+    "hza_f6_f1_f15": {
+      "package": "bugle",
+      "name": "M_hza_f6_f1_f15",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "hza",
+        6,
+        1,
+        15
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "repeated",
+        "2": "int32"
+      },
+      "opaqueFields": [
+        1
+      ]
+    },
+    "hza_f6_f1_f13_f1": {
+      "package": "bugle",
+      "name": "M_hza_f6_f1_f13_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "hza",
+        6,
+        1,
+        13,
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int64",
+        "2": "sfixed32",
+        "3": "sfixed32"
+      }
+    },
+    "_.Fyc_f5": {
+      "package": "bugle",
+      "name": "M_Fyc_f5",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.Fyc",
+        5
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "repeated message"
+      }
+    },
+    "p9b": {
+      "package": "bugle",
+      "name": "M_p9b",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "q9b": {
+      "package": "bugle",
+      "name": "M_q9b",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "r9b"
+      ],
+      "descriptorFields": {
+        "1": "message"
+      }
+    },
+    "_.t9b": {
+      "package": "bugle",
+      "name": "M_t9b",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "u9b"
+      ],
+      "descriptorFields": {
+        "1": "bool"
+      }
+    },
+    "kDc": {
+      "package": "bugle",
+      "name": "M_kDc",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "lDc"
+      ],
+      "descriptorFields": {
+        "1": "_.qr",
+        "2": "bytes",
+        "3": "_.qr"
+      },
+      "opaqueFields": [
+        1,
+        3
+      ]
+    },
+    "oDc": {
+      "package": "bugle",
+      "name": "M_oDc",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "pDc"
+      ],
+      "descriptorFields": {
+        "1": "repeated string"
+      }
+    },
+    "WBc": {
+      "package": "bugle",
+      "name": "M_WBc",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "b9b_f1": {
+      "package": "bugle",
+      "name": "M_b9b_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "b9b",
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "bool",
+        "4": "int32",
+        "5": "string"
+      }
+    },
+    "h9b_f3": {
+      "package": "bugle",
+      "name": "M_h9b_f3",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "h9b",
+        3
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "h9b_f4": {
+      "package": "bugle",
+      "name": "M_h9b_f4",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "h9b",
+        4
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "message",
+        "3": "string"
+      }
+    },
+    "h9b_f4_f2": {
+      "package": "bugle",
+      "name": "M_h9b_f4_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "h9b",
+        4,
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "repeated string"
+      }
+    },
+    "HTc": {
+      "package": "bugle",
+      "name": "M_HTc",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "LTc"
+      ],
+      "descriptorFields": {
+        "1": "message",
+        "2": "repeated message",
+        "3": "int64",
+        "4": "int64"
+      }
+    },
+    "_.FGc": {
+      "package": "bugle",
+      "name": "M_FGc",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.GGc"
+      ],
+      "descriptorFields": {
+        "1": "repeated message",
+        "2": "repeated message"
+      }
+    },
+    "LTc_f1": {
+      "package": "bugle",
+      "name": "M_LTc_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "LTc",
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32"
+      }
+    },
+    "LTc_f2": {
+      "package": "bugle",
+      "name": "M_LTc_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "LTc",
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "bytes",
+        "2": "repeated",
+        "3": "repeated string",
+        "4": "message",
+        "7": "uint64",
+        "8": "repeated message"
+      },
+      "opaqueFields": [
+        2
+      ]
+    },
+    "_.GGc_f1": {
+      "package": "bugle",
+      "name": "M_GGc_f1",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.GGc",
+        1
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "bytes"
+      }
+    },
+    "_.GGc_f2": {
+      "package": "bugle",
+      "name": "M_GGc_f2",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.GGc",
+        2
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "string"
+      }
+    },
+    "LTc_f2_f4": {
+      "package": "bugle",
+      "name": "M_LTc_f2_f4",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "LTc",
+        2,
+        4
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "bytes"
+      }
+    },
+    "LTc_f2_f8": {
+      "package": "bugle",
+      "name": "M_LTc_f2_f8",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "LTc",
+        2,
+        8
+      ],
+      "synthesizedFrom": "inline-literal",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string"
+      }
+    },
+    "_.vGc": {
+      "package": "group_",
+      "name": "CreateGroupRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.wGc": {
+      "package": "group_",
+      "name": "CreateGroupResponse",
+      "via": "stub",
+      "probe": "message",
+      "opaqueFields": [
+        6
+      ]
+    },
+    "_.xGc": {
+      "package": "group_",
+      "name": "GetGroupInfoRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.yGc": {
+      "package": "group_",
+      "name": "GetGroupInfoResponse",
+      "via": "stub",
+      "probe": "message",
+      "opaqueFields": [
+        2
+      ]
+    },
+    "_.zGc": {
+      "package": "abuse",
+      "name": "GetSpamStateRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.AGc": {
+      "package": "abuse",
+      "name": "GetSpamStateResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.BGc": {
+      "package": "abuse",
+      "name": "GetURLStateRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.CGc": {
+      "package": "abuse",
+      "name": "GetURLStateResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.DGc": {
+      "package": "bugle",
+      "name": "M_DGc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "G8": {
+      "package": "bugle",
+      "name": "M_G8",
+      "via": "placeholder",
+      "probe": "message",
+      "opaqueFields": [
+        1,
+        2
+      ]
+    },
+    "vRc": {
+      "package": "bugle",
+      "name": "M_vRc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "ERc": {
+      "package": "bugle",
+      "name": "M_ERc",
+      "via": "placeholder",
+      "probe": "message",
+      "opaqueFields": [
+        6
+      ]
+    },
+    "IRc": {
+      "package": "bugle",
+      "name": "M_IRc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "SRc": {
+      "package": "bugle",
+      "name": "M_SRc",
+      "via": "placeholder",
+      "probe": "message",
+      "opaqueFields": [
+        12,
+        13
+      ]
+    },
+    "TRc": {
+      "package": "bugle",
+      "name": "M_TRc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "kTc": {
+      "package": "bugle",
+      "name": "M_kTc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "xTc": {
+      "package": "bugle",
+      "name": "M_xTc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "zTc": {
+      "package": "bugle",
+      "name": "M_zTc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "ATc": {
+      "package": "bugle",
+      "name": "M_ATc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "g7b": {
+      "package": "bugle",
+      "name": "M_g7b",
+      "via": "placeholder",
+      "probe": "message",
+      "opaqueFields": [
+        1
+      ]
+    },
+    "_.h7b": {
+      "package": "bugle",
+      "name": "M_h7b",
+      "via": "placeholder",
+      "probe": "message",
+      "opaqueFields": [
+        1
+      ]
+    },
+    "i7b": {
+      "package": "bugle",
+      "name": "M_i7b",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.k7b": {
+      "package": "bugle",
+      "name": "M_k7b",
+      "via": "placeholder",
+      "probe": "message",
+      "opaqueFields": [
+        1
+      ]
+    },
+    "_.l7b": {
+      "package": "bugle",
+      "name": "M_l7b",
+      "via": "placeholder",
+      "probe": "message",
+      "opaqueFields": [
+        1
+      ]
+    },
+    "t7b": {
+      "package": "people",
+      "name": "ListContactPeopleRequest",
+      "via": "stub",
+      "probe": "message",
+      "opaqueFields": [
+        8
+      ]
+    },
+    "_.u7b": {
+      "package": "people",
+      "name": "ListPeopleByKnownIdRequest",
+      "via": "stub",
+      "probe": "message",
+      "opaqueFields": [
+        5
+      ]
+    },
+    "_.v7b": {
+      "package": "people",
+      "name": "ListStarredPeopleRequest",
+      "via": "stub",
+      "probe": "message",
+      "opaqueFields": [
+        7
+      ]
+    },
+    "_.w7b": {
+      "package": "bugle",
+      "name": "M_w7b",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "D7b": {
+      "package": "bugle",
+      "name": "M_D7b",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.TAb": {
+      "package": "bugle",
+      "name": "M_TAb",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.b8b": {
+      "package": "people",
+      "name": "GetPeopleRequest",
+      "via": "stub",
+      "probe": "message",
+      "opaqueFields": [
+        4
+      ]
+    },
+    "B8b": {
+      "package": "bugle",
+      "name": "M_B8b",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "F8b": {
+      "package": "bugle",
+      "name": "M_F8b",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "M8b": {
+      "package": "bugle",
+      "name": "M_M8b",
+      "via": "placeholder",
+      "probe": "message",
+      "opaqueFields": [
+        15
+      ]
+    },
+    "_.aY": {
+      "package": "bugle",
+      "name": "M_aY",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "b9b"
+      ],
+      "descriptorFields": {
+        "1": "message",
+        "2": "bool",
+        "3": "int32",
+        "4": "int64",
+        "5": "string",
+        "6": "bool"
+      }
+    },
+    "d9b": {
+      "package": "bugle",
+      "name": "M_d9b",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.i9b": {
+      "package": "bugle",
+      "name": "M_i9b",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "h9b"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32",
+        "3": "message",
+        "4": "message",
+        "5": "repeated string",
+        "6": "bool",
+        "7": "string",
+        "8": "string",
+        "9": "int32",
+        "10": "int32",
+        "11": "int32",
+        "12": "bool",
+        "13": "string",
+        "14": "string",
+        "15": "int64",
+        "16": "int32",
+        "17": "int64",
+        "18": "bool",
+        "19": "int32"
+      }
+    },
+    "MCc": {
+      "package": "bugle",
+      "name": "M_MCc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "NCc": {
+      "package": "bugle",
+      "name": "M_NCc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "HCc": {
+      "package": "bugle",
+      "name": "M_HCc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.JCc": {
+      "package": "bugle",
+      "name": "M_JCc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Nac": {
+      "package": "bugle",
+      "name": "M_Nac",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Xac": {
+      "package": "bugle",
+      "name": "M_Xac",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Yac": {
+      "package": "bugle",
+      "name": "M_Yac",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.Or": {
+      "package": "bugle",
+      "name": "M_Or",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "hza": {
+      "package": "bugle",
+      "name": "M_hza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "hza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "2": "string",
+        "4": "message",
+        "6": "message",
+        "8": "repeated message",
+        "9": "string",
+        "10": "string"
+      }
+    },
+    "iza": {
+      "package": "bugle",
+      "name": "M_iza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "iza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "message",
+        "2": "repeated message",
+        "3": "message",
+        "4": "string"
+      }
+    },
+    "Pr": {
+      "package": "bugle",
+      "name": "M_Pr",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Pr"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "message"
+      },
+      "opaqueFields": [
+        2
+      ]
+    },
+    "jza": {
+      "package": "bugle",
+      "name": "M_jza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "2": "message",
+        "3": "message",
+        "4": "message",
+        "6": "int32",
+        "8": "message",
+        "10": "int32"
+      }
+    },
+    "kza": {
+      "package": "bugle",
+      "name": "M_kza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "kza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "repeated message",
+        "2": "string",
+        "3": "message",
+        "4": "message",
+        "5": "bool",
+        "6": "bool"
+      }
+    },
+    "zya": {
+      "package": "bugle",
+      "name": "M_zya",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.Qr": {
+      "package": "bugle",
+      "name": "M_Qr",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Rr": {
+      "package": "bugle",
+      "name": "M_Rr",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Rr"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "string",
+        "4": "string",
+        "5": "string",
+        "6": "string"
+      }
+    },
+    "_.gp": {
+      "package": "bugle",
+      "name": "M_gp",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Sr": {
+      "package": "bugle",
+      "name": "M_Sr",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Sr"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "int32"
+      }
+    },
+    "_.nza": {
+      "package": "bugle",
+      "name": "M_nza",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.oza"
+      ],
+      "descriptorFields": {
+        "2": "string",
+        "3": "repeated message",
+        "4": "message",
+        "5": "message",
+        "6": "bool"
+      }
+    },
+    "_.pza": {
+      "package": "bugle",
+      "name": "Action20Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "qza"
+      ],
+      "descriptorFields": {
+        "2": "int32"
+      }
+    },
+    "xza": {
+      "package": "bugle",
+      "name": "M_xza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "xza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "bool",
+        "2": "bool",
+        "3": "message",
+        "4": "int32",
+        "5": "message",
+        "6": "bool",
+        "7": "bool",
+        "8": "message"
+      }
+    },
+    "yza": {
+      "package": "bugle",
+      "name": "M_yza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "yza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int64",
+        "2": "int64"
+      }
+    },
+    "_.Xr": {
+      "package": "bugle",
+      "name": "M_Xr",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.Yr"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "repeated message",
+        "4": "bool",
+        "5": "message",
+        "6": "bool",
+        "7": "string",
+        "8": "string",
+        "9": "string",
+        "10": "bool",
+        "11": "string"
+      }
+    },
+    "_.Zr": {
+      "package": "bugle",
+      "name": "M_Zr",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Bza": {
+      "package": "bugle",
+      "name": "M_Bza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Bza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "int32",
+        "3": "int32",
+        "4": "string",
+        "5": "string",
+        "6": "bool",
+        "7": "message",
+        "8": "int32"
+      }
+    },
+    "_.Cza": {
+      "package": "bugle",
+      "name": "M_Cza",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Dza": {
+      "package": "bugle",
+      "name": "M_Dza",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Eza": {
+      "package": "bugle",
+      "name": "M_Eza",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Gza": {
+      "package": "bugle",
+      "name": "M_Gza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Gza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "bytes",
+        "2": "bytes",
+        "3": "bytes",
+        "4": "int32",
+        "5": "sfixed32"
+      }
+    },
+    "Hza": {
+      "package": "bugle",
+      "name": "M_Hza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Hza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "message",
+        "3": "message"
+      }
+    },
+    "Kza": {
+      "package": "bugle",
+      "name": "M_Kza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Kza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "bool",
+        "2": "bool",
+        "3": "repeated",
+        "4": "message",
+        "5": "message"
+      },
+      "opaqueFields": [
+        3
+      ]
+    },
+    "_.as": {
+      "package": "bugle",
+      "name": "M_as",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.as"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string"
+      }
+    },
+    "_.bs": {
+      "package": "bugle",
+      "name": "M_bs",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "cs": {
+      "package": "bugle",
+      "name": "M_cs",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "cs"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "string"
+      }
+    },
+    "_.ds": {
+      "package": "bugle",
+      "name": "M_ds",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.es": {
+      "package": "bugle",
+      "name": "M_es",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "fs": {
+      "package": "bugle",
+      "name": "M_fs",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "fs"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "message",
+        "2": "string",
+        "3": "string",
+        "4": "message",
+        "5": "string",
+        "6": "bool",
+        "7": "message",
+        "8": "bool",
+        "9": "string",
+        "10": "string",
+        "11": "bool",
+        "12": "bool",
+        "13": "int32",
+        "14": "int32",
+        "15": "string",
+        "16": "bool",
+        "17": "bool",
+        "18": "bool",
+        "19": "int32",
+        "20": "int32",
+        "21": "message"
+      }
+    },
+    "Qza": {
+      "package": "bugle",
+      "name": "M_Qza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Qza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "Rza": {
+      "package": "bugle",
+      "name": "M_Rza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Rza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "bool",
+        "2": "string"
+      }
+    },
+    "Sza": {
+      "package": "bugle",
+      "name": "M_Sza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Sza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "message",
+        "2": "bool",
+        "3": "string",
+        "4": "string",
+        "5": "int32",
+        "6": "string",
+        "7": "string",
+        "8": "bool"
+      }
+    },
+    "is": {
+      "package": "bugle",
+      "name": "M_is",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "is"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "3": "message",
+        "5": "message",
+        "6": "bool",
+        "7": "message",
+        "8": "string",
+        "9": "string"
+      }
+    },
+    "_.ks": {
+      "package": "bugle",
+      "name": "Conversation",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "ms"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "4": "message",
+        "5": "int64",
+        "6": "int32",
+        "7": "bool",
+        "9": "message",
+        "10": "bool",
+        "11": "string",
+        "12": "int32",
+        "13": "bool",
+        "14": "bool",
+        "15": "string",
+        "16": "string",
+        "17": "string",
+        "18": "int32",
+        "19": "message",
+        "20": "repeated message",
+        "21": "repeated string",
+        "22": "int32",
+        "23": "string",
+        "24": "bool",
+        "25": "message",
+        "26": "bool",
+        "27": "message",
+        "28": "int64",
+        "29": "bool",
+        "30": "bool",
+        "31": "message",
+        "32": "message",
+        "33": "message",
+        "34": "string",
+        "35": "message",
+        "36": "message",
+        "37": "repeated",
+        "38": "message",
+        "39": "message"
+      },
+      "opaqueFields": [
+        37
+      ]
+    },
+    "_.ls": {
+      "package": "bugle",
+      "name": "M_ls",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.ls"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "message",
+        "3": "string"
+      }
+    },
+    "_.Tza": {
+      "package": "bugle",
+      "name": "M_Tza",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "Uza"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "repeated message"
+      }
+    },
+    "_.Vza": {
+      "package": "bugle",
+      "name": "M_Vza",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Wza": {
+      "package": "bugle",
+      "name": "M_Wza",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "Wza"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "eAa": {
+      "package": "bugle",
+      "name": "M_eAa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "eAa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "fAa": {
+      "package": "bugle",
+      "name": "M_fAa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "fAa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "bool",
+        "2": "bool",
+        "3": "bool",
+        "4": "bool",
+        "5": "bool",
+        "6": "bool",
+        "7": "bool",
+        "8": "bool",
+        "9": "bool",
+        "10": "bool",
+        "11": "bool",
+        "12": "bool",
+        "13": "string",
+        "14": "bool",
+        "15": "repeated string",
+        "16": "string",
+        "17": "repeated string",
+        "18": "bool",
+        "19": "repeated string",
+        "20": "bool",
+        "21": "repeated string",
+        "22": "bool",
+        "23": "int64"
+      }
+    },
+    "_.gAa": {
+      "package": "bugle",
+      "name": "M_gAa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.lAa"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32",
+        "3": "bytes",
+        "4": "string",
+        "5": "bytes",
+        "6": "string"
+      }
+    },
+    "nAa": {
+      "package": "bugle",
+      "name": "M_nAa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.oAa": {
+      "package": "bugle",
+      "name": "M_oAa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "rAa"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "message",
+        "3": "int64",
+        "4": "int32",
+        "5": "bytes",
+        "6": "bool",
+        "7": "int32",
+        "8": "bytes",
+        "9": "bool",
+        "10": "bytes",
+        "11": "bytes"
+      }
+    },
+    "_.pAa": {
+      "package": "bugle",
+      "name": "M_pAa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.pAa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "unknown",
+        "2": "message",
+        "3": "message",
+        "4": "message",
+        "5": "message"
+      },
+      "opaqueFields": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "qAa": {
+      "package": "bugle",
+      "name": "M_qAa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "qAa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "string",
+        "5": "message",
+        "6": "int32"
+      }
+    },
+    "zAa": {
+      "package": "bugle",
+      "name": "M_zAa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "zAa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "bool"
+      }
+    },
+    "_.EAa": {
+      "package": "bugle",
+      "name": "Action53Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "_.FAa"
+      ],
+      "descriptorFields": {
+        "2": "repeated message"
+      }
+    },
+    "_.HAa": {
+      "package": "bugle",
+      "name": "M_HAa",
+      "via": "placeholder",
+      "probe": "message",
+      "opaqueFields": [
+        1
+      ]
+    },
+    "NAa": {
+      "package": "bugle",
+      "name": "M_NAa",
+      "via": "placeholder",
+      "probe": "message",
+      "opaqueFields": [
+        1
+      ]
+    },
+    "_.PAa": {
+      "package": "bugle",
+      "name": "M_PAa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.QAa"
+      ],
+      "descriptorFields": {
+        "1": "message",
+        "2": "message",
+        "3": "message"
+      }
+    },
+    "XAa": {
+      "package": "bugle",
+      "name": "M_XAa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "aBa": {
+      "package": "bugle",
+      "name": "M_aBa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "string",
+        "2": "message"
+      }
+    },
+    "_.dBa": {
+      "package": "bugle",
+      "name": "M_dBa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.eBa"
+      ],
+      "descriptorFields": {
+        "2": "string"
+      }
+    },
+    "_.fBa": {
+      "package": "bugle",
+      "name": "Action21Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "gBa"
+      ],
+      "descriptorFields": {
+        "2": "string",
+        "3": "int32",
+        "4": "int32",
+        "5": "bool",
+        "6": "int32",
+        "7": "repeated",
+        "8": "message"
+      },
+      "opaqueFields": [
+        7
+      ]
+    },
+    "kBa": {
+      "package": "bugle",
+      "name": "M_kBa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "mBa": {
+      "package": "bugle",
+      "name": "M_mBa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "mBa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "repeated message"
+      }
+    },
+    "nBa": {
+      "package": "bugle",
+      "name": "M_nBa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "oBa": {
+      "package": "bugle",
+      "name": "M_oBa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "oBa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "bytes",
+        "4": "string",
+        "5": "int64",
+        "6": "message",
+        "7": "bytes",
+        "8": "bool",
+        "9": "string",
+        "10": "bool",
+        "11": "bytes",
+        "12": "bytes",
+        "13": "int64",
+        "14": "string",
+        "15": "message"
+      }
+    },
+    "pBa": {
+      "package": "bugle",
+      "name": "M_pBa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "pBa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "rBa": {
+      "package": "bugle",
+      "name": "M_rBa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "sBa": {
+      "package": "bugle",
+      "name": "M_sBa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "sBa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "message",
+        "3": "message",
+        "4": "message",
+        "5": "message",
+        "6": "message"
+      }
+    },
+    "uBa": {
+      "package": "bugle",
+      "name": "M_uBa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "uBa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "repeated string",
+        "2": "string"
+      }
+    },
+    "ABa": {
+      "package": "bugle",
+      "name": "M_ABa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "ABa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int64",
+        "3": "string",
+        "4": "string",
+        "5": "string",
+        "6": "string"
+      }
+    },
+    "BBa": {
+      "package": "bugle",
+      "name": "M_BBa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "BBa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "repeated"
+      },
+      "opaqueFields": [
+        1
+      ]
+    },
+    "_.vs": {
+      "package": "bugle",
+      "name": "M_vs",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.zs"
+      ],
+      "descriptorFields": {
+        "1": "int64",
+        "2": "int32"
+      }
+    },
+    "DBa": {
+      "package": "bugle",
+      "name": "M_DBa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "GBa"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32",
+        "101": "message"
+      }
+    },
+    "_.ys": {
+      "package": "bugle",
+      "name": "M_ys",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "HBa": {
+      "package": "bugle",
+      "name": "M_HBa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "HBa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "message",
+        "2": "repeated string",
+        "3": "repeated message"
+      }
+    },
+    "IBa": {
+      "package": "bugle",
+      "name": "M_IBa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "JBa": {
+      "package": "bugle",
+      "name": "M_JBa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "OBa": {
+      "package": "bugle",
+      "name": "M_OBa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Cs": {
+      "package": "bugle",
+      "name": "M_Cs",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "QBa": {
+      "package": "bugle",
+      "name": "M_QBa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.Is": {
+      "package": "bugle",
+      "name": "Message",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "Js"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "3": "message",
+        "4": "message",
+        "5": "int64",
+        "6": "message",
+        "7": "string",
+        "8": "message",
+        "9": "string",
+        "10": "repeated message",
+        "11": "int32",
+        "12": "string",
+        "13": "message",
+        "14": "string",
+        "15": "bool",
+        "16": "bool",
+        "17": "message",
+        "18": "int32",
+        "19": "repeated message",
+        "20": "bool",
+        "21": "message",
+        "22": "message",
+        "23": "message",
+        "24": "message",
+        "25": "message",
+        "26": "bool",
+        "27": "message"
+      }
+    },
+    "_.$Ba": {
+      "package": "bugle",
+      "name": "Action9Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "aCa"
+      ],
+      "descriptorFields": {
+        "2": "message",
+        "3": "int32"
+      }
+    },
+    "dCa": {
+      "package": "bugle",
+      "name": "M_dCa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "repeated string"
+      }
+    },
+    "eCa": {
+      "package": "bugle",
+      "name": "M_eCa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "iCa": {
+      "package": "bugle",
+      "name": "M_iCa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "iCa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "jCa": {
+      "package": "bugle",
+      "name": "M_jCa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jCa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "3": "bool",
+        "4": "int64",
+        "5": "string",
+        "6": "string",
+        "7": "bool"
+      }
+    },
+    "lCa": {
+      "package": "bugle",
+      "name": "M_lCa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "lCa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "bool"
+      }
+    },
+    "mCa": {
+      "package": "bugle",
+      "name": "M_mCa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "mCa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "uint32"
+      }
+    },
+    "_.Ks": {
+      "package": "bugle",
+      "name": "MessagePush",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "nCa"
+      ],
+      "descriptorFields": {
+        "2": "repeated message",
+        "3": "string"
+      },
+      "overriddenFields": [
+        2
+      ]
+    },
+    "qCa": {
+      "package": "bugle",
+      "name": "M_qCa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "qCa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "bool",
+        "2": "bool",
+        "3": "bool",
+        "4": "bool",
+        "5": "bool",
+        "6": "bytes",
+        "7": "string",
+        "8": "string"
+      }
+    },
+    "_.Ms": {
+      "package": "bugle",
+      "name": "SettingsPush",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "rCa"
+      ],
+      "descriptorFields": {
+        "2": "repeated message",
+        "3": "message",
+        "4": "message",
+        "5": "string",
+        "6": "message",
+        "7": "bool",
+        "8": "message",
+        "9": "message",
+        "10": "message",
+        "11": "int32"
+      }
+    },
+    "sCa": {
+      "package": "bugle",
+      "name": "M_sCa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "tCa": {
+      "package": "bugle",
+      "name": "M_tCa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "tCa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "message",
+        "3": "bool",
+        "4": "message"
+      }
+    },
+    "_.wCa": {
+      "package": "bugle",
+      "name": "M_wCa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.Os": {
+      "package": "bugle",
+      "name": "ServerEventUnion",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "xCa"
+      ],
+      "descriptorFields": {
+        "2": "message",
+        "3": "message",
+        "4": "message",
+        "5": "message",
+        "6": "message",
+        "7": "message",
+        "8": "message",
+        "9": "message",
+        "10": "message",
+        "11": "message",
+        "12": "message",
+        "13": "message",
+        "14": "message",
+        "15": "message"
+      },
+      "opaqueFields": [
+        2,
+        2,
+        4,
+        4,
+        6,
+        6,
+        7,
+        7,
+        14,
+        14,
+        15,
+        15
+      ],
+      "overriddenFields": [
+        2,
+        4,
+        6,
+        7,
+        14,
+        15
+      ]
+    },
+    "_.JCa": {
+      "package": "bugle",
+      "name": "M_JCa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.KCa"
+      ],
+      "descriptorFields": {
+        "2": "string",
+        "3": "message"
+      }
+    },
+    "_.ZCa": {
+      "package": "bugle",
+      "name": "Action6Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "$Ca"
+      ],
+      "descriptorFields": {
+        "2": "repeated message",
+        "3": "string",
+        "4": "int32",
+        "5": "int32"
+      }
+    },
+    "bDa": {
+      "package": "bugle",
+      "name": "M_bDa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "cDa": {
+      "package": "bugle",
+      "name": "M_cDa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "cDa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int64"
+      }
+    },
+    "_.fDa": {
+      "package": "bugle",
+      "name": "M_fDa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.hDa"
+      ],
+      "descriptorFields": {
+        "2": "int32",
+        "3": "string",
+        "4": "int32",
+        "5": "message"
+      }
+    },
+    "qDa": {
+      "package": "bugle",
+      "name": "M_qDa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "qDa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int64"
+      }
+    },
+    "_.sDa": {
+      "package": "bugle",
+      "name": "M_sDa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.wDa": {
+      "package": "bugle",
+      "name": "Action2Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "xDa"
+      ],
+      "descriptorFields": {
+        "2": "repeated message",
+        "3": "string",
+        "4": "int32",
+        "5": "message"
+      }
+    },
+    "_.CDa": {
+      "package": "bugle",
+      "name": "Action28Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "DDa"
+      ],
+      "descriptorFields": {
+        "1": "repeated message"
+      }
+    },
+    "_.FDa": {
+      "package": "bugle",
+      "name": "M_FDa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.GDa"
+      ],
+      "descriptorFields": {
+        "2": "string",
+        "3": "string"
+      }
+    },
+    "HDa": {
+      "package": "bugle",
+      "name": "M_HDa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "2": "int32",
+        "3": "bool"
+      }
+    },
+    "MDa": {
+      "package": "bugle",
+      "name": "M_MDa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "bytes",
+        "2": "bytes",
+        "3": "bytes"
+      }
+    },
+    "_.SDa": {
+      "package": "bugle",
+      "name": "Action52Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "_.TDa"
+      ],
+      "descriptorFields": {
+        "2": "repeated message",
+        "3": "string",
+        "4": "int64"
+      }
+    },
+    "XDa": {
+      "package": "bugle",
+      "name": "M_XDa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "aEa": {
+      "package": "bugle",
+      "name": "M_aEa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "aEa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string"
+      }
+    },
+    "bEa": {
+      "package": "bugle",
+      "name": "M_bEa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "2": "string",
+        "3": "bool",
+        "4": "bool",
+        "5": "message"
+      }
+    },
+    "_.Qs": {
+      "package": "bugle",
+      "name": "M_Qs",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.cEa"
+      ],
+      "descriptorFields": {
+        "2": "string",
+        "3": "message",
+        "4": "message",
+        "5": "string",
+        "6": "bool",
+        "7": "string",
+        "8": "message"
+      }
+    },
+    "_.gEa": {
+      "package": "bugle",
+      "name": "M_gEa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.hEa"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "message",
+        "3": "int32",
+        "4": "message",
+        "5": "string"
+      }
+    },
+    "_.iEa": {
+      "package": "bugle",
+      "name": "Action38Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "jEa"
+      ],
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "lEa": {
+      "package": "bugle",
+      "name": "M_lEa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "2": "repeated message",
+        "3": "message",
+        "4": "message"
+      }
+    },
+    "Rs": {
+      "package": "bugle",
+      "name": "M_Rs",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "oEa": {
+      "package": "bugle",
+      "name": "M_oEa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "oEa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "message",
+        "2": "int32",
+        "3": "int32",
+        "4": "message"
+      }
+    },
+    "_.rEa": {
+      "package": "bugle",
+      "name": "M_rEa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.rEa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "4": "repeated string",
+        "5": "repeated string",
+        "6": "repeated string",
+        "7": "repeated string"
+      }
+    },
+    "_.zEa": {
+      "package": "bugle",
+      "name": "M_zEa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.AEa"
+      ],
+      "descriptorFields": {
+        "1": "message",
+        "2": "int32",
+        "3": "string",
+        "5": "message",
+        "6": "message",
+        "7": "message",
+        "8": "int32"
+      }
+    },
+    "_.Ys": {
+      "package": "bugle",
+      "name": "Action15Response",
+      "via": "chosen",
+      "probe": "message",
+      "descriptorPath": [
+        "CEa"
+      ],
+      "descriptorFields": {
+        "1": "bool",
+        "3": "message",
+        "4": "message"
+      }
+    },
+    "_.DEa": {
+      "package": "bugle",
+      "name": "M_DEa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.DEa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "_.aza",
+        "2": "_.aza"
+      },
+      "opaqueFields": [
+        1,
+        2
+      ]
+    },
+    "EEa": {
+      "package": "bugle",
+      "name": "M_EEa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "EEa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "message",
+        "2": "message",
+        "3": "message",
+        "4": "message"
+      }
+    },
+    "FEa": {
+      "package": "bugle",
+      "name": "M_FEa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "FEa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "GEa": {
+      "package": "bugle",
+      "name": "M_GEa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "GEa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "HEa": {
+      "package": "bugle",
+      "name": "M_HEa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "HEa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string"
+      }
+    },
+    "IEa": {
+      "package": "bugle",
+      "name": "M_IEa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "IEa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "message",
+        "3": "int32",
+        "4": "int32",
+        "5": "message",
+        "6": "message",
+        "7": "message",
+        "8": "message",
+        "9": "message",
+        "10": "message",
+        "11": "message",
+        "12": "string",
+        "13": "message",
+        "14": "message",
+        "15": "message",
+        "16": "message",
+        "17": "message",
+        "18": "message",
+        "19": "message",
+        "20": "int32",
+        "21": "message",
+        "22": "message",
+        "23": "message"
+      },
+      "opaqueFields": [
+        16
+      ]
+    },
+    "UEa": {
+      "package": "bugle",
+      "name": "M_UEa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "UEa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "bytes"
+      }
+    },
+    "pFa": {
+      "package": "bugle",
+      "name": "M_pFa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.qFa"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "repeated message",
+        "3": "string",
+        "4": "string",
+        "5": "string",
+        "6": "string",
+        "7": "bool",
+        "8": "bool",
+        "9": "string",
+        "10": "int64"
+      }
+    },
+    "sFa": {
+      "package": "bugle",
+      "name": "M_sFa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "wFa": {
+      "package": "bugle",
+      "name": "M_wFa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.dt": {
+      "package": "bugle",
+      "name": "M_dt",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.et"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "bool",
+        "4": "bool",
+        "5": "bool",
+        "6": "bool",
+        "7": "bool",
+        "8": "bool",
+        "9": "bool",
+        "10": "bool",
+        "11": "message",
+        "12": "string",
+        "13": "string",
+        "14": "string",
+        "15": "repeated message",
+        "16": "repeated string",
+        "17": "string",
+        "18": "int32",
+        "19": "string",
+        "20": "message",
+        "21": "int32",
+        "22": "int32",
+        "23": "int64",
+        "24": "int64",
+        "25": "string",
+        "26": "message",
+        "27": "bool",
+        "28": "bool",
+        "29": "bool",
+        "30": "message",
+        "31": "int32",
+        "32": "message"
+      }
+    },
+    "_.ft": {
+      "package": "bugle",
+      "name": "M_ft",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "ZFa"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "bytes",
+        "3": "string"
+      }
+    },
+    "_.aGa": {
+      "package": "bugle",
+      "name": "M_aGa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.iGa": {
+      "package": "bugle",
+      "name": "M_iGa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "kGa": {
+      "package": "bugle",
+      "name": "M_kGa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "kGa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "string",
+        "4": "string",
+        "5": "message",
+        "6": "int32",
+        "7": "string",
+        "8": "string",
+        "9": "bytes",
+        "10": "bool"
+      }
+    },
+    "jGa": {
+      "package": "bugle",
+      "name": "M_jGa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "jGa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32",
+        "3": "message",
+        "4": "message",
+        "5": "message"
+      }
+    },
+    "_.lGa": {
+      "package": "bugle",
+      "name": "M_lGa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.BGa": {
+      "package": "bugle",
+      "name": "M_BGa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.CGa"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "bool",
+        "4": "bool",
+        "5": "repeated message",
+        "6": "string",
+        "7": "int32",
+        "8": "string",
+        "9": "int64",
+        "10": "int32",
+        "11": "int32",
+        "12": "string",
+        "13": "message",
+        "14": "message",
+        "15": "int32",
+        "16": "message"
+      }
+    },
+    "_.ht": {
+      "package": "bugle",
+      "name": "M_ht",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.DGa"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "bool",
+        "4": "bool",
+        "5": "string",
+        "6": "int32",
+        "7": "int32",
+        "8": "string"
+      }
+    },
+    "zQa": {
+      "package": "bugle",
+      "name": "M_zQa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.Vl": {
+      "package": "bugle",
+      "name": "M_Vl",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.Py": {
+      "package": "bugle",
+      "name": "M_Py",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "repeated message"
+      }
+    },
+    "IRa": {
+      "package": "bugle",
+      "name": "M_IRa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "LRa": {
+      "package": "bugle",
+      "name": "M_LRa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "MRa": {
+      "package": "bugle",
+      "name": "M_MRa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "MRa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "3": "int32",
+        "4": "int32",
+        "5": "int32",
+        "7": "int32",
+        "8": "int32",
+        "9": "int32",
+        "10": "string",
+        "11": "int32",
+        "12": "string",
+        "13": "int32",
+        "14": "int32",
+        "15": "int32",
+        "16": "message"
+      }
+    },
+    "_.Xy": {
+      "package": "bugle",
+      "name": "Id",
+      "via": "recovered",
+      "probe": "message",
+      "descriptorPath": [
+        "_.Yy"
+      ],
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string",
+        "3": "string",
+        "4": "string",
+        "5": "message",
+        "6": "bytes"
+      },
+      "overriddenFields": [
+        1
+      ]
+    },
+    "_.$y": {
+      "package": "bugle",
+      "name": "Header",
+      "via": "recovered",
+      "probe": "message",
+      "overriddenFields": [
+        1
+      ]
+    },
+    "WRa": {
+      "package": "bugle",
+      "name": "M_WRa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.cz"
+      ],
+      "descriptorFields": {
+        "1": "int32",
+        "2": "string"
+      }
+    },
+    "_.ZRa": {
+      "package": "bugle",
+      "name": "M_ZRa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.fSa": {
+      "package": "bugle",
+      "name": "M_fSa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "_.fSa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "_.hSa": {
+      "package": "registration",
+      "name": "RegisterRefreshRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "vSa": {
+      "package": "relay",
+      "name": "AckMessagesRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "xSa": {
+      "package": "relay",
+      "name": "EchoRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.ySa": {
+      "package": "bugle",
+      "name": "M_ySa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.wz": {
+      "package": "bugle",
+      "name": "TachyonEnvelope",
+      "via": "chosen",
+      "probe": "message"
+    },
+    "GSa": {
+      "package": "relay",
+      "name": "PullMessagesRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "HSa": {
+      "package": "relay",
+      "name": "ReceiveMessagesRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "KSa": {
+      "package": "bugle",
+      "name": "M_KSa",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "KSa"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "bytes",
+        "2": "int64"
+      }
+    },
+    "_.Az": {
+      "package": "registration",
+      "name": "RegisterRefreshResponse",
+      "via": "stub",
+      "probe": "message",
+      "opaqueFields": [
+        9
+      ]
+    },
+    "_.Bz": {
+      "package": "relay",
+      "name": "ReceiveMessagesResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "msa": {
+      "package": "bugle",
+      "name": "M_msa",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "WUa"
+      ],
+      "descriptorFields": {
+        "1": "int32",
+        "2": "message",
+        "3": "message",
+        "4": "message"
+      }
+    },
+    "_.WA": {
+      "package": "bugle",
+      "name": "M_WA",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.XA": {
+      "package": "bugle",
+      "name": "M_XA",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.YA": {
+      "package": "bugle",
+      "name": "M_YA",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.ZA": {
+      "package": "bugle",
+      "name": "M_ZA",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.$A": {
+      "package": "bugle",
+      "name": "M__A",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.fB": {
+      "package": "store",
+      "name": "UpdatePayloadPartResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "nWa": {
+      "package": "bugle",
+      "name": "M_nWa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "fva": {
+      "package": "bugle",
+      "name": "M_fva",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Mta": {
+      "package": "bugle",
+      "name": "M_Mta",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "qWa": {
+      "package": "bugle",
+      "name": "M_qWa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "sWa": {
+      "package": "bugle",
+      "name": "M_sWa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Kta": {
+      "package": "bugle",
+      "name": "M_Kta",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Nta": {
+      "package": "bugle",
+      "name": "M_Nta",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.fo": {
+      "package": "bugle",
+      "name": "M_fo",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.JWa": {
+      "package": "bugle",
+      "name": "M_JWa",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.oC": {
+      "package": "multidevice",
+      "name": "GetFiUserStandingResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.pC": {
+      "package": "bugle",
+      "name": "M_pC",
+      "via": "placeholder",
+      "probe": "message",
+      "opaqueFields": [
+        2
+      ]
+    },
+    "_.qC": {
+      "package": "people",
+      "name": "ListStarredPeopleResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.T2a": {
+      "package": "bugle",
+      "name": "M_T2a",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.V2a": {
+      "package": "bugle",
+      "name": "M_V2a",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.X2a": {
+      "package": "bugle",
+      "name": "M_X2a",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.sC": {
+      "package": "multidevice",
+      "name": "SendFiMessageResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.$2a": {
+      "package": "relay",
+      "name": "AckMessagesResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.tC": {
+      "package": "relay",
+      "name": "SendMessageResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.c3a": {
+      "package": "pairing",
+      "name": "GetWebEncryptionKeyResponse",
+      "via": "stub",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "message",
+        "2": "bytes"
+      }
+    },
+    "_.e3a": {
+      "package": "pairing",
+      "name": "RefreshPhoneRelayResponse",
+      "via": "stub",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "message",
+        "2": "bytes",
+        "3": "int64"
+      }
+    },
+    "_.g3a": {
+      "package": "pairing",
+      "name": "RegisterPhoneRelayResponse",
+      "via": "stub",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "message",
+        "2": "message",
+        "3": "bytes",
+        "4": "int64",
+        "5": "message",
+        "6": "bytes"
+      }
+    },
+    "_.i3a": {
+      "package": "pairing",
+      "name": "RevokeRelayPairingResponse",
+      "via": "stub",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "message"
+      }
+    },
+    "_.k3a": {
+      "package": "registration",
+      "name": "SignInGaiaResponse",
+      "via": "stub",
+      "probe": "message",
+      "opaqueFields": [
+        3
+      ]
+    },
+    "_.uC": {
+      "package": "smartmessaging",
+      "name": "GetContentDecorationResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "gua": {
+      "package": "bugle",
+      "name": "M_gua",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "message",
+        "2": "uint32",
+        "3": "uint32"
+      }
+    },
+    "hua": {
+      "package": "bugle",
+      "name": "M_hua",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "A3a": {
+      "package": "bugle",
+      "name": "M_A3a",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "M4a": {
+      "package": "pairing",
+      "name": "RefreshPhoneRelayRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "O4a": {
+      "package": "pairing",
+      "name": "RegisterPhoneRelayRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "Q4a": {
+      "package": "pairing",
+      "name": "RevokeRelayPairingRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "f5a": {
+      "package": "relay",
+      "name": "EchoResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "h5a": {
+      "package": "relay",
+      "name": "PrewarmReceiverRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "i5a": {
+      "package": "relay",
+      "name": "PrewarmReceiverResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "k5a": {
+      "package": "relay",
+      "name": "PullMessagesResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.aD": {
+      "package": "relay",
+      "name": "SendMessageRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "Y5a": {
+      "package": "pairing",
+      "name": "GetWebEncryptionKeyRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.c6a": {
+      "package": "registration",
+      "name": "DeleteAccountRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "d6a": {
+      "package": "registration",
+      "name": "DeleteAccountResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "f6a": {
+      "package": "bugle",
+      "name": "M_f6a",
+      "via": "placeholder",
+      "probe": "message",
+      "opaqueFields": [
+        2
+      ]
+    },
+    "_.h6a": {
+      "package": "registration",
+      "name": "LinkIdentityRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "i6a": {
+      "package": "registration",
+      "name": "LinkIdentityResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.k6a": {
+      "package": "registration",
+      "name": "ListIdentitiesRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.l6a": {
+      "package": "registration",
+      "name": "ListIdentitiesResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.n6a": {
+      "package": "registration",
+      "name": "LookupRegisteredRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.o6a": {
+      "package": "registration",
+      "name": "LookupRegisteredResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.q6a": {
+      "package": "registration",
+      "name": "RegisterRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.r6a": {
+      "package": "registration",
+      "name": "RegisterResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "u6a": {
+      "package": "registration",
+      "name": "SignInGaiaRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.w6a": {
+      "package": "registration",
+      "name": "SignInSecondaryRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.yD": {
+      "package": "registration",
+      "name": "SignInSecondaryResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.y6a": {
+      "package": "registration",
+      "name": "UnregisterRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "z6a": {
+      "package": "registration",
+      "name": "UnregisterResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "B6a": {
+      "package": "bugle",
+      "name": "M_B6a",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.G6a": {
+      "package": "smartmessaging",
+      "name": "GetContentDecorationRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "K7a": {
+      "package": "bugle",
+      "name": "M_K7a",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "W7a": {
+      "package": "bugle",
+      "name": "M_W7a",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.$D": {
+      "package": "bugle",
+      "name": "M__D",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Y7a": {
+      "package": "bugle",
+      "name": "M_Y7a",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "m8a": {
+      "package": "bugle",
+      "name": "M_m8a",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "n8a": {
+      "package": "bugle",
+      "name": "M_n8a",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.ffb": {
+      "package": "multidevice",
+      "name": "GetFiUserStandingRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.kfb": {
+      "package": "multidevice",
+      "name": "SendFiMessageRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "xfb": {
+      "package": "bugle",
+      "name": "M_xfb",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Efb": {
+      "package": "bugle",
+      "name": "M_Efb",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Ffb": {
+      "package": "bugle",
+      "name": "M_Ffb",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "Gfb": {
+      "package": "bugle",
+      "name": "M_Gfb",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.aJ": {
+      "package": "bugle",
+      "name": "M_aJ",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.fkb"
+      ],
+      "descriptorFields": {
+        "1": "bytes",
+        "2": "int32"
+      }
+    },
+    "_.bJ": {
+      "package": "bugle",
+      "name": "M_bJ",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.gkb"
+      ],
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "_.hJ": {
+      "package": "bugle",
+      "name": "M_hJ",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "hkb": {
+      "package": "bugle",
+      "name": "M_hkb",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "hkb"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "bytes",
+        "2": "string",
+        "3": "int64",
+        "4": "int32",
+        "5": "string",
+        "6": "string",
+        "7": "bytes",
+        "8": "int32",
+        "9": "int64",
+        "10": "int64",
+        "11": "int64",
+        "12": "bytes"
+      }
+    },
+    "_.iJ": {
+      "package": "bugle",
+      "name": "M_iJ",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.jkb"
+      ],
+      "descriptorFields": {
+        "1": "int32",
+        "2": "bool",
+        "3": "bool"
+      }
+    },
+    "kkb": {
+      "package": "bugle",
+      "name": "M_kkb",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.nkb": {
+      "package": "bugle",
+      "name": "M_nkb",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "qkb": {
+      "package": "bugle",
+      "name": "M_qkb",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "qkb"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "message",
+        "3": "int64"
+      },
+      "opaqueFields": [
+        2
+      ]
+    },
+    "_.lJ": {
+      "package": "bugle",
+      "name": "M_lJ",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.Bkb"
+      ],
+      "descriptorFields": {
+        "1": "string",
+        "2": "string",
+        "3": "string",
+        "4": "string",
+        "5": "string",
+        "6": "int64",
+        "7": "int32",
+        "8": "int32",
+        "9": "int32",
+        "10": "message",
+        "11": "message",
+        "12": "message",
+        "13": "repeated message",
+        "14": "repeated message",
+        "15": "repeated message",
+        "16": "message",
+        "17": "message",
+        "18": "bool",
+        "19": "string",
+        "20": "int64",
+        "21": "string",
+        "22": "string"
+      }
+    },
+    "_.Ckb": {
+      "package": "bugle",
+      "name": "M_Ckb",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.Dkb"
+      ],
+      "descriptorFields": {
+        "1": "int32"
+      }
+    },
+    "_.pJ": {
+      "package": "store",
+      "name": "UpdateConversationResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.tJ": {
+      "package": "bugle",
+      "name": "M_tJ",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.vJ": {
+      "package": "bugle",
+      "name": "M_vJ",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "_.DJ": {
+      "package": "store",
+      "name": "UpdateObjectResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.FJ": {
+      "package": "store",
+      "name": "GetParticipantResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.GJ": {
+      "package": "store",
+      "name": "UpdateBoxResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.HJ": {
+      "package": "store",
+      "name": "GetFileResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.IJ": {
+      "package": "store",
+      "name": "BatchDeleteFilesResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.JJ": {
+      "package": "store",
+      "name": "BatchGetParticipantsResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.KJ": {
+      "package": "store",
+      "name": "BatchUpdateObjectsFlagsResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.Okb": {
+      "package": "store",
+      "name": "ListBoxEventsResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.LJ": {
+      "package": "store",
+      "name": "ListConversationObjectsResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.MJ": {
+      "package": "store",
+      "name": "ListConversationsResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.NJ": {
+      "package": "store",
+      "name": "ListObjectsResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.OJ": {
+      "package": "store",
+      "name": "ListParticipantsResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.SJ": {
+      "package": "bugle",
+      "name": "HeaderSJ",
+      "via": "recovered",
+      "probe": "message"
+    },
+    "_.TJ": {
+      "package": "store",
+      "name": "CreateObjectRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.Wkb": {
+      "package": "store",
+      "name": "BatchDeleteFilesRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.Ykb": {
+      "package": "store",
+      "name": "BatchGetObjectsByCorrelationIdsRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.Zkb": {
+      "package": "store",
+      "name": "BatchGetObjectsByCorrelationIdsResponse",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.alb": {
+      "package": "store",
+      "name": "BatchGetParticipantsRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.clb": {
+      "package": "store",
+      "name": "BatchUpdateObjectsFlagsRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.elb": {
+      "package": "store",
+      "name": "CreateConversationRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.glb": {
+      "package": "store",
+      "name": "CreateFileRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.jlb": {
+      "package": "store",
+      "name": "CreateParticipantRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.llb": {
+      "package": "store",
+      "name": "DeleteConversationRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.nlb": {
+      "package": "store",
+      "name": "DeleteFileRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.UJ": {
+      "package": "store",
+      "name": "DeleteObjectRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.qlb": {
+      "package": "store",
+      "name": "DeleteParticipantRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.slb": {
+      "package": "store",
+      "name": "ExportUserDataReferenceRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.VJ": {
+      "package": "store",
+      "name": "GetBoxRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.WJ": {
+      "package": "store",
+      "name": "GetConversationRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.wlb": {
+      "package": "store",
+      "name": "GetFileRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.XJ": {
+      "package": "store",
+      "name": "GetObjectRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.zlb": {
+      "package": "store",
+      "name": "GetParticipantRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.Blb": {
+      "package": "store",
+      "name": "GetPayloadPartRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.Dlb": {
+      "package": "store",
+      "name": "ListBoxEventsRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.YJ": {
+      "package": "store",
+      "name": "ListConversationObjectsRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.ZJ": {
+      "package": "store",
+      "name": "ListConversationsRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.$J": {
+      "package": "store",
+      "name": "ListObjectsRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.aK": {
+      "package": "store",
+      "name": "ListParticipantsRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.Jlb": {
+      "package": "store",
+      "name": "RecoverBoxRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.Llb": {
+      "package": "store",
+      "name": "ResetBoxRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.bK": {
+      "package": "store",
+      "name": "UpdateBoxRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.Olb": {
+      "package": "store",
+      "name": "UpdateConversationRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.Qlb": {
+      "package": "store",
+      "name": "UpdateObjectRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "_.cK": {
+      "package": "store",
+      "name": "UpdatePayloadPartRequest",
+      "via": "stub",
+      "probe": "message"
+    },
+    "ldc": {
+      "package": "bugle",
+      "name": "M_ldc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "uyc": {
+      "package": "bugle",
+      "name": "M_uyc",
+      "via": "placeholder",
+      "probe": "unprobed",
+      "descriptorPath": [
+        "uyc"
+      ],
+      "synthesizedFrom": "named-array",
+      "descriptorFields": {
+        "1": "string",
+        "2": "int32",
+        "3": "message",
+        "4": "int32"
+      }
+    },
+    "vyc": {
+      "package": "bugle",
+      "name": "M_vyc",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "wyc"
+      ],
+      "descriptorFields": {
+        "1": "bytes",
+        "2": "string"
+      }
+    },
+    "_.yyc": {
+      "package": "bugle",
+      "name": "M_yyc",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "zyc"
+      ],
+      "descriptorFields": {
+        "1": "message",
+        "2": "message"
+      }
+    },
+    "_.Dyc": {
+      "package": "bugle",
+      "name": "M_Dyc",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorPath": [
+        "_.Fyc"
+      ],
+      "descriptorFields": {
+        "1": "int32",
+        "2": "message",
+        "3": "message",
+        "4": "message",
+        "5": "message",
+        "6": "message"
+      }
+    },
+    "Yyc": {
+      "package": "bugle",
+      "name": "M_Yyc",
+      "via": "placeholder",
+      "probe": "message",
+      "descriptorFields": {
+        "1": "message",
+        "2": "message"
+      }
+    },
+    "gzc": {
+      "package": "bugle",
+      "name": "M_gzc",
+      "via": "placeholder",
+      "probe": "message"
+    },
+    "vAa": {
+      "package": "bugle",
+      "name": "M_vAa",
+      "via": "placeholder",
+      "probe": "not-a-message"
+    },
+    "OAa": {
+      "package": "bugle",
+      "name": "Action56Response",
+      "via": "chosen",
+      "probe": "not-a-message"
+    },
+    "bBa": {
+      "package": "bugle",
+      "name": "Action43Response",
+      "via": "chosen",
+      "probe": "not-a-message"
+    },
+    "UBa": {
+      "package": "bugle",
+      "name": "Action36Response",
+      "via": "chosen",
+      "probe": "not-a-message"
+    },
+    "fCa": {
+      "package": "bugle",
+      "name": "Action37Response",
+      "via": "chosen",
+      "probe": "not-a-message"
+    },
+    "ECa": {
+      "package": "bugle",
+      "name": "Action49Response",
+      "via": "chosen",
+      "probe": "not-a-message"
+    },
+    "RCa": {
+      "package": "bugle",
+      "name": "Action50Response",
+      "via": "chosen",
+      "probe": "not-a-message"
+    },
+    "WDa": {
+      "package": "bugle",
+      "name": "Action48Response",
+      "via": "chosen",
+      "probe": "not-a-message"
+    },
+    "ZDa": {
+      "package": "bugle",
+      "name": "Action54Response",
+      "via": "chosen",
+      "probe": "not-a-message"
+    },
+    "xEa": {
+      "package": "bugle",
+      "name": "Action46Response",
+      "via": "chosen",
+      "probe": "not-a-message"
+    },
+    "KEa": {
+      "package": "bugle",
+      "name": "Action47Response",
+      "via": "chosen",
+      "probe": "not-a-message"
+    },
+    "FGa": {
+      "package": "bugle",
+      "name": "M_FGa",
+      "via": "placeholder",
+      "probe": "not-a-message"
+    },
+    "izc": {
+      "package": "bugle",
+      "name": "M_izc",
+      "via": "placeholder",
+      "probe": "not-a-message"
+    }
+  }
+}
