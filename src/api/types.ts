@@ -124,6 +124,22 @@ export type ContactRecord = M_Xr;
 /** One entry from the contact-thumbnail read. Placeholder fields throughout, for the same reason. */
 export type ContactThumbnail = M_ZAa_f1;
 
+/**
+ * One entry of a conversation's participant roster, as `participantsOf` returns it.
+ *
+ * `participantId` is the id inbound messages carry as `InboundMessage.participantId` — the join key
+ * for resolving a group sender to a person. Name fields mirror the account's address book: populated
+ * for saved contacts, empty otherwise, with `formattedNumber` the usual fallback for strangers.
+ */
+export interface ConversationParticipant {
+  readonly participantId: string;
+  readonly number: string;
+  readonly firstName: string;
+  readonly fullName: string;
+  readonly formattedNumber: string;
+  readonly isMe: boolean;
+}
+
 /** The conversation-type response, from its two named fields. */
 export function toConversationTypeInfo(response: {
   conversationId: string;

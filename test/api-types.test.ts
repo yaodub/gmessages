@@ -8,6 +8,7 @@ import { describe, expect, test } from "vitest";
 import { create } from "@bufbuild/protobuf";
 import { ConversationSchema } from "../src/protocol/gen/bugle_pb.js";
 import { conversationKind, toConversationSummary } from "../src/api/types.js";
+import { participantsOf } from "../src/api/reads.js";
 import { CONVERSATION_TYPE_RCS, CONVERSATION_TYPE_SMS, reportsDelivery } from "../src/api/inbound.js";
 
 /** A listing record. `f2` is a placeholder in the schema, so it is set through the message. */
@@ -60,5 +61,51 @@ describe("a conversation summary", () => {
     // caller that needs one must still be able to reach it.
     const original = record({ id: "keep-me" });
     expect(toConversationSummary(original).raw).toBe(original);
+  });
+});
+
+describe("a conversation's participant roster", () => {
+  test("maps the named fields, with participantId as the message join key", () => {
+    const conv = create(ConversationSchema, {
+      conversationId: "c1",
+      participants: [
+        {
+          id: { participantId: "p7", number: "+15550001111" },
+          firstName: "Alice",
+          fullName: "Alice Chen",
+          formattedNumber: "+1 555-000-1111",
+          isMe: false,
+        },
+        {
+          id: { participantId: "p1" },
+          isMe: true,
+        },
+      ],
+    });
+    const roster = participantsOf(conv);
+    expect(roster).toHaveLength(2);
+    expect(roster[0]).toEqual({
+      participantId: "p7",
+      number: "+15550001111",
+      firstName: "Alice",
+      fullName: "Alice Chen",
+      formattedNumber: "+1 555-000-1111",
+      isMe: false,
+    });
+    // An unsaved contact carries no names — every field still reads as a
+    // string, so a renderer's fallback chain (fullName → formattedNumber →
+    // id) needs no undefined-guards.
+    expect(roster[1]).toEqual({
+      participantId: "p1",
+      number: "",
+      firstName: "",
+      fullName: "",
+      formattedNumber: "",
+      isMe: true,
+    });
+  });
+
+  test("a record with no roster maps to an empty array, not a throw", () => {
+    expect(participantsOf(create(ConversationSchema, { conversationId: "c2" }))).toEqual([]);
   });
 });

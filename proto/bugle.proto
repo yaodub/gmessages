@@ -2383,12 +2383,12 @@ message M_bs {
   string id = 2;  // [accessor] accessor
 }
 
-// cs  [placeholder]
+// cs  [chosen]
 // Structure from a generated descriptor bound at class definition.
-message M_cs {
-  int32 f1 = 1;  // [placeholder] descriptor-only
-  string f2 = 2;  // [placeholder] descriptor-only
-  string f3 = 3;  // [placeholder] descriptor-only
+message ParticipantId {
+  int32 type = 1;  // [chosen] descriptor-only
+  string number = 2;  // [chosen] descriptor-only
+  string participantId = 3;  // [chosen] descriptor-only
 }
 
 // _.ds  [placeholder]
@@ -2406,24 +2406,24 @@ message M_es {
   M_Vr f4 = 4;  // [placeholder] accessor
 }
 
-// fs  [placeholder]
+// fs  [chosen]
 // Structure from a generated descriptor bound at class definition.
-message M_fs {
-  M_cs f1 = 1;  // [placeholder] descriptor-only
-  string f2 = 2;  // [placeholder] descriptor-only
-  string f3 = 3;  // [placeholder] descriptor-only
+message Participant {
+  ParticipantId id = 1;  // [chosen] descriptor-only
+  string firstName = 2;  // [chosen] descriptor-only
+  string fullName = 3;  // [chosen] descriptor-only
   M_Vr f4 = 4;  // [placeholder] descriptor-only
-  string f5 = 5;  // [placeholder] descriptor-only
-  bool f6 = 6;  // [placeholder] descriptor-only
+  string avatarHexColor = 5;  // [chosen] descriptor-only
+  bool isMe = 6;  // [chosen] descriptor-only
   M_Sr f7 = 7;  // [placeholder] descriptor-only
-  bool f8 = 8;  // [placeholder] descriptor-only
+  bool isVisible = 8;  // [chosen] descriptor-only
   string f9 = 9;  // [placeholder] descriptor-only
-  string f10 = 10;  // [placeholder] descriptor-only
+  string contactId = 10;  // [chosen] descriptor-only
   bool f11 = 11;  // [placeholder] descriptor-only
   bool f12 = 12;  // [placeholder] descriptor-only
   int32 f13 = 13;  // [placeholder] descriptor-only
   int32 f14 = 14;  // [placeholder] descriptor-only
-  string f15 = 15;  // [placeholder] descriptor-only
+  string formattedNumber = 15;  // [chosen] descriptor-only
   bool f16 = 16;  // [placeholder] descriptor-only
   bool f17 = 17;  // [placeholder] descriptor-only
   bool f18 = 18;  // [placeholder] descriptor-only
@@ -2490,8 +2490,8 @@ message Conversation {
   string f17 = 17;  // [placeholder] descriptor-only
   int32 f18 = 18;  // [placeholder] descriptor-only
   M_Sza f19 = 19;  // [placeholder] descriptor-only
-  repeated M_fs f20 = 20;  // [placeholder] descriptor-only
-  repeated string f21 = 21;  // [placeholder] descriptor-only
+  repeated Participant participants = 20;  // [chosen] descriptor-only
+  repeated string otherParticipants = 21;  // [chosen] descriptor-only
   int32 type = 22;  // [accessor] both
   string f23 = 23;  // [placeholder] descriptor-only
   bool f24 = 24;  // [placeholder] descriptor-only
@@ -2526,7 +2526,7 @@ message M_ls {
 // Structure from a generated descriptor bound at class definition.
 message M_Tza {
   string conversationId = 1;  // [accessor] both
-  repeated M_fs f2 = 2;  // [placeholder] both
+  repeated Participant f2 = 2;  // [placeholder] both
 }
 
 // _.Vza  [placeholder]
@@ -2836,7 +2836,7 @@ message M_ys {
 message M_HBa {
   M_DBa f1 = 1;  // [placeholder] descriptor-only
   repeated string f2 = 2;  // [placeholder] descriptor-only
-  repeated M_cs f3 = 3;  // [placeholder] descriptor-only
+  repeated ParticipantId f3 = 3;  // [placeholder] descriptor-only
 }
 
 // IBa  [placeholder]
@@ -2886,7 +2886,7 @@ message Message {
   int64 f5 = 5;  // [placeholder] descriptor-only
   M_xBa content = 6;  // [accessor] both
   string conversationId = 7;  // [accessor] both
-  M_cs f8 = 8;  // [placeholder] descriptor-only
+  ParticipantId f8 = 8;  // [placeholder] descriptor-only
   string f9 = 9;  // [placeholder] descriptor-only
   repeated M_sBa f10 = 10;  // [placeholder] descriptor-only
   int32 type = 11;  // [accessor] both
@@ -2903,7 +2903,7 @@ message Message {
   M_uBa f22 = 22;  // [placeholder] descriptor-only
   M_ls f23 = 23;  // [placeholder] both
   M_as f24 = 24;  // [placeholder] descriptor-only
-  M_fs f25 = 25;  // [placeholder] descriptor-only
+  Participant f25 = 25;  // [placeholder] descriptor-only
   bool f26 = 26;  // [placeholder] descriptor-only
   M_mBa f27 = 27;  // [placeholder] descriptor-only
 }
@@ -2966,7 +2966,7 @@ message M_mCa {
 // Confirmed a message class in Google's runtime (tools/probe-classes.ts).
 // Structure from a generated descriptor bound at class definition.
 message MessagePush {
-  // UpdateEvents case 3 (the message event) carries its message batch here: reader `Wg` L17874, shape {2: repeated Message, 3: string} case 3, descriptor `nCa` L17813). Element type bugle.Message resolves to the recovered class _.wz (via: recovered) — it IS in the graph, named by Google's bundle. Under --derived-only _.wz emits only its recovered field, so this batches a skeleton Message; the generator flags that at the emit site (HOLLOW REFERENCE). (recovery said repeated Message)
+  // UpdateEvents case 3 (the message event) carries its message batch here: reader `Wg()` L17874, shape {2: repeated Message, 3: string} (spec/SESSION-STREAM.md §6.3 case 3, descriptor `nCa` L17813). Element type bugle.Message resolves to the recovered class _.wz (via: recovered) — it IS in the graph, named by Google's bundle. Under --derived-only _.wz emits only its recovered field, so this batches a skeleton Message; the generator flags that at the emit site (HOLLOW REFERENCE). (recovery said repeated Message)
   repeated bugle.Message data = 2;  // [override] both
   string f3 = 3;  // [placeholder] descriptor-only
 }
@@ -3014,7 +3014,7 @@ message M_sCa {
 // Structure from a generated descriptor bound at class definition.
 message M_tCa {
   string f1 = 1;  // [placeholder] descriptor-only
-  M_cs f2 = 2;  // [placeholder] descriptor-only
+  ParticipantId f2 = 2;  // [placeholder] descriptor-only
   bool f3 = 3;  // [placeholder] descriptor-only
   M_ls f4 = 4;  // [placeholder] descriptor-only
 }
@@ -3031,15 +3031,15 @@ message M_wCa {
 // Structure from a generated descriptor bound at class definition.
 message ServerEventUnion {
   oneof event {
-    // inherited type bugle.ConversationEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 2 is the conversation event: accessor `Bf` L17871, handler `ica` L62510, payload {2: repeated Conversation} case 2). Payload type carried as measured structure so the oneof case stays discriminated.
+    // inherited type bugle.ConversationEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 2 is the conversation event: accessor `Bf()` L17871, handler `ica` L62510, payload {2: repeated Conversation} (spec/SESSION-STREAM.md §6.3 case 2). Payload type carried as measured structure so the oneof case stays discriminated.
     bytes conversation = 2;  // [override] both
     MessagePush message_ = 3;  // [accessor] both
-    // inherited type bugle.TypingEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 4 is the typing event: descriptor `vCa` L17857, accessor `_.uCa` L17852, handler `Ceb` L61216; its payload carries a typing bool case 4, item 4). Payload type carried as measured structure so the oneof case stays discriminated.
+    // inherited type bugle.TypingEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 4 is the typing event: descriptor `vCa` L17857, accessor `_.uCa` L17852, handler `Ceb` L61216; its payload carries a typing bool (spec/SESSION-STREAM.md §6.3 case 4, §8 item 4). Payload type carried as measured structure so the oneof case stays discriminated.
     bytes typing = 4;  // [override] descriptor-only
     SettingsPush settings = 5;  // [accessor] both
-    // inherited type bugle.UserAlertEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 6 is the user-alert event: `getType` = alertType via `_.wCa` L17859; dedup keys `user_alert:battery` / `user_alert:data_connection` case 6, L62458-62459). Payload type carried as measured structure so the oneof case stays discriminated.
+    // inherited type bugle.UserAlertEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 6 is the user-alert event: `getType()` = alertType via `_.wCa` L17859; dedup keys `user_alert:battery` / `user_alert:data_connection` (spec/SESSION-STREAM.md §6.3 case 6, §6.4 L62458-62459). Payload type carried as measured structure so the oneof case stays discriminated.
     bytes userAlert = 6;  // [override] descriptor-only
-    // inherited type bugle.BrowserPresenceCheckEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 7 is the browser-presence check, answered with action 17 ACK_BROWSER_PRESENCE: descriptor `iCa` L17793, handler `Beb` L61208 case 7,. Payload type carried as measured structure so the oneof case stays discriminated.
+    // inherited type bugle.BrowserPresenceCheckEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 7 is the browser-presence check, answered with action 17 ACK_BROWSER_PRESENCE: descriptor `iCa` L17793, handler `Beb` L61208 (spec/SESSION-STREAM.md §6.3 case 7, §6.5). Payload type carried as measured structure so the oneof case stays discriminated.
     bytes browserPresenceCheck = 7;  // [override] descriptor-only
     M_Tza f8 = 8;  // [placeholder] both
     Action21Response f9 = 9;  // [placeholder] descriptor-only
@@ -3047,9 +3047,9 @@ message ServerEventUnion {
     M_oCa recentStickers = 11;  // [accessor] both
     M_jCa f12 = 12;  // [placeholder] descriptor-only
     M_mCa f13 = 13;  // [placeholder] descriptor-only
-    // inherited type bugle.EmptyMarker is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 14 is the unpair push ("Unpair G pairing"), empty payload; arrives UNENCRYPTED because the session keys are meaningless once revoked case 14 L62483-62486,.
+    // inherited type bugle.EmptyMarker is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 14 is the unpair push ("Unpair G pairing"), empty payload; arrives UNENCRYPTED because the session keys are meaningless once revoked (spec/SESSION-STREAM.md §6.3 case 14 L62483-62486, §6.2).
     bytes unpaired = 14;  // [override] descriptor-only
-    // inherited type bugle.AccountChangeEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 15 is the account-change event: handler `kCa` L62487-62494, payload {1: email, 2: bool} case 15). Payload type carried as measured structure so the oneof case stays discriminated.
+    // inherited type bugle.AccountChangeEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 15 is the account-change event: handler `kCa` L62487-62494, payload {1: email, 2: bool} (spec/SESSION-STREAM.md §6.3 case 15). Payload type carried as measured structure so the oneof case stays discriminated.
     bytes accountChange = 15;  // [override] descriptor-only
   }
 }
@@ -3238,7 +3238,7 @@ message M_Rs {
 // oEa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_oEa {
-  M_fs f1 = 1;  // [placeholder] descriptor-only
+  Participant f1 = 1;  // [placeholder] descriptor-only
   int32 f2 = 2;  // [placeholder] descriptor-only
   int32 f3 = 3;  // [placeholder] descriptor-only
   M_oEa_f4 f4 = 4;  // [placeholder] descriptor-only
@@ -3587,7 +3587,7 @@ message M_MRa {
 // Confirmed a message class in Google's runtime (tools/probe-classes.ts).
 // Structure from a generated descriptor bound at class definition.
 message Id {
-  // int64, not the int32 its accessor implies: `_.Xy.getType` reads field 1 with the enum accessor `_.xn(this,1)`:230), yet setting 5758281087324383437 through Google's own int64 setter on this class reads back intact, so the accessor truncates a genuine int64. Only the WIDTH is corrected here; the NAME stays the accessor's own `type`. The prior `userId` had no bundle support. (recovery said int32)
+  // int64, not the int32 its accessor implies: `_.Xy.getType()` reads field 1 with the enum accessor `_.xn(this,1)` (spec/MEDIA.md:230), yet setting 5758281087324383437 through Google's own int64 setter on this class reads back intact, so the accessor truncates a genuine int64. Only the WIDTH is corrected here; the NAME stays the accessor's own `type`. The prior `userId` had no bundle support. (recovery said int32)
   int64 type = 1;  // [accessor] both
   string id = 2;  // [accessor] both
   string f3 = 3;  // [placeholder] descriptor-only
@@ -3600,7 +3600,7 @@ message Id {
 // Confirmed a message class in Google's runtime (tools/probe-classes.ts).
 // Structure from accessor call sites; no generated descriptor was bound.
 message Header {
-  // AuthMessage (`_.$y`) field 1 is the request-correlation id the client writes in `Xi` — confirmed at:226, from the setters at mw_b:37652-37662 and the reader at mw_b:38254-38270. Recovered as an unnamed string. (recovery said string)
+  // AuthMessage (`_.$y`) field 1 is the request-correlation id the client writes in `Xi()` — confirmed at spec/MEDIA.md:226 (§2.3), from the setters at mw_b:37652-37662 and the reader at mw_b:38254-38270. Recovered as an unnamed string. (recovery said string)
   string requestId = 1;  // [override] accessor
 }
 

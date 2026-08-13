@@ -57,6 +57,7 @@ export {
   getConversationType,
   getParticipantThumbnails,
   groupIdOf,
+  participantsOf,
   listContacts,
   listConversations,
   listMessages,
@@ -70,6 +71,7 @@ export type { ListConversationsOptions } from "./api/reads.js";
 export type {
   ContactRecord,
   ContactThumbnail,
+  ConversationParticipant,
   ConversationKind,
   ConversationSummary,
   ConversationTypeInfo,

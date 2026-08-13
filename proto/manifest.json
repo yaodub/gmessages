@@ -4042,8 +4042,8 @@
     },
     "cs": {
       "package": "bugle",
-      "name": "M_cs",
-      "via": "placeholder",
+      "name": "ParticipantId",
+      "via": "chosen",
       "probe": "unprobed",
       "descriptorPath": [
         "cs"
@@ -4069,8 +4069,8 @@
     },
     "fs": {
       "package": "bugle",
-      "name": "M_fs",
-      "via": "placeholder",
+      "name": "Participant",
+      "via": "chosen",
       "probe": "unprobed",
       "descriptorPath": [
         "fs"

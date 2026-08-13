@@ -36,6 +36,7 @@ import {
   type ContactRecord,
   type ContactThumbnail,
   type ConversationSummary,
+  type ConversationParticipant,
   type ConversationTypeInfo,
 } from "./types.js";
 import { describeMessage, type InboundMessage } from "./inbound.js";
@@ -237,6 +238,28 @@ export async function getContactThumbnails(
 export function groupIdOf(conversation: Conversation): string | null {
   const id = (conversation as unknown as { f31?: { f2?: { f1?: string } } }).f31?.f2?.f1;
   return id !== undefined && id !== "" ? id : null;
+}
+
+/**
+ * The conversation's participant roster, from `getConversation`'s record — the mapping the listing
+ * does not carry (`ConversationSummary.participants` is display strings with no ids).
+ *
+ * `participantId` is the join key: it is the same id an inbound message carries as
+ * `InboundMessage.participantId`, which is what lets a group thread's sender be resolved to a name.
+ * Names come from the account's address book, so expect `fullName`/`firstName` populated only for
+ * saved contacts; an unsaved group member usually carries just `formattedNumber`. Field names were
+ * established by cross-reference (mautrix-gmessages' independently recovered proto agrees
+ * field-for-field, types included) — see the overlay's nameEvidence for bugle.Participant.
+ */
+export function participantsOf(conversation: Conversation): readonly ConversationParticipant[] {
+  return (conversation.participants ?? []).map((p) => ({
+    participantId: p.id?.participantId ?? "",
+    number: p.id?.number ?? "",
+    firstName: p.firstName ?? "",
+    fullName: p.fullName ?? "",
+    formattedNumber: p.formattedNumber ?? "",
+    isMe: p.isMe ?? false,
+  }));
 }
 
 /**
