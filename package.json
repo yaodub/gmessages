@@ -1,6 +1,6 @@
 {
   "name": "gmessages",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A TypeScript client for Google Messages for web, with per-field provenance verified against Google's own descriptors. The protocol layer of Cast.",
   "license": "MIT",
   "type": "module",
@@ -15,6 +15,14 @@
     "./pairing": {
       "types": "./dist/pairing/index.d.ts",
       "import": "./dist/pairing/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "pairing": [
+        "./dist/pairing/index.d.ts"
+      ]
     }
   },
   "sideEffects": false,
