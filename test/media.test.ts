@@ -106,6 +106,62 @@ describe("upload", () => {
     }) as typeof fetch;
     await expect(uploadMedia(deps(emptyId), new Uint8Array([1]), "image/jpeg")).rejects.toThrow(/no media id/);
   });
+
+  test("the phase-1 response body is cancelled, not left to leak its connection", async () => {
+    // Phase 1 is read for one header and nothing else. An unread body keeps its connection out of
+    // undici's pool until GC, so an uncancelled one leaks a socket on EVERY upload.
+    let cancelled = false;
+    const tracked = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode("ignored by the caller"));
+      },
+      cancel() {
+        cancelled = true;
+      },
+    });
+    const relay = (async (input: string | URL | Request, init?: RequestInit) => {
+      const url = String(input);
+      if (url === MEDIA_URL && (init?.method ?? "GET") === "POST") {
+        return new Response(tracked, { status: 200, headers: { "X-Goog-Upload-URL": UPLOAD_URL } });
+      }
+      const res = create(UploadMediaResponseSchema, {
+        media: create(MediaInfoSchema, { mediaId: "media-123", mediaType: 1 }),
+      });
+      return new Response(Buffer.from(toBinary(UploadMediaResponseSchema, res)).toString("base64"), { status: 200 });
+    }) as typeof fetch;
+
+    await uploadMedia(deps(relay), new Uint8Array([1, 2, 3]), "image/jpeg");
+    expect(cancelled).toBe(true);
+  });
+
+  test("an enormous error body is capped AND abandoned unread, not buffered then sliced", async () => {
+    // The responder is not always Google. A proxy answering with a megabyte of HTML used to be read in
+    // full so that 200 characters of it could be kept, which is the payload discovery the truncation
+    // exists to avoid. The chunk counter is the real assertion: a slice-after-read pulls all 200.
+    const CHUNKS = 200;
+    let pulled = 0;
+    const huge = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        if (pulled >= CHUNKS) return controller.close();
+        pulled += 1;
+        controller.enqueue(new TextEncoder().encode("E".repeat(1000)));
+      },
+    });
+    const flooding = (async () => new Response(huge, { status: 400 })) as typeof fetch;
+
+    let error: MediaError | undefined;
+    try {
+      await uploadMedia(deps(flooding), new Uint8Array([1]), "image/jpeg");
+    } catch (caught) {
+      error = caught as MediaError;
+    }
+    expect(error).toBeInstanceOf(MediaError);
+    expect(error!.status).toBe(400);
+    // Bounded message: the label, the status, and at most the cap of body text.
+    expect(error!.message.length).toBeLessThan(300);
+    // And it stopped early rather than draining 200 KB to keep 200 bytes.
+    expect(pulled).toBeLessThan(5);
+  });
 });
 
 describe("download", () => {

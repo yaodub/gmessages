@@ -22,17 +22,64 @@ export class MediaError extends GmessagesError {
 }
 
 /**
+ * How many bytes of an unparseable response get hex-rendered into the error.
+ *
+ * Enough to tell an HTML error page from JSON from a protobuf with an unexpected field, which is the whole
+ * diagnostic question. The cap matters because the responder is not always Google: an upstream proxy can
+ * answer with a megabyte of HTML, and hex doubles whatever it is handed.
+ */
+const ERROR_HEX_PREFIX_BYTES = 64;
+
+/** How much of an error body is worth carrying into the message. */
+const ERROR_TEXT_LIMIT = 200;
+
+/**
+ * At most `limit` bytes of a response body, decoded as UTF-8, with the remainder cancelled.
+ *
+ * Byte-capped rather than character-capped, because the cap exists to bound memory and a decoded length
+ * cannot be known before reading. A multi-byte sequence straddling the cut decodes to a replacement
+ * character, which is fine in a diagnostic string and is why nothing parses the result. Cancelling the rest
+ * also releases the connection instead of leaving it parked until GC.
+ */
+async function readCapped(res: Response, limit: number): Promise<string> {
+  const reader = res.body?.getReader();
+  if (!reader) return "";
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (total < limit) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      total += value.length;
+    }
+  } finally {
+    void reader.cancel().catch(() => {});
+  }
+  const buf = new Uint8Array(total);
+  let at = 0;
+  for (const chunk of chunks) {
+    buf.set(chunk, at);
+    at += chunk.length;
+  }
+  return new TextDecoder().decode(buf.subarray(0, limit));
+}
+
+/**
  * A failure message that includes what the server said.
  *
  * A bare "HTTP 400" from an upload is close to useless: the request has four headers, a body, and a URL
  * handed over by a previous request, and the status alone does not say which one it disliked. Google returns
- * a plain-text reason here, so it is worth carrying. Truncated, because an error body is not a place to
- * discover a large payload.
+ * a plain-text reason here, so it is worth carrying.
+ *
+ * Read through the stream with a cap rather than `res.text()` and a slice. The responder is not always
+ * Google, and buffering a proxy's megabyte of HTML in order to keep 200 characters of it is exactly the
+ * payload discovery this is meant to avoid.
  */
 async function describeFailure(label: string, res: Response): Promise<MediaError> {
   let detail = "";
   try {
-    detail = (await res.text()).trim().slice(0, 200);
+    detail = (await readCapped(res, ERROR_TEXT_LIMIT)).trim();
   } catch {
     // A body that cannot be read is not worth failing differently over.
   }
@@ -130,6 +177,10 @@ export async function uploadMedia(
   if (!startRes.ok) throw await describeFailure("upload start", startRes);
 
   const uploadUrl = startRes.headers.get("X-Goog-Upload-URL");
+  // Phase 1 answers in headers; its body is never read. An unread body keeps its connection out of the
+  // pool until GC, so leaving it open leaks a socket per upload. Cancelled here rather than in either
+  // branch below so both exits are covered, matching the three other call sites in this package.
+  void startRes.body?.cancel().catch(() => {});
   if (!uploadUrl) {
     // Without this header there is nowhere to send the bytes, and continuing would post them at the start
     // endpoint, which is a different request entirely.
@@ -165,10 +216,15 @@ export async function uploadMedia(
     mediaId = fromBinary(UploadMediaResponseSchema, decoded).media?.mediaId ?? "";
   } catch (cause) {
     // The bytes, not just the failure: a response that does not parse is a protocol question, and the first
-    // few bytes usually answer it (an HTML error page, JSON, or a protobuf with an unexpected field).
+    // few bytes usually answer it (an HTML error page, JSON, or a protobuf with an unexpected field). Only
+    // the prefix is rendered and the true length is reported beside it, so the message stays readable when
+    // the thing that answered was not Google.
+    const shown = Math.min(decoded.length, ERROR_HEX_PREFIX_BYTES);
+    const prefix = Buffer.from(decoded.subarray(0, shown)).toString("hex");
     throw new MediaError(
       `upload response did not parse as UploadMediaResponse ` +
-        `(${decoded.length} bytes: ${Buffer.from(decoded).toString("hex")}): ${(cause as Error).message}`,
+        `(${decoded.length} bytes, first ${shown}: ${prefix}${decoded.length > shown ? "…" : ""}): ` +
+        `${(cause as Error).message}`,
     );
   }
   if (mediaId === "") throw new MediaError("upload response carried no media id");
