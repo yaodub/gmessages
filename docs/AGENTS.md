@@ -81,9 +81,19 @@ authorises it:
   evidence stated, because a policy layer classifying calls by outward visibility needs the fact, not an
   enforcement opinion.
 - **The plaintext builders** — `buildSendPlaintext`, `buildMediaSendPlaintext`, `buildDeletePlaintext`,
-  `buildActivityPlaintext` and their siblings — construct an operation's exact request bytes without
-  issuing anything. A `preview(args)` that shows a human what is about to go out, byte-for-byte, is a
-  call to the builder without a call to the dispatcher.
+  `buildActivityPlaintext` and their siblings — construct an operation's request bytes without issuing
+  anything, so a policy layer can build a call, inspect it and decide without touching the wire.
+
+  Use them for **machine** checks: assert in a test that a call encodes the way you expect, or refuse to
+  proceed when a builder throws on an empty id. Do not put their output in front of a person. Someone
+  approving a send is answering "should this happen?", and that is answered by the recipient, the thread,
+  whether this is a first message to that number, the attachment name, and **the entire message text** —
+  never by the encoding of any of it.
+
+  This paragraph used to say a preview should show what is going out "byte-for-byte". A consumer read that
+  literally and shipped an approval prompt carrying 181 bytes of hex while truncating the message itself at
+  80 characters, so the one thing the approver needed to read was the one thing they could not. Show the
+  act, not the encoding, and never abbreviate the act.
 
 In Cast this shows up as tool-level approval — an approver distinct from the requester, `expiresIn`,
 `preview`, `filter`, `wasApproved` — sitting entirely outside this package.
