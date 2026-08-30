@@ -221,17 +221,30 @@ function accept(encoding: RefreshKeyEncoding, bytes: Uint8Array): Attempt {
 }
 
 const PEM_LABEL = /-----BEGIN ([A-Z0-9 ]+)-----/;
+/** Separate and global, because `matchAll` needs the flag and a shared /g regex carries `lastIndex`. */
+const PEM_LABELS = /-----BEGIN ([A-Z0-9 ]+)-----/g;
+
+/** The encoding a PEM label names, or null when the block is not a private key. */
+function pemEncoding(label: string): "pkcs8-pem" | "sec1-pem" | null {
+  return label === "PRIVATE KEY" ? "pkcs8-pem" : label === "EC PRIVATE KEY" ? "sec1-pem" : null;
+}
 
 function tryPem(text: string, shape: string): Attempt {
-  const label = PEM_LABEL.exec(text)?.[1];
-  if (label === undefined) return NOTHING;
-  if (label === "ENCRYPTED PRIVATE KEY") {
-    return note("pem: the key is encrypted and there is no passphrase channel");
-  }
+  // EVERY block, not the first. `openssl ecparam -name prime256v1 -genkey` — the canonical way to produce
+  // one of these — writes an EC PARAMETERS block ahead of the key, and dispatching on the leading label
+  // refused a file `node:crypto` parses happily while blaming a block that was never the key.
+  const labels = [...text.matchAll(PEM_LABELS)].map((m) => m[1] ?? "");
+  if (labels.length === 0) return NOTHING;
 
-  const encoding =
-    label === "PRIVATE KEY" ? "pkcs8-pem" : label === "EC PRIVATE KEY" ? "sec1-pem" : null;
-  if (encoding === null) return note(`pem: label "${label}" is not a private key this reads`);
+  const keyLabel = labels.find((l) => pemEncoding(l) !== null);
+  if (keyLabel === undefined) {
+    if (labels.includes("ENCRYPTED PRIVATE KEY")) {
+      return note("pem: the key is encrypted and there is no passphrase channel");
+    }
+    return note(`pem: no private-key block among ${labels.map((l) => `"${l}"`).join(", ")}`);
+  }
+  const encoding = pemEncoding(keyLabel);
+  if (encoding === null) return note(`pem: label "${keyLabel}" is not a private key this reads`);
 
   const scalar = scalarFromNode(() => createPrivateKey(text), shape);
   return scalar === null ? note(`${encoding}: refused by the key parser`) : accept(encoding, scalar);

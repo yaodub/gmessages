@@ -108,6 +108,24 @@ describe("the round trip: every accepted form returns the same 32 bytes", () => 
     });
   }
 
+  test("an openssl-generated key is accepted, EC PARAMETERS block and all", () => {
+    // `openssl ecparam -name prime256v1 -genkey` is the canonical recipe and writes an EC PARAMETERS
+    // block BEFORE the key. Dispatching on the first `-----BEGIN` label refused it as "not a private
+    // key this reads", while `node:crypto` parses the same text without complaint.
+    const sec1 = sample.node.export({ format: "pem", type: "sec1" }) as string;
+    const openssl = `-----BEGIN EC PARAMETERS-----\nBggqhkjOPQMBBw==\n-----END EC PARAMETERS-----\n${sec1}`;
+
+    const reading = readRefreshKey(openssl);
+    expect(Array.from(reading.privateKey)).toEqual(Array.from(sample.raw));
+    expect(reading.encoding).toBe("sec1-pem");
+  });
+
+  test("a file with no private-key block says which blocks it did find", () => {
+    const params = "-----BEGIN EC PARAMETERS-----\nBggqhkjOPQMBBw==\n-----END EC PARAMETERS-----\n";
+    const error = expectRefreshKeyError(() => decodeRefreshKey(params));
+    expect(error.message).toContain("EC PARAMETERS");
+  });
+
   test("surrounding whitespace is tolerated in every form", () => {
     for (const form of encodings(sample)) {
       expect(Array.from(decodeRefreshKey(`\n  ${form.text.trim()}  \n`))).toEqual(Array.from(sample.raw));
