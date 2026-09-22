@@ -44,6 +44,18 @@ symbol that fails to resolve means "re-point the name," not "the protocol change
      `mismatched=0, unchecked=0`.
    - *New fields appeared*: not an obligation. This library implements what it has verified; an
      unexercised field stays unnamed, per the conventions in `operation-names.ts`.
+   - *Regenerating the schema from the new build*: **names are identities, not symbols.** A generated
+     message name, once emitted — a placeholder like `M_oAa` included — stays attached to the same
+     Google class in every later build, even though the minified symbol it was first minted from has
+     moved on. A placeholder is therefore a stable identifier that merely records where the class was
+     first seen; never rename one to track the minifier. Carry each name across by STRUCTURAL
+     correspondence — service path, action number, the matched parent's field number, descriptor
+     shape — never by spelling, because the minifier reuses short names for unrelated classes. Only a
+     class with no counterpart in the previous build gets a fresh placeholder, and never a name a
+     previous build already emitted. A name that hand-written code imports and that finds no
+     counterpart blocks the update: resolve it, do not drop it. Keep the previous build's manifest
+     beside the new one (`proto/manifest-<build>.json`) and name each in its build's row of
+     `test/oracle-symbols.ts` (`protoManifest`), so the oracle still runs against the old capture.
 
 5. **Live smoke, observe-only.** `connect` with a real session and watch a push decode. Only then
    exercise the mutating path, one action, deliberately.

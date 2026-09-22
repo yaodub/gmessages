@@ -5,6 +5,7 @@ import { create, toBinary, fromBinary, type DescMessage, type MessageShape } fro
 // The conversation id sits at field 1 for GET_CONVERSATION and at field 2 for GET_CONVERSATION_TYPE. Two
 // recovered field names say so and a live probe found it the hard way, so it is not a transcription slip.
 import {
+  Action29ResponseSchema,
   ConversationSchema,
   M_ADaSchema,
   M_FCaSchema,
@@ -76,8 +77,8 @@ async function read<Req extends DescMessage>(
   const op = typeof operation === "string" ? operationByName(operation) : operation;
   // One rendering for every message below. Interpolating the `operation` PARAMETER instead prints
   // "[object Object]" whenever a caller passed the operation rather than a name — which is exactly the
-  // unnamed-action path (`probeAction31`), so the least self-explaining operation got the least
-  // informative error.
+  // unnamed-action path (`isDefaultSmsApp`, action 31), so the least self-explaining operation got the
+  // least informative error.
   const label = op.semantic ?? `action ${op.action}`;
   if (op.direction !== "READ") {
     throw new ReadError(`${label} is ${op.direction}, not a read — use the gated dispatcher`);
@@ -98,6 +99,34 @@ async function read<Req extends DescMessage>(
   }
 }
 
+/**
+ * `read`, but every block of the reply, each decoded on its own. A reply can span several blocks and
+ * each is a complete response message (confirmed in the bundle); a listing whose Google caller
+ * merges the blocks needs all of them, and `read` hands back only the last.
+ */
+async function readBlocks<Req extends DescMessage>(
+  dispatcher: OperationDispatcher,
+  operation: string | NamedOperation,
+  requestSchema: Req,
+  request: MessageShape<Req>,
+): Promise<readonly unknown[]> {
+  const op = typeof operation === "string" ? operationByName(operation) : operation;
+  const label = op.semantic ?? `action ${op.action}`;
+  if (op.direction !== "READ") {
+    throw new ReadError(`${label} is ${op.direction}, not a read — use the gated dispatcher`);
+  }
+  const response = op.response;
+  if (!response) {
+    throw new ReadError(`${label} has no recovered response schema; raw bytes only`);
+  }
+  const blocks = await dispatcher.issueRawAll(op, toBinary(requestSchema, request));
+  try {
+    return blocks.map((bytes) => fromBinary(response, bytes));
+  } catch (cause) {
+    throw new ReadError(`${label}: a response block did not decode with its derived schema`, cause);
+  }
+}
+
 /** Paging and folder controls for `listConversations`. Defaults list the inbox from the newest thread. */
 export interface ListConversationsOptions {
   readonly count?: number;
@@ -112,9 +141,10 @@ export interface ListConversationsOptions {
  * `conversationId` and `participants` instead of destructuring `f2` twice — once for the list and again for
  * the participants inside each record.
  *
- * No cursor comes back with it. Paging needs a last-item id and TIMESTAMP, and no timestamp field on a
- * conversation has an established name, so there is nothing honest to hand over. `cursor()` builds one from
- * values a caller can establish itself.
+ * The reply DOES carry a cursor, at field 5, and a total at field 4 (`Lxa = [0, 1, _.Kv, tw, _.X, _.Fv,
+ * Exa]`, the bundle); Google reads the cursor as `uo: _.T(f, Dxa, 5)`
+ * (`the bundle, L58419`) and feeds it to the next page. {@link listConversationsPage} returns both. This
+ * function keeps its original shape, the items alone.
  */
 export async function listConversations(
   dispatcher: OperationDispatcher,
@@ -130,6 +160,67 @@ export async function listConversations(
   return repeatedAt<Conversation>(response, 2).map(toConversationSummary);
 }
 
+/** One page of a listing: the items, the cursor for the next page, and the total when the relay states one. */
+export interface ListPage<T> {
+  readonly items: readonly T[];
+  /** Reply field 5, re-expressed as the request cursor. Null when the reply carried none. */
+  readonly cursor: Cursor | null;
+  /**
+   * Reply field 4, an int32. Null when it reads 0: proto3 cannot tell an absent int32 from a zero, so an
+   * empty listing's total is indistinguishable from "not stated".
+   */
+  readonly total: number | null;
+}
+
+/**
+ * The page envelope common to LIST_CONVERSATIONS and LIST_MESSAGES: `{2: list, 4: int32 total, 5: cursor}`
+ * (confirmed in the bundle). Field 5's derived type is a placeholder (`M_cDa` / `M_qDa`,
+ * both `{1: string, 2: int64}`), the same two fields the request cursor carries, so it is re-expressed as one.
+ */
+function pageOf<T>(response: unknown, items: readonly T[]): ListPage<T> {
+  const r = response as { f4?: number; f5?: { f1?: string; f2?: bigint } } | null;
+  const at = r?.f5;
+  return {
+    items,
+    cursor:
+      at !== undefined && at.f1 !== undefined && at.f2 !== undefined
+        ? create(CursorSchema, { lastItemId: at.f1, lastItemTimestampMillis: at.f2 })
+        : null,
+    total: r?.f4 !== undefined && r.f4 !== 0 ? r.f4 : null,
+  };
+}
+
+/**
+ * The block a page is read from. Google's LIST_CONVERSATIONS and LIST_MESSAGES callers end in `_.ak()`
+ * (`the bundle, L58421`, `58482`), which is `first()` (`the bundle, L6215`: filter, `take(1)`, throw on empty) — so for a
+ * reply that spans blocks they keep the FIRST, unlike the contact listings, which merge every block, and
+ * the single-answer writes, which keep the last. Matched here; no multi-block reply to either listing has
+ * been observed.
+ */
+function firstBlock(label: string, blocks: readonly unknown[]): unknown {
+  if (blocks.length === 0) throw new ReadError(`${label}: the reply carried no blocks`);
+  return blocks[0];
+}
+
+/**
+ * LIST_CONVERSATIONS (action 1) as a page: the summaries plus the reply's cursor and total, so a caller
+ * pages by handing `cursor` back as `options.cursor` instead of rebuilding one from a last item.
+ */
+export async function listConversationsPage(
+  dispatcher: OperationDispatcher,
+  options: ListConversationsOptions = {},
+): Promise<ListPage<ConversationSummary>> {
+  const blocks = await readBlocks(dispatcher, "LIST_CONVERSATIONS", ListConversationsRequestSchema, {
+    ...create(ListConversationsRequestSchema, {
+      count: options.count ?? 25,
+      folder: options.folder ?? FOLDER_INBOX,
+    }),
+    ...(options.cursor ? { cursor: options.cursor } : {}),
+  });
+  const response = firstBlock("listConversationsPage", blocks);
+  return pageOf(response, repeatedAt<Conversation>(response, 2).map(toConversationSummary));
+}
+
 /**
  * The repeated records at a placeholder response's field `field`.
  *
@@ -143,6 +234,11 @@ export async function listConversations(
 function repeatedAt<T>(response: unknown, field: number): readonly T[] {
   const list = (response as Record<string, unknown> | null)?.[`f${field}`];
   return Array.isArray(list) ? (list as T[]) : [];
+}
+
+/** The boolean at a placeholder response's field `field`; false when absent. Same narrowing as `repeatedAt`. */
+function boolAt(response: unknown, field: number): boolean {
+  return (response as Record<string, unknown> | null)?.[`f${field}`] === true;
 }
 
 /**
@@ -168,17 +264,45 @@ export async function listMessages(
 }
 
 /**
+ * LIST_MESSAGES (action 2) as a page: the messages plus the reply's cursor and total
+ * (`Zxa = [0, 1, _.Kv, Pw, _.X, _.Fv, Sxa]`, the bundle). Google reads the cursor as
+ * `uo: _.T(d, Rxa, 5)` (`the bundle, L58478`). Pass `cursor` back as `options.cursor` for the next page.
+ */
+export async function listMessagesPage(
+  dispatcher: OperationDispatcher,
+  conversationId: string,
+  options: { count?: number; cursor?: Cursor } = {},
+): Promise<ListPage<InboundMessage>> {
+  if (conversationId === "") throw new ReadError("listMessagesPage: conversation id is empty");
+  const blocks = await readBlocks(dispatcher, "LIST_MESSAGES", ListMessagesRequestSchema, {
+    ...create(ListMessagesRequestSchema, {
+      conversationId,
+      count: BigInt(options.count ?? 25),
+    }),
+    ...(options.cursor ? { cursor: options.cursor } : {}),
+  });
+  const response = firstBlock("listMessagesPage", blocks);
+  return pageOf(response, repeatedAt<Message>(response, 2).map(describeMessage));
+}
+
+/**
  * LIST_CONTACTS (action 6). The three int32s are opaque — Google's client sends 1, 350, 50 and does not say
  * what they mean, so they are passed through at their observed numbers with no semantic claim.
+ *
+ * Every block of the reply is merged: Google's caller `scan`s over the blocks, concatenating each one's
+ * field 2 (`the bundle, L58230-58235`), and the dispatcher hands them back in
+ * block order because action 6 is one Google resequences. The same merge is what its callers for
+ * actions 52 (`the bundle, L58253-58258`) and 53 (`the bundle, L58270-58274`) do, and action 49's reads its list off the
+ * last block after `Gx` resequencing (`the bundle, L58345`); none of those three is implemented here.
  */
 export async function listContacts(dispatcher: OperationDispatcher): Promise<readonly ContactRecord[]> {
-  const response = await read(
+  const blocks = await readBlocks(
     dispatcher,
     "LIST_CONTACTS",
     ListContactsRequestSchema,
     create(ListContactsRequestSchema, { f5: 1, f6: 350, f7: 50 }),
   );
-  return repeatedAt<ContactRecord>(response, 2);
+  return blocks.flatMap((block) => repeatedAt<ContactRecord>(block, 2));
 }
 
 /**
@@ -195,18 +319,24 @@ export async function listContacts(dispatcher: OperationDispatcher): Promise<rea
 export async function getParticipantThumbnails(
   dispatcher: OperationDispatcher,
   participantInternalIds: readonly string[],
-): Promise<void> {
+): Promise<readonly ContactThumbnail[]> {
   if (participantInternalIds.length === 0) {
     throw new ReadError("getParticipantThumbnails: no ids given");
   }
-  // Nothing is returned because the response declares NO fields — `Action37Response` is empty. Whether the
-  // images arrive some other way is untested, so this resolves on acceptance and claims nothing more.
-  await read(
-    dispatcher,
-    "GET_PARTICIPANT_THUMBNAILS",
-    M_dCaSchema,
-    create(M_dCaSchema, { participantInternalId: [...participantInternalIds] }),
+  // Does NOT go through `read`: the generated `Action37Response` is an EMPTY stub, so decoding with it
+  // would put every byte in `$unknown` and return nothing. Google's descriptor for the reply, `Hwa =
+  // [0, _.Kv, [0, _.X, $v]]`, is the same `{1: repeated {1: id, 2: thumbnail}}` as action 29's `Kva`
+  // (read at `the bundle, L58321-58327`), so it is decoded with action 29's schema.
+  const op = operationByName("GET_PARTICIPANT_THUMBNAILS");
+  const bytes = await dispatcher.issueRaw(
+    op,
+    toBinary(M_dCaSchema, create(M_dCaSchema, { participantInternalId: [...participantInternalIds] })),
   );
+  try {
+    return fromBinary(Action29ResponseSchema, bytes).f1;
+  } catch (cause) {
+    throw new ReadError("GET_PARTICIPANT_THUMBNAILS: response did not decode as the action-29 shape", cause);
+  }
 }
 
 /** Thumbnails by CONTACT id — the id `listContacts` returns, not a conversation participant's. */
@@ -248,8 +378,8 @@ export function groupIdOf(conversation: Conversation): string | null {
  * `InboundMessage.participantId`, which is what lets a group thread's sender be resolved to a name.
  * Names come from the account's address book, so expect `fullName`/`firstName` populated only for
  * saved contacts; an unsaved group member usually carries just `formattedNumber`. Field names were
- * established by cross-reference (mautrix-gmessages' independently recovered proto agrees
- * field-for-field, types included) — see the overlay's nameEvidence for bugle.Participant.
+ * established by cross-reference: an independently recovered proto agrees field-for-field, types
+ * included.
  */
 export function participantsOf(conversation: Conversation): readonly ConversationParticipant[] {
   return (conversation.participants ?? []).map((p) => ({
@@ -358,20 +488,24 @@ export async function getConversationType(
 }
 
 /**
- * ACTION 31, deliberately unnamed.
+ * Whether the paired phone's Messages app is the default SMS app — action 31's one boolean, as
+ * Google's client reads it.
  *
- * Issued live, and it answered `true`. That is the whole of what is known: the request is empty, the
- * response is one boolean, and there is no evidence here for what the boolean means. So it is dispatched by
- * action number, and the function is named for what it does rather than what it might mean.
+ * `getCapabilities` (`the bundle, L58638-58650`) issues the empty request at session open, reads field 1
+ * (`_.bt(a, 1)`) and fans it out to three capability flags that gate create-conversation, delete and
+ * send LOCALLY — each of those paths returns a refusal without touching the relay when it is false
+ * (confirmed in the bundle). A client that wants Google's behaviour reads this once after
+ * connecting and refuses those three itself; the relay is not known to enforce it.
  *
- * The empty request makes this the cheapest live probe available. It exercises the whole dispatch path,
- * envelope through cipher, correlation and decode, with no request fields to get wrong.
+ * The action itself stays unnamed and is dispatched by number: the request is empty, the response is one
+ * boolean (answered `true` live), and what the boolean means is Google's reading above, not something a
+ * live run has watched change. The empty request also makes this the cheapest live probe there is — the
+ * whole dispatch path, envelope through cipher, correlation and decode, with no request fields to get
+ * wrong.
  */
-export async function probeAction31(dispatcher: OperationDispatcher): Promise<boolean> {
+export async function isDefaultSmsApp(dispatcher: OperationDispatcher): Promise<boolean> {
   const response = await read(dispatcher, operationByAction(31), M_FCaSchema, create(M_FCaSchema, {}));
-  // One boolean at field 1, and its MEANING is unknown — see above. Returning the bit is the whole of what
-  // this can honestly offer; naming it would be the borrowing the operation registry exists to avoid.
-  return (response as { f1?: boolean }).f1 === true;
+  return boolAt(response, 1);
 }
 
 /** Build a pagination cursor from a previous response's last item. */

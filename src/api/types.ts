@@ -54,16 +54,46 @@ export interface ConversationSummary {
   readonly kind: ConversationKind;
 
   /**
-   * The participants, as the listing renders them.
+   * Field 2 verbatim: the thread's NAME, which is what Google's own model calls it (`name: _.V(b, 2)`,
+   * the bundle, L57221). For a 1:1 it is the other party's display string; for a group it is the group's
+   * name when one is set, or Google's rendering of the members. A display string either way, never an
+   * address.
+   */
+  readonly name: string;
+
+  /**
+   * The listing's DISPLAY strings for the thread's members: {@link name} split on commas. That is all a
+   * listing record carries — it has been seen without a field-20 roster — so this is the one member-ish
+   * view available without a `getConversation` round trip, and it is a rendering, not a member list: a
+   * named group reads as one entry here. Google's own model never derives members from field 2 (it reads
+   * the roster, L57222), so prefer `name` for display, `isGroup` for the group test, and {@link roster} or
+   * `participantsOf` for members with ids.
    *
-   * DISPLAY strings, not addresses. A saved contact appears under the name in the address book rather than
-   * a number, so this is what to show a person and not what to send to — resolve a thread through
-   * `getOrCreateConversation` when an address is needed.
-   *
-   * Field 2 arrives as one comma-joined string and is split here. The field is a placeholder in the
-   * descriptor, so the name rests on observation rather than on a recovered accessor.
+   * Never addresses. A saved contact appears under its address-book name rather than a number, so this is
+   * what to show a person and not what to send to — resolve a thread through `getOrCreateConversation`
+   * when an address is needed.
    */
   readonly participants: readonly string[];
+
+  /**
+   * The field-20 roster, mapped like `participantsOf` does for `getConversation`'s record: the same
+   * six named fields, with `participantId` the join key against `InboundMessage.participantId`.
+   *
+   * Empty when the listing record carries no roster, which is the usual case — the listing has been
+   * seen without one, and `getConversation` is where the roster reliably arrives. Populated here only so
+   * a record that does carry one is not flattened back into {@link participants}.
+   */
+  readonly roster: readonly ConversationParticipant[];
+
+  /**
+   * Field 10, the bool Google's own model reads as its group flag (`Fb: _.bt(b, 10)`, L57212, dumped as
+   * `["group", a.Fb]`, the mw_bugle module, L66676). Not yet checked against a live listing. This does not replace `groupIdOf`
+   * (reads.ts), which digs the GROUP ID out of field 31 of a `getConversation` record — the id
+   * `UPDATE_CONVERSATION` needs to act on a group — and that field was located by measurement on a
+   * real group, so the two are complementary rather than in conflict: this answers "is it a group",
+   * that answers "which group".
+   */
+  readonly isGroup: boolean;
 
   /**
    * The decoded message, for the fields with no established name.
@@ -74,7 +104,7 @@ export interface ConversationSummary {
   readonly raw: Conversation;
 }
 
-/** Split the listing's comma-joined participant string, dropping the empties a trailing comma leaves. */
+/** Split the listing's comma-joined name, dropping the empties a trailing comma leaves. */
 function participantsOf(joined: string): readonly string[] {
   return joined
     .split(",")
@@ -82,15 +112,32 @@ function participantsOf(joined: string): readonly string[] {
     .filter((part) => part !== "");
 }
 
+/**
+ * The field-20 roster, mapped inline. Same six fields as `participantsOf` in reads.ts, deliberately not
+ * imported from there: this module is the one reads.ts imports its types from.
+ */
+function rosterOf(conversation: Conversation): readonly ConversationParticipant[] {
+  return (conversation.participants ?? []).map((p) => ({
+    participantId: p.id?.participantId ?? "",
+    number: p.id?.number ?? "",
+    firstName: p.firstName ?? "",
+    fullName: p.fullName ?? "",
+    formattedNumber: p.formattedNumber ?? "",
+    isMe: p.isMe ?? false,
+  }));
+}
+
 /** One conversation record from the listing. */
 export function toConversationSummary(conversation: Conversation): ConversationSummary {
+  const name = conversation.f2 ?? "";
   return {
     conversationId: conversation.conversationId,
     type: conversation.type,
     kind: conversationKind(conversation.type),
-    // `f2` is a placeholder in the generated type, so it is reached through the message rather than by a
-    // name the schema does not carry.
-    participants: participantsOf((conversation as { f2?: string }).f2 ?? ""),
+    name,
+    participants: participantsOf(name),
+    roster: rosterOf(conversation),
+    isGroup: conversation.f10 === true,
     raw: conversation,
   };
 }

@@ -10,12 +10,14 @@ import { fromBinary, toBinary } from "@bufbuild/protobuf";
 import { M_ctSchema, M_UEaSchema } from "../src/protocol/gen/bugle_pb.js";
 import {
   buildPairingRequest,
+  checkNegotiatedVersions,
   checkPairingResponse,
   DEFAULT_BROWSER_DETAILS,
   PAIRING_FINISH_CHANNEL,
   PAIRING_INIT_CHANNEL,
   PAIRING_TTL_MICROS,
   PairingError,
+  UnsupportedVerificationRevisionError,
 } from "../src/pairing/request.js";
 import { mobileIdentity, parseSignInGaiaResponse, SignInError } from "../src/pairing/sign-in.js";
 import { beginHandshake } from "../src/pairing/ukey2.js";
@@ -104,6 +106,86 @@ describe("checking a pairing response", () => {
 
   test("an empty attempt id in the response is tolerated", () => {
     expect(() => checkPairingResponse({ ...ok, attemptId: "" }, "a", "finish")).not.toThrow();
+  });
+
+  test("a non-zero status is explained from the error DETAIL, on both legs alike", () => {
+    // Google's own client switches on field 2 once field 1 is non-zero (`Web`), and runs the same switch
+    // on the init reply and the finish reply: 5 is a wrong code chosen on the phone, 7 a cancel on the
+    // phone, 2/3/6 a timeout. A caller must not have to parse message text to tell those apart.
+    const thrownFor = (stage: "init" | "finish", errorDetail: number): PairingError => {
+      try {
+        checkPairingResponse({ ...ok, status: 1, errorDetail }, "a", stage);
+      } catch (error) {
+        return error as PairingError;
+      }
+      throw new Error("did not throw");
+    };
+    for (const stage of ["init", "finish"] as const) {
+      expect(thrownFor(stage, 5).reason).toBe("wrong-code");
+      expect(thrownFor(stage, 7).reason).toBe("cancelled");
+      expect(thrownFor(stage, 2).reason).toBe("timed-out");
+      expect(thrownFor(stage, 3).reason).toBe("timed-out");
+      expect(thrownFor(stage, 6).reason).toBe("timed-out");
+      // 32, 33 and 35 are the 2026-09-18 build's client-attestation refusals (none, mismatch, revision).
+      expect(thrownFor(stage, 32).reason).toBe("attestation-required");
+      expect(thrownFor(stage, 33).reason).toBe("attestation-required");
+      expect(thrownFor(stage, 35).reason).toBe("attestation-required");
+      expect(thrownFor(stage, 34).reason).toBe("unknown");
+      // Codes Google leaves unnamed stay unnamed here, with the numbers kept for diagnosis.
+      expect(thrownFor(stage, 1).reason).toBe("unknown");
+      expect(thrownFor(stage, 19).reason).toBe("unknown");
+    }
+    const raw = thrownFor("finish", 19);
+    expect(raw.status).toBe(1);
+    expect(raw.errorDetail).toBe(19);
+    expect(raw.code).toBe("PairingError");
+    expect(raw.message).toMatch(/status 1 \(detail 19\)/);
+    expect(thrownFor("finish", 5).message).toMatch(/wrong verification code/);
+  });
+
+  test("a failure that is not a relay status carries reason unknown and no numbers", () => {
+    const error = new PairingError("anything else");
+    expect(error.reason).toBe("unknown");
+    expect(error.status).toBeNull();
+    expect(error.errorDetail).toBeNull();
+  });
+});
+
+describe("the versions the init reply confirms", () => {
+  test("0 and 1 are accepted, as proposed", () => {
+    expect(() =>
+      checkNegotiatedVersions({ verificationCodeVersion: 0, keyDerivationVersion: 0 }),
+    ).not.toThrow();
+    expect(() =>
+      checkNegotiatedVersions({ verificationCodeVersion: 1, keyDerivationVersion: 1 }),
+    ).not.toThrow();
+  });
+
+  test("a verification-code revision above 1 is a typed refusal carrying the revision", () => {
+    // Google's `Xeb`: clamp to 1, throw if it was higher — before any code is shown. Typed, so a caller
+    // can tell "upgrade this library" from every other pairing failure without reading the message.
+    let caught: unknown;
+    try {
+      checkNegotiatedVersions({ verificationCodeVersion: 2, keyDerivationVersion: 1 });
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(UnsupportedVerificationRevisionError);
+    expect(caught).toBeInstanceOf(PairingError); // still a pairing error to a catch-all
+    const error = caught as UnsupportedVerificationRevisionError;
+    expect(error.revision).toBe(2);
+    expect(error.code).toBe("UnsupportedVerificationRevisionError");
+    expect(error.reason).toBe("unknown");
+  });
+
+  test("a key-derivation version above 1 is refused on the init reply, not after the person confirmed", () => {
+    // Google's `Yeb`. This client otherwise consulted the version only when deriving keys after finish.
+    expect(() =>
+      checkNegotiatedVersions({ verificationCodeVersion: 1, keyDerivationVersion: 2 }),
+    ).toThrow(PairingError);
+    expect(() =>
+      checkNegotiatedVersions({ verificationCodeVersion: 1, keyDerivationVersion: 2 }),
+    ).toThrow(/key-derivation version 2/);
   });
 });
 

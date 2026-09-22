@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-all.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names.json
-// Regenerate: node tools/gen-protocol.js
+// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20260918.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -22,34 +22,28 @@ package abuse;
 
 import "bugle.proto";
 
-// _.zGc  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.tbc  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message GetSpamStateRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
 }
 
-// _.AGc  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.u6  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message GetSpamStateResponse {
-  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-  bugle.Header header = 1;  // [accessor] accessor
+  bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor
 }
 
-// _.BGc  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.ubc  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message GetURLStateRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
 }
 
-// _.CGc  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.v6  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message GetURLStateResponse {
-  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-  bugle.Header header = 1;  // [accessor] accessor
+  bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor
 }

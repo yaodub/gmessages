@@ -12,6 +12,7 @@ import { SessionStore, type PairingState, type SessionState } from "../src/sessi
 import type { LoopExit } from "../src/session/reconnect.js";
 import type { AdvanceOutcome } from "../src/session/rotation.js";
 import {
+  CORRELATION_SWEEP_MS,
   ClockSkewError,
   JarDeadError,
   MAX_TIMER_DELAY_MS,
@@ -91,7 +92,12 @@ class FakeClock {
     return this.timers.size;
   }
 
-  /** Move time forward, firing everything that comes due, draining microtasks between each. */
+  /**
+   * Move time forward, firing everything that comes due, draining microtasks between each. Microtasks
+   * only between fires — the session's timer work is promise chains, never a macrotask — because the
+   * 1 s correlation sweep means an hour of fake time is 3600 fires, and a macrotask per fire turned a
+   * sub-second suite into a half-minute one. The full settle runs once at the end.
+   */
   async advance(ms: number): Promise<void> {
     const target = this.current + ms;
     for (;;) {
@@ -108,7 +114,7 @@ class FakeClock {
       this.timers.delete(nextId);
       this.current = nextDue;
       entry?.fn();
-      await settle();
+      for (let i = 0; i < 16; i += 1) await Promise.resolve();
     }
     this.current = target;
     await settle();
@@ -160,12 +166,21 @@ interface ScriptedStream {
   readonly fail: (error: unknown) => void;
 }
 
+/**
+ * A scripted refresh: a response, `{refused: true}` for the 401 a dead jar answers with, `{notFound:
+ * true}` for the 404 a gone registration answers with, or `{fails: error}` for anything else.
+ */
+type ScriptedRefresh =
+  | RefreshResponse
+  | { readonly refused: true }
+  | { readonly notFound: true }
+  | { readonly fails: Error };
+
 interface HarnessConfig {
   readonly jar?: CookieJar;
   readonly pairing?: PairingState | null;
   readonly email?: string | null;
-  /** A scripted refresh, or `{refused: true}` for the 401 a dead jar answers with. */
-  readonly refreshes?: readonly (RefreshResponse | { readonly refused: true })[];
+  readonly refreshes?: readonly ScriptedRefresh[];
   readonly rotations?: readonly (AdvanceOutcome | Error)[];
   readonly store?: SessionStateStore;
 }
@@ -200,7 +215,7 @@ function harness(config: HarnessConfig = {}) {
   };
 
   const correlation = new CorrelationRegistry<string>(() => clock.now(), 30_000);
-  const refreshScript: (RefreshResponse | { readonly refused: true })[] = [
+  const refreshScript: ScriptedRefresh[] = [
     ...(config.refreshes ?? [token("token-fresh", HOUR_MICROS)]),
   ];
   const rotationScript = [...(config.rotations ?? [])];
@@ -229,7 +244,11 @@ function harness(config: HarnessConfig = {}) {
         if ("refused" in next) {
           throw Object.assign(new Error("transport: HTTP 401"), { kind: "unauthorized", status: 401 });
         }
-        return next as RefreshResponse;
+        if ("notFound" in next) {
+          throw Object.assign(new Error("transport: HTTP 404"), { kind: "http", status: 404 });
+        }
+        if ("fails" in next) throw next.fails;
+        return next;
       },
       runReceiveStream(streamOptions) {
         return new Promise<LoopExit>((resolve, reject) => {
@@ -537,12 +556,25 @@ describe("the rotator starts with the session", () => {
     expect(h.rotations.filter((e) => e.kind === "stalled")).toHaveLength(2);
   });
 
-  test("a throwing rotator is reported but does not kill the session, and it keeps polling", async () => {
-    const h = harness({ rotations: [new Error("network down")] });
+  test("a throwing rotator is reported but does not kill the session, and it keeps polling — slower", async () => {
+    // A cycle that threw doubles the interval it ran on (Google's rotation bundle does the same on
+    // error): 600 s → 1200 s → 2400 s, so a broken endpoint is not hammered at the fallback cadence.
+    // The next cycle that RETURNS goes back to what the server named.
+    // Kept under the ~54-min token-refresh arm (3 240 000 ms), which would otherwise fire an
+    // unscripted refresh and end the session mid-test.
+    const h = harness({
+      rotations: [new Error("network down"), { kind: "not-due", jar: jar("a"), retryAfterSeconds: 600 }],
+    });
     const session = await Session.connect(h.options);
     await settle();
     expect(session.status).toBe("live");
     expect(h.rotations[0]?.kind).toBe("error");
+    expect(h.clock.scheduled).toContain(1_200_000);
+    expect(h.clock.scheduled).not.toContain(600_000);
+
+    await h.clock.advance(1_200_000);
+    await settle();
+    expect(h.rotatorCalls).toHaveLength(2);
     expect(h.clock.scheduled).toContain(600_000);
   });
 
@@ -753,15 +785,58 @@ describe("dying mid-stream", () => {
       (error: Error) => error,
     );
 
-    h.streams[0]?.settle({ kind: "fatal", status: 401 });
+    h.streams[0]?.settle({ kind: "fatal", status: 500 });
     await settle();
 
     expect(session.status).toBe("dead");
-    expect(h.deaths).toEqual([{ kind: "stream-fatal", status: 401 }]);
+    expect(h.deaths).toEqual([{ kind: "stream-fatal", status: 500 }]);
     const rejection = await pending;
     expect(rejection).toBeInstanceOf(SessionDeadError);
-    expect((rejection as SessionDeadError).reason).toEqual({ kind: "stream-fatal", status: 401 });
+    expect((rejection as SessionDeadError).reason).toEqual({ kind: "stream-fatal", status: 500 });
     expect(h.correlation.size).toBe(0);
+    expect(h.clock.pending).toBe(0);
+  });
+
+  test("a fatal 401 from the loop is `jar-dead`: it already survived the refresh-and-rebind", async () => {
+    // The loop spends one forced refresh on UNAUTHENTICATED before it gives up , so a
+    // 401 that still reaches here means the credentials are finished. Reporting it as `stream-fatal`
+    // hid the one verdict a supervisor keys on to prompt a re-import.
+    const h = harness();
+    const session = await Session.connect(h.options);
+    h.streams[0]?.settle({ kind: "fatal", status: 401 });
+    await settle();
+    expect(session.status).toBe("dead");
+    expect(h.deaths).toEqual([{ kind: "jar-dead" }]);
+  });
+
+  test("a fatal 404 from the loop is `unpaired`: NOT_FOUND means the registration is gone", async () => {
+    // gRPC 5, "re-registration needed" (mw_b:38817). A fresh jar does not fix it; only re-pairing does.
+    const h = harness();
+    const session = await Session.connect(h.options);
+    h.streams[0]?.settle({ kind: "fatal", status: 404 });
+    await settle();
+    expect(session.status).toBe("dead");
+    expect(h.deaths).toEqual([{ kind: "unpaired" }]);
+  });
+
+  test("a 404 rethrown by the stream's refresh hook is `unpaired` too", async () => {
+    const h = harness();
+    const session = await Session.connect(h.options);
+    h.streams[0]?.fail(Object.assign(new Error("transport: HTTP 404"), { kind: "http", status: 404 }));
+    await settle();
+    expect(session.status).toBe("dead");
+    expect(h.deaths).toEqual([{ kind: "unpaired" }]);
+  });
+
+  test("a mid-run refresh 404 is terminal `unpaired`, not retried to expiry", async () => {
+    // Used to ride the transient-retry path until the token ran out and then die as `refresh-failed`,
+    // which postponed the verdict by up to a day and hid its name.
+    const h = harness({ refreshes: [token("first", 60n * 1_000_000n), { notFound: true }] });
+    const session = await Session.connect(h.options);
+    await settle();
+    await h.clock.advance(54_000);
+    expect(session.status).toBe("dead");
+    expect(h.deaths).toEqual([{ kind: "unpaired" }]);
     expect(h.clock.pending).toBe(0);
   });
 
@@ -826,6 +901,175 @@ describe("dying mid-stream", () => {
     await h.clock.advance(54_000);
     expect(session.status).toBe("dead");
     expect(h.deaths[0]?.kind).toBe("jar-dead");
+  });
+});
+
+describe("the stream's refresh hook", () => {
+  test("`unauthorized` forces a RegisterRefresh past the freshness gate; the routine call does not", async () => {
+    // The relay has just refused a token the 95% gate still reads as fresh. Google answers code 16 with
+    // RegisterRefresh and a rebind (mw_b:38813); a gated call here would refresh nothing and rebind
+    // with the same refused token.
+    const h = harness({ refreshes: [token("first", HOUR_MICROS), token("second", HOUR_MICROS)] });
+    const session = await Session.connect(h.options);
+    const stream = h.streams[0]!;
+
+    await stream.options.refresh();
+    expect(h.refreshCalls).toHaveLength(1);
+    await stream.options.refresh("unauthorized");
+    expect(h.refreshCalls).toHaveLength(2);
+    await expect(session.ensureFreshToken()).resolves.toBe("second");
+  });
+
+  test("a 404 from the forced refresh is rethrown as a verdict, not swallowed as weather", async () => {
+    const h = harness({ refreshes: [token("first", HOUR_MICROS), { notFound: true }] });
+    await Session.connect(h.options);
+    await expect(h.streams[0]!.options.refresh("unauthorized")).rejects.toMatchObject({ status: 404 });
+  });
+
+  test("`silenceTimeoutMs` reaches the stream when set, and is absent — not undefined — otherwise", async () => {
+    const off = harness();
+    await Session.connect(off.options);
+    expect("silenceTimeoutMs" in off.streams[0]!.options).toBe(false);
+
+    const on = harness();
+    await Session.connect({ ...on.options, silenceTimeoutMs: 45_000 });
+    expect(on.streams[0]!.options.silenceTimeoutMs).toBe(45_000);
+  });
+});
+
+describe("the correlation sweep runs on the clock", () => {
+  test("a request pending against a stalled stream still times out", async () => {
+    // The loop sweeps per received chunk, and a stalled stream delivers none — so before this a pending
+    // request against a dead connection waited forever. The tick is Google's watchdog cadence
+    // (`_.lg(1E3)`, mw_b:38770).
+    const h = harness({ refreshes: [token("t", DAY_MICROS)] });
+    await Session.connect(h.options);
+    await settle();
+    expect(h.clock.scheduled).toContain(CORRELATION_SWEEP_MS);
+
+    const pending = h.correlation.register("req-1").then(
+      () => "resolved",
+      (error: Error) => error.name,
+    );
+    await h.clock.advance(30_000); // no chunk arrives; nothing calls the loop's sweep
+    expect(await pending).toBe("CorrelationTimeoutError");
+    expect(h.correlation.size).toBe(0);
+  });
+
+  test("the sweep stops with the session", async () => {
+    const h = harness();
+    const session = await Session.connect(h.options);
+    await settle();
+    await session.stop();
+    expect(h.clock.pending).toBe(0);
+    await h.clock.advance(10_000);
+    expect(h.clock.pending).toBe(0);
+  });
+});
+
+describe("terminate", () => {
+  test("tears down like stop, but as a death with the given reason", async () => {
+    const h = harness();
+    const session = await Session.connect(h.options);
+    await settle();
+    const pending = h.correlation.register("req-1").then(
+      () => "resolved",
+      (error: Error) => error,
+    );
+
+    await session.terminate({ kind: "unpaired" });
+
+    expect(session.status).toBe("dead");
+    expect(h.deaths).toEqual([{ kind: "unpaired" }]);
+    expect(h.streams[0]?.options.signal.aborted).toBe(true);
+    expect(h.clock.pending).toBe(0);
+    const rejection = await pending;
+    expect(rejection).toBeInstanceOf(SessionDeadError);
+    expect((rejection as SessionDeadError).reason).toEqual({ kind: "unpaired" });
+    expect(h.correlation.size).toBe(0);
+    expect(h.flushes()).toBeGreaterThan(0);
+  });
+
+  test("carries the preempted arm through unchanged", async () => {
+    const h = harness();
+    const session = await Session.connect(h.options);
+    const reason: DeathReason = { kind: "preempted", source: "alert", alertType: 1 };
+    await session.terminate(reason);
+    expect(h.deaths).toEqual([reason]);
+  });
+
+  test("is idempotent, and a no-op after stop or after any death", async () => {
+    const twice = harness();
+    const a = await Session.connect(twice.options);
+    await a.terminate({ kind: "unpaired" });
+    const flushes = twice.flushes();
+    await a.terminate({ kind: "preempted", source: "response" });
+    expect(twice.deaths).toHaveLength(1);
+    expect(twice.flushes()).toBe(flushes);
+
+    const stopped = harness();
+    const b = await Session.connect(stopped.options);
+    await b.stop();
+    await b.terminate({ kind: "unpaired" });
+    expect(b.status).toBe("stopped");
+    expect(stopped.deaths).toEqual([]);
+
+    const died = harness();
+    const c = await Session.connect(died.options);
+    died.streams[0]?.settle({ kind: "fatal", status: 500 });
+    await settle();
+    await c.terminate({ kind: "unpaired" });
+    expect(died.deaths).toEqual([{ kind: "stream-fatal", status: 500 }]);
+  });
+
+  test("the rotator does not run again after terminate", async () => {
+    const h = harness({ rotations: [{ kind: "not-due", jar: jar("a"), retryAfterSeconds: 600 }] });
+    const session = await Session.connect(h.options);
+    await settle();
+    await session.terminate({ kind: "unpaired" });
+    await h.clock.advance(10 * 600_000);
+    expect(h.rotatorCalls).toHaveLength(1);
+  });
+});
+
+describe("probeLiveness: three states, not two", () => {
+  test("a refresh that succeeds is `alive`", async () => {
+    const h = harness({ refreshes: [token("first", HOUR_MICROS), token("second", HOUR_MICROS)] });
+    const session = await Session.connect(h.options);
+    await expect(session.probeLiveness()).resolves.toBe("alive");
+    expect(session.status).toBe("live");
+  });
+
+  test("a 401 is `expired`, and the session dies as jar-dead", async () => {
+    const h = harness({ refreshes: [token("first", HOUR_MICROS), { refused: true }] });
+    const session = await Session.connect(h.options);
+    await settle();
+    await expect(session.probeLiveness()).resolves.toBe("expired");
+    expect(session.status).toBe("dead");
+    expect(h.deaths).toEqual([{ kind: "jar-dead" }]);
+  });
+
+  test("a 5xx or a network failure is `unknown`, never `expired`, and the session lives on", async () => {
+    // Telling someone their login died when the connection merely dropped sends them to re-export
+    // cookies that were fine.
+    const outage = Object.assign(new Error("transport: HTTP 503"), { kind: "http", status: 503 });
+    const h = harness({
+      refreshes: [token("first", HOUR_MICROS), { fails: outage }, { fails: new TypeError("fetch failed") }],
+    });
+    const session = await Session.connect(h.options);
+    await settle();
+    await expect(session.probeLiveness()).resolves.toBe("unknown");
+    await expect(session.probeLiveness()).resolves.toBe("unknown");
+    expect(session.status).toBe("live");
+    expect(h.deaths).toEqual([]);
+  });
+
+  test("absent token data is `unknown` too: a real fault, but not a verdict on the login", async () => {
+    const h = harness({ refreshes: [token("first", HOUR_MICROS), { kind: "no-token-data" }] });
+    const session = await Session.connect(h.options);
+    await settle();
+    await expect(session.probeLiveness()).resolves.toBe("unknown");
+    expect(h.deaths).toEqual([]);
   });
 });
 

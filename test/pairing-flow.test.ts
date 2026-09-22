@@ -9,17 +9,21 @@
 // on the stream rather than in the POST response.
 
 import { describe, expect, test } from "vitest";
-import { create, toBinary } from "@bufbuild/protobuf";
+import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
 import {
   Action44ResponseSchema,
+  M_ctSchema,
+  M_gAaSchema,
   M_oAaSchema,
   M_UEaSchema,
   TachyonEnvelopeSchema,
 } from "../src/protocol/gen/bugle_pb.js";
 import { Ukey2ServerInitSchema, Ukey2MessageSchema } from "../src/protocol/gen/ukey2_pb.js";
 import { EcP256PublicKeySchema, GenericPublicKeySchema } from "../src/protocol/gen/ukey2_pb.js";
-import { pbliteSerialize } from "../src/codec/pblite.js";
+import { pbliteParse, pbliteSerialize } from "../src/codec/pblite.js";
 import { pairFromCookies, sessionFromPairing } from "../src/pairing/pair.js";
+import { PairingError, UnsupportedVerificationRevisionError } from "../src/pairing/request.js";
+import { MissingCookiesError } from "../src/session/session.js";
 import { readRefreshKey } from "../src/crypto/keys.js";
 
 const subtle = globalThis.crypto.subtle;
@@ -165,11 +169,101 @@ function requestIdOf(body: string): string {
 }
 
 describe("pairFromCookies", () => {
-  test("an emoji table revision this build does not know does not abort the pairing", async () => {
-    // Google can ship a revision beyond the captured build, and `emojiVerificationCode` refuses to
-    // render one rather than showing a wrong glyph. That refusal must stay cosmetic: the numeric code
-    // needs no table and is still correct, so the pairing continues with `emoji: null`. Letting the
-    // throw propagate would take down a pairing that had everything it needed.
+  /** An init reply confirming the given versions, followed by a plain finish acknowledgement. */
+  function replyingWithVersions(serverInit: Uint8Array, versions: { f6: number; f7: number }): Harness {
+    let stage = 0;
+    return harness({
+      onPost: (body, api) => {
+        stage += 1;
+        const requestId = requestIdOf(body);
+        const attemptId = "attempt-id";
+        if (stage === 1) {
+          const response = create(Action44ResponseSchema, {
+            f1: 0, f3: true, f4: attemptId, ...versions, f5: create(M_UEaSchema, {}),
+          });
+          const patched = patchServerInit(toBinary(Action44ResponseSchema, response), serverInit);
+          setTimeout(() => api.emit(replyBlock(requestId, patched)), 0);
+        } else {
+          const response = create(Action44ResponseSchema, { f1: 0, f3: false, f4: attemptId });
+          setTimeout(() => api.emit(replyBlock(requestId, toBinary(Action44ResponseSchema, response))), 0);
+        }
+      },
+    });
+  }
+
+  test("a verification-code revision this build does not know is refused before any code is shown", async () => {
+    // Google's own client clamps the confirmed revision to 1 and throws if it was higher (`Xeb`), before
+    // rendering anything. This build used to continue with `emoji: null` and the numeric code instead —
+    // but no handset has ever been seen to show the numeric form, so that was a pairing the person could
+    // not confirm, offered as if they could. Now it is the typed refusal, and finish never goes out.
+    // f6 is the VERIFICATION CODE version; f7 (key derivation) stays supported, so this exercises the
+    // revision check alone.
+    const h = replyingWithVersions(await serverInitEnvelope(), { f6: 99, f7: 1 });
+
+    let shown = false;
+    let caught: unknown;
+    try {
+      await pairFromCookies({
+        endpoints: ENDPOINTS,
+        cookies: COOKIES,
+        fetchImpl: h.fetchImpl,
+        newId: idSequence(["session-id", "receive-id", "attempt-id"]),
+        onVerification: () => {
+          shown = true;
+        },
+      });
+    } catch (error) {
+      caught = error;
+    }
+
+    expect(caught).toBeInstanceOf(UnsupportedVerificationRevisionError);
+    expect((caught as UnsupportedVerificationRevisionError).revision).toBe(99);
+    expect(shown).toBe(false); // refused before the prompt existed
+    expect(h.posts).toHaveLength(1); // init only: the phone was never asked to confirm anything
+  });
+
+  test("a key-derivation version this build does not know is refused on the init reply too", async () => {
+    // Google's `Yeb`, the twin of the check above. Before this, the version was consulted only when
+    // deriving keys AFTER finish — after the person had confirmed on the phone.
+    const h = replyingWithVersions(await serverInitEnvelope(), { f6: 1, f7: 99 });
+
+    let shown = false;
+    await expect(
+      pairFromCookies({
+        endpoints: ENDPOINTS,
+        cookies: COOKIES,
+        fetchImpl: h.fetchImpl,
+        newId: idSequence(["session-id", "receive-id", "attempt-id"]),
+        onVerification: () => {
+          shown = true;
+        },
+      }),
+    ).rejects.toThrow(/key-derivation version 99/);
+    expect(shown).toBe(false);
+    expect(h.posts).toHaveLength(1);
+  });
+
+  test("both legs carry the one timestamp the attempt started at", async () => {
+    // Google's client computes the container timestamp once per attempt and reuses it on init and
+    // finish. A clock that moves on every read makes a per-leg `now()` show up as two different values.
+    const h = replyingWithVersions(await serverInitEnvelope(), { f6: 0, f7: 1 });
+    let tick = 1_700_000_000_000;
+    await pairFromCookies({
+      endpoints: ENDPOINTS,
+      cookies: COOKIES,
+      fetchImpl: h.fetchImpl,
+      clock: { now: () => (tick += 1000) },
+      newId: idSequence(["session-id", "receive-id", "attempt-id"]),
+      onVerification: () => {},
+    });
+    const stamps = h.posts.map(containerTimestampOf);
+    expect(stamps).toHaveLength(2);
+    expect(stamps[1]).toBe(stamps[0]);
+  });
+
+  test("a wrong code chosen on the phone is reported as such from the finish reply", async () => {
+    // The finish leg runs the same detail mapping as init: detail 5 is the person picking the wrong
+    // emoji on the handset, and a caller should be able to say so without parsing the message.
     const serverInit = await serverInitEnvelope();
     let stage = 0;
     const h = harness({
@@ -177,44 +271,62 @@ describe("pairFromCookies", () => {
         stage += 1;
         const requestId = requestIdOf(body);
         const attemptId = "attempt-id";
-        const response =
-          stage === 1
-            ? create(Action44ResponseSchema, {
-                f1: 0, f3: true, f4: attemptId,
-                // f6 is the VERIFICATION CODE version — a revision far beyond anything this build
-                // describes. f7 (key derivation) stays at a supported value, so the only thing this
-                // exercises is the emoji table refusing.
-                f6: 99,
-                f7: 1,
-                f5: create(M_UEaSchema, {}),
-              })
-            : create(Action44ResponseSchema, { f1: 0, f3: false, f4: attemptId });
         if (stage === 1) {
+          const response = create(Action44ResponseSchema, {
+            f1: 0, f3: true, f4: attemptId, f6: 0, f7: 1, f5: create(M_UEaSchema, {}),
+          });
           const patched = patchServerInit(toBinary(Action44ResponseSchema, response), serverInit);
           setTimeout(() => api.emit(replyBlock(requestId, patched)), 0);
         } else {
-          setTimeout(() => api.emit(replyBlock(requestId, toBinary(Action44ResponseSchema, response))), 0);
+          const refused = create(Action44ResponseSchema, { f1: 1, f2: 5, f4: attemptId });
+          setTimeout(() => api.emit(replyBlock(requestId, toBinary(Action44ResponseSchema, refused))), 0);
         }
       },
     });
 
-    let prompt: { emoji: string | null; numeric: string } | null = null;
-    const result = await pairFromCookies({
-      endpoints: ENDPOINTS,
-      cookies: COOKIES,
-      fetchImpl: h.fetchImpl,
-      newId: idSequence(["session-id", "receive-id", "attempt-id"]),
-      onVerification: (p) => {
-        prompt = p;
-      },
-    });
+    let caught: unknown;
+    try {
+      await pairFromCookies({
+        endpoints: ENDPOINTS,
+        cookies: COOKIES,
+        fetchImpl: h.fetchImpl,
+        newId: idSequence(["session-id", "receive-id", "attempt-id"]),
+        onVerification: () => {},
+      });
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(PairingError);
+    expect((caught as PairingError).reason).toBe("wrong-code");
+    expect((caught as PairingError).status).toBe(1);
+    expect((caught as PairingError).errorDetail).toBe(5);
+  });
 
-    expect(prompt).not.toBeNull();
-    // No emoji this build can vouch for…
-    expect(prompt!.emoji).toBeNull();
-    // …but a numeric code a human can still compare, and a completed pairing.
-    expect(prompt!.numeric).toMatch(/^\d{3}$/);
-    expect(result.keys.encKey).toHaveLength(32);
+  test("a jar missing a required cookie is refused before anything is sent", async () => {
+    // The same check `connect()` makes, made here first: without it a jar could sign in, complete the
+    // handshake, have the person confirm on the phone — and then be refused by `connect()` for a cookie
+    // set that was never going to rotate.
+    let fetched = false;
+    const spyFetch = (async (...args: unknown[]) => {
+      fetched = true;
+      return (fetch as unknown as (...a: unknown[]) => Promise<Response>)(...args);
+    }) as unknown as typeof fetch;
+    const { SAPISID: _dropped, ...withoutSapisid } = COOKIES;
+
+    let caught: unknown;
+    try {
+      await pairFromCookies({
+        endpoints: ENDPOINTS,
+        cookies: withoutSapisid,
+        fetchImpl: spyFetch,
+        onVerification: () => {},
+      });
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(MissingCookiesError);
+    expect((caught as MissingCookiesError).missing).toEqual(["SAPISID"]);
+    expect(fetched).toBe(false);
   });
 
   test("signs in, handshakes, and returns everything a session file needs", async () => {
@@ -361,6 +473,18 @@ describe("pairFromCookies", () => {
     }
   });
 });
+
+/**
+ * The pairing container's start timestamp (field 3) out of a SendMessage POST body: the Tachyon
+ * envelope sits at field 2 of the body, the outbound rpc is its `message` bytes, and the plaintext
+ * container is that rpc's field 3.
+ */
+function containerTimestampOf(body: string): bigint {
+  const parsed = JSON.parse(body) as unknown[];
+  const envelope = pbliteParse(JSON.stringify(parsed[1]), TachyonEnvelopeSchema);
+  const rpc = fromBinary(M_gAaSchema, envelope.message);
+  return fromBinary(M_ctSchema, rpc.f3).f3;
+}
 
 /** Deterministic ids, falling back to counted ones once the script runs out. */
 function idSequence(scripted: string[]): () => string {

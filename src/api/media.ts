@@ -241,13 +241,12 @@ export async function uploadMedia(
  *
  * A 32-byte key means the bytes are encrypted, and NO key — `undefined` or zero-length — means they are
  * not, because encryption is flag-gated in the client (spec) and an unencrypted upload mints no key at
- * all, so a caller holding no key is a normal case rather than an error. A non-empty key of any other
- * length is neither: it is a malformed key, and it is refused rather than passed off as plaintext.
- *
- * That last case is where this deliberately differs from Google's own download gate (`$yc`), which
- * passes ANY non-32-byte key through untouched as if the bytes were plaintext. Here a caller has stated
- * a key explicitly, so a wrong-length one is a bug worth reporting rather than a flag to read as "not
- * encrypted". (A fail-open model of Google's gate used to live in crypto/media.ts; deleted.)
+ * all, so a caller holding no key is a normal case rather than an error. A non-empty key of any OTHER
+ * length is passed through the same way, undecrypted: that is exactly Google's own download gate
+ * (`Hac`, the bundle: decrypt only when `key.length === 32`, else return the bytes as they came), and
+ * the one behaviour a recipient of Google's attachments can rely on. This used to refuse such a key as
+ * malformed; a caller that wants that check has `MEDIA_KEY_LENGTH` to make it, and a caller that
+ * wants a 16-byte key honoured has `decryptMedia`, whose primitive accepts it as Google's does.
  */
 export async function downloadMedia(
   deps: MediaDeps,
@@ -274,14 +273,9 @@ export async function downloadMedia(
   // An empty body is an error rather than an empty attachment; the client treats it the same way.
   if (body.length === 0) throw new MediaError("download returned an empty body");
 
-  // Per the doc above: a 32-byte key means encrypted. NO key means plaintext — and "no key" is both
-  // `undefined` AND a zero-length key, which is how an unencrypted attachment actually arrives. That
-  // empty-key case used to throw, breaking the normal unencrypted download (#19). A NON-empty
-  // wrong-length key is a different thing — a malformed key, not an unencrypted attachment — and is
-  // still refused rather than passed through as ciphertext-shaped garbage.
-  if (key === undefined || key.length === 0) return { bytes: body, mimeType };
-  if (key.length !== MEDIA_KEY_LENGTH) {
-    throw new MediaError(`a media key is ${MEDIA_KEY_LENGTH} bytes; got ${key.length}`);
-  }
+  // Per the doc above: a 32-byte key means encrypted, and anything else — `undefined`, zero-length
+  // (how an unencrypted attachment actually arrives, #19) or some other length — means the bytes are
+  // returned as they came. One test, the same one Google's gate makes, so the two cannot drift.
+  if (key === undefined || key.length !== MEDIA_KEY_LENGTH) return { bytes: body, mimeType };
   return { bytes: await decryptMedia(key, body), mimeType };
 }

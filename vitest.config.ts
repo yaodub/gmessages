@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { defineConfig } from "vitest/config";
 
 /**
@@ -14,7 +15,12 @@ import { defineConfig } from "vitest/config";
  * load the oracle, so a fresh clone would have failed on exactly the promise this makes.
  */
 const TEST_DIR = new URL("./test/", import.meta.url).pathname;
-const BUNDLE = new URL("./capture/messagesweb-mw_b.js", import.meta.url).pathname;
+// The capture the oracle loads: `GM_CAPTURE_DIR` when set (resolved against the working directory),
+// else the tracked `capture/`. Same rule as `test/oracle-symbols.ts`, which picks the build's symbols.
+const CAPTURE_DIR = process.env.GM_CAPTURE_DIR
+  ? resolve(process.cwd(), process.env.GM_CAPTURE_DIR)
+  : new URL("./capture/", import.meta.url).pathname;
+const BUNDLE = resolve(CAPTURE_DIR, "messagesweb-mw_b.js");
 const hasBundle = existsSync(BUNDLE);
 
 const ORACLE_SUITES = readdirSync(TEST_DIR)
@@ -25,7 +31,7 @@ const ORACLE_SUITES = readdirSync(TEST_DIR)
 
 if (!hasBundle) {
   console.warn(
-    `\n[oracle] capture/messagesweb-mw_b.js is absent, so ${ORACLE_SUITES.length} suites that check shapes ` +
+    `\n[oracle] ${BUNDLE} is absent, so ${ORACLE_SUITES.length} suites that check shapes ` +
       `against Google's own serializer are EXCLUDED:\n` +
       ORACLE_SUITES.map((s) => `[oracle]   ${s}`).join("\n") +
       `\n[oracle] PROVENANCE.md says which files to place under capture/ and how they are pinned.\n`,

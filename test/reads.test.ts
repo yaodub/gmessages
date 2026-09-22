@@ -7,7 +7,20 @@
 
 import { describe, expect, test } from "vitest";
 import { fromBinary, toBinary, create } from "@bufbuild/protobuf";
-import { M_aBaSchema, M_dBaSchema } from "../src/protocol/gen/bugle_pb.js";
+import {
+  Action1ResponseSchema,
+  Action29ResponseSchema,
+  Action2ResponseSchema,
+  Action31ResponseSchema,
+  Action6ResponseSchema,
+  ConversationSchema,
+  M_aBaSchema,
+  M_cDaSchema,
+  M_dBaSchema,
+  M_qDaSchema,
+  M_XrSchema,
+  M_ZAa_f1Schema,
+} from "../src/protocol/gen/bugle_pb.js";
 import {
   CursorSchema,
   ListContactsRequestSchema,
@@ -25,10 +38,13 @@ import {
   getConversation,
   getConversationType,
   getFullSizeMedia,
-  probeAction31,
+  getParticipantThumbnails,
+  isDefaultSmsApp,
   listContacts,
   listConversations,
+  listConversationsPage,
   listMessages,
+  listMessagesPage,
   listTopContacts,
 } from "../src/api/reads.js";
 
@@ -61,8 +77,8 @@ function fieldNumbers(bytes: Uint8Array): number[] {
   return out;
 }
 
-/** A dispatcher that captures the plaintext instead of sending it. */
-function fakeDispatcher() {
+/** A dispatcher that captures the plaintext instead of sending it, and answers with the given reply blocks. */
+function fakeDispatcher(replies: Uint8Array[] = [new Uint8Array([])]) {
   const sent: Uint8Array[] = [];
   const dispatcher = new OperationDispatcher({
     auth: async () => createMsg(AuthHeaderSchema, { requestId: "r", network: "GDitto" }),
@@ -74,8 +90,9 @@ function fakeDispatcher() {
       sent.push(p); // capture the PLAINTEXT before encryption
       return new Uint8Array([1, ...p]);
     },
-    // Echo back a valid encoding of the operation's own response schema, so decode succeeds.
-    register: async () => new Uint8Array([]),
+    // Echo back valid encodings of the operation's own response schema, so decode succeeds. An empty
+    // block is a valid (empty) message for every schema.
+    register: async () => replies,
     post: async (): Promise<Ack> => ({ ok: true, status: 200 }),
   });
   return { dispatcher, sent };
@@ -159,7 +176,7 @@ describe("the reads issue the right operation", () => {
     // wire 0 is not valid protobuf). An empty request is forwarded empty and the cipher is skipped,
     // so `sent` records nothing.
     const h = fakeDispatcher();
-    await probeAction31(h.dispatcher).catch(() => {});
+    await isDefaultSmsApp(h.dispatcher).catch(() => {});
     expect(h.sent).toEqual([]); // encrypt was never called
   });
 
@@ -181,6 +198,86 @@ describe("the reads issue the right operation", () => {
     await listTopContacts(h.dispatcher, 8).catch(() => {});
     expect(fieldNumbers(h.sent[0]!).sort()).toEqual([5, 6, 7]);
     expect(fieldNumbers(h.sent[1]!)).toEqual([1]);
+  });
+});
+
+describe("multi-block listings", () => {
+  const contactsBlock = (...ids: string[]) =>
+    toBinary(Action6ResponseSchema, create(Action6ResponseSchema, {
+      f2: ids.map((id) => create(M_XrSchema, { f1: id })),
+    }));
+
+  test("LIST_CONTACTS merges field 2 across every block, in block order — Google's `scan`, mw_b:61438", async () => {
+    const h = fakeDispatcher([contactsBlock("a", "b"), contactsBlock("c"), contactsBlock()]);
+    const contacts = await listContacts(h.dispatcher);
+    expect(contacts.map((c) => c.f1)).toEqual(["a", "b", "c"]);
+  });
+
+  test("a single-block contact listing is unchanged by the merge", async () => {
+    const h = fakeDispatcher([contactsBlock("only")]);
+    expect((await listContacts(h.dispatcher)).map((c) => c.f1)).toEqual(["only"]);
+  });
+});
+
+describe("list pages: cursor and total", () => {
+  test("LIST_CONVERSATIONS page carries the reply's cursor (field 5) and total (field 4)", async () => {
+    const reply = toBinary(Action1ResponseSchema, create(Action1ResponseSchema, {
+      f2: [create(ConversationSchema, { conversationId: "c-1" })],
+      f4: 40,
+      f5: create(M_cDaSchema, { f1: "c-1", f2: 1_700_000_000_000n }),
+    }));
+    const page = await listConversationsPage(fakeDispatcher([reply]).dispatcher, { count: 1 });
+    expect(page.items.map((c) => c.conversationId)).toEqual(["c-1"]);
+    expect(page.total).toBe(40);
+    expect(page.cursor?.lastItemId).toBe("c-1");
+    expect(page.cursor?.lastItemTimestampMillis).toBe(1_700_000_000_000n);
+    // The cursor it hands back is the one the next request takes, byte-for-byte.
+    expect(toBinary(CursorSchema, page.cursor!)).toEqual(toBinary(CursorSchema, cursor("c-1", 1_700_000_000_000n)));
+  });
+
+  test("LIST_MESSAGES page carries the same envelope, and an empty reply yields null cursor and total", async () => {
+    const reply = toBinary(Action2ResponseSchema, create(Action2ResponseSchema, {
+      f4: 3,
+      f5: create(M_qDaSchema, { f1: "m-9", f2: 1_700_000_000_001n }),
+    }));
+    const page = await listMessagesPage(fakeDispatcher([reply]).dispatcher, "c-1");
+    expect(page.items).toEqual([]);
+    expect(page.total).toBe(3);
+    expect(page.cursor?.lastItemId).toBe("m-9");
+
+    const empty = await listMessagesPage(fakeDispatcher([new Uint8Array([])]).dispatcher, "c-1");
+    expect(empty).toEqual({ items: [], cursor: null, total: null });
+    await expect(listMessagesPage(fakeDispatcher().dispatcher, "")).rejects.toBeInstanceOf(ReadError);
+  });
+
+  test("a page reads the FIRST block, as Google's `_.Wh()` (first) callers do — mw_b:61630, 61679", async () => {
+    const block = (total: number) =>
+      toBinary(Action1ResponseSchema, create(Action1ResponseSchema, { f4: total }));
+    const page = await listConversationsPage(fakeDispatcher([block(1), block(2)]).dispatcher);
+    expect(page.total).toBe(1);
+  });
+});
+
+describe("participant thumbnails decode with the action-29 shape", () => {
+  test("returns the list at field 1, the same shape as contact thumbnails", async () => {
+    const reply = toBinary(Action29ResponseSchema, create(Action29ResponseSchema, {
+      f1: [create(M_ZAa_f1Schema, { f1: "p-1" }), create(M_ZAa_f1Schema, { f1: "p-2" })],
+    }));
+    const h = fakeDispatcher([reply]);
+    const thumbnails = await getParticipantThumbnails(h.dispatcher, ["p-1", "p-2"]);
+    expect(thumbnails.map((t) => t.f1)).toEqual(["p-1", "p-2"]);
+    expect(fieldNumbers(h.sent[0]!)).toEqual([1, 1]); // repeated string at field 1, one tag per id
+    await expect(getParticipantThumbnails(h.dispatcher, [])).rejects.toBeInstanceOf(ReadError);
+  });
+});
+
+describe("isDefaultSmsApp is action 31's boolean", () => {
+  test("reads field 1, and an empty reply is false", async () => {
+    const yes = toBinary(Action31ResponseSchema, create(Action31ResponseSchema, { f1: true }));
+    await expect(isDefaultSmsApp(fakeDispatcher([yes]).dispatcher)).resolves.toBe(true);
+    await expect(isDefaultSmsApp(fakeDispatcher().dispatcher)).resolves.toBe(false);
+    // The action stays unnamed: the export is the reading, not a name for the number.
+    expect(operationByAction(31).semantic).toBeNull();
   });
 });
 

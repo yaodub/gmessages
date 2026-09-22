@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-all.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names.json
-// Regenerate: node tools/gen-protocol.js
+// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20260918.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -22,7 +22,7 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Header } from "./bugle_pb.js";
+import type { Header, M_AckMessagesResponse_field1 } from "./bugle_pb.js";
 import { file_bugle } from "./bugle_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -30,24 +30,21 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file smartmessaging.proto.
  */
 export const file_smartmessaging: GenFile = /*@__PURE__*/
-  fileDesc("ChRzbWFydG1lc3NhZ2luZy5wcm90bxIOc21hcnRtZXNzYWdpbmciPQocR2V0Q29udGVudERlY29yYXRpb25SZXNwb25zZRIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiSgobR2V0Q29udGVudERlY29yYXRpb25SZXF1ZXN0Eh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlchIMCgR0eXBlGAIgASgFYgZwcm90bzM", [file_bugle]);
+  fileDesc("ChRzbWFydG1lc3NhZ2luZy5wcm90bxIOc21hcnRtZXNzYWdpbmciUwocR2V0Q29udGVudERlY29yYXRpb25SZXNwb25zZRIzCgZoZWFkZXIYASABKAsyIy5idWdsZS5NX0Fja01lc3NhZ2VzUmVzcG9uc2VfZmllbGQxIkoKG0dldENvbnRlbnREZWNvcmF0aW9uUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXISDAoEdHlwZRgCIAEoBWIGcHJvdG8z", [file_bugle]);
 
 /**
- * _.uC  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.kPa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message smartmessaging.GetContentDecorationResponse
  */
 export type GetContentDecorationResponse = Message<"smartmessaging.GetContentDecorationResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] accessor
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 };
 
 /**
@@ -58,8 +55,7 @@ export const GetContentDecorationResponseSchema: GenMessage<GetContentDecoration
   messageDesc(file_smartmessaging, 0);
 
 /**
- * _.G6a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * aYa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message smartmessaging.GetContentDecorationRequest

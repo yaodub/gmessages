@@ -15,9 +15,15 @@ type, and a field number the descriptor never mentions must produce nothing, whi
 that invented a slot.
 
 ```
-descriptor oracle     298 messages, 1269 fields, 0 mismatched, 0 unchecked
-codec differential  30,218 slots,  0 failed
+descriptor oracle     193 messages,  769 fields, 0 mismatched, 0 unchecked
+codec differential     904 slots,  0 failed
 ```
+
+Verified against Google's client build 20260918 (`capture/MANIFEST.json`). Against the previous pin,
+20260730, the counts were 298 messages / 1269 fields and 30,218 slots; they fell because Google deleted
+whole client subsystems between the two builds (the message-store, Fi and people-list services, and their
+request types), not because any shape this library uses moved — the structural diff of the two builds
+found only additive fields.
 
 These two counts are stable — they move only when a protocol shape does. The suite total is deliberately
 not quoted: it changes on every test added, and a hand-copied number in a seldom-published doc is stale
@@ -26,7 +32,7 @@ absent.
 
 The differential is a codec check rather than a schema check, and the distinction is worth keeping.
 Google's `toJSON` rewrites booleans identically regardless of declared type, so a wrong field number is
-invisible to it. Those 30,218 agreeing slots say the codec is right, not that the shapes are. The oracle is
+invisible to it. Those 904 agreeing slots say the codec is right, not that the shapes are. The oracle is
 what says the shapes are.
 
 ## Reproducing it

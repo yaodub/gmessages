@@ -13,12 +13,14 @@ import { AuthHeaderSchema } from "../src/measured/gen/measured_pb.js";
 import { runReceiveLoop } from "../src/session/reconnect.js";
 import type { CookieJar } from "../src/session/cookies.js";
 import {
+  ERROR_BODY_EXCERPT_BYTES,
   PBLITE_CONTENT_TYPE,
   RELAY_NETWORK,
   RELAY_USER_AGENT,
   ROTATION_USER_AGENT,
   Transport,
   TransportError,
+  UNARY_RELAY_ATTEMPTS,
   createAuthHeader,
   isPbliteContentType,
   sapisidHashHeader,
@@ -373,7 +375,10 @@ describe("failure surfaces", () => {
   });
 
   test("other HTTP failures are typed too, and keep their status", async () => {
-    const h = harness([{ status: 500, body: "" }]);
+    // Three 5xx replies: the relay path retries, and the LAST attempt's status is the one reported.
+    const h = harness([{ status: 500, body: "" }, { status: 500, body: "" }, { status: 500, body: "" }], {
+      sleep: async () => {},
+    });
     await expect(h.transport.callUnary({ url: RELAY_URL })).rejects.toMatchObject({
       kind: "http",
       status: 500,
@@ -403,9 +408,12 @@ describe("failure surfaces", () => {
 
   test("a unary network failure is typed and keeps its cause", async () => {
     const boom = new Error("connection reset");
-    const h = harness(() => {
-      throw boom;
-    });
+    const h = harness(
+      () => {
+        throw boom;
+      },
+      { sleep: async () => {} }, // the relay retry would otherwise wait out real seconds here
+    );
     const error = await h.transport.callUnary({ url: RELAY_URL }).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(TransportError);
     expect((error as TransportError).kind).toBe("network");
@@ -418,6 +426,140 @@ describe("failure surfaces", () => {
       throw boom;
     });
     await expect(h.transport.asFetch("relay")(RELAY_URL)).rejects.toBe(boom);
+  });
+});
+
+describe("unary relay retry", () => {
+  // `_.qz` wraps every Tachyon RPC in `retry(…, {attempts: 3, fl: NSa})` (mw_b:38524-38528): three
+  // attempts in all, each wait the ladder rung plus 250-499 ms of jitter (mw_b:37361-37378). The rng
+  // is pinned to 0, the jitter's floor, so the sequence is exact.
+  function retrying(replies: readonly Reply[] | Responder) {
+    const sleeps: number[] = [];
+    const h = harness(replies, {
+      sleep: async (ms) => {
+        sleeps.push(ms);
+      },
+      random: () => 0,
+    });
+    return { ...h, sleeps, get calls() { return h.calls; } };
+  }
+
+  test("a 5xx is retried three times in all, on the ladder, and the last status is the verdict", async () => {
+    const h = retrying([{ status: 500, body: "" }, { status: 503, body: "" }, { status: 502, body: "" }]);
+    await expect(h.transport.callUnary({ url: RELAY_URL })).rejects.toMatchObject({
+      kind: "http",
+      status: 502,
+    });
+    expect(h.calls).toHaveLength(UNARY_RELAY_ATTEMPTS);
+    expect(h.sleeps).toEqual([1250, 2250]);
+  });
+
+  test("a 5xx that recovers returns the later success", async () => {
+    const h = retrying([{ status: 500, body: "" }, { body: "[1]" }]);
+    await expect(h.transport.callUnary({ url: RELAY_URL })).resolves.toMatchObject({ status: 200 });
+    expect(h.calls).toHaveLength(2);
+    expect(h.sleeps).toEqual([1250]);
+  });
+
+  test("a network failure is retried the same way, and keeps the last cause", async () => {
+    let attempts = 0;
+    const h = retrying(() => {
+      attempts += 1;
+      throw new Error(`connection reset ${attempts}`);
+    });
+    const error = await h.transport.callUnary({ url: RELAY_URL }).catch((e: unknown) => e);
+    expect((error as TransportError).kind).toBe("network");
+    expect(String((error as TransportError).cause)).toContain("connection reset 3");
+    expect(h.sleeps).toEqual([1250, 2250]);
+  });
+
+  test("a 4xx is never retried: the request is wrong, not the weather", async () => {
+    for (const status of [400, 401, 403, 404, 429]) {
+      const h = retrying([{ status, body: "" }]);
+      await expect(h.transport.callUnary({ url: RELAY_URL })).rejects.toMatchObject({ status });
+      expect(h.calls).toHaveLength(1);
+      expect(h.sleeps).toEqual([]);
+    }
+  });
+
+  test("rotation calls are never retried: they have their own cadence and a 429 for hot retries", async () => {
+    const h = retrying([{ status: 500, body: "" }]);
+    await expect(
+      h.transport.callUnary({ url: "https://accounts.google.com/RotateCookies", kind: "rotation" }),
+    ).rejects.toMatchObject({ status: 500 });
+    expect(h.calls).toHaveLength(1);
+    expect(h.sleeps).toEqual([]);
+  });
+
+  test("an aborted request is not retried", async () => {
+    const controller = new AbortController();
+    const h = retrying(() => {
+      controller.abort();
+      throw new Error("aborted");
+    });
+    await expect(
+      h.transport.callUnary({ url: RELAY_URL, signal: controller.signal }),
+    ).rejects.toMatchObject({ kind: "network" });
+    expect(h.calls).toHaveLength(1);
+    expect(h.sleeps).toEqual([]);
+  });
+});
+
+describe("what a failed body says", () => {
+  test("a pblite RpcStatus 401 yields the status name and the ErrorInfo reason", async () => {
+    // Under `application/json+protobuf` the body is `[code, message, details]` (mw_b:37541-37557);
+    // measured 2026-08-03 as `[16, "Request had invalid authentication credentials …", …]` with a
+    // `SESSION_COOKIE_INVALID` ErrorInfo among the details. That reason is what tells a dead jar from
+    // any other 401, and it used to be thrown away with the body.
+    const body =
+      '[16,"Request had invalid authentication credentials.",' +
+      '[["type.googleapis.com/google.rpc.ErrorInfo",["SESSION_COOKIE_INVALID","instantmessaging-pa.googleapis.com",[]]]]]';
+    const h = harness([{ status: 401, body }]);
+    const error = await h.transport.callUnary({ url: RELAY_URL }).catch((e: unknown) => e);
+    expect(error).toMatchObject({
+      kind: "unauthorized",
+      status: 401,
+      grpcStatus: "UNAUTHENTICATED",
+      reason: "SESSION_COOKIE_INVALID",
+      bodyExcerpt: body,
+    });
+    expect((error as TransportError).message).toBe(
+      "transport: HTTP 401 UNAUTHENTICATED SESSION_COOKIE_INVALID",
+    );
+  });
+
+  test("the JSON error shape yields the same facts", async () => {
+    const body = JSON.stringify({
+      error: {
+        code: 401,
+        message: "Request had invalid authentication credentials.",
+        status: "UNAUTHENTICATED",
+        details: [
+          { "@type": "type.googleapis.com/google.rpc.ErrorInfo", reason: "SESSION_COOKIE_INVALID" },
+        ],
+      },
+    });
+    const h = harness([{ status: 401, body, contentType: "application/json" }]);
+    await expect(h.transport.callUnary({ url: RELAY_URL })).rejects.toMatchObject({
+      grpcStatus: "UNAUTHENTICATED",
+      reason: "SESSION_COOKIE_INVALID",
+    });
+  });
+
+  test("a body that says nothing leaves the fields null and the message bare", async () => {
+    const h = harness([{ status: 400, body: "<html>nope</html>", contentType: "text/html" }]);
+    const error = await h.transport.callUnary({ url: RELAY_URL }).catch((e: unknown) => e);
+    expect(error).toMatchObject({ status: 400, grpcStatus: null, reason: null });
+    expect((error as TransportError).message).toBe("transport: HTTP 400");
+    expect((error as TransportError).bodyExcerpt).toBe("<html>nope</html>");
+  });
+
+  test("the excerpt is bounded and never reaches the message", async () => {
+    const body = "x".repeat(ERROR_BODY_EXCERPT_BYTES * 4);
+    const h = harness([{ status: 400, body }]);
+    const error = await h.transport.callUnary({ url: RELAY_URL }).catch((e: unknown) => e);
+    expect((error as TransportError).bodyExcerpt).toHaveLength(ERROR_BODY_EXCERPT_BYTES);
+    expect(String(error)).not.toContain("xxxx");
   });
 });
 
@@ -445,6 +587,15 @@ describe("request shaping", () => {
     const without = harness([{}]);
     await without.transport.send({ url: RELAY_URL });
     expect(without.calls[0]!.headers["x-goog-api-key"]).toBeUndefined();
+  });
+
+  test("relay API calls carry X-User-Agent grpc-web-javascript/0.1; a page fetch does not", async () => {
+    // The one header Google's gRPC-web transport adds besides Content-Type (`V5a`, mw_b:49521-49524).
+    const h = harness([{}, {}]);
+    await h.transport.send({ url: RELAY_URL });
+    await h.transport.send({ url: "https://messages.google.com/web/config" });
+    expect(h.calls[0]!.headers["x-user-agent"]).toBe("grpc-web-javascript/0.1");
+    expect(h.calls[1]!.headers["x-user-agent"]).toBeUndefined();
   });
 
   test("caller headers override the defaults", async () => {

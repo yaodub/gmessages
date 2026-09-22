@@ -5,10 +5,12 @@
 // generated `docs-api/` tree for the same patterns the dist guard forbids, so a leak becomes a failed
 // docs build rather than a shipped page nobody re-audits. Kept as its own file because the dist guard
 // walks `.js`/`.d.ts` under `dist/` and this walks `.html` under `docs-api/`; the FORBIDDEN list is
-// intentionally identical between the two.
+// shared (forbidden-markers.mjs), so the two channels cannot drift.
 
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
+
+import { FORBIDDEN } from "./forbidden-markers.mjs";
 
 const DOCS = new URL("../docs-api/", import.meta.url).pathname;
 
@@ -16,19 +18,6 @@ if (!existsSync(DOCS)) {
   console.error(`check-docs-provenance: ${DOCS} does not exist. Run \`pnpm run docs\` first.`);
   process.exit(1);
 }
-
-// Identical to check-dist-provenance.mjs. If one changes, change both — they guard the same secret
-// against two different publish channels (the npm tarball and the docs site).
-const FORBIDDEN = [
-  /\bZone [ABC]\b/,
-  /@measured\b/,
-  /\bmw_[a-z_]+:\d{3,}/,
-  /\bcharter\b/i,
-  /\blibgm\b/i,
-  /\bAGPL\b/,
-  /NOT derived from Google/i,
-  /zero reference content/i,
-];
 
 function walk(dir) {
   const out = [];

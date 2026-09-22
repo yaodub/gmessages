@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-all.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names.json
-// Regenerate: node tools/gen-protocol.js
+// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20260918.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -28,102 +28,10 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file people.proto.
  */
 export const file_people: GenFile = /*@__PURE__*/
-  fileDesc("CgxwZW9wbGUucHJvdG8SBnBlb3BsZSIrChhMaXN0Q29udGFjdFBlb3BsZVJlcXVlc3QSDwoHY29udGV4dBgIIAEoDCJHChpMaXN0UGVvcGxlQnlLbm93bklkUmVxdWVzdBIKCgJpZBgBIAEoDBIMCgR0eXBlGAIgASgFEg8KB2NvbnRleHQYBSABKAwiKwoYTGlzdFN0YXJyZWRQZW9wbGVSZXF1ZXN0Eg8KB2NvbnRleHQYByABKAwiIwoQR2V0UGVvcGxlUmVxdWVzdBIPCgdjb250ZXh0GAQgASgMIjMKGUxpc3RTdGFycmVkUGVvcGxlUmVzcG9uc2USCgoCZjEYASABKAwSCgoCZjYYBiABKAxiBnByb3RvMw");
+  fileDesc("CgxwZW9wbGUucHJvdG8SBnBlb3BsZSIjChBHZXRQZW9wbGVSZXF1ZXN0Eg8KB2NvbnRleHQYBCABKAxiBnByb3RvMw");
 
 /**
- * t7b  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
- * Structure from accessor call sites; no generated descriptor was bound.
- *
- * @generated from message people.ListContactPeopleRequest
- */
-export type ListContactPeopleRequest = Message<"people.ListContactPeopleRequest"> & {
-  /**
-   * message Context, which is not in the recovered graph — kept as an opaque slot
-   *
-   * [accessor] accessor
-   *
-   * @generated from field: bytes context = 8;
-   */
-  context: Uint8Array;
-};
-
-/**
- * Describes the message people.ListContactPeopleRequest.
- * Use `create(ListContactPeopleRequestSchema)` to create a new message.
- */
-export const ListContactPeopleRequestSchema: GenMessage<ListContactPeopleRequest> = /*@__PURE__*/
-  messageDesc(file_people, 0);
-
-/**
- * _.u7b  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
- * Structure from accessor call sites; no generated descriptor was bound.
- *
- * @generated from message people.ListPeopleByKnownIdRequest
- */
-export type ListPeopleByKnownIdRequest = Message<"people.ListPeopleByKnownIdRequest"> & {
-  /**
-   * no wire type recovered
-   *
-   * [accessor] accessor
-   *
-   * @generated from field: bytes id = 1;
-   */
-  id: Uint8Array;
-
-  /**
-   * [accessor] accessor
-   *
-   * @generated from field: int32 type = 2;
-   */
-  type: number;
-
-  /**
-   * message Context, which is not in the recovered graph — kept as an opaque slot
-   *
-   * [accessor] accessor
-   *
-   * @generated from field: bytes context = 5;
-   */
-  context: Uint8Array;
-};
-
-/**
- * Describes the message people.ListPeopleByKnownIdRequest.
- * Use `create(ListPeopleByKnownIdRequestSchema)` to create a new message.
- */
-export const ListPeopleByKnownIdRequestSchema: GenMessage<ListPeopleByKnownIdRequest> = /*@__PURE__*/
-  messageDesc(file_people, 1);
-
-/**
- * _.v7b  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
- * Structure from accessor call sites; no generated descriptor was bound.
- *
- * @generated from message people.ListStarredPeopleRequest
- */
-export type ListStarredPeopleRequest = Message<"people.ListStarredPeopleRequest"> & {
-  /**
-   * message Context, which is not in the recovered graph — kept as an opaque slot
-   *
-   * [accessor] accessor
-   *
-   * @generated from field: bytes context = 7;
-   */
-  context: Uint8Array;
-};
-
-/**
- * Describes the message people.ListStarredPeopleRequest.
- * Use `create(ListStarredPeopleRequestSchema)` to create a new message.
- */
-export const ListStarredPeopleRequestSchema: GenMessage<ListStarredPeopleRequest> = /*@__PURE__*/
-  messageDesc(file_people, 2);
-
-/**
- * _.b8b  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.bWb  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message people.GetPeopleRequest
@@ -144,39 +52,5 @@ export type GetPeopleRequest = Message<"people.GetPeopleRequest"> & {
  * Use `create(GetPeopleRequestSchema)` to create a new message.
  */
 export const GetPeopleRequestSchema: GenMessage<GetPeopleRequest> = /*@__PURE__*/
-  messageDesc(file_people, 3);
-
-/**
- * _.qC  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
- * Structure from accessor call sites; no generated descriptor was bound.
- *
- * @generated from message people.ListStarredPeopleResponse
- */
-export type ListStarredPeopleResponse = Message<"people.ListStarredPeopleResponse"> & {
-  /**
-   * no wire type recovered
-   *
-   * [placeholder] accessor
-   *
-   * @generated from field: bytes f1 = 1;
-   */
-  f1: Uint8Array;
-
-  /**
-   * no wire type recovered
-   *
-   * [placeholder] accessor
-   *
-   * @generated from field: bytes f6 = 6;
-   */
-  f6: Uint8Array;
-};
-
-/**
- * Describes the message people.ListStarredPeopleResponse.
- * Use `create(ListStarredPeopleResponseSchema)` to create a new message.
- */
-export const ListStarredPeopleResponseSchema: GenMessage<ListStarredPeopleResponse> = /*@__PURE__*/
-  messageDesc(file_people, 4);
+  messageDesc(file_people, 0);
 

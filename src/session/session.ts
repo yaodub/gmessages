@@ -2,8 +2,8 @@ import { GmessagesError } from "../errors.js";
 import type { RawFrame } from "../codec/framing.js";
 import { missingRequired, type CookieJar } from "./cookies.js";
 import type { PairingState, SessionState } from "./persist.js";
-import type { LoopExit } from "./reconnect.js";
-import { nextPollSeconds, type AdvanceOutcome } from "./rotation.js";
+import type { LoopExit, RefreshCause } from "./reconnect.js";
+import { nextPollSeconds, rotationBackoffSeconds, type AdvanceOutcome } from "./rotation.js";
 
 /** Google arms its proactive refresh at 90% of the token's own lifetime (`the bundle`). */
 export const REFRESH_TIMER_FRACTION = 0.9;
@@ -16,6 +16,13 @@ export const MAX_TIMER_DELAY_MS = 2147483647;
 
 /** Google's advertised `hfcr` cadence, used when an outcome carries no usable interval. */
 export const DEFAULT_ROTATION_FALLBACK_SECONDS = 600;
+
+/**
+ * Cadence of the timer-driven correlation sweep. The loop also sweeps per received chunk, but a stalled
+ * stream delivers no chunks, so without a clock of its own a pending request never times out. One second
+ * is what Google's stream watchdog polls at (`_.Ih(1E3)`, the bundle, L37400).
+ */
+export const CORRELATION_SWEEP_MS = 1000;
 
 /**
  * Floor on the proactive refresh delay.
@@ -58,8 +65,13 @@ export interface ReceiveStreamOptions {
   readonly onFrame: (frame: RawFrame) => void;
   /** the `expireOverdue`, driven per chunk and per iteration by the loop. */
   readonly sweep: () => void;
-  /** Runs before every attempt: every attempt bears the token, so every attempt is gated. */
-  readonly refresh: () => Promise<void>;
+  /**
+   * Runs before every attempt: every attempt bears the token, so every attempt is gated. With
+   * `"unauthorized"` the relay just refused the token, and the refresh is forced past the gate.
+   */
+  readonly refresh: (cause?: RefreshCause) => Promise<void>;
+  /** The loop's silence watchdog, off when absent. See `SessionOptions.silenceTimeoutMs`. */
+  readonly silenceTimeoutMs?: number;
 }
 
 export interface SessionTransport {
@@ -99,14 +111,19 @@ export interface CorrelationSink {
 
 /**
  * Why a session stopped being usable, from `finished()` or `onDead`. Safe to log — no arm carries a
- * credential. `jar-dead` is the one to key on: it means the cookies no longer authenticate and the
- * recovery is a fresh session import, not a retry.
+ * credential. Two arms name a recovery: `jar-dead` means the cookies no longer authenticate and the
+ * recovery is a fresh session import, not a retry; `unpaired` means the relay or the phone revoked the
+ * pairing (gRPC NOT_FOUND, "re-registration needed", the bundle, L37445), so a fresh jar will not help and only
+ * re-pairing will. `preempted` means another client took the active session; `source` says whether a
+ * user-alert push or a response's not-active flag said so, and `alertType` carries the alert's type.
  */
 export type DeathReason =
   | { readonly kind: "jar-dead" }
   | { readonly kind: "stream-fatal"; readonly status: number }
   | { readonly kind: "stream-error"; readonly error: unknown }
-  | { readonly kind: "refresh-failed"; readonly error: unknown };
+  | { readonly kind: "refresh-failed"; readonly error: unknown }
+  | { readonly kind: "unpaired" }
+  | { readonly kind: "preempted"; readonly source: "alert" | "response"; readonly alertType?: number };
 
 /**
  * `AdvanceOutcome` with the jar stripped, per arm. Rotation events are documented as safe to log
@@ -228,6 +245,12 @@ export interface SessionOptions {
   /** Rotation outcomes and stall verdicts. A dying session is invisible without this. */
   readonly onRotation?: (event: RotationEvent) => void;
   readonly rotationFallbackSeconds?: number;
+  /**
+   * Silence watchdog for the receive stream: rebind when no frame (heartbeats count) has arrived for
+   * this long. OFF by default. Google's threshold is page-injected (`B0j7sf`, the bundle, L42301) and not in the
+   * bundle, so there is no value to copy — set one from a measured heartbeat cadence, with margin.
+   */
+  readonly silenceTimeoutMs?: number;
 }
 
 export class MissingCookiesError extends GmessagesError {
@@ -263,6 +286,15 @@ function isUnauthorized(error: unknown): boolean {
   if (typeof error !== "object" || error === null) return false;
   const candidate = error as { kind?: unknown; status?: unknown };
   return candidate.kind === "unauthorized" || candidate.status === 401;
+}
+
+/**
+ * Does this error say the registration no longer exists? HTTP 404 is gRPC NOT_FOUND (`xpa`, the bundle, L11758),
+ * which Google's client treats as "re-registration needed" (the bundle, L37445). Structural, as above.
+ */
+function isNotFound(error: unknown): boolean {
+  if (typeof error !== "object" || error === null) return false;
+  return (error as { status?: unknown }).status === 404;
 }
 
 export class MissingTokenDataError extends GmessagesError {
@@ -314,12 +346,16 @@ export class Session {
   private readonly onDead: (reason: DeathReason) => void;
   private readonly onRotation: ((event: RotationEvent) => void) | undefined;
   private readonly rotationFallbackSeconds: number;
+  /** The interval the last rotation cycle was scheduled on; what a failed cycle doubles from. */
+  private rotationIntervalSeconds: number;
+  private readonly silenceTimeoutMs: number | undefined;
 
   private currentStatus: SessionStatus = "live";
   private token: HeldToken | null = null;
   private refreshInFlight: Promise<void> | null = null;
   private rotationTimer: unknown = null;
   private refreshTimer: unknown = null;
+  private sweepTimer: unknown = null;
   private streamAbort: AbortController | null = null;
   private streamRun: Promise<void> | null = null;
   // Identifies the current rotation loop. `startRotator` bumps it; each `rotationCycle` carries the
@@ -352,6 +388,7 @@ export class Session {
     this.onFrame = options.onFrame;
     this.onDead = options.onDead;
     this.onRotation = options.onRotation;
+    this.silenceTimeoutMs = options.silenceTimeoutMs;
     // Sanitised at the door rather than at each use. This is a public option, so a 0, a negative or a
     // NaN arrives from outside; every one of them becomes a 0 ms rotation timer, and a rotation cycle
     // issues two HTTP requests. Rejecting the bad value here means the loop downstream can trust it.
@@ -360,6 +397,7 @@ export class Session {
       fallback !== undefined && Number.isFinite(fallback) && fallback > 0
         ? fallback
         : DEFAULT_ROTATION_FALLBACK_SECONDS;
+    this.rotationIntervalSeconds = this.rotationFallbackSeconds;
     this.lastAdvanceAtMs = options.clock.now();
   }
 
@@ -434,6 +472,23 @@ export class Session {
     }
   }
 
+  /**
+   * Ask the relay whether the login still works, and nothing else. Three states because two are not
+   * enough: a network failure or a 5xx says nothing about the login, and reporting `expired` for one
+   * sends a caller to re-export cookies that were fine (measured live). `expired` kills the session with
+   * `jar-dead`, as `checkLiveness` does; `unknown` leaves it exactly as it was.
+   */
+  async probeLiveness(): Promise<"alive" | "expired" | "unknown"> {
+    try {
+      await this.refreshNow();
+      return "alive";
+    } catch (error) {
+      if (!isUnauthorized(error)) return "unknown";
+      this.die({ kind: "jar-dead" });
+      return "expired";
+    }
+  }
+
   /** Release the stream, both timers and every pending request, then write state out. */
   async stop(): Promise<void> {
     if (this.currentStatus === "stopped") return;
@@ -441,6 +496,24 @@ export class Session {
     this.stopTimers();
     await this.abortStream();
     this.correlation.failAll(new SessionStoppedError());
+    await this.flushAndSeal();
+  }
+
+  /**
+   * Tear down exactly as `stop()` does — stream aborted and awaited, timers cleared, pending requests
+   * failed, store flushed and sealed — but as a DEATH: `reason` reaches `onDead` and the status reads
+   * `dead`. For verdicts that arrive on the stream itself rather than from the loop: the phone revoking
+   * the pairing (`unpaired`), another client taking the active session (`preempted`). Idempotent, and a
+   * no-op after `stop()` or after any death.
+   */
+  async terminate(reason: DeathReason): Promise<void> {
+    if (this.currentStatus !== "live") return;
+    this.die(reason);
+    await this.abortStream();
+    await this.flushAndSeal();
+  }
+
+  private async flushAndSeal(): Promise<void> {
     try {
       await this.store.flush();
     } finally {
@@ -519,7 +592,13 @@ export class Session {
     if (!this.rotationCurrent(epoch)) return;
     if (failed) this.emitRotation({ kind: "error", error: failure });
 
-    let seconds = this.rotationFallbackSeconds;
+    // A cycle that THREW doubles the interval it was running on (Google's rotation bundle does the
+    // same on error, floored at 60 s — `rotationBackoffSeconds`), so a broken endpoint is polled
+    // ever more slowly instead of at the fallback cadence forever. A cycle that returned resets to
+    // what the server named.
+    let seconds = failed
+      ? rotationBackoffSeconds(this.rotationIntervalSeconds)
+      : this.rotationFallbackSeconds;
     if (outcome) {
       // outcome.jar is NOT persisted here: absorption happens at the transport
       // chokepoint, which already handed the rotated jar to the store through onJarUpdate. Writing
@@ -576,6 +655,7 @@ export class Session {
     // the network allows. `seconds` is finite and positive by the time it arrives: `nextPollSeconds`
     // rejects non-positive intervals and the constructor sanitizes the caller-supplied fallback.
     const delayMs = Math.min(Math.max(seconds * 1000, MIN_ROTATION_DELAY_MS), MAX_TIMER_DELAY_MS);
+    this.rotationIntervalSeconds = seconds;
     this.rotationTimer = this.clock.setTimeout(() => {
       this.rotationTimer = null;
       void this.rotationCycle(epoch);
@@ -686,6 +766,12 @@ export class Session {
       this.die({ kind: "jar-dead" });
       return;
     }
+    if (isNotFound(error)) {
+      // NOT_FOUND from RegisterRefresh: the registration is gone (the bundle, L37445), so no later attempt can
+      // mint a token. Retrying to expiry, as before, only postponed the verdict and hid its name.
+      this.die({ kind: "unpaired" });
+      return;
+    }
     if (!token || remainingMs <= MIN_REFRESH_DELAY_MS) {
       // The token ran out of life while transient retries kept failing: now it is fatal.
       this.die({ kind: "refresh-failed", error });
@@ -711,21 +797,28 @@ export class Session {
         sweep: () => {
           this.correlation.expireOverdue();
         },
-        refresh: async () => {
+        ...(this.silenceTimeoutMs !== undefined ? { silenceTimeoutMs: this.silenceTimeoutMs } : {}),
+        refresh: async (cause) => {
           try {
-            await this.ensureFreshToken();
+            // Forced past the freshness gate on `"unauthorized"`: the relay has just refused a token the
+            // gate still reads as fresh, and Google answers that with RegisterRefresh then a rebind
+            // (the bundle, L37443).
+            if (cause === "unauthorized") await this.refreshNow();
+            else await this.ensureFreshToken();
           } catch (error) {
             // Classify HERE, where the error types are defined. The loop calls this before every
             // attempt and outside its outcome switch, so an unfiltered throw kills an otherwise-healthy
             // session over one transient hiccup — while an unfiltered CATCH is just as wrong, letting
             // the attempt proceed on a stale token and surface as a bare 401 that names nothing.
             //
-            // Terminal: dead credentials, absent token data (a hard error in Google's client, never a
-            // default) and a clock skew that survived its one re-sign. Everything else is weather: the
-            // held token is very likely still valid, and if it is not, the attempt answers
-            // `unauthorized` and the loop's own recovery path handles it with the cause intact.
+            // Terminal: dead credentials, a gone registration, absent token data (a hard error in
+            // Google's client, never a default) and a clock skew that survived its one re-sign.
+            // Everything else is weather: the held token is very likely still valid, and if it is not,
+            // the attempt answers `unauthorized` and the loop's own recovery path handles it with the
+            // cause intact.
             if (
               isUnauthorized(error) ||
+              isNotFound(error) ||
               error instanceof MissingTokenDataError ||
               error instanceof ClockSkewError
             ) {
@@ -747,16 +840,38 @@ export class Session {
           // proactive-refresh timer already reports `refresh-failed` for the identical failure, so
           // without this the DeathReason depended on which noticed first.
           if (isUnauthorized(error)) this.die({ kind: "jar-dead" });
+          else if (isNotFound(error)) this.die({ kind: "unpaired" });
           else if (error instanceof MissingTokenDataError || error instanceof ClockSkewError) {
             this.die({ kind: "refresh-failed", error });
           } else this.die({ kind: "stream-error", error });
         },
       );
+    this.armSweepTimer();
   }
 
   private handleStreamExit(exit: LoopExit): void {
-    // "aborted" only ever happens because this client asked: stop, or a jar swap restarting the stream.
-    if (exit.kind === "fatal") this.die({ kind: "stream-fatal", status: exit.status });
+    // "aborted" only ever happens because this client asked: stop, terminate, or a jar swap.
+    if (exit.kind !== "fatal") return;
+    // The loop has already spent its one refresh-and-rebind on a 401, so a 401
+    // that reaches here survived it: the credentials are finished, the verdict every other path gives.
+    // A 404 is gRPC NOT_FOUND, "re-registration needed" (the bundle, L37445): the pairing is gone.
+    if (exit.status === 401) this.die({ kind: "jar-dead" });
+    else if (exit.status === 404) this.die({ kind: "unpaired" });
+    else this.die({ kind: "stream-fatal", status: exit.status });
+  }
+
+  /**
+   * The loop sweeps per received chunk; this sweeps on the clock, so a request pending against a
+   * stalled stream still times out. Re-armed per tick rather than an interval: `SessionClock` has no
+   * interval, and one timer at a time is one thing to clear.
+   */
+  private armSweepTimer(): void {
+    if (this.currentStatus !== "live") return;
+    this.sweepTimer = this.clock.setTimeout(() => {
+      this.sweepTimer = null;
+      this.correlation.expireOverdue();
+      this.armSweepTimer();
+    }, CORRELATION_SWEEP_MS);
   }
 
   private die(reason: DeathReason): void {
@@ -789,6 +904,10 @@ export class Session {
     if (this.rotationTimer !== null) {
       this.clock.clearTimeout(this.rotationTimer);
       this.rotationTimer = null;
+    }
+    if (this.sweepTimer !== null) {
+      this.clock.clearTimeout(this.sweepTimer);
+      this.sweepTimer = null;
     }
     this.clearRefreshTimer();
   }

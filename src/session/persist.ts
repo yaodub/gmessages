@@ -36,7 +36,11 @@ export interface PairingState {
 export interface SessionState {
   readonly jar: CookieJar;
   readonly pairing: PairingState | null;
-  /** Stream-resumption cursor. Decimal string, never a number: may exceed 2^53. */
+  /**
+   * Stream-resumption cursor: the outer envelope's field 3 (int64 MICROseconds) of the most recent block
+   * received. Decimal string, never a number: may exceed 2^53. The next long poll asks to resume from
+   * `lastSeen - 1`.
+   */
   readonly lastSeen: string | null;
 }
 
@@ -210,7 +214,11 @@ export class SessionStore {
     this.markDirty();
   }
 
-  /** Advance the stream-resumption cursor, so a reconnect resumes rather than replays. */
+  /**
+   * Advance the stream-resumption cursor, so a reconnect resumes rather than replays. `lastSeen` is the
+   * decimal string of the envelope's field-3 microseconds; the caller passes every block's value and the
+   * debounce coalesces them, so the blob trails the stream by at most `debounceMs`.
+   */
   setLastSeen(lastSeen: string): void {
     this.current = { ...this.current, lastSeen };
     this.markDirty();

@@ -38,8 +38,12 @@ that file anywhere: it holds account-wide credentials.
 - **Media** — encrypted upload and download, both directions, chunked AES-GCM as the client does it.
   An attachment arrives with no handle until it is resolved (`getFullSizeMedia`), which is a request,
   not a wait — and it completes a moment after it returns rather than in its reply.
-- **Delivery** — reports `sending` / `accepted` / `delivered` / `read`, and tells you when a thread can
-  never report delivery at all.
+- **Delivery** — reports `sending` / `accepted` / `delivered` / `read` / `failed`, classifies a message's
+  direction from its status the way Google's client does (`directionOf`), and tells you when a thread
+  can never report delivery at all.
+- **Stays in step with the relay** — acknowledges every delivered block, resumes from the last-seen
+  timestamp on reconnect, follows a reassigned session id, and reports preemption by another client or
+  a revoked pairing as a distinct death rather than a silent stall.
 
 ## What it does not do
 
@@ -72,8 +76,8 @@ emits — so every field number and wire type comes from Google's compiler rathe
 of minified source.
 
 ```
-descriptor oracle     298 messages, 1269 fields, 0 mismatched, 0 unchecked
-codec differential  30,218 slots,  0 failed
+descriptor oracle     193 messages,  769 fields, 0 mismatched, 0 unchecked
+codec differential     904 slots,  0 failed
 ```
 
 Those suites need Google's bundle, which is not redistributable. They are excluded from collection when it

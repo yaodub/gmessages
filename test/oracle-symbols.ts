@@ -1,0 +1,441 @@
+// Every minified coordinate the oracle suites use, per Google build — and which build is loaded.
+//
+// A minified name is a coordinate into ONE build: Google renames nearly every identifier on each
+// rebuild while the structure survives. So no suite hardcodes a name. Each asks this table for a
+// ROLE (`byteHash`, `ackBuilder`), and the table answers for the build the loader is pointed at.
+//
+// Which build: `GM_CAPTURE_DIR` names the capture directory (default: the tracked `capture/`, resolved
+// against the working directory when relative), and that directory's `MANIFEST.json` `clientVersion`
+// selects the row. A capture with no row fails loudly: a new build is re-pointed here, never guessed.
+//
+// How a row is made: every new name was found by STRUCTURE, not by name — the old function's body,
+// constants and call shape, matched to the unique function in the new build that does the same.
+// The trailing comment on each entry is the line in that build's PRETTY file (`pretty/<module>.js`)
+// where the definition sits, and the anchor that identified it. A re-point cites its evidence.
+//
+// Class symbols for the generated schema are NOT here: they live in `proto/manifest.json`, one
+// manifest per build, and a row names its manifest (or `null` until one is keyed to that build).
+//
+// Imports only node builtins; `js-oracle.ts` and the suites read it, and it reads nothing of theirs.
+
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+/** A module loaded as a DELTA over the base: `file` minus its common prefix with `base`. */
+export interface Layer {
+  readonly name: string;
+  readonly file: string;
+  readonly base: string;
+}
+
+/** The roles the suites ask for. Values are names in that build; see each row for provenance. */
+export interface OracleSymbols {
+  // ---- the message kernel (exports) ----
+  /** `_.n`, the message base class: `constructor(a) {this.<backing> = ...}`, `toJSON`, `serialize`. */
+  readonly messageBase: string;
+  /** `b => <binaryWriter>(b, descriptor)`: a descriptor-driven binary serializer factory. */
+  readonly serializerFactory: string;
+  /** The prototype method `<Ctor>.prototype.X = <factory>(descriptor)` installs: binary bytes out. */
+  readonly serializeMethod: string;
+  /** The request classes' header setter, `X(a) { return _.U(this, 1, a) }`. */
+  readonly setHeaderMethod: string;
+  readonly setString: string;
+  readonly setBytes: string;
+  readonly setInt64: string;
+  readonly setInt32: string;
+  readonly setEnum: string;
+  readonly setMessage: string;
+  readonly getInt64: string;
+  readonly int64ToDecimal: string;
+  readonly getBytes: string;
+  readonly bytesToU8: string;
+  readonly getBool: string;
+  readonly getMessage: string;
+
+  // ---- payload crypto (module-locals) ----
+  readonly payloadCipher: string;
+  readonly hkdf: string;
+  readonly byteHash: string;
+  readonly rev1Digest: string;
+  readonly d2dSalt: string;
+  /** `new InjectionToken("DERIVE_GAIA_PAIRING_REV1_KEYS", {factory: () => deriver})`. */
+  readonly rev1KeysToken: string;
+  /** InjectionToken's provider property, and the provider's factory property. */
+  readonly tokenProvider: string;
+  readonly providerFactory: string;
+  /** The `{enc, hmac}` key pair's two property names, as the bundle carries it. */
+  readonly keyPairEnc: string;
+  readonly keyPairHmac: string;
+  readonly storageEncKey: string;
+  readonly storageHmacKey: string;
+  readonly dittoSalt1: string;
+  readonly dittoInfo1: string;
+  readonly dittoSalt2: string;
+  readonly dittoInfo2: string;
+  /** Accept ServerInit: the handshake function with `encode("client")`/`encode("server")` inline. */
+  readonly acceptServerInit: string;
+  /** "Pairing to phone": persists the derived pair under the two storage keys. */
+  readonly persistPairing: string;
+  /** The arrow parameter inside `persistPairing` that holds the derived pair (`d => ... set(k, d.<enc>)`). */
+  readonly persistResultParam: string;
+
+  // ---- the UKEY2 handshake ----
+  readonly clientFinishedBuilder: string;
+  readonly ukey2EnvelopeSerializer: string;
+  readonly cipherCommitmentBuilder: string;
+  readonly clientInitBuilder: string;
+  readonly gaiaPairingRequestContainer: string;
+  readonly ukey2Message: string;
+  readonly signInDeviceIdDescriptor: string;
+  readonly signInNonceDescriptor: string;
+  readonly ukey2ClientInitClass: string;
+  readonly ukey2ServerInit: string;
+  readonly ukey2ClientFinishedClass: string;
+  readonly genericPublicKey: string;
+
+  // ---- the sign-in request ----
+  /**
+   * `nonce bytes -> nonce message`. A NAME where Google keeps the function; an EXPRESSION, evaluated
+   * in the base module's scope, where Google inlined it — transcribed verbatim from the cited line.
+   */
+  readonly signInNonceBuilder: string;
+  readonly deviceIdBlank: string;
+  /** `(deviceId, id) -> deviceId`; name or inlined expression, as `signInNonceBuilder`. */
+  readonly deviceIdWithId: string;
+  readonly signInBuilder: string;
+  /**
+   * The sign-in builder's call shape. `serviceNetworkKey` names the property of a leading service
+   * argument the builder reads the network from; `null` means the builder takes the init bag alone
+   * and hardcodes the network. `nonceKey` is the init bag's nonce property.
+   */
+  readonly signInServiceNetworkKey: string | null;
+  readonly signInNonceKey: string;
+
+  // ---- subscribe ----
+  readonly outgoingRpcData: string;
+  readonly getUpdatesSerializer: string;
+
+  // ---- the Tachyon codecs ----
+  readonly clientInfo: string;
+  readonly authHeader: string;
+  readonly registerInner: string;
+  readonly refreshRequest: string;
+  readonly refreshResponse: string;
+  readonly tokenData: string;
+  readonly receiveRequest: string;
+  readonly resumeCursor: string;
+  readonly ackBuilder: string;
+
+  // ---- media (mw_bugle) ----
+  readonly startMediaUpload: string;
+  readonly mediaInfo: string;
+  readonly uploadMediaResponse: string;
+
+  // ---- the descriptor oracle's own sensitivity probe ----
+  readonly domainMessage: string;
+
+  /** The bundle-URL shape check the loader's `bundle_url.txt` guard mirrors. Documentation only. */
+  readonly bundleUrlCheck: string;
+}
+
+export interface OracleBuild {
+  readonly clientVersion: string;
+  /** The base bundle, loaded whole. */
+  readonly base: string;
+  /** Every other module, as a delta over `base`, in load order. */
+  readonly layers: readonly Layer[];
+  /** This build's proto manifest, relative to the package root; `null` until one is keyed to it. */
+  readonly protoManifest: string | null;
+  /**
+   * Exceptions the bundle is KNOWN to swallow at load, matched by substring, in order. Anything else —
+   * one more, one fewer, a different one — fails the load: an unstubbed `Path2D` once halved the
+   * export table in silence, and a list nobody checks is how that happens again.
+   */
+  readonly expectedLoadErrors: readonly string[];
+  /**
+   * Coverage floors for the schema oracles, per build, because the schema's size is a fact about the
+   * build: 20260918 dropped Google's MessageStore, Fi and People-list client code, and 188 classes
+   * with it. Each floor sits just under that build's measured count, so a real regression still trips.
+   */
+  readonly floors: {
+    /** descriptor-oracle: messages probed. */
+    readonly descriptorMessages: number;
+    /** descriptor-oracle: fields checked against Google's serializer. */
+    readonly descriptorFields: number;
+    /** pblite-differential: messages diffed against Google's `toJSON()`. */
+    readonly pbliteTested: number;
+  };
+  readonly sym: OracleSymbols;
+}
+
+/** Build `20260730` (`uMtR9zMXOZA`): the capture the package was built and verified against. */
+const B20260730: OracleBuild = {
+  clientVersion: "20260730",
+  base: "pretty/messagesweb-mw_b.js",
+  layers: [
+    { name: "mw_bootstrap", file: "pretty/mw_bootstrap.js", base: "pretty/messagesweb-mw_b.js" },
+    { name: "mw_bugle", file: "pretty/mw_bugle.js", base: "pretty/messagesweb-mw_b.js" },
+    { name: "mw_pnl", file: "pretty/mw_pnl.js", base: "pretty/messagesweb-mw_b.js" },
+    { name: "mw_pair", file: "mw_pair.js", base: "messagesweb-mw_b.js" },
+    { name: "mw_rcs_chat", file: "mw_rcs_chat.js", base: "messagesweb-mw_b.js" },
+    { name: "mw_cloud_store_module", file: "mw_cloud_store_module.js", base: "messagesweb-mw_b.js" },
+  ],
+  protoManifest: "proto/manifest-20260730.json",
+  expectedLoadErrors: [],
+  floors: { descriptorMessages: 200, descriptorFields: 1000, pbliteTested: 320 }, // measured 298 / 1269 / 326
+  sym: {
+    messageBase: "n", // mw_b:16448
+    serializerFactory: "zd", // mw_b:1988
+    serializeMethod: "ha", // mw_b:40969  `nsa.prototype.ha = _.Ad([0, _.Fr])`
+    setHeaderMethod: "setHeader", // mw_b:37744
+    setString: "p", // mw_b:15986
+    setBytes: "Xq", // mw_b:15992
+    setInt64: "Uq", // mw_b:15973
+    setInt32: "lo", // mw_b:15961
+    setEnum: "ko", // mw_b:15998
+    setMessage: "U", // mw_b:15823
+    getInt64: "Xo", // mw_b:15903
+    int64ToDecimal: "Dm", // mw_b:9944
+    getBytes: "yn", // mw_b:15754
+    bytesToU8: "An", // mw_b:15460
+    getBool: "fp", // mw_b:15891
+    getMessage: "T", // mw_b:15803
+
+    payloadCipher: "w3a", // mw_b:46887
+    hkdf: "Dn", // mw_b:11023
+    byteHash: "isa", // mw_b:11036
+    rev1Digest: "ksa", // mw_b:11014
+    d2dSalt: "gsa", // mw_b:41016
+    rev1KeysToken: "Keb", // mw_b:62767
+    tokenProvider: "Fa",
+    providerFactory: "Aa",
+    keyPairEnc: "zv",
+    keyPairHmac: "Gz",
+    storageEncKey: "$Ya", // mw_b:43934
+    storageHmacKey: "aZa", // mw_b:43937
+    dittoSalt1: "Geb", // mw_b:62763
+    dittoInfo1: "Heb", // mw_b:62764
+    dittoSalt2: "Ieb", // mw_b:62765
+    dittoInfo2: "Jeb", // mw_b:62766
+    acceptServerInit: "$ra", // mw_b:10946
+    persistPairing: "tgb", // mw_b:63938
+    persistResultParam: "d", // mw_b:63945  `_.H(d => d.Ada ? (... a.kb.set($Ya, d.zv) ...`
+
+    clientFinishedBuilder: "hsa", // mw_b:11054
+    ukey2EnvelopeSerializer: "fsa", // mw_b:40988
+    cipherCommitmentBuilder: "Vra", // mw_b:11047
+    clientInitBuilder: "Ura", // mw_b:40975
+    gaiaPairingRequestContainer: "_.VEa", // mw_b:18499
+    ukey2Message: "UEa", // mw_b:18498
+    signInDeviceIdDescriptor: "cz", // mw_b:37696
+    signInNonceDescriptor: "aFa", // mw_b:18518
+    ukey2ClientInitClass: "TUa", // mw_b:40982
+    ukey2ServerInit: "VUa", // mw_b:40994
+    ukey2ClientFinishedClass: "nsa", // mw_b:40964
+    genericPublicKey: "WUa", // mw_b:41010
+
+    signInNonceBuilder: "$Ea", // mw_b:18509
+    deviceIdBlank: "XRa", // mw_b:37678
+    deviceIdWithId: "YRa", // mw_b:37682
+    signInBuilder: "u7a", // mw_b:50939
+    signInServiceNetworkKey: "oa", // `_.Zy(new _.$y, a.oa)`, mw_b:50940
+    signInNonceKey: "vga", // `b.vga && _.Fn(c, 36, b.vga)`, mw_b:50945
+
+    outgoingRpcData: "lAa", // mw_b:17189
+    getUpdatesSerializer: "hCa", // mw_b:17792
+
+    clientInfo: "LRa", // mw_b:37614
+    authHeader: "$y", // mw_b:37664
+    registerInner: "dz", // mw_b:37724
+    refreshRequest: "hSa", // mw_b:37737
+    refreshResponse: "Az", // mw_b:38478
+    tokenData: "rz", // mw_b:38461
+    receiveRequest: "HSa", // mw_b:38437
+    resumeCursor: "FSa", // mw_b:38418
+    ackBuilder: "wSa", // mw_b:38338
+
+    startMediaUpload: "Fyc", // mw_bugle:74360
+    mediaInfo: "uyc", // mw_bugle:74289
+    uploadMediaResponse: "zyc", // mw_bugle:74321
+
+    domainMessage: "Js", // mw_b:17715
+
+    bundleUrlCheck: "Zwa", // mw_b:68986
+  },
+};
+
+/**
+ * Build `20260918` (`p7hm3OdjVuw`). Re-pointed by structure from `20260730`; every line below is in
+ * `capture-20260918/pretty/`, and the anchor after it is what made the match unique.
+ */
+const B20260918: OracleBuild = {
+  clientVersion: "20260918",
+  base: "pretty/messagesweb-mw_b.js",
+  // The 20260730 set, re-read against this build's 21 modules. `mw_pair` now has a pretty copy and
+  // loads from it. `mw_cloud_store_module` no longer exists (and no module carries the
+  // `jibemessagestore` strings it held). `mw_authentication` is new and was captured pretty, so it
+  // loads too; it is the module that needs `documentElement.tagName` (see js-oracle.ts).
+  layers: [
+    { name: "mw_bootstrap", file: "pretty/mw_bootstrap.js", base: "pretty/messagesweb-mw_b.js" },
+    { name: "mw_bugle", file: "pretty/mw_bugle.js", base: "pretty/messagesweb-mw_b.js" },
+    { name: "mw_pnl", file: "pretty/mw_pnl.js", base: "pretty/messagesweb-mw_b.js" },
+    { name: "mw_pair", file: "pretty/mw_pair.js", base: "pretty/messagesweb-mw_b.js" },
+    { name: "mw_authentication", file: "pretty/mw_authentication.js", base: "pretty/messagesweb-mw_b.js" },
+    { name: "mw_rcs_chat", file: "mw_rcs_chat.js", base: "messagesweb-mw_b.js" },
+  ],
+  protoManifest: "proto/manifest.json",
+  expectedLoadErrors: [],
+  floors: { descriptorMessages: 190, descriptorFields: 760, pbliteTested: 220 }, // measured 193 / 769 / 223
+  sym: {
+    messageBase: "n", // mw_b:16280  `this.qe = xba(a, b, c, 2048)`, toJSON/serialize/clone
+    serializerFactory: "ue", // mw_b:1926  `return b => pca(b, a)`, beside `_.ve` returning `pca(this, a)`
+    serializeMethod: "j", // mw_b:39850  `goa.prototype.j = _.ve([0, _.Mv])` (was `.ha = _.Ad(...)`)
+    setHeaderMethod: "Xc", // mw_b:36573  `Xc(a) { return _.U(this, 1, a) }` beside `Sc()` = `_.T(this, _.TC, 1)`
+    setString: "p", // mw_b:15819  `_.ed(a, b, _.pc(c), "")`
+    setBytes: "iv", // mw_b:15825  `_.ed(a, b, ob(c, !1, !0), _.ib())`; refresh sig `_.iv(a, 4, c)`, mw_b:36945
+    setInt64: "hv", // mw_b:15813  `_.ed(..., dc(c), "0")`; the cursor `_.hv(b, 1, c - 1)`, mw_b:37268
+    setInt32: "us", // mw_b:15807  `_.ed(..., _.Xb(c), 0)`; TACHYON_CLIENT_INFO `_.us(b, 3, ...)`, mw_b:47833
+    setEnum: "Vr", // mw_b:15831  `_.ed(..., _.Vb(c), 0)`; TACHYON_CLIENT_INFO `_.Vr(b, 7, 4)`, mw_b:47831
+    setMessage: "U", // mw_b:15692  `c = Gba(c); _.ht(a, b, c, d)`
+    getInt64: "Xs", // mw_b:15764  `c = gta` default; `_.Np(_.Xs(a, 3))` in the refresh signer, mw_b:36943
+    int64ToDecimal: "Np", // mw_b:9922  `Ic(a) ? Number(a) : String(a)`
+    getBytes: "hr", // mw_b:15623  `_.kr(a, b, void 0, void 0, _.bd)`, `_.ib()` default
+    bytesToU8: "jr", // mw_b:15329  `new Uint8Array(_.qd(a) || 0)`
+    getBool: "bt", // mw_b:15752  `c = !1` default over `_.Sb(_.kr(a, b))`
+    getMessage: "T", // mw_b:15672  unchanged body
+
+    payloadCipher: "APa", // mw_b:41397  `yPa = [16, 32]` length gate, AES-CTR import, HMAC key second
+    hkdf: "nr", // mw_b:11014  importKey "HKDF", deriveKey SHA-256, 256-bit export
+    byteHash: "coa", // mw_b:11027  `b = (31 * b | 0) + (c << 24 >> 24) | 0`
+    rev1Digest: "eoa", // mw_b:11005  `coa(b) < coa(a)` ordering, `_.Ep(or, c, ...)`, SHA-256 via `doa`
+    d2dSalt: "or", // mw_b:39897  the 32-byte SHA-256("D2D") literal `[130, 170, 85, 160, ...]`
+    rev1KeysToken: "F6a", // mw_b:59605  `new _.y("DERIVE_GAIA_PAIRING_REV1_KEYS", {oa: () => ...})`
+    tokenProvider: "Ca", // `this.Ca = _.q({Ba: this, ya: ..., oa})` in the InjectionToken ctor
+    providerFactory: "oa",
+    keyPairEnc: "Bs", // `var b = a.Bs; a = a.aw` in eoa, mw_b:11006
+    keyPairHmac: "aw",
+    storageEncKey: "$Ra", // mw_b:42788  `new _.oF("g_crypto_msg_enc_key", ...)`
+    storageHmacKey: "aSa", // mw_b:42791  `new _.oF("g_crypto_msg_hmac", ...)`
+    dittoSalt1: "B6a", // mw_b:59601  "Ditto salt 1"
+    dittoInfo1: "C6a", // mw_b:59602  "Ditto info 1"
+    dittoSalt2: "D6a", // mw_b:59603  "Ditto salt 2"
+    dittoInfo2: "E6a", // mw_b:59604  "Ditto info 2"
+    acceptServerInit: "Wna", // mw_b:10937  type-3 check, "UKEY2 v1 auth/next", `encode("client"/"server")`
+    persistPairing: "O7a", // mw_b:60410  "Pairing to phone", `a.ab.set($Ra, d.Bs)`
+    persistResultParam: "d", // mw_b:60417  `_.kk(d => d.Z6 ? (... a.ab.set($Ra, d.Bs) ...`
+
+    clientFinishedBuilder: "boa", // mw_b:11045  exportKey "jwk", x/y into `$na`, `_.fr(4)` envelope
+    ukey2EnvelopeSerializer: "mr", // mw_b:39869  `_.ue(tza)`; applied in Tna as `foa(mr(a))`
+    cipherCommitmentBuilder: "Tna", // mw_b:11038  `await boa(a)`, `_.pr(b, 1, 100)`, SHA-512 via `foa`
+    clientInitBuilder: "Sna", // mw_b:39856  `_.zs(a, 4, "AES_256_CBC-HMAC_SHA256")`
+    gaiaPairingRequestContainer: "_.uza", // mw_b:18224  `[0, _.X, sza, _.Cv, tza, Ov, -2, _.X]`
+    ukey2Message: "tza", // mw_b:18223  `[0, _.Pv, _.Mv]`, the argument of `mr = _.ue(tza)`
+    signInDeviceIdDescriptor: "WC", // mw_b:36530  `PKa.prototype.j = _.ve(_.WC)`, PKa built by `_.QKa`
+    signInNonceDescriptor: "zza", // mw_b:18239  `[0, _.Hv, _.Cv, _.Nv, _.Hv]` on `yza`, the nonce class
+    ukey2ClientInitClass: "LNa", // mw_b:39863  what `Sna` constructs
+    ukey2ServerInit: "NNa", // mw_b:39875  `[0, _.Dv, _.Mv, _.Pv, _.Mv]`, parsed by `Yna` in Wna
+    ukey2ClientFinishedClass: "goa", // mw_b:39845  `new goa` + `_.qr(b, 1, a)` in boa
+    genericPublicKey: "ONa", // mw_b:39891  `[0, _.Pv, [0, _.Mv, -1], [0, _.Mv, _.Dv], [0, _.Mv]]`
+
+    // INLINED: the nonce builder has no function any more. `Er()` builds it in place as
+    // `c = new yza; c = _.iv(c, 3, b).j();` (mw_b:59565-59566); this is that statement, verbatim.
+    signInNonceBuilder: "a => _.iv(new yza, 3, a)",
+    deviceIdBlank: "QKa", // mw_b:36515  `var a = new PKa; return _.Vr(a, 1, 3)`
+    // INLINED: `y6a` sets the id in place, `return _.p(b, 2, a)` over `_.QKa()` (mw_b:59440-59443).
+    deviceIdWithId: "(a, b) => _.p(a, 2, b)",
+    signInBuilder: "UYa", // mw_b:47733  `_.qr(c, 36, a.loa)`, `_.U(b, 2, c)`, header on `QXa`
+    // The builder takes ONE argument now and writes the network as the literal "GDitto" (mw_b:47734,
+    // 47736) where 20260730 read it from its service argument.
+    signInServiceNetworkKey: null,
+    signInNonceKey: "loa", // mw_b:47739  `a.loa && _.qr(c, 36, a.loa)`
+
+    outgoingRpcData: "Xua", // mw_b:16976  `[0, _.X, _.Rv, _.Nv, _.X, _.Nv, _.X]`
+    getUpdatesSerializer: "Jwa", // mw_b:17530  `_.ue([0, 1, _.Cv])`
+
+    clientInfo: "EKa", // mw_b:36451  getNode/setNode 8; TACHYON_CLIENT_INFO does `new EKa`, mw_b:47830
+    authHeader: "TC", // mw_b:36501  `wf() { return _.V(this, 1) }`; field 7 setter LKa just above
+    registerInner: "XC", // mw_b:36558  refresh `a = new _.XC, WKa(VKa(_.p(a, 3, "")))`, mw_b:36919
+    refreshRequest: "ZC", // mw_b:36566  `new _.NF(".../Registration/RegisterRefresh", _.ZC, _.uD, ...)`
+    refreshResponse: "uD", // mw_b:37109  the RegisterRefresh response class, mw_b:46549
+    tokenData: "lD", // mw_b:37092  followed by `yLa = [0, _.Nv, _.Cv]` (bytes token, int64 ttl)
+    receiveRequest: "vLa", // mw_b:37071  `m = new vLa; m.Xc(r); ... _.U(m, 4, v)`, mw_b:37412-37416
+    resumeCursor: "tLa", // mw_b:37055  built by KLa's `6E4` / `1E3` arithmetic, mw_b:37264
+    ackBuilder: "kLa", // mw_b:36981  `var b = new jLa; return _.gp(b, 2, a)` (repeated string)
+
+    startMediaUpload: "bac", // mw_bugle:69941  `[0, aac, _.Rv, _.UC, _.Lv, _.RC, -1, ...]`, aac = [3, 4, 5]
+    mediaInfo: "S$b", // mw_bugle:69843  `[0, _.X, _.Rv, _.YKa, _.Rv]`
+    uploadMediaResponse: "X$b", // mw_bugle:69905  `[0, S$b, _.sD]`
+
+    domainMessage: "Pw", // mw_b:17451  `[0, _.X, 1, Qua, oua, _.Cv, ...]`
+
+    bundleUrlCheck: "cu", // mw_b:65413  `RegExp("(/_/js/)|(/_/ss/)", "g")` then `/\/k=/`
+  },
+};
+
+/** Every build this package knows, keyed by `MANIFEST.json` `clientVersion`. */
+export const BUILDS: Readonly<Record<string, OracleBuild>> = {
+  [B20260730.clientVersion]: B20260730,
+  [B20260918.clientVersion]: B20260918,
+};
+
+/** The package root, so relative paths in a row resolve the same wherever the suites run from. */
+const PACKAGE_ROOT = new URL("../", import.meta.url).pathname;
+
+/** The capture directory the loader reads: `GM_CAPTURE_DIR`, or the tracked `capture/`. */
+export const CAPTURE_DIR: string = process.env.GM_CAPTURE_DIR
+  ? resolve(process.cwd(), process.env.GM_CAPTURE_DIR)
+  : resolve(PACKAGE_ROOT, "capture");
+
+/** A path inside the selected capture. */
+export const capturePath = (name: string): string => resolve(CAPTURE_DIR, name);
+
+/** A file inside the selected capture, as text. */
+export const readCapture = (name: string): string => readFileSync(capturePath(name), "utf8");
+
+function selectBuild(): OracleBuild {
+  const manifestPath = capturePath("MANIFEST.json");
+  if (!existsSync(manifestPath)) {
+    throw new Error(
+      `oracle: ${manifestPath} is missing, so the capture in ${CAPTURE_DIR} names no build. ` +
+        `Every capture carries a MANIFEST.json whose clientVersion selects its symbol table.`,
+    );
+  }
+  const { clientVersion } = JSON.parse(readFileSync(manifestPath, "utf8")) as { clientVersion?: string };
+  const build = clientVersion === undefined ? undefined : BUILDS[clientVersion];
+  if (!build) {
+    throw new Error(
+      `oracle: the capture in ${CAPTURE_DIR} is build '${clientVersion}', and test/oracle-symbols.ts ` +
+        `has no row for it (known: ${Object.keys(BUILDS).join(", ")}). A new build is re-pointed by ` +
+        `structure and added there; its names are never guessed from an old one.`,
+    );
+  }
+  return build;
+}
+
+/** The build the selected capture is. */
+export const BUILD: OracleBuild = selectBuild();
+
+/** The selected build's symbols. What the suites read. */
+export const S: OracleSymbols = BUILD.sym;
+
+/**
+ * The proto manifest keyed to the selected build: `GM_PROTO_MANIFEST` when set, else the row's own.
+ * `null` when no manifest is keyed to this build yet — the schema oracles then say so and fail.
+ */
+export function protoManifestPath(): string | null {
+  const chosen = process.env.GM_PROTO_MANIFEST ?? BUILD.protoManifest;
+  return chosen === null ? null : resolve(process.env.GM_PROTO_MANIFEST ? process.cwd() : PACKAGE_ROOT, chosen);
+}
+
+/** The keyed manifest, parsed; throws, naming the build, when none is keyed to it. */
+export function requireProtoManifest<T>(): T {
+  const path = protoManifestPath();
+  if (path === null) {
+    throw new Error(
+      `oracle: no proto manifest is keyed to build ${BUILD.clientVersion}. Its class symbols have ` +
+        `not been re-keyed; set GM_PROTO_MANIFEST, or name the manifest in this build's row of ` +
+        `test/oracle-symbols.ts.`,
+    );
+  }
+  return JSON.parse(readFileSync(path, "utf8")) as T;
+}

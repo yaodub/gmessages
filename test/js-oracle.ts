@@ -1,12 +1,15 @@
 // Runs Google's own client bundle in a `node:vm` context so tests can diff against it rather than
-// against prose. Shared oracle infrastructure, not owned by any one suite. Reads only
-// `capture/` and imports only node builtins.
+// against prose. Shared oracle infrastructure, not owned by any one suite. Reads only the capture
+// directory `oracle-symbols.ts` selects (`GM_CAPTURE_DIR`, default `capture/`), and imports only node
+// builtins and that table.
 // Every minified name (`ha()`, `toJSON()`, `_.yd`) is a coordinate into one build and moves whenever
-// Google rebuilds; a failing lookup means re-point the name, not that the protocol changed.
+// Google rebuilds; a failing lookup means re-point the name in `oracle-symbols.ts`, not that the
+// protocol changed.
 
 import { readFileSync } from "node:fs";
 import { createContext, runInContext, runInNewContext } from "node:vm";
 import { webcrypto } from "node:crypto";
+import { BUILD, CAPTURE_DIR, capturePath } from "./oracle-symbols.js";
 
 /**
  * The base bundle. Loaded whole; everything else layers onto it.
@@ -14,10 +17,11 @@ import { webcrypto } from "node:crypto";
  * It opens `this.default_mw = this.default_mw || {}` and closes `}).call(this, this.default_mw)`,
  * so it is an IIFE that publishes every `_.X` export onto the object this client expose as `default_mw`.
  */
-const BASE = "pretty/messagesweb-mw_b.js";
+const BASE = BUILD.base;
 
 /**
- * The other modules, as DELTAS on the base.
+ * The other modules, as DELTAS on the base. Which ones is a fact about the build, so the list is the
+ * build's row in `oracle-symbols.ts`.
  *
  * Google serves one file per module, and every file is the same base plus that one module: the
  * first 71,lines of `mw_bugle.js` are byte-for-byte `messagesweb-mw_b.js`. Loading four whole
@@ -31,22 +35,24 @@ const BASE = "pretty/messagesweb-mw_b.js";
  * IIFE therefore loses nothing. The cut point is COMPUTED from the bytes rather than written
  * down, so a re-capture re-derives it instead of silently loading the wrong range.
  *
- * The last three are the raw captures rather than prettified ones, and load as-is: prettifying
- * serves `slice` and human reading, not the engine. The only thing lost is that `slice` over
- * a symbol declared in one of them returns minified source, which is still valid and still proves
- * the function needs nothing but its arguments.
+ * A layer whose `base` is the raw `messagesweb-mw_b.js` is a raw capture and loads as-is:
+ * prettifying serves `slice` and human reading, not the engine. The only thing lost is that `slice`
+ * over a symbol declared in one of them returns minified source, which is still valid and still
+ * proves the function needs nothing but its arguments.
  */
-const LAYERED = [
-  { name: "mw_bootstrap", file: "pretty/mw_bootstrap.js", base: BASE },
-  { name: "mw_bugle", file: "pretty/mw_bugle.js", base: BASE },
-  { name: "mw_pnl", file: "pretty/mw_pnl.js", base: BASE },
-  { name: "mw_pair", file: "mw_pair.js", base: "messagesweb-mw_b.js" },
-  { name: "mw_rcs_chat", file: "mw_rcs_chat.js", base: "messagesweb-mw_b.js" },
-  { name: "mw_cloud_store_module", file: "mw_cloud_store_module.js", base: "messagesweb-mw_b.js" },
-] as const;
+const LAYERED = BUILD.layers;
 
-const bundlePath = (name: string): string =>
-  new URL(`../capture/${name}`, import.meta.url).pathname;
+const bundlePath = (name: string): string => capturePath(name);
+
+/**
+ * How much of the base a module may NOT share and still count as the same build.
+ *
+ * Every module is the base with its closing lines (the module-manager table and `}).call(...)`,
+ * 2–4 KB in both known builds) swapped for the module's own code. So the shared prefix covers all
+ * of the base but that tail. A capture that mixed builds diverges at the toggles line, a few hundred
+ * bytes in, and fails this by megabytes.
+ */
+const BASE_TAIL_SLACK = 16_384;
 
 export interface JsOracle {
   /** Every `_.X` export the bundle published. */
@@ -83,10 +89,19 @@ export interface JsOracle {
   localAll<T>(name: string): { module: string; value: T }[];
   /** Evaluate a module-local CONSTANT (`var gsa = new Uint8Array([...])`) by name. */
   constant<T>(name: string): T;
+  /**
+   * Evaluate an EXPRESSION inside one module's own scope (the base by default), through the same
+   * hook as `local`. For a function Google inlined into its caller: the table transcribes the
+   * statement, and this runs it against the real bindings rather than a reconstruction.
+   */
+  compose<T>(expression: string, module?: string): T;
   /** Names `local` resolved in more than one module, and where. Empty until something asks. */
   readonly ambiguous: ReadonlyMap<string, string[]>;
   /** The modules loaded, in order. */
   readonly modules: readonly string[];
+  /** The build loaded (`MANIFEST.json` `clientVersion`) and the directory it came from. */
+  readonly build: string;
+  readonly captureDir: string;
   /**
    * Everything the load would otherwise have hidden, for diagnosis. Empty on a clean load.
    *
@@ -109,13 +124,14 @@ const stubClass = class {};
  */
 function capturedBundleUrl(): string {
   const url = readFileSync(bundlePath("bundle_url.txt"), "utf8").trim();
-  // `Zwa` rejects anything that is not a Google JS-serving URL, so a wrong one here reads as a
-  // half-loaded bundle rather than as a bad string.
+  // The bundle's own check (`bundleUrlCheck` in the build's row) rejects anything that is not a
+  // Google JS-serving URL, so a wrong one here reads as a half-loaded bundle rather than as a bad
+  // string. Both known builds test the same shape.
   if (!/\/_\/(js|ss)\//.test(url) || !url.includes("/k=")) {
     throw new Error(
-      `oracle: capture/bundle_url.txt is '${url}', which the bundle's own check rejects. ` +
-        `It wants a /_/js/ path carrying /k=; without one the bundle throws Xe and stops ` +
-        `1,156 lines early.`,
+      `oracle: ${bundlePath("bundle_url.txt")} is '${url}', which the bundle's own check ` +
+        `(${BUILD.sym.bundleUrlCheck}) rejects. It wants a /_/js/ path carrying /k=; without one the ` +
+        `bundle throws out of its outermost try and stops early (1,156 lines early in 20260730).`,
     );
   }
   return url;
@@ -339,7 +355,10 @@ function makeSandbox(loadErrors: unknown[], deferred: Deferred): Record<string, 
   };
 
   sandbox.document = {
-    documentElement: element(),
+    // 20260918's `mw_authentication` picks its animation renderer at module scope with
+    // `document.documentElement.tagName.toLowerCase() === "svg"`. Without a tag name that throws,
+    // aborting the `try` block it sits in; an HTML page is what the real one is.
+    documentElement: { ...element(), tagName: "HTML" },
     head: element(),
     body: element(),
     cookie: "",
@@ -427,13 +446,16 @@ export function loadOracle(): JsOracle {
 
   for (const layer of LAYERED) {
     const text = readFileSync(bundlePath(layer.file), "utf8");
-    const cut = deltaOffset(readFileSync(bundlePath(layer.base), "utf8"), text);
-    // A delta that is most of the file means the prefix stopped matching early — a re-capture
-    // where the base and this module came from different builds. Loading it anyway would run a
-    // second, mismatched copy of the core and every downstream count would be quietly wrong.
-    if (cut < text.length / 2) {
+    const layerBase = readFileSync(bundlePath(layer.base), "utf8");
+    const cut = deltaOffset(layerBase, text);
+    // A prefix that stops short of the base's closing tail means the two files diverged early — a
+    // re-capture where the base and this module came from different builds. Loading it anyway would
+    // run a second, mismatched copy of the core and every downstream count would be quietly wrong.
+    // Measured against the BASE, not the module: a module more than twice the base's size (20260918's
+    // `mw_conversation`) shares all of it and would fail a "half the module" test for being large.
+    if (layerBase.length - cut > BASE_TAIL_SLACK) {
       throw new Error(
-        `oracle: ${layer.file} shares only ${cut} of ${text.length} bytes with ${layer.base}. ` +
+        `oracle: ${layer.file} shares only ${cut} of ${layer.base}'s ${layerBase.length} bytes. ` +
           `Every module bundle is the base plus one module, so a short prefix means the two ` +
           `captures are from different builds — re-capture both.`,
       );
@@ -473,6 +495,21 @@ export function loadOracle(): JsOracle {
     throw new Error(
       `oracle loaded only ${Object.keys(exports ?? {}).length} exports; the bundle likely aborted early. ` +
         `First swallowed error: ${String(loadErrors[0])}`,
+    );
+  }
+  // Every swallowed error is accounted for, or the load fails. The export-count floor above cannot
+  // see a block that aborts halfway: an unstubbed `Path2D` once took out half the table and still
+  // left well over a thousand exports. So the build's row lists what it is KNOWN to throw, and any
+  // other list — an extra error, a missing one, a different one — is a load that is not the one
+  // the suites were verified against.
+  const expected = BUILD.expectedLoadErrors;
+  const seen = loadErrors.map((e) => String(e));
+  if (seen.length !== expected.length || expected.some((want, i) => !seen[i]!.includes(want))) {
+    throw new Error(
+      `oracle: build ${BUILD.clientVersion} swallowed ${seen.length} error(s) at load where its row ` +
+        `in oracle-symbols.ts expects ${expected.length}. Each is a try block that aborted and ` +
+        `took its definitions with it; stub what it reached for rather than widening the list.\n` +
+        seen.map((e) => `  - ${e}`).join("\n"),
     );
   }
 
@@ -546,6 +583,20 @@ export function loadOracle(): JsOracle {
     constant<T>(name: string): T {
       return cached!.local<T>(name);
     },
+    compose<T>(expression: string, module = "messagesweb-mw_b"): T {
+      const key = `compose::${module}::${expression}`;
+      if (sliceCache.has(key)) return sliceCache.get(key) as T;
+      const hook = hooks.find((h) => h.module === module);
+      if (!hook) throw new Error(`oracle: no loaded module named '${module}' to compose in`);
+      const value = hook.lookup(expression);
+      if (value === undefined) {
+        throw new Error(`oracle: '${expression}' evaluated to undefined in ${module}'s scope`);
+      }
+      sliceCache.set(key, value);
+      return value as T;
+    },
+    build: BUILD.clientVersion,
+    captureDir: CAPTURE_DIR,
   };
   return cached;
 }

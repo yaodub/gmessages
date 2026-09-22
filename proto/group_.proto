@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-all.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names.json
-// Regenerate: node tools/gen-protocol.js
+// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20260918.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -22,38 +22,32 @@ package group_;
 
 import "bugle.proto";
 
-// _.vGc  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.pbc  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message CreateGroupRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
 }
 
-// _.wGc  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.qbc  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message CreateGroupResponse {
-  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-  bugle.Header header = 1;  // [accessor] accessor
+  bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor
   // message CreateGroupResponse_field6, which is not in the recovered graph — kept as an opaque slot
   bytes f6 = 6;  // [placeholder] accessor
 }
 
-// _.xGc  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.rbc  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message GetGroupInfoRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
 }
 
-// _.yGc  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.sbc  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message GetGroupInfoResponse {
-  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-  bugle.Header header = 1;  // [accessor] accessor
+  bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor
   // message CreateGroupResponse_field6, which is not in the recovered graph — kept as an opaque slot
   bytes f2 = 2;  // [placeholder] accessor
 }

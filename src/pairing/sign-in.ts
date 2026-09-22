@@ -19,17 +19,17 @@ export class SignInError extends GmessagesError {
   }
 }
 
-// Field numbers, each from the setter Google's own client calls in `u7a`. Constants rather than
+// Field numbers, each from the setter Google's own client calls in `UYa`. Constants rather than
 // descriptor lookups because the recovered stub declares only `header` — there is nothing to look up.
 
-/** `(new u6a).setHeader(c)` -> `_.U(this, 1, a)`. */
+/** `(new QXa).Xc(b)` -> `_.U(this, 1, a)`. */
 const REQUEST_HEADER_FIELD = 1;
-/** `_.U(a, 2, c)` — the inner message carrying the device id. */
+/** `_.U(b, 2, c)` — the inner message carrying the device id. */
 const REQUEST_INNER_FIELD = 2;
 /**
- * `_.ko(a, 3, b.mode)` — which of two sign-ins this is.
+ * `_.Vr(b, 3, a.mode)` — which of two sign-ins this is.
  *
- * Two callers exist and they pass different modes. `v7a` passes 1 and gets a DEVICE LIST back with no
+ * Two callers exist and they pass different modes. `VYa` passes 1 and gets a DEVICE LIST back with no
  * token; the registration service's own method passes 0 and gets the token. Measured 2026-08-06:
  *
  *   mode 1        -> response fields [1, 3]        header + device data, NO token
@@ -39,26 +39,26 @@ const REQUEST_INNER_FIELD = 2;
  * like a request with no mode at all.
  */
 const REQUEST_MODE_FIELD = 3;
-/** `_.p(a, 4, a.oa)` — the same network string the header carries. */
+/** `_.p(b, 4, "GDitto")` — the same network string the header carries. */
 const REQUEST_NETWORK_FIELD = 4;
 
-/** `_.Zy = _.p(a, 3, b)` on the auth header — the network discriminator. */
+/** `_.SC = _.p(a, 3, b)` on the auth header — the network discriminator. */
 const AUTH_HEADER_NETWORK_FIELD = 3;
-/** `SRa = _.U(a, 7, b)` — the client version submessage the live relay requires. */
+/** `LKa = _.U(a, 7, b)` — the client version submessage the live relay requires. */
 const AUTH_HEADER_CONFIG_VERSION_FIELD = 7;
 
-/** `_.bSa = _.U(a, 1, b)` — the device id submessage. */
+/** `_.UKa = _.U(a, 1, b)` — the device id submessage. */
 const INNER_DEVICE_ID_FIELD = 1;
-/** `_.Fn(c, 36, b.vga)` — bytes, so pblite renders it base64. */
+/** `_.qr(c, 36, a.loa)` — bytes, so pblite renders it base64. */
 const INNER_NONCE_FIELD = 36;
 
-/** `_.XRa` builds `WRa` with `_.ko(a, 1, 3)`; the 3 is unconditional. */
+/** `_.QKa` builds `PKa` with `_.Vr(a, 1, 3)`; the 3 is unconditional. */
 const DEVICE_ID_TYPE_FIELD = 1;
 const DEVICE_ID_TYPE = 3;
-/** `_.YRa = _.p(a, 2, b)` — the `messages-web-<uuid>` string. */
+/** `_.p(b, 2, a)` in `y6a` — the `messages-web-<uuid>` string. */
 const DEVICE_ID_VALUE_FIELD = 2;
 
-/** `$Ea` sets `_.Xq(b, 3, a)` on `ZEa`; the other three fields stay unset. */
+/** `Er` sets `_.iv(c, 3, b)` on `yza`; the other three fields stay unset. */
 const NONCE_BYTES_FIELD = 3;
 
 /** The mode that mints a token. Zero, so it is left off the wire entirely. */
@@ -71,7 +71,7 @@ export const SIGN_IN_MODE_DEVICE_LIST = 1;
 export const SIGN_IN_NONCE_BYTES = 32;
 
 /**
- * A bytes field carrying text, called `Td` in the client.
+ * A bytes field carrying text, called `nh` in the client.
  *
  * NOT the pairing destination, though it looks like one and the client does thread it through the
  * pairing call. Sending it as the destination was measured returning HTTP 404 "Requested entity was
@@ -79,7 +79,7 @@ export const SIGN_IN_NONCE_BYTES = 32;
  */
 const RESPONSE_BROWSER_UUID_FIELD = 2;
 
-/** `_.T(this, _.zz, 3)` via the response's `iS()` accessor. */
+/** `_.T(this, _.tD, 3)` via the response's `dM()` accessor. */
 const RESPONSE_DEVICE_DATA_FIELD = 3;
 
 /** Inside the device data: a wrapper whose field 1 is THIS client's own device record. */
@@ -180,7 +180,7 @@ export function buildSignInGaiaRequest(init: SignInRequestInit): string {
   //   header [network, configVersion]      -> HTTP 200
   //   header [requestId, network, version] -> HTTP 200
   //
-  // Google's own builder (`u7a`) sets NEITHER, and a differential against it therefore argued for
+  // Google's own builder (`UYa`) sets NEITHER, and a differential against it therefore argued for
   // omitting this — which is exactly what produced the 400. Something downstream of that builder
   // supplies the version before the bytes leave the browser. The lesson is narrow and worth keeping:
   // matching a builder is not the same as matching the wire, and only the wire answers.

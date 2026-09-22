@@ -1,5 +1,8 @@
 // Every recovered descriptor, checked against Google's own BINARY serializer.
 //
+// (The minified names in this header — `$ba`, `Js`, `_.zd`, `Bda`, `ha` — are build 20260730's; the
+// code reads each by role from oracle-symbols.ts, per build.)
+//
 // The pblite differential next door compares the codec's output with `toJSON()`, and that is a
 // codec check, not a schema check: `$ba` walks the backing array structurally and rewrites `true`
 // to `1` at EVERY position, declared bool or not. Probing it settles this — planting `true` in
@@ -26,13 +29,13 @@
 // class this client recorded; a field number the descriptor never mentioned must come back empty. The
 // second half is what catches a synthesized shape that invented a slot.
 //
-// Coordinates: `_.n` (message base), `_.zd` (serializer factory), and the descriptor array names
-// in proto/manifest.json all move on a Google rebuild. A failure to resolve one means re-point
-// the name, not that the protocol changed.
+// Coordinates: `messageBase`, `serializerFactory` and `domainMessage` (oracle-symbols.ts, per build),
+// and the descriptor array names in the build's proto manifest, all move on a Google rebuild. A
+// failure to resolve one means re-point the name, not that the protocol changed.
 
-import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { loadOracle } from "./js-oracle.js";
+import { BUILD, S, protoManifestPath, requireProtoManifest } from "./oracle-symbols.js";
 
 interface ManifestEntry {
   package: string;
@@ -44,9 +47,9 @@ interface ManifestEntry {
   synthesizedFrom?: string;
 }
 
-const manifest = JSON.parse(
-  readFileSync(new URL("../proto/manifest.json", import.meta.url), "utf8"),
-) as { messages: Record<string, ManifestEntry> };
+type Manifest = { messages: Record<string, ManifestEntry> };
+/** The manifest keyed to this build, or `null` when none is yet; the manifest tests then fail naming it. */
+const manifest: Manifest | null = protoManifestPath() === null ? null : requireProtoManifest<Manifest>();
 
 /** Protobuf wire types, as they appear in a tag. */
 const VARINT = 0;
@@ -146,16 +149,18 @@ interface Observation {
   wt: number;
 }
 
-function runProbes(): {
+interface ProbeResult {
   checked: number;
   messages: number;
   unchecked: number;
   unreachable: string[];
   mismatches: string[];
-} {
+}
+
+function runProbes(manifest: Manifest): ProbeResult {
   const oracle = loadOracle();
-  const Base = oracle.exports.n as new (a: unknown[]) => unknown;
-  const serializerFor = oracle.exports.zd as (d: unknown) => (m: unknown) => Uint8Array;
+  const Base = oracle.get<new (a: unknown[]) => unknown>(S.messageBase);
+  const serializerFor = oracle.get<(d: unknown) => (m: unknown) => Uint8Array>(S.serializerFactory);
 
   const result = {
     checked: 0,
@@ -279,32 +284,37 @@ function runProbes(): {
 }
 
 describe("recovered descriptors against Google's binary serializer", () => {
-  const result = runProbes();
+  const probed = manifest === null ? null : runProbes(manifest);
+  /** The manifest half needs a manifest keyed to this build; without one it fails, and says so. */
+  const result = (): ProbeResult => probed ?? requireProtoManifest<never>();
 
-  // eslint-disable-next-line no-console
-  console.log(
-    `[descriptor-oracle] messages=${result.messages} fields=${result.checked} ` +
-      `mismatched=${result.mismatches.length} unchecked(no wire type)=${result.unchecked} ` +
-      `unreachable(symbol not in a loaded module)=${result.unreachable.length}`,
-  );
+  if (probed) {
+    // eslint-disable-next-line no-console
+    console.log(
+      `[descriptor-oracle] messages=${probed.messages} fields=${probed.checked} ` +
+        `mismatched=${probed.mismatches.length} unchecked(no wire type)=${probed.unchecked} ` +
+        `unreachable(symbol not in a loaded module)=${probed.unreachable.length}`,
+    );
+  }
 
   test("every recovered field agrees with Google on number and wire type", () => {
-    expect(result.mismatches).toEqual([]);
+    expect(result().mismatches).toEqual([]);
   });
 
   test("the probe reaches enough of the schema to mean something", () => {
-    expect(result.messages).toBeGreaterThanOrEqual(200);
-    expect(result.checked).toBeGreaterThanOrEqual(1000);
+    // Per build: the schema's size is a fact about the build (see `floors` in oracle-symbols.ts).
+    expect(result().messages).toBeGreaterThanOrEqual(BUILD.floors.descriptorMessages);
+    expect(result().checked).toBeGreaterThanOrEqual(BUILD.floors.descriptorFields);
   });
 
   test("the probe is sensitive to a wrong field number and a wrong wire type", () => {
-    // Non-vacuousness, against the live oracle rather than by assertion. `Js` is the domain
-    // Message: field 5 is int64, field 1 is string, field 3 is a submessage, field 2 does not
+    // Non-vacuousness, against the live oracle rather than by assertion. `domainMessage` is the
+    // domain Message: field 5 is int64, field 1 is string, field 3 is a submessage, field 2 does not
     // exist. If the probe could not tell these apart, everything above would pass for free.
     const oracle = loadOracle();
-    const Base = oracle.exports.n as new (a: unknown[]) => unknown;
-    const serialize = (oracle.exports.zd as (d: unknown) => (m: unknown) => Uint8Array)(
-      oracle.local<unknown[]>("Js"),
+    const Base = oracle.get<new (a: unknown[]) => unknown>(S.messageBase);
+    const serialize = oracle.get<(d: unknown) => (m: unknown) => Uint8Array>(S.serializerFactory)(
+      oracle.local<unknown[]>(S.domainMessage),
     );
     const at = (field: number, value: unknown): string => {
       const arr: unknown[] = [];

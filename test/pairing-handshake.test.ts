@@ -10,11 +10,13 @@
 // round-trip against a simulated peer would prove only internal consistency, which is exactly the
 // property a swapped salt still has.
 //
-// Coordinates: `Dn`, `hsa`, `fsa`, `Vra` are minified module-locals and move on a Google rebuild.
+// Coordinates: `hkdf`, `clientFinishedBuilder`, `ukey2EnvelopeSerializer` and `cipherCommitmentBuilder`
+// are minified module-locals that move on a Google rebuild; oracle-symbols.ts names them per build.
 
 import { describe, expect, test } from "vitest";
 import { fromBinary } from "@bufbuild/protobuf";
 import { loadOracle } from "./js-oracle.js";
+import { S } from "./oracle-symbols.js";
 import {
   GenericPublicKeySchema,
   Ukey2ClientFinishedSchema,
@@ -46,7 +48,7 @@ type GoogleHkdf = (a: { key: Uint8Array; salt: Uint8Array; info: Uint8Array }) =
 
 describe("the handshake against Google's own implementation", () => {
   test("the HKDF agrees, INCLUDING the label-as-salt inversion", async () => {
-    const googleHkdf = loadOracle().local<GoogleHkdf>("Dn");
+    const googleHkdf = loadOracle().local<GoogleHkdf>(S.hkdf);
     const ikm = globalThis.crypto.getRandomValues(new Uint8Array(32));
     const transcript = globalThis.crypto.getRandomValues(new Uint8Array(96));
 
@@ -64,9 +66,10 @@ describe("the handshake against Google's own implementation", () => {
 
   test("this client's finished message matches Google's, byte for byte", async () => {
     const oracle = loadOracle();
-    // `hsa` builds the wrapped finished message from a keypair; `fsa` serializes the envelope.
-    const googleFinished = oracle.local<(a: KeyPair) => Promise<unknown>>("hsa");
-    const serializeEnvelope = oracle.local<(m: unknown) => Uint8Array>("fsa");
+    // `clientFinishedBuilder` builds the wrapped finished message from a keypair;
+    // `ukey2EnvelopeSerializer` serializes the envelope.
+    const googleFinished = oracle.local<(a: KeyPair) => Promise<unknown>>(S.clientFinishedBuilder);
+    const serializeEnvelope = oracle.local<(m: unknown) => Uint8Array>(S.ukey2EnvelopeSerializer);
 
     const handshake = await beginHandshake();
     // Google's builder needs the same key, so it is handed the pair this client just made. Only the
@@ -81,10 +84,12 @@ describe("the handshake against Google's own implementation", () => {
 
   test("the commitment is SHA-512 over the WRAPPED finished message", async () => {
     const oracle = loadOracle();
-    // `Wra` (CipherCommitment) is one of the few classes with no `ha()` serializer attached, so the
+    // CipherCommitment is one of the few classes with no binary serializer attached, so the
     // commitment is read through the message base's `toJSON()`, which yields pblite — slot 1 is field 2,
     // and a bytes field arrives base64-encoded.
-    const googleCommitment = oracle.local<(a: KeyPair) => Promise<{ toJSON: () => unknown[] }>>("Vra");
+    const googleCommitment = oracle.local<(a: KeyPair) => Promise<{ toJSON: () => unknown[] }>>(
+      S.cipherCommitmentBuilder,
+    );
 
     const handshake = await beginHandshake();
     const pair = { publicKey: await publicKeyOf(handshake), privateKey: handshake.privateKey };
@@ -174,6 +179,16 @@ describe("the handshake's own behaviour", () => {
     await expect(
       acceptServerInit(handshake, envelopeOf({ publicKey: new Uint8Array(0) })),
     ).rejects.toThrow(/no public key/);
+    // The envelope's TYPE is checked before anything inside is read, the first check Google's client
+    // makes: the same valid ServerInit bytes under the ClientInit type (2) are refused.
+    const mistyped = toBinary(
+      Ukey2MessageSchema,
+      create(Ukey2MessageSchema, {
+        messageType: 2,
+        messageData: fromBinary(Ukey2MessageSchema, envelopeOf({ publicKey })).messageData,
+      }),
+    );
+    await expect(acceptServerInit(handshake, mistyped)).rejects.toThrow(/message type 2, not 3/);
     // And the happy path still works, so the refusals above are not rejecting everything.
     await expect(acceptServerInit(handshake, envelopeOf({ publicKey }))).resolves.toBeDefined();
   });

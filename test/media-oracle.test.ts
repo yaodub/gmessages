@@ -15,6 +15,7 @@
 
 import { describe, expect, test } from "vitest";
 import { loadOracle } from "./js-oracle.js";
+import { S } from "./oracle-symbols.js";
 
 const VARINT = 0;
 const DELIMITED = 2;
@@ -53,8 +54,8 @@ function readTags(b: Uint8Array): Tag[] {
 }
 
 const oracle = loadOracle();
-const Base = oracle.exports["n"] as new (a: unknown[]) => unknown;
-const serializerFor = oracle.exports["zd"] as (d: unknown) => (m: unknown) => Uint8Array;
+const Base = oracle.get<new (a: unknown[]) => unknown>(S.messageBase);
+const serializerFor = oracle.get<(d: unknown) => (m: unknown) => Uint8Array>(S.serializerFactory);
 
 /**
  * Ask Google to serialize a message carrying one planted value at one field number.
@@ -89,12 +90,12 @@ function descriptor(name: string): unknown {
 describe("the media descriptors resolve in Google's own bundle", () => {
   test("StartMediaUploadRequest's descriptor is there", () => {
     // If this fails on a Google rebuild it means the minified name moved, not that the protocol changed.
-    expect(descriptor("Fyc")).toBeDefined();
+    expect(descriptor(S.startMediaUpload)).toBeDefined();
   });
 });
 
 describe("StartMediaUploadRequest, against Google's serializer", () => {
-  const d = descriptor("Fyc");
+  const d = descriptor(S.startMediaUpload);
 
   test("field 1 is a VARINT, which is the bug that cost the most", () => {
     // this library first wrote the device's field 1 as a string because pblite tolerates it. Google's compiler
@@ -127,9 +128,9 @@ describe("this library's measured media shapes agree with the bundle field for f
    */
   const CLAIMS: [string, string, [number, number][]][] = [
     // descriptor, label, [field, expected wire type]
-    ["Fyc", "StartMediaUploadRequest", [[1, VARINT], [2, DELIMITED], [3, DELIMITED]]],
-    ["uyc", "MediaInfo", [[1, DELIMITED], [2, VARINT]]],
-    ["zyc", "UploadMediaResponse", [[1, DELIMITED]]],
+    [S.startMediaUpload, "StartMediaUploadRequest", [[1, VARINT], [2, DELIMITED], [3, DELIMITED]]],
+    [S.mediaInfo, "MediaInfo", [[1, DELIMITED], [2, VARINT]]],
+    [S.uploadMediaResponse, "UploadMediaResponse", [[1, DELIMITED]]],
   ];
 
   for (const [symbol, label, fields] of CLAIMS) {

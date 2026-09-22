@@ -22,7 +22,7 @@ export const NONCE_LENGTH = 12;
 export const TAG_LENGTH = 16;
 /** Per-chunk container overhead: nonce + tag. */
 export const CHUNK_OVERHEAD = NONCE_LENGTH + TAG_LENGTH; // 28
-/** Encrypted chunk stride. The literal `32768` passed to `a.ha(c, 32768)`. */
+/** Encrypted chunk stride. The literal `32768` passed to `a.j(c, 32768)`. */
 export const ENCRYPTED_CHUNK_SIZE = 32768;
 /** Plaintext consumed per chunk = encrypted stride − overhead. */
 export const PLAINTEXT_CHUNK_SIZE = ENCRYPTED_CHUNK_SIZE - CHUNK_OVERHEAD; // 32740
@@ -32,13 +32,13 @@ export const PLAINTEXT_CHUNK_SIZE = ENCRYPTED_CHUNK_SIZE - CHUNK_OVERHEAD; // 32
  * correct-looking and divergent.
  */
 export const HEADER_EXPONENT = 15;
-/** The key `_.K6b` mints (AES-256). The decrypt gate only fires on this length. */
+/** The key `Iac` mints inline (AES-256). The decrypt gate only fires on this length. */
 export const MEDIA_KEY_LENGTH = 32;
 
-// The primitive `_.po` accepts these key sizes; anything else throws "unsupported AES key size".
+// The primitive `_.Ur` accepts these key sizes; anything else throws "unsupported AES key size".
 const AES_KEY_LENGTHS: readonly number[] = [16, 32];
 
-/** Fresh 32-byte AES-256 key (`_.K6b`). */
+/** Fresh 32-byte AES-256 key (minted inline in `Iac`). */
 export function generateMediaKey(): Uint8Array {
   const key = new Uint8Array(MEDIA_KEY_LENGTH);
   globalThis.crypto.getRandomValues(key);
@@ -46,7 +46,7 @@ export function generateMediaKey(): Uint8Array {
 }
 
 /**
- * The 5-byte AAD (`F6b`). Bytes 1..4 hold the 0-based chunk index big-endian; byte 0 is a
+ * The 5-byte AAD (`kac`). Bytes 1..4 hold the 0-based chunk index big-endian; byte 0 is a
  * last-chunk flag, set to 1 when this chunk's end offset reaches the total length. That flag is
  * the truncation defence: without it, dropping trailing chunks leaves every remaining chunk
  * still authenticating, since the index alone stays valid.
@@ -102,7 +102,7 @@ function concat(parts: readonly Uint8Array[]): Uint8Array {
 
 /**
  * Encrypt to the container `[0x00, 0x0F]` then repeated `nonce(12) || ciphertext || tag(16)`
- * (`_.L6b` / `H6b`). An empty payload produces zero chunks — the 2-byte header alone.
+ * (`pac` / `mac`). An empty payload produces zero chunks — the 2-byte header alone.
  */
 export async function encryptMedia(key: Uint8Array, plaintext: Uint8Array): Promise<Uint8Array> {
   const cryptoKey = await importMediaKey(key);
@@ -131,7 +131,7 @@ export async function encryptMedia(key: Uint8Array, plaintext: Uint8Array): Prom
 }
 
 /**
- * Decrypt a container produced by {@link encryptMedia} (`_.M6b` / `I6b`). Throws loudly on a bad
+ * Decrypt a container produced by {@link encryptMedia} (`qac` / `nac`). Throws loudly on a bad
  * header byte, an out-of-range exponent, an unsupported key size, a short chunk, or any GCM
  * authentication failure — matching Google's primitive rather than returning a prefix.
  *
@@ -193,11 +193,12 @@ export async function decryptMedia(key: Uint8Array, container: Uint8Array): Prom
   return concat(parts);
 }
 
-// Google's client wraps these primitives in two FAIL-OPEN gates: an upload gate (`azc`) that sends
-// plaintext when a server flag says encryption is off, and a download gate (`$yc`) that passes bytes
+// Google's client wraps these primitives in two FAIL-OPEN gates: an upload gate (`Iac`) that sends
+// plaintext when a server flag says encryption is off, and a download gate (`Hac`) that passes bytes
 // through undecrypted whenever the key is absent or not exactly 32 bytes. Both were once modelled here,
-// unused by the shipped paths, and were deleted: an exported "maybe encrypt" is a
-// misuse magnet, and this library's own paths do not degrade — `uploadMedia` always mints a key and
-// encrypts, and `downloadMedia` REFUSES a wrong-length key rather than reading it as "not encrypted".
-// The observed flag-gated semantics remain recorded at `downloadMedia`'s doc, where the deliberate
-// difference from Google's gate is explained.
+// unused by the shipped paths, and were deleted: an exported "maybe encrypt" is a misuse magnet.
+// `uploadMedia` always mints a 32-byte key and encrypts; `downloadMedia` applies the download gate's
+// own test (32 bytes decrypts, anything else passes through), so an attachment Google's client would
+// show is one this library shows too. The two layers agree with Google at both levels on purpose: the
+// primitive here takes 16 or 32 bytes like `_.Ur` (AES_KEY_LENGTHS), while the gate above it decrypts
+// only on 32 like `Hac` — a 16-byte key reaches `decryptMedia` only when a caller invokes it directly.

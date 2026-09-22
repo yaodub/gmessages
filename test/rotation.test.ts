@@ -6,12 +6,14 @@
 
 import { describe, expect, test } from "vitest";
 import {
+  MIN_ROTATION_INTERVAL_SECONDS,
   NEVER_AGAIN_SECONDS,
   ROTATION_USER_AGENT,
   advanceSession,
   nextPollSeconds,
   parseRetryInterval,
   parseRotationToken,
+  rotationBackoffSeconds,
 } from "../src/session/rotation.js";
 
 const NOW = () => Date.UTC(2026, 7, 3, 12, 0, 0);
@@ -253,5 +255,25 @@ describe("polling cadence", () => {
   test("falls back when Google says nothing", () => {
     const outcome = { kind: "not-due", jar, retryAfterSeconds: null } as const;
     expect(nextPollSeconds(outcome)).toBe(600);
+  });
+
+  test("never runs below the 60 s floor Google's own bundle applies", () => {
+    // `db`: a<60&&(a=60), applied to whatever the response advertises. Polling faster earned a 429.
+    expect(MIN_ROTATION_INTERVAL_SECONDS).toBe(60);
+    expect(nextPollSeconds({ kind: "not-due", jar, retryAfterSeconds: 5 })).toBe(60);
+    // The fallback stands in for the advertised value, so it is floored the same way.
+    expect(nextPollSeconds({ kind: "not-due", jar, retryAfterSeconds: null }, 1)).toBe(60);
+    // Above the floor, the advertised value is honoured as-is.
+    expect(nextPollSeconds({ kind: "not-due", jar, retryAfterSeconds: 61 })).toBe(61);
+  });
+
+  test("a cycle that threw doubles the interval it was running at", () => {
+    // The bundle's only backoff: `.catch(()=>{a.g*=2})`. No cap of its own; the timer clamps.
+    expect(rotationBackoffSeconds(600)).toBe(1200);
+    expect(rotationBackoffSeconds(1200)).toBe(2400);
+    // Floored like every interval, and a nonsense previous value starts from the floor.
+    expect(rotationBackoffSeconds(10)).toBe(60);
+    expect(rotationBackoffSeconds(0)).toBe(120);
+    expect(rotationBackoffSeconds(Number.NaN)).toBe(120);
   });
 });

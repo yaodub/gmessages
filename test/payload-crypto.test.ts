@@ -1,6 +1,6 @@
 // the payload cipher, keyed from a stored pairing Offline, no account.
 //
-// The decisive check is a differential against Google's own cipher: `w3a(encKey, hmacKey)` built
+// The decisive check is a differential against Google's own cipher: `payloadCipher(encKey, hmacKey)` built
 // from the same raw bytes decrypts what this module produces, and the SWAPPED pairing does not.
 // That is what makes the enc/hmac assignment falsifiable instead of self-consistent — a module that
 // read `aesKey` into the HMAC slot round-trips against itself perfectly, passes every test that only
@@ -11,8 +11,9 @@
 // no scalar check to fall back on: every 32 bytes is a usable symmetric key, so the strict encodings
 // and the exact-length gate are the whole defence.
 //
-// Coordinates that move on a Google rebuild: `w3a` (the cipher factory). A failed lookup means
-// re-point the name, not that the protocol changed.
+// Coordinates that move on a Google rebuild: `payloadCipher` (the cipher factory; `w3a` in 20260730),
+// named per build in oracle-symbols.ts. A failed lookup means re-point the name, not that the
+// protocol changed.
 
 import { describe, expect, test } from "vitest";
 import { sha256 } from "@noble/hashes/sha2.js";
@@ -29,16 +30,17 @@ import {
 } from "../src/crypto/payload-keys.js";
 import { MIN_FRAME_BYTES } from "../src/crypto/payload.js";
 import { loadOracle } from "./js-oracle.js";
+import { S } from "./oracle-symbols.js";
 
 interface GoogleCipher {
   encrypt(plaintext: Uint8Array): Promise<Uint8Array>;
   decrypt(frame: Uint8Array): Promise<Uint8Array>;
 }
 
-/** `w3a(encKey, hmacKey)`, the bundle — the cipher the client builds from the two stored keys. */
+/** `payloadCipher(encKey, hmacKey)`, the bundle — the cipher the client builds from the two stored keys. */
 const googleCipher = loadOracle().local<
   (enc: Uint8Array, hmac: Uint8Array) => Promise<GoogleCipher>
->("w3a");
+>(S.payloadCipher);
 
 /** xorshift32, so a failing vector is reproducible rather than a one-off (same as crypto.test.ts). */
 function seeded(seed: number, length: number): Uint8Array {
@@ -139,8 +141,9 @@ describe("what is refused, and refused by name", () => {
   });
 
   test("16 bytes, which 007's cipher would accept and this module will not", () => {
-    // Deliberately narrower than `u3a = [16, 32]`: no confirmed provisioning path yields a 16-byte
-    // key, so a 16-byte reading is a truncated decode wearing a valid AES length.
+    // Deliberately narrower than the cipher's `[16, 32]` gate (`u3a` in 20260730): no confirmed
+    // provisioning path yields a 16-byte key, so a 16-byte reading is a truncated decode wearing a
+    // valid AES length.
     const error = refuse(b64(seeded(7, 16)));
     expect(error.kind).toBe("unrecognised");
     expect(error.message).toContain("decoded 16 bytes, need 32");
@@ -318,7 +321,7 @@ describe("keyed from a pairing, against Google's own cipher", () => {
   });
 
   test("the probe is sensitive: the same test passes for the unswapped pair", async () => {
-    // Non-vacuity. If `w3a` refused everything, the swap test would pass for free.
+    // Non-vacuity. If `payloadCipher` refused everything, the swap test would pass for free.
     const mine = await createPayloadCrypto({ aesKey: b64(ENC), hmacKey: b64(HMAC) });
     const straight = await googleCipher(ENC, HMAC);
     expect(await attempt(straight.decrypt(await mine.encrypt(PLAINTEXT)))).toBe(
@@ -339,8 +342,8 @@ describe("keyed from a pairing, against Google's own cipher", () => {
   });
 
   test("the stored keys are the cipher's keys, with no second derivation over them", async () => {
-    // `tgb` persists the chain's outputs and `_.z3a.init` loads them straight into `w3a`
-    // (CRYPTO-PAIRING). Deriving again here would produce keys the phone has never seen, and
+    // `persistPairing` (`tgb` in 20260730) persists the chain's outputs and `_.z3a.init` loads them
+    // straight into `payloadCipher`. Deriving again here would produce keys the phone has never seen, and
     // Google's cipher — keyed from the raw stored bytes — is what says which of the two happened.
     const mine = await createPayloadCrypto({ aesKey: b64(ENC), hmacKey: b64(HMAC) });
     const rawKeyed = await googleCipher(ENC, HMAC);

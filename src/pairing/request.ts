@@ -107,13 +107,95 @@ export interface PairingInitResponse {
   readonly keyDerivationVersion: number;
 }
 
+/**
+ * Why a pairing failed, as far as the relay said.
+ *
+ * The named reasons are the ones Google's own client distinguishes (`R6a`, the bundle, L59756-59773):
+ * the phone's error detail 5 is a wrong verification code chosen on the handset, 7 is a cancel on the
+ * handset, 2, 3 and 6 are all a timeout, and 32, 33 and 35 are the relay refusing the pairing over a
+ * client attestation — none supplied, one that did not match, or a revision above what the client
+ * declared. This library sends no attestation, so `attestation-required` means the relay now demands a
+ * step this client does not perform; it is reported, never worked around. Every other detail, and every
+ * failure that is not a relay status at all, is `unknown` — the raw numbers are on the error for those.
+ */
+export type PairingFailureReason = "wrong-code" | "cancelled" | "timed-out" | "attestation-required" | "unknown";
+
+/** Everything a {@link PairingError} can carry beyond its message. */
+export interface PairingErrorDetails {
+  readonly reason?: PairingFailureReason;
+  /** The relay's status (field 1), when the failure was a non-zero status. */
+  readonly status?: number;
+  /** The relay's error detail (field 2), when the failure was a non-zero status. */
+  readonly errorDetail?: number;
+}
+
 /** A pairing attempt refused, mismatched, or timed out — at either the init or the finish stage. */
 export class PairingError extends GmessagesError {
-  constructor(message: string) {
+  readonly reason: PairingFailureReason;
+  /** Null unless the relay answered with a non-zero status. */
+  readonly status: number | null;
+  /** Null unless the relay answered with a non-zero status. */
+  readonly errorDetail: number | null;
+
+  constructor(message: string, details: PairingErrorDetails = {}) {
     super(message);
     this.name = "PairingError";
+    this.reason = details.reason ?? "unknown";
+    this.status = details.status ?? null;
+    this.errorDetail = details.errorDetail ?? null;
   }
 }
+
+/**
+ * The relay confirmed a verification-code table revision this build does not describe.
+ *
+ * Thrown BEFORE any code is shown, which is what Google's own client does (`S6a`, the bundle,
+ * 59774-59778: clamp to 1, throw if it was higher). Continuing was the alternative — show the numeric
+ * code and hope — but no handset has ever been observed showing the numeric form, so a pairing that
+ * continued past this point would be one the person could not confirm. The fix is a newer build of this
+ * library carrying the revision, not a retry.
+ */
+export class UnsupportedVerificationRevisionError extends PairingError {
+  constructor(readonly revision: number) {
+    super(
+      `pairing init: the relay confirmed verification-code revision ${revision}, and this build ` +
+        `describes up to ${PROPOSED_VERIFICATION_CODE_VERSION}; upgrade rather than retry`,
+    );
+    this.name = "UnsupportedVerificationRevisionError";
+  }
+}
+
+/**
+ * Google's error-detail switch (`R6a`, the bundle, L59756-59773), applied on both legs as Google's
+ * client applies it to the init and the finish reply. Detail 32, 33 and 35 are new in the 2026-09-18
+ * build.
+ */
+function failureReason(errorDetail: number): PairingFailureReason {
+  switch (errorDetail) {
+    case 5:
+      return "wrong-code";
+    case 7:
+      return "cancelled";
+    case 2:
+    case 3:
+    case 6:
+      return "timed-out";
+    case 32:
+    case 33:
+    case 35:
+      return "attestation-required";
+    default:
+      return "unknown";
+  }
+}
+
+const REASON_TEXT: Record<PairingFailureReason, string> = {
+  "wrong-code": "the wrong verification code was chosen on the phone",
+  cancelled: "the pairing was cancelled on the phone",
+  "timed-out": "the pairing timed out",
+  "attestation-required": "the relay requires a client attestation, which this library does not send",
+  unknown: "the relay refused the pairing",
+};
 
 /**
  * Decode a pairing response.
@@ -152,11 +234,40 @@ export function checkPairingResponse(
     throw new PairingError(`pairing ${stage}: the response belongs to a different attempt`);
   }
   if (response.status !== 0) {
+    // The status says "failed"; the DETAIL says why. Google's client switches on field 2 once field 1 is
+    // non-zero, on both legs, so the reason is mapped from the detail and the raw pair is kept alongside.
+    const reason = failureReason(response.errorDetail);
     throw new PairingError(
-      `pairing ${stage}: the relay returned status ${response.status} (detail ${response.errorDetail})`,
+      `pairing ${stage}: ${REASON_TEXT[reason]} — the relay returned status ${response.status} ` +
+        `(detail ${response.errorDetail})`,
+      { reason, status: response.status, errorDetail: response.errorDetail },
     );
   }
   if (stage === "init" && !response.acknowledged) {
     throw new PairingError(`pairing init: the relay did not acknowledge the request`);
+  }
+}
+
+/**
+ * Refuse a negotiated version this build cannot honour, on the INIT reply and before any code is shown.
+ *
+ * Google's own client clamps both confirmed versions to 1 and throws if either was higher (`S6a`/`T6a`,
+ * the bundle, 59774-59783), read straight off the init response (59943-59944). The point of doing it
+ * here rather than where each version is consumed: the verification-code version is consumed when the
+ * code is rendered and the key-derivation version only AFTER finish — after the person has confirmed on
+ * the phone. Failing there turns a version gap into a pairing the handset believes succeeded.
+ */
+export function checkNegotiatedVersions(response: {
+  verificationCodeVersion: number;
+  keyDerivationVersion: number;
+}): void {
+  if (response.verificationCodeVersion > PROPOSED_VERIFICATION_CODE_VERSION) {
+    throw new UnsupportedVerificationRevisionError(response.verificationCodeVersion);
+  }
+  if (response.keyDerivationVersion > PROPOSED_KEY_DERIVATION_VERSION) {
+    throw new PairingError(
+      `pairing init: the relay confirmed key-derivation version ${response.keyDerivationVersion}, and ` +
+        `this build supports up to ${PROPOSED_KEY_DERIVATION_VERSION}; upgrade rather than retry`,
+    );
   }
 }

@@ -54,6 +54,8 @@ const AUTH_LABEL = utf8("UKEY2 v1 auth");
 const NEXT_LABEL = utf8("UKEY2 v1 next");
 
 const CLIENT_INIT = 2;
+/** The only type a reply may carry. Google's own client checks it before reading anything else. */
+const SERVER_INIT = 3;
 const CLIENT_FINISH = 4;
 
 function concat(...parts: Uint8Array[]): Uint8Array {
@@ -219,6 +221,14 @@ export async function acceptServerInit(
   serverInitEnvelope: Uint8Array,
 ): Promise<HandshakeSecrets> {
   const envelope = fromBinary(Ukey2MessageSchema, serverInitEnvelope);
+  // Type first, before a byte of the inside is read — the first check Google's client makes (`Wna`, the
+  // bundle, 10938). An ALERT or a reflected ClientInit can carry bytes that happen to parse as a
+  // ServerInit, and validating those fields would be validating the wrong message.
+  if (envelope.messageType !== SERVER_INIT) {
+    throw new HandshakeError(
+      `the server's envelope is message type ${envelope.messageType}, not ${SERVER_INIT} (SERVER_INIT)`,
+    );
+  }
   if (envelope.messageData.length === 0) {
     throw new HandshakeError("the server's envelope carries no message data");
   }

@@ -7,13 +7,11 @@ import type { DescMessage } from "@bufbuild/protobuf";
 import * as abuse from "./gen/abuse_pb.js";
 import * as bugle from "./gen/bugle_pb.js";
 import * as group_ from "./gen/group__pb.js";
-import * as multidevice from "./gen/multidevice_pb.js";
 import * as pairing from "./gen/pairing_pb.js";
 import * as people from "./gen/people_pb.js";
 import * as registration from "./gen/registration_pb.js";
 import * as relay from "./gen/relay_pb.js";
 import * as smartmessaging from "./gen/smartmessaging_pb.js";
-import * as store from "./gen/store_pb.js";
 
 /** Google's own label for an operation's wire direction. Note READ can still be outward-visible — see `OUTBOUND_DESPITE_READ_LABEL`. */
 export type Direction = "ACK" | "READ" | "WRITE";
@@ -31,55 +29,55 @@ export interface Operation {
 
 export const OPERATIONS: readonly Operation[] = [
   {
-    // mw_bugle:61600
+    // mw_bugle:58393
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_1",  // [placeholder]
     action: 1,
     direction: "READ",
     request: null,
-    response: bugle.Action1ResponseSchema,  // codec kDa
+    response: bugle.Action1ResponseSchema,  // codec Mxa
   },
   {
-    // mw_bugle:61656
+    // mw_bugle:58459
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_2",  // [placeholder]
     action: 2,
     direction: "READ",
     request: null,
-    response: bugle.Action2ResponseSchema,  // codec yDa
+    response: bugle.Action2ResponseSchema,  // codec $xa
   },
   {
-    // mw_bugle:61932  request built from _.Qs
+    // mw_bugle:58738  request built from _.Yw
     name: "ACTION_3",  // [placeholder]
     action: 3,
     direction: "WRITE",
     request: bugle.M_QsSchema,
-    response: bugle.Action3ResponseSchema,  // codec fEa
+    response: bugle.Action3ResponseSchema,  // codec Kya
   },
   {
-    // mw_bugle:61431
+    // mw_bugle:58223
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_6",  // [placeholder]
     action: 6,
     direction: "READ",
     request: null,
-    response: bugle.Action6ResponseSchema,  // codec aDa
+    response: bugle.Action6ResponseSchema,  // codec Cxa
   },
   {
-    // mw_bugle:61777
+    // mw_bugle:58582
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_9",  // [placeholder]
     action: 9,
     direction: "WRITE",
     request: null,
-    response: bugle.Action9ResponseSchema,  // codec bCa
+    response: bugle.Action9ResponseSchema,  // codec Dwa
   },
   {
-    // mw_bugle:61877  request built from _.FDa
+    // mw_bugle:58684  request built from _.hya
     name: "ACTION_10",  // [placeholder]
     action: 10,
     direction: "WRITE",
@@ -87,7 +85,7 @@ export const OPERATIONS: readonly Operation[] = [
     response: null,  // codec -
   },
   {
-    // mw_bugle:62247  request built from _.uEa
+    // mw_bugle:59070  request built from _.$ya
     name: "ACTION_12",  // [placeholder]
     action: 12,
     direction: "READ",
@@ -95,25 +93,25 @@ export const OPERATIONS: readonly Operation[] = [
     response: null,  // codec -
   },
   {
-    // mw_bugle:61970  request built from lEa
+    // mw_bugle:58777  request built from Qya
     name: "ACTION_13",  // [placeholder]
     action: 13,
     direction: "WRITE",
     request: bugle.M_lEaSchema,
-    response: bugle.SettingsPushSchema,  // codec mEa
+    response: bugle.SettingsPushSchema,  // codec Rya
   },
   {
-    // mw_bugle:61056
+    // mw_bugle:57839
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_15",  // [placeholder]
     action: 15,
     direction: "WRITE",
     request: null,
-    response: bugle.Action15ResponseSchema,  // codec Zs
+    response: bugle.Action15ResponseSchema,  // codec fx
   },
   {
-    // mw_bugle:61246
+    // mw_bugle:58035
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_16",  // [placeholder]
@@ -123,7 +121,7 @@ export const OPERATIONS: readonly Operation[] = [
     response: null,  // codec -
   },
   {
-    // mw_bugle:61209  request built from mza
+    // mw_bugle:57998  request built from Vta
     name: "ACTION_17",  // [placeholder]
     action: 17,
     direction: "ACK",
@@ -131,35 +129,35 @@ export const OPERATIONS: readonly Operation[] = [
     response: null,  // codec -
   },
   {
-    // mw_bugle:61860
+    // mw_bugle:58666
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_19",  // [placeholder]
     action: 19,
     direction: "WRITE",
     request: null,
-    response: bugle.Action19ResponseSchema,  // codec NCa
+    response: bugle.Action19ResponseSchema,  // codec oxa
   },
   {
-    // mw_bugle:61001
+    // mw_bugle:57777
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_20",  // [placeholder]
     action: 20,
     direction: "WRITE",
     request: null,
-    response: bugle.Action20ResponseSchema,  // codec rza
+    response: bugle.Action20ResponseSchema,  // codec $ta
   },
   {
-    // mw_bugle:61633  request built from _.dBa
+    // mw_bugle:58425  request built from _.Pva
     name: "ACTION_21",  // [placeholder]
     action: 21,
     direction: "READ",
     request: bugle.M_dBaSchema,
-    response: bugle.Action21ResponseSchema,  // codec hBa
+    response: bugle.Action21ResponseSchema,  // codec Tva
   },
   {
-    // mw_bugle:61983
+    // mw_bugle:58791
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_22",  // [placeholder]
@@ -169,17 +167,17 @@ export const OPERATIONS: readonly Operation[] = [
     response: null,  // codec -
   },
   {
-    // mw_bugle:61817
+    // mw_bugle:58623
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_23",  // [placeholder]
     action: 23,
     direction: "WRITE",
     request: null,
-    response: bugle.Action23ResponseSchema,  // codec dAa
+    response: bugle.Action23ResponseSchema,  // codec Pua
   },
   {
-    // mw_bugle:62011  request built from _.$o
+    // mw_bugle:58818  request built from _.Ps
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_25",  // [placeholder]
@@ -189,15 +187,15 @@ export const OPERATIONS: readonly Operation[] = [
     response: null,  // codec -
   },
   {
-    // mw_bugle:61033  request built from _.PAa
+    // mw_bugle:57809  request built from _.Ava
     name: "ACTION_26",  // [placeholder]
     action: 26,
     direction: "READ",
     request: bugle.M_PAaSchema,
-    response: bugle.Action26ResponseSchema,  // codec TAa
+    response: bugle.Action26ResponseSchema,  // codec Eva
   },
   {
-    // mw_bugle:62020  request built from wAa
+    // mw_bugle:58827  request built from hva
     name: "ACTION_27",  // [placeholder]
     action: 27,
     direction: "READ",
@@ -205,47 +203,47 @@ export const OPERATIONS: readonly Operation[] = [
     response: null,  // codec -
   },
   {
-    // mw_bugle:61682  request built from _.ADa
+    // mw_bugle:58486  request built from _.bya
     name: "ACTION_28",  // [placeholder]
     action: 28,
     direction: "READ",
     request: bugle.M_ADaSchema,
-    response: bugle.Action28ResponseSchema,  // codec EDa
+    response: bugle.Action28ResponseSchema,  // codec fya
   },
   {
-    // mw_bugle:61500  request built from _.VAa
+    // mw_bugle:58293  request built from _.Gva
     name: "ACTION_29",  // [placeholder]
     action: 29,
     direction: "READ",
     request: bugle.M_VAaSchema,
-    response: bugle.Action29ResponseSchema,  // codec $Aa
+    response: bugle.Action29ResponseSchema,  // codec Lva
   },
   {
-    // mw_bugle:61831  request built from FCa
+    // mw_bugle:58638  request built from gxa
     name: "ACTION_31",  // [placeholder]
     action: 31,
     direction: "READ",
     request: bugle.M_FCaSchema,
-    response: bugle.Action31ResponseSchema,  // codec ICa
+    response: bugle.Action31ResponseSchema,  // codec jxa
   },
   {
-    // mw_bugle:62291  request built from pEa
+    // mw_bugle:59117  request built from Uya
     name: "ACTION_32",  // [placeholder]
     action: 32,
     direction: "READ",
     request: bugle.M_pEaSchema,
-    response: bugle.Action32ResponseSchema,  // codec tEa
+    response: bugle.Action32ResponseSchema,  // codec Zya
   },
   {
-    // mw_bugle:62307  request built from _.Ps
+    // mw_bugle:59137  request built from _.Vw
     name: "ACTION_33",  // [placeholder]
     action: 33,
     direction: "READ",
     request: bugle.M_PsSchema,
-    response: bugle.Action33ResponseSchema,  // codec oDa
+    response: bugle.Action33ResponseSchema,  // codec Qxa
   },
   {
-    // mw_bugle:62321  request built from _.Ps
+    // mw_bugle:59151  request built from _.Vw
     name: "ACTION_33_2",  // [placeholder]
     action: 33,
     direction: "WRITE",
@@ -253,144 +251,144 @@ export const OPERATIONS: readonly Operation[] = [
     response: null,  // codec -
   },
   {
-    // mw_bugle:61703
+    // mw_bugle:58506
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_36",  // [placeholder]
     action: 36,
     direction: "READ",
     request: null,
-    response: bugle.Action36ResponseSchema,  // codec UBa
+    response: bugle.Action36ResponseSchema,  // codec vwa
   },
   {
-    // mw_bugle:61519  request built from dCa
+    // mw_bugle:58312  request built from Fwa
     name: "ACTION_37",  // [placeholder]
     action: 37,
     direction: "READ",
     request: bugle.M_dCaSchema,
-    response: bugle.Action37ResponseSchema,  // codec fCa
+    response: bugle.Action37ResponseSchema,  // codec Hwa
   },
   {
-    // mw_bugle:62267  request built from _.gEa
+    // mw_bugle:59093  request built from _.Lya
     name: "ACTION_38",  // [placeholder]
     action: 38,
     direction: "WRITE",
     request: bugle.M_gEaSchema,
-    response: bugle.Action38ResponseSchema,  // codec kEa
+    response: bugle.Action38ResponseSchema,  // codec Pya
   },
   {
-    // mw_bugle:61571  request built from aBa
+    // mw_bugle:58364  request built from Mva
     name: "ACTION_43",  // [placeholder]
     action: 43,
     direction: "READ",
     request: bugle.M_aBaSchema,
-    response: bugle.Action43ResponseSchema,  // codec bBa
+    response: bugle.Action43ResponseSchema,  // codec Nva
   },
   {
-    // mw_bugle:61096
+    // mw_bugle:57879
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_44",  // [placeholder]
     action: 44,
     direction: "WRITE",
     request: null,
-    response: bugle.Action44ResponseSchema,  // codec YEa
+    response: bugle.Action44ResponseSchema,  // codec xza
   },
   {
-    // mw_bugle:61115
+    // mw_bugle:57898
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_45",  // [placeholder]
     action: 45,
     direction: "WRITE",
     request: null,
-    response: bugle.Action44ResponseSchema,  // codec YEa
+    response: bugle.Action44ResponseSchema,  // codec xza
   },
   {
-    // mw_bugle:61133  request built from wEa
+    // mw_bugle:57916  request built from bza
     name: "ACTION_46",  // [placeholder]
     action: 46,
     direction: "READ",
     request: bugle.M_wEaSchema,
-    response: bugle.Action46ResponseSchema,  // codec xEa
+    response: bugle.Action46ResponseSchema,  // codec cza
   },
   {
-    // mw_bugle:61081
+    // mw_bugle:57864
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_47",  // [placeholder]
     action: 47,
     direction: "WRITE",
     request: null,
-    response: bugle.Action47ResponseSchema,  // codec KEa
+    response: bugle.Action47ResponseSchema,  // codec jza
   },
   {
-    // mw_bugle:61068  request built from VDa
+    // mw_bugle:57851  request built from xya
     name: "ACTION_48",  // [placeholder]
     action: 48,
     direction: "READ",
     request: bugle.M_VDaSchema,
-    response: bugle.Action48ResponseSchema,  // codec WDa
+    response: bugle.Action48ResponseSchema,  // codec yya
   },
   {
-    // mw_bugle:61544
+    // mw_bugle:58337
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_49",  // [placeholder]
     action: 49,
     direction: "READ",
     request: null,
-    response: bugle.Action49ResponseSchema,  // codec ECa
+    response: bugle.Action49ResponseSchema,  // codec fxa
   },
   {
-    // mw_bugle:61415  request built from OCa
+    // mw_bugle:58207  request built from pxa
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_50",  // [placeholder]
     action: 50,
     direction: "WRITE",
     request: null,
-    response: bugle.Action50ResponseSchema,  // codec RCa
+    response: bugle.Action50ResponseSchema,  // codec sxa
   },
   {
-    // mw_bugle:61454
+    // mw_bugle:58247
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_52",  // [placeholder]
     action: 52,
     direction: "READ",
     request: null,
-    response: bugle.Action52ResponseSchema,  // codec UDa
+    response: bugle.Action52ResponseSchema,  // codec wya
   },
   {
-    // mw_bugle:61469
+    // mw_bugle:58262
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_53",  // [placeholder]
     action: 53,
     direction: "READ",
     request: null,
-    response: bugle.Action53ResponseSchema,  // codec GAa
+    response: bugle.Action53ResponseSchema,  // codec rva
   },
   {
-    // mw_bugle:61733
+    // mw_bugle:58537
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_54",  // [placeholder]
     action: 54,
     direction: "WRITE",
     request: null,
-    response: bugle.Action54ResponseSchema,  // codec ZDa
+    response: bugle.Action54ResponseSchema,  // codec Dya
   },
   {
-    // mw_bugle:61488
+    // mw_bugle:58281
     // Request type not recoverable from the call site: the local is a parameter or a
     // function result, not a `new` in the same method. Unknown, not absent.
     name: "ACTION_56",  // [placeholder]
     action: 56,
     direction: "READ",
     request: null,
-    response: bugle.Action56ResponseSchema,  // codec OAa
+    response: bugle.Action56ResponseSchema,  // codec zva
   },
 ];
 

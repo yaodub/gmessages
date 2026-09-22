@@ -2,18 +2,29 @@
 // spy that records whether it was reached, so nothing here can put bytes on a wire.
 
 import { describe, expect, test } from "vitest";
-import { create, fromBinary } from "@bufbuild/protobuf";
+import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
 import {
+  Action15ResponseSchema,
+  Action3ResponseSchema,
   M_FDaSchema,
   M_gEaSchema,
+  M_oEaSchema,
   M_uEaSchema,
+  M_WzaSchema,
   M_zEaSchema,
 } from "../src/protocol/gen/bugle_pb.js";
-import { AuthHeaderSchema } from "../src/measured/gen/measured_pb.js";
+import { AuthHeaderSchema, NotifyActivityRequestSchema } from "../src/measured/gen/measured_pb.js";
 import { OperationDispatcher, type Ack } from "../src/dispatch/operation-dispatch.js";
-import { REACTIONS } from "../src/protocol/reactions.js";
+import { REACTIONS, REACTION_WIRE_CODE_UNLISTED, reactionWireCode } from "../src/protocol/reactions.js";
 import { OPERATIONS } from "../src/protocol/operations.js";
-import { buildDeletePlaintext, buildFullSizeMediaPlaintext } from "../src/api/writes-measured.js";
+import {
+  buildActivityPlaintext,
+  buildDeletePlaintext,
+  buildFullSizeMediaPlaintext,
+  deleteMessage,
+  notifyActivity,
+  parseDeleteReply,
+} from "../src/api/writes-measured.js";
 import {
   ACCEPTED_BUT_NO_EFFECT,
   CONVERSATION_ARCHIVE,
@@ -25,6 +36,7 @@ import {
   REACTABLE_EMOJI,
   REACTION_ADD,
   REACTION_REMOVE,
+  SEND_STATUS_SUCCESS,
   UNDERIVED_WRITES,
   WriteError,
   buildConversationActionPlaintext,
@@ -32,24 +44,32 @@ import {
   buildReactionPlaintext,
   buildTypingPlaintext,
   markRead,
+  parseConversationUpdateReply,
+  parseReactionReply,
+  parseSendReply,
   sendReaction,
+  updateConversation,
 } from "../src/api/writes.js";
 
-function spyDispatcher() {
+function spyDispatcher(reply: Uint8Array = new Uint8Array([0x08, 0x01])) {
   const posted: string[] = [];
+  const registered: string[] = [];
   const dispatcher = new OperationDispatcher({
     auth: async () => create(AuthHeaderSchema, { requestId: "r", network: "GDitto" }),
     sessionId: "s",
     newRequestId: () => "req-1",
     device: () => ({ userId: "16", sourceId: "me", network: "GDitto" }),
     encrypt: async (p) => new Uint8Array([1, ...p]),
-    register: async () => new Uint8Array([9]),
+    register: async (id) => {
+      registered.push(id);
+      return [reply];
+    },
     post: async (body): Promise<Ack> => {
       posted.push(body);
       return { ok: true, status: 200 };
     },
   });
-  return { dispatcher, posted };
+  return { dispatcher, posted, registered };
 }
 
 
@@ -68,15 +88,41 @@ describe("reactions (derived M_gEa)", () => {
     expect(back.f3).toBe(REACTION_ADD);
   });
 
-  test("EVERY emoji in the bundle's table builds, and carries that table's code", () => {
+  test("EVERY emoji in the bundle's table builds, and carries that table's code mapped to the wire", () => {
     // The shape and the emoji table are two independent extractions from the same bundle. This is
     // the assertion that they agree for all ten entries, not just the one a happy path would use.
     expect(REACTABLE_EMOJI).toHaveLength(REACTIONS.size);
-    for (const [emoji, code] of REACTIONS) {
+    for (const [emoji] of REACTIONS) {
       const back = fromBinary(M_gEaSchema, buildReactionPlaintext({ messageId: "m", emoji }));
-      expect(back.f2?.type, emoji).toBe(code);
+      expect(back.f2?.type, emoji).toBe(reactionWireCode(emoji));
       expect(back.f2?.f1, emoji).toBe(emoji);
     }
+  });
+
+  test("the three glyphs the Cab bimap remaps go out under their WIRE code, pinned by number", () => {
+    // `Cab` pairs [12,10], [10,11], [11,12] read through the REVERSE map (`_.iy` = `ka.get`,
+    // mw_b:36386): display 10 → 12, 11 → 10, 12 → 11. Pinned as literals
+    // so that deleting the remap — which would send the display code — turns all three red.
+    const wire = (emoji: string) =>
+      fromBinary(M_gEaSchema, buildReactionPlaintext({ messageId: "m", emoji })).f2?.type;
+    expect(REACTIONS.get("\u2764\uFE0F")).toBe(10); // ❤️ display
+    expect(wire("\u2764\uFE0F")).toBe(12); //           ❤️ wire
+    expect(REACTIONS.get("\u{1F622}")).toBe(11); //  😢 display
+    expect(wire("\u{1F622}")).toBe(10); //            😢 wire
+    expect(REACTIONS.get("\u{1F621}")).toBe(12); //  😡 display
+    expect(wire("\u{1F621}")).toBe(11); //            😡 wire
+  });
+
+  test("the other seven are identity under the bimap, and an unlisted glyph would be 8", () => {
+    const remapped = new Set([10, 11, 12]);
+    for (const [emoji, display] of REACTIONS) {
+      if (remapped.has(display)) continue;
+      expect(reactionWireCode(emoji), emoji).toBe(display);
+    }
+    expect(new Set([...REACTIONS.values()].map((d) => (remapped.has(d) ? 0 : d))).size).toBe(8); // 7 + the 0 sentinel
+    // `Mbb`'s fallback (mw_b:57798). The builder refuses these; the code is still what Google would send.
+    expect(reactionWireCode("\u{1F480}")).toBe(REACTION_WIRE_CODE_UNLISTED);
+    expect(REACTION_WIRE_CODE_UNLISTED).toBe(8);
   });
 
   test("an emoji outside the table is refused rather than sent with an invented code", () => {
@@ -278,8 +324,101 @@ describe("the writes issue when called", () => {
   test("a reaction and a mark-read each reach the wire with no ceremony", async () => {
     const h = spyDispatcher();
     await expect(sendReaction(h.dispatcher, { messageId: "m", emoji: "\u{1F44D}" })).resolves.toBeDefined();
-    await expect(markRead(h.dispatcher, { conversationId: "c" })).resolves.toBeDefined();
+    await expect(markRead(h.dispatcher, { conversationId: "c" })).resolves.toBeUndefined();
     expect(h.posted).toHaveLength(2);
+  });
+
+  test("mark-read and notify-activity are ONE-WAY: posted, never registered", async () => {
+    // Google passes no response parser for 10 or 22, so no waiter exists; the zero-byte reply MARK_READ
+    // was measured answering live is dropped as unmatched. A reaction, by contrast, waits.
+    const h = spyDispatcher();
+    await markRead(h.dispatcher, { conversationId: "c" });
+    await notifyActivity(h.dispatcher, true);
+    expect(h.posted).toHaveLength(2);
+    expect(h.registered).toEqual([]);
+    await sendReaction(h.dispatcher, { messageId: "m", emoji: "\u{1F44D}" });
+    expect(h.registered).toEqual(["req-1"]);
+  });
+});
+
+describe("reply decoding — the typed results keep the raw bytes reachable", () => {
+  test("the send reply measured live (`18 01`) decodes to status 1 with no message id", () => {
+    // Measured live: field 3 alone, value 1.
+    const reply = parseSendReply(new Uint8Array([0x18, 0x01]));
+    expect(reply.status).toBe(SEND_STATUS_SUCCESS);
+    expect(reply.messageId).toBe("");
+    expect(reply.raw).toEqual(new Uint8Array([0x18, 0x01]));
+  });
+
+  test("a send reply carrying field 2 yields the server's message id; field 3 passes through 1-4 (`dva`)", () => {
+    for (const status of [1, 2, 3, 4]) {
+      const raw = toBinary(Action3ResponseSchema, create(Action3ResponseSchema, { f2: "srv-9", f3: status }));
+      expect(parseSendReply(raw)).toMatchObject({ messageId: "srv-9", status });
+    }
+  });
+
+  test("a reaction reply is one enum at field 1; zero bytes read as 0", async () => {
+    expect(parseReactionReply(new Uint8Array([0x08, 0x01])).status).toBe(1);
+    expect(parseReactionReply(new Uint8Array([0x08, 0x02])).status).toBe(2);
+    expect(parseReactionReply(new Uint8Array([])).status).toBe(0);
+    const h = spyDispatcher(new Uint8Array([0x08, 0x01]));
+    const result = await sendReaction(h.dispatcher, { messageId: "m", emoji: "\u{1F44D}" });
+    expect(result.status).toBe(1);
+    expect(result.raw).toEqual(new Uint8Array([0x08, 0x01]));
+  });
+
+  test("a delete reply is `{2: bool}`; zero bytes read as not successful", async () => {
+    expect(parseDeleteReply(new Uint8Array([0x10, 0x01])).success).toBe(true);
+    expect(parseDeleteReply(new Uint8Array([])).success).toBe(false);
+    const h = spyDispatcher(new Uint8Array([0x10, 0x01]));
+    await expect(deleteMessage(h.dispatcher, "m")).resolves.toMatchObject({ success: true });
+  });
+
+  test("an update-conversation reply: success at 1, and the oneof's error (4) or undo context (3)", async () => {
+    const failed = toBinary(Action15ResponseSchema, create(Action15ResponseSchema, {
+      f1: false,
+      value: { case: "f4", value: create(M_WzaSchema, { f1: 3 }) },
+    }));
+    expect(parseConversationUpdateReply(failed)).toMatchObject({ success: false, error: 3, context: null });
+
+    const blocked = toBinary(Action15ResponseSchema, create(Action15ResponseSchema, {
+      f1: true,
+      value: { case: "f3", value: create(M_oEaSchema, { f2: 2 }) },
+    }));
+    const result = parseConversationUpdateReply(blocked);
+    expect(result.success).toBe(true);
+    expect(result.error).toBeNull();
+    expect(result.context?.f2).toBe(2);
+
+    expect(parseConversationUpdateReply(new Uint8Array([]))).toMatchObject({ success: false, error: null, context: null });
+    const h = spyDispatcher(new Uint8Array([0x08, 0x01]));
+    await expect(
+      updateConversation(h.dispatcher, {
+        conversationId: "c", target: { kind: "participant", address: "+15550001234" }, action: CONVERSATION_ARCHIVE,
+      }),
+    ).resolves.toMatchObject({ success: true });
+  });
+});
+
+describe("notify-activity (measured `{2: 1}`, field 2 an enum)", () => {
+  test("active is the captured two bytes", () => {
+    expect(Buffer.from(buildActivityPlaintext(true)).toString("hex")).toBe("1001");
+  });
+
+  test("inactive is `{2: 2}` — NOT an empty payload, which is what a bool at field 2 encoded it as", () => {
+    // `IDa(2)` via the enum setter `_.ko(b, 2, a)`, mw_b:18147-18150, 61995. The regression this pins:
+    // a proto3 bool drops false, so "inactive" went out as zero bytes.
+    const off = buildActivityPlaintext(false);
+    expect(off.length).toBeGreaterThan(0);
+    expect(Buffer.from(off).toString("hex")).toBe("1002");
+    expect(fromBinary(NotifyActivityRequestSchema, off).state).toBe(2);
+  });
+
+  test("the inactive notice carries field 3 only when the caller sets it, and active never does", () => {
+    // `_.mo(b, 3, a.G2)` on the inactive path only, mw_b:61996.
+    expect(Buffer.from(buildActivityPlaintext(false, { f3: true })).toString("hex")).toBe("1002" + "1801");
+    expect(Buffer.from(buildActivityPlaintext(false, { f3: false })).toString("hex")).toBe("1002");
+    expect(Buffer.from(buildActivityPlaintext(true, { f3: true })).toString("hex")).toBe("1001");
   });
 });
 

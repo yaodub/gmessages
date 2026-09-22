@@ -20,45 +20,56 @@ export class CodecError extends GmessagesError {
 // these have no descriptor to look up, and the oracle differential in test/codecs.test.ts fails
 // loudly if Google's own output ever moves.
 
-/** `m.setHeader(t)` on `HSa`, the bundle -> `_.U(this, 1, a)`. */
+/** `m.Xc(r)` on `vLa`, the bundle -> `_.U(this, 1, a)`. */
 const RECEIVE_HEADER_FIELD = 1;
+/** `_.U(m, 4, v)` in `er` (`the bundle, L37416`): the resume submessage `tLa`. */
+const RECEIVE_RESUME_FIELD = 4;
+/** `_.hv(b, 1, …)` in `KLa` (`the bundle, L37267-37268`): int64 start timestamp, MICROseconds. */
+const RESUME_START_FIELD = 1;
+/** `(now - 6E4) * 1E3` (`the bundle, L37268`): with no cursor, Google asks for the last minute. */
+const RESUME_FALLBACK_WINDOW_MS = 60_000;
 
-/** `c.setHeader(g)` in `PSa`, the bundle; `_.hSa.setHeader` is `_.U(this, 1, a)`, the bundle. */
+/** `kLa = _.gp(new jLa, 2, ids)` (`the bundle, L36981`): the ack request's repeated-string field. */
+const ACK_IDS_FIELD = 2;
+/** `c.Xc(g)` in `DLa` (`the bundle, L37222`) on `jLa.Xc = _.U(this, 1, a)` (`the bundle, L36992`). */
+const ACK_HEADER_FIELD = 1;
+
+/** `c.Xc(g)` in `DLa`, the bundle; `_.ZC.Xc` is `_.U(this, 1, a)`, the bundle. */
 const REFRESH_HEADER_FIELD = 1;
-/** `_.Uq(b, 3, d)` in `uSa`, the bundle. Microseconds. */
+/** `_.hv(b, 3, d)` in `iLa`, the bundle. Microseconds. */
 const REFRESH_TIMESTAMP_FIELD = 3;
-/** `_.Xq(a, 4, c)` in `ob`, the bundle. DER ECDSA. */
+/** `_.iv(a, 4, c)` in `Ib`, the bundle. DER ECDSA. */
 const REFRESH_SIGNATURE_FIELD = 4;
-/** `_.U(b, 13, a)` in `Qp`, the bundle. Three empty fields, so it serializes to `[]`. */
+/** `_.U(b, 13, a)` in `un`, the bundle. Three empty fields, so it serializes to `[]`. */
 const REFRESH_INNER_FIELD = 13;
-/** `_.ko(a, 16, 2)` in `ob`, the bundle. Unconditional on every refresh. */
+/** `_.Vr(a, 16, 2)` in `Ib`, the bundle. Unconditional on every refresh. */
 const REFRESH_MESSAGE_TYPE_FIELD = 16;
 const REFRESH_MESSAGE_TYPE = 2;
 
-/** `_.T(d, _.rz, 2)` in `uSa`, the bundle. */
+/** `_.T(d, _.lD, 2)` in `iLa`, the bundle. */
 const REFRESH_RESPONSE_TOKEN_FIELD = 2;
 /** The server asking the client to re-sign against the server's clock. */
 const REFRESH_RESPONSE_RETRY_FIELD = 3;
-/** `_.Xo(d, 4)`, the bundle. Google's own clock, microseconds. */
+/** `_.Xs(d, 4)`, the bundle. Google's own clock, microseconds. */
 const REFRESH_RESPONSE_SERVER_TIME_FIELD = 4;
-/** `_.yn(e, 1)`, the bundle. The token bytes. */
+/** `_.hr(e, 1)`, the bundle. The token bytes. */
 const TOKEN_PAYLOAD_FIELD = 1;
-/** `_.Xo(e, 2)`, the bundle. TTL, microseconds. */
+/** `_.Xs(e, 2)`, the bundle. TTL, microseconds. */
 const TOKEN_TTL_FIELD = 2;
 
-/** `SRa = function(a, b) { return _.U(a, 7, b) }`, the bundle — the SUBMESSAGE setter. */
+/** `LKa = function(a, b) { return _.U(a, 7, b) }`, the bundle — the SUBMESSAGE setter. */
 const AUTH_CONFIG_VERSION_FIELD = 7;
 
 /**
  * The client version the header declares, and the relay's answer when it declares none.
  *
- * `Xi` mints every header as `QRa(SRa(new _.$y, this.Za), …)` (the bundle), so field 7 is set on
- * every request Google's client makes, and `this.Za` is the `TACHYON_CLIENT_INFO` provider
- * (`_.sz`'s constructor takes it first, the bundle; `A7a` passes `_.w(_.UC)`). `_.UC`
- * (the bundle) builds it on `LRa` (the bundle):
+ * `Di` mints every header as `JKa(LKa(new _.TC, this.wb), …)` (the bundle), so field 7 is set on
+ * every request Google's client makes, and `this.wb` is the `TACHYON_CLIENT_INFO` provider
+ * (`_.mD`'s constructor takes it first, the bundle; `YYa` passes `_.u(_.AF)`). `_.AF`
+ * (the bundle) builds it on `EKa` (the bundle):
  *
- *     _.lo(b, 3, a.Kj[0]) _.lo(b, 4, a.Kj[1]) _.lo(b, 5, a.Kj[2])   // the version triple
- *     _.ko(b, 7, 4)       _.ko(b, 9, 6)                             // two constants
+ *     _.us(b, 3, a.Ai[0]) _.us(b, 4, a.Ai[1]) _.us(b, 5, a.Ai[2])   // the version triple
+ *     _.Vr(b, 7, 4)       _.Vr(b, 9, 6)                             // two constants
  *
  * sent `[]` here instead, on the reasoning that an empty submessage is what Google's own
  * serializer emits and that the populated shape had never been measured. Both halves were wrong:
@@ -77,13 +88,16 @@ const AUTH_CONFIG_VERSION_FIELD = 7;
  * server-side gap and is in fact a missing field. The device at request field 2, which the working
  * reference sends and this codec does not, is not read at all.
  *
- * Version-sensitive by construction: `messages.google.com/web/config` reports the live client's
- * `clientVersion`, and the value below was a day behind it when the relay accepted it, so the check
- * is evidently not equality. It will rot eventually.
+ * Version-sensitive by construction: the date is the build the page injects (`window.MW_CONFIG`
+ * opens with it; the bundle parses it into the triple at `the bundle, L40042`), and the two constants
+ * are literals in the builder (`the bundle, L47831-47832`), unchanged between the 2026-07-30 and
+ * 2026-09-18 builds. The value below tracks the build this library was last verified against. A value a
+ * day behind the live one was accepted on 2026-08-04, so the relay's check is evidently not equality,
+ * but it will rot eventually.
  */
-export const CLIENT_VERSION = { year: 2026, month: 7, day: 30, v1: 4, v2: 6 } as const;
+export const CLIENT_VERSION = { year: 2026, month: 9, day: 18, v1: 4, v2: 6 } as const;
 
-/** `_.UC`'s five field numbers, in its own order. */
+/** `_.AF`'s five field numbers, in its own order. */
 const VERSION_YEAR_FIELD = 3;
 const VERSION_MONTH_FIELD = 4;
 const VERSION_DAY_FIELD = 5;
@@ -126,7 +140,7 @@ function readInt64(raw: JsonValue | undefined): bigint | null {
   return null;
 }
 
-/** pblite writes bool as the number 1. `_.fp` also reads a JSON `true`, so both are accepted. */
+/** pblite writes bool as the number 1. `_.bt` also reads a JSON `true`, so both are accepted. */
 function readBool(raw: JsonValue | undefined): boolean {
   return raw === 1 || raw === true;
 }
@@ -136,8 +150,8 @@ function readBool(raw: JsonValue | undefined): boolean {
  *
  * `gmeasured.AuthHeader` declares `config_version` as bytes, which is byte-identical to a
  * submessage in BINARY protobuf and is not in pblite: bytes serialize to a base64 string, a
- * submessage to a nested array. `SRa` is `_.U(a, 7, b)`, the submessage setter, five lines from the
- * `_.Xq` used on field 6. So this slot is a nested array rather than a base64 string, and the bytes
+ * submessage to a nested array. `LKa` is `_.U(a, 7, b)`, the submessage setter, five lines from the
+ * `_.iv` used on field 6. So this slot is a nested array rather than a base64 string, and the bytes
  * a caller might carry in the message's own `configVersion` still cannot be rendered into one.
  *
  * The CONTENT comes from `CLIENT_VERSION` rather than from the message, because the relay refuses
@@ -159,16 +173,61 @@ export function encodeAuthHeader(auth: AuthHeader): unknown[] {
 }
 
 /**
- * The `ReceiveMessages` long-poll body: the minted auth header at the envelope's field 1.
- *
- * Field 4, a resume hint carrying a start timestamp, is deliberately not set — the request the live
- * relay accepted carried the header alone.
+ * Where the long poll should start replaying from. `lastSeenMicros` is the outer envelope's field 3 of
+ * the most recent block received (the store's `lastSeen`); `nowMs` is the host clock. Google corrects
+ * `now` by a server skew fetched from `/web/timesource` (`the bundle, L46876`, `46906-46908`); that source is not
+ * wired here, so the fallback window is computed on the host clock. A minute of skew widens or narrows
+ * the replay window by that much and nothing else.
  */
-export function buildReceiveRequest(auth: AuthHeader): string {
-  return JSON.stringify(envelope([[RECEIVE_HEADER_FIELD, encodeAuthHeader(auth)]]));
+export interface ReceiveResume {
+  readonly lastSeenMicros?: bigint;
+  readonly nowMs: number;
 }
 
-/** UTF-8 `` `${requestId}:${timestamp}` `` — `ARa`, the bundle. */
+/**
+ * The start timestamp `KLa` computes (`the bundle, L37264-37270`): `lastSeen - 1` when a cursor is held, else
+ * `(now - 60 s) * 1000`. Microseconds. A zero cursor is "none" — `KLa` tests it for truth.
+ */
+export function resumeStartMicros(resume: ReceiveResume): bigint {
+  const cursor = resume.lastSeenMicros;
+  if (cursor !== undefined && cursor !== 0n) return cursor - 1n;
+  return BigInt(Math.trunc(resume.nowMs - RESUME_FALLBACK_WINDOW_MS)) * 1000n;
+}
+
+/**
+ * The `ReceiveMessages` long-poll body: the minted auth header at the envelope's field 1 and the resume
+ * cursor `{1: int64 micros}` at field 4.
+ *
+ * Field 4 was once left unset here, on the observation that the request the live relay accepted carried
+ * the header alone — and it did; the relay then chose the replay window. Google's own client always
+ * sets it (`er`, `the bundle, L37412-37417`), to `lastSeen - 1` across an in-page rebind and
+ * to now−60 s after a reload. A daemon that persists the cursor resumes exactly where it left off
+ * (§2.1, §7.8), which is the point.
+ */
+export function buildReceiveRequest(auth: AuthHeader, resume: ReceiveResume): string {
+  return JSON.stringify(
+    envelope([
+      [RECEIVE_HEADER_FIELD, encodeAuthHeader(auth)],
+      [RECEIVE_RESUME_FIELD, envelope([[RESUME_START_FIELD, encodeInt64(resumeStartMicros(resume))]])],
+    ]),
+  );
+}
+
+/**
+ * The `AckMessages` body: `{1: AuthHeader, 2: repeated string ids}` (`kLa`, `the bundle, L36981`).
+ * No device, no per-id submessage — `_.gp` coerces each element with `_.oc`, the strict string
+ * check (`the bundle, L15834`, `1016`), so the ids ride as bare strings.
+ */
+export function buildAckMessagesRequest(auth: AuthHeader, messageIds: readonly string[]): string {
+  return JSON.stringify(
+    envelope([
+      [ACK_HEADER_FIELD, encodeAuthHeader(auth)],
+      [ACK_IDS_FIELD, [...messageIds]],
+    ]),
+  );
+}
+
+/** UTF-8 `` `${requestId}:${timestamp}` `` — `sKa`, the bundle. */
 export function refreshSigningMessage(requestId: string, signedAtMicros: bigint): Uint8Array {
   return new TextEncoder().encode(`${requestId}:${signedAtMicros}`);
 }
@@ -200,7 +259,7 @@ export interface RegisterRefreshOptions {
   readonly privateKey: Uint8Array;
   /**
    * The token the session currently holds. Auth mode 3 puts it in the refresh header, and Google
-   * refuses to build the request without one (`Error("Lb")`, the bundle).
+   * refuses to build the request without one (`Error("Gb")`, the bundle).
    */
   readonly currentToken: () => Uint8Array;
   readonly network?: string;
@@ -244,7 +303,7 @@ export function createRegisterRefreshBuilder(
  * Classify a `RegisterRefresh` response into the three obligations.
  *
  * The order is Google's: token submessage first, then the clock-skew bool, then the hard error
- * (`uSa`, the bundle). There is no TTL fallback — absent token data throws upstream.
+ * (`iLa`, the bundle). There is no TTL fallback — absent token data throws upstream.
  *
  * One deliberate divergence: a token submessage that is PRESENT but carries no payload reads as
  * `no-token-data` here, where Google would install an empty credential. An empty credential

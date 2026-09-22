@@ -27,7 +27,7 @@ export interface RawFrame {
 
 export type FrameSink = (frame: RawFrame) => void;
 
-/** The `_.Bz` oneof group is `[2,3,4,5,6,7]`; 6 and 7 exist but are never referenced. */
+/** The `_.vD` oneof group is `[2,3,4,5,6,7]`; 6 and 7 exist but are never referenced. */
 export type BlockCase = 2 | 3 | 4 | 5 | 6 | 7;
 
 export const BLOCK_DATA = 2;

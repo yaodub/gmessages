@@ -5,6 +5,7 @@ import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils.js";
 import { CLIENT_VERSION } from "./codecs.js";
 import type { ConfigVersion } from "../measured/gen/measured_pb.js";
 import { AuthHeaderSchema, ConfigVersionSchema, type AuthHeader } from "../measured/gen/measured_pb.js";
+import { z } from "zod";
 import { parseLossless, type JsonValue } from "../codec/json.js";
 import {
   absorbSetCookies,
@@ -14,13 +15,16 @@ import {
   type CookieJar,
 } from "./cookies.js";
 import { ROTATION_USER_AGENT } from "./rotation.js";
+import { ladderDelayMs } from "./reconnect.js";
 
 export type EndpointKind = "relay" | "rotation";
 
 /**
- * The Messages relay requires an Android User-Agent; `accounts.google.com` rotation refuses it with
- * a 403 and `hfcr=2147483647` ("never rotate again"). Two User-Agents by endpoint, on purpose.
- * Making them agree breaks one call or the other.
+ * Two User-Agents by endpoint. Measured: `accounts.google.com` rotation REFUSES the Android string with
+ * a 403 and `hfcr=2147483647` ("never rotate again"), so rotation sends a desktop one. Not measured:
+ * that the relay needs the Android one. It has only ever been called with it, and nothing recorded says
+ * it cares; Google's own client sends whatever browser it runs in. Kept as the
+ * known-working value, not as a requirement.
  */
 export const RELAY_USER_AGENT =
   "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) " +
@@ -55,6 +59,9 @@ export interface TransportErrorInit {
   readonly kind: TransportErrorKind;
   readonly url?: string | null;
   readonly status?: number | null;
+  readonly grpcStatus?: string | null;
+  readonly reason?: string | null;
+  readonly bodyExcerpt?: string | null;
   readonly cause?: unknown;
 }
 
@@ -62,6 +69,18 @@ export class TransportError extends GmessagesError {
   readonly kind: TransportErrorKind;
   readonly url: string | null;
   readonly status: number | null;
+  /** The gRPC status name the failed body carried, e.g. `UNAUTHENTICATED`. Null when it carried none. */
+  readonly grpcStatus: string | null;
+  /**
+   * The `ErrorInfo` reason, e.g. `SESSION_COOKIE_INVALID` — the token that tells a dead jar from any
+   * other 401 (measured live). Null when the body carried none this parser could read.
+   */
+  readonly reason: string | null;
+  /**
+   * The first {@link ERROR_BODY_EXCERPT_BYTES} of the failed body, for a caller that wants what the
+   * parser did not. Kept OFF the message on purpose: the message is what gets logged.
+   */
+  readonly bodyExcerpt: string | null;
 
   constructor(message: string, init: TransportErrorInit) {
     super(message, { cause: init.cause });
@@ -69,8 +88,19 @@ export class TransportError extends GmessagesError {
     this.kind = init.kind;
     this.url = init.url ?? null;
     this.status = init.status ?? null;
+    this.grpcStatus = init.grpcStatus ?? null;
+    this.reason = init.reason ?? null;
+    this.bodyExcerpt = init.bodyExcerpt ?? null;
   }
 }
+
+/** Unary relay attempts in all: `Rw: 3` in Google's retry wrapper (`_.kD`, the bundle, L37149-37153). */
+export const UNARY_RELAY_ATTEMPTS = 3;
+// On top of each ladder rung Google adds `floor(random() * 250) + 250` ms (the bundle, L36211-36212).
+const UNARY_RETRY_JITTER_MIN_MS = 250;
+const UNARY_RETRY_JITTER_SPAN_MS = 250;
+/** How much of a failed body is kept on the error. Enough for Google's status JSON, never unbounded. */
+export const ERROR_BODY_EXCERPT_BYTES = 2048;
 
 export interface JarUpdate {
   readonly jar: CookieJar;
@@ -82,6 +112,10 @@ export interface TransportDeps {
   /** Required, no global default: a bare `fetch` would go out unauthenticated. */
   readonly fetchImpl: typeof fetch;
   readonly now: () => number;
+  /** Waits between unary retries. Defaults to a real timer; tests inject a fake. */
+  readonly sleep?: (ms: number) => Promise<void>;
+  /** Jitter source in [0, 1) for those retries. Defaults to Math.random. */
+  readonly random?: () => number;
   /** Read on every request and again at absorption. The jar lives with the caller. */
   readonly getJar: () => CookieJar;
   /** Where absorbed rotations go. the module owns persistence; this module never writes a file. */
@@ -130,7 +164,13 @@ export function isRelayApiHost(url: string): boolean {
  * Design decisions and their rejected alternatives are in
  */
 export class Transport {
-  constructor(private readonly deps: TransportDeps) {}
+  private readonly sleep: (ms: number) => Promise<void>;
+  private readonly random: () => number;
+
+  constructor(private readonly deps: TransportDeps) {
+    this.sleep = deps.sleep ?? ((ms) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+    this.random = deps.random ?? Math.random;
+  }
 
   /**
    * The chokepoint. Returns the response with its body untouched, and does not throw on an HTTP
@@ -171,8 +211,35 @@ export class Transport {
     return impl as unknown as typeof fetch;
   }
 
-  /** A call whose body this client read here. Non-2xx rejects with a typed error carrying the status. */
+  /**
+   * A call whose body this client read here. Non-2xx rejects with a typed error carrying the status.
+   *
+   * Relay calls retry a 5xx or a network failure: {@link UNARY_RELAY_ATTEMPTS} in all, spaced by the
+   * rebind ladder plus 250-499 ms of jitter (`a.Ao.retry`, the bundle, L36195-36212, with `uu: BLa`,
+   * the bundle, L37149-37153). Never a 4xx — the request is wrong, not the weather — and never rotation, which
+   * runs on its own cadence against a host that answers a hot retry with 429.
+   */
   async callUnary(request: TransportRequest): Promise<UnaryResponse> {
+    const retries = (request.kind ?? "relay") === "relay";
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        return await this.callUnaryOnce(request);
+      } catch (error) {
+        if (
+          !retries ||
+          attempt >= UNARY_RELAY_ATTEMPTS ||
+          !isRetryable(error) ||
+          request.signal?.aborted === true
+        ) {
+          throw error;
+        }
+        const jitter = UNARY_RETRY_JITTER_MIN_MS + Math.floor(this.random() * UNARY_RETRY_JITTER_SPAN_MS);
+        await this.sleep(ladderDelayMs(attempt) + jitter);
+      }
+    }
+  }
+
+  private async callUnaryOnce(request: TransportRequest): Promise<UnaryResponse> {
     let res: Response;
     try {
       res = await this.send(request);
@@ -186,11 +253,18 @@ export class Transport {
 
     const contentType = res.headers.get("content-type");
     if (!res.ok) {
-      void res.body?.cancel().catch(() => {});
-      throw new TransportError(`transport: HTTP ${res.status}`, {
+      // Keep what the body says. A bare `HTTP 401` cannot tell dead cookies (`SESSION_COOKIE_INVALID`)
+      // from a refused token, and that distinction is the whole of the recovery advice.
+      const excerpt = await readExcerpt(res, ERROR_BODY_EXCERPT_BYTES);
+      const facts = parseErrorBody(excerpt);
+      const detail = [facts.grpcStatus, facts.reason].filter((part) => part !== null).join(" ");
+      throw new TransportError(`transport: HTTP ${res.status}${detail === "" ? "" : ` ${detail}`}`, {
         kind: res.status === 401 ? "unauthorized" : "http",
         url: request.url,
         status: res.status,
+        grpcStatus: facts.grpcStatus,
+        reason: facts.reason,
+        bodyExcerpt: excerpt,
       });
     }
 
@@ -253,17 +327,21 @@ export class Transport {
       // succeeds; the first is the state this library was in when it could not.
       //
       // Google's own client never writes this header, and that is why no bundle mentions it:
-      // `V5a` (the bundle) sets Content-Type and X-User-Agent and leans on
+      // `qXa` (the bundle) sets Content-Type and X-User-Agent and leans on
       // `withCredentials`, so the browser stamps Origin on the cross-site XHR for it. this library is not
       // a browser, so this library has to say it out loud.
       //
       // It also has to be the SAME origin the SAPISIDHASH below is computed over: that digest is
       // a claim about an origin, and a claim the request does not declare cannot be checked.
       headers.set("origin", origin);
-      // The API key belongs to this host too. Sending it to messages.google.com — a Google
-      // frontend rather than an API endpoint — gets a 403 on the config probe, the request whose
-      // whole job is telling us whether the jar is alive. Measured 2026-08-04: with the key, 403;
-        // scoped to this host, the probe succeeds without it.
+      // The one header Google's gRPC-web transport adds to every relay call besides Content-Type
+      // (`qXa`, the bundle, L46317-46319). Scoped to this host with the key: `/web/config` is a page fetch,
+      // not a gRPC-web call, and Google sends neither there.
+      headers.set("x-user-agent", "grpc-web-javascript/0.1");
+      // The API key belongs to this host: Google's `Aa()` attaches it to Tachyon calls only
+      // (the bundle, L43848-43852). Whether `/web/config` minds it is UNMEASURED on a live jar — the 08-03
+      // probes varied the Authorization header, not the key, and all answered 200 on a stale jar — so
+      // the key simply goes where Google sends it.
       //
       // Scoped by HOST rather than by request kind, because this one host serves BOTH Messaging
       // and Registration while the adapter labels the latter "credentials": scoping by kind
@@ -371,4 +449,131 @@ const hexSha1 = (text: string): string => bytesToHex(sha1(utf8ToBytes(text)));
 function headersToRecord(init: RequestInit["headers"]): Record<string, string> | undefined {
   if (init === undefined) return undefined;
   return Object.fromEntries(new Headers(init).entries());
+}
+
+/** 5xx and network failures are weather; everything else is a verdict on the request. */
+function isRetryable(error: unknown): boolean {
+  if (!(error instanceof TransportError)) return false;
+  if (error.kind === "network") return true;
+  return error.kind === "http" && error.status !== null && error.status >= 500;
+}
+
+/**
+ * The first `limit` bytes of a body, the rest cancelled. Bounded on purpose: an error page can be any
+ * size, and this lives on an error object for as long as the caller keeps it.
+ */
+async function readExcerpt(res: Response, limit: number): Promise<string | null> {
+  const reader = res.body?.getReader();
+  if (!reader) return null;
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    while (size < limit) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      size += value.length;
+    }
+  } catch {
+    return null;
+  } finally {
+    void reader.cancel().catch(() => {});
+  }
+  const bytes = new Uint8Array(Math.min(size, limit));
+  let offset = 0;
+  for (const chunk of chunks) {
+    const take = Math.min(chunk.length, bytes.length - offset);
+    bytes.set(chunk.subarray(0, take), offset);
+    offset += take;
+    if (offset >= bytes.length) break;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+interface ErrorBodyFacts {
+  readonly grpcStatus: string | null;
+  readonly reason: string | null;
+}
+
+/** The canonical gRPC status names, indexed by code. */
+const GRPC_STATUS_NAMES: readonly string[] = [
+  "OK",
+  "CANCELLED",
+  "UNKNOWN",
+  "INVALID_ARGUMENT",
+  "DEADLINE_EXCEEDED",
+  "NOT_FOUND",
+  "ALREADY_EXISTS",
+  "PERMISSION_DENIED",
+  "RESOURCE_EXHAUSTED",
+  "FAILED_PRECONDITION",
+  "ABORTED",
+  "OUT_OF_RANGE",
+  "UNIMPLEMENTED",
+  "INTERNAL",
+  "UNAVAILABLE",
+  "DATA_LOSS",
+  "UNAUTHENTICATED",
+];
+
+/**
+ * The JSON error envelope Google's API gateway returns to a JSON request. Parsed once here, at the
+ * boundary, and trusted after; a `details` list that does not fit reads as empty rather than failing the
+ * whole body, since the status alone is still worth having.
+ */
+const JsonErrorBody = z.object({
+  error: z.object({
+    status: z.string().optional(),
+    details: z.array(z.object({ reason: z.string().optional() })).catch([]),
+  }),
+});
+
+/**
+ * What a failed body says, in either of its two shapes. Under `application/json+protobuf` it is a pblite
+ * `RpcStatus`, `[code, message, details]` (`vKa`, the bundle, L36374-36390; measured 2026-08-03 as
+ * `[16, "Request had invalid authentication credentials …", …]` with an `ErrorInfo` of
+ * `SESSION_COOKIE_INVALID` among the details). A JSON request gets
+ * `{"error": {"code", "message", "status", "details": [{"reason": …}]}}`. The pblite detail's own
+ * layout is unmeasured, so there the reason is the first identifier-shaped string inside the details,
+ * or null — the excerpt is kept for anything sharper.
+ */
+function parseErrorBody(text: string | null): ErrorBodyFacts {
+  const none: ErrorBodyFacts = { grpcStatus: null, reason: null };
+  if (text === null || text === "") return none;
+  let parsed: JsonValue;
+  try {
+    parsed = parseLossless(text);
+  } catch {
+    return none;
+  }
+  if (Array.isArray(parsed)) {
+    const code = parsed[0];
+    return {
+      grpcStatus: typeof code === "number" ? (GRPC_STATUS_NAMES[code] ?? null) : null,
+      reason: findReason(parsed[2], 4),
+    };
+  }
+  const body = JsonErrorBody.safeParse(parsed);
+  if (!body.success) return none;
+  const { status, details } = body.data.error;
+  return {
+    grpcStatus: status ?? null,
+    reason: details.find((detail) => detail.reason !== undefined)?.reason ?? null,
+  };
+}
+
+/** An `ErrorInfo` reason is an UPPER_SNAKE identifier; type URLs, prose and status names are not. */
+const REASON_SHAPE = /^[A-Z][A-Z0-9_]{2,}$/;
+
+function findReason(value: unknown, depth: number): string | null {
+  if (depth < 0) return null;
+  if (typeof value === "string") {
+    return REASON_SHAPE.test(value) && !GRPC_STATUS_NAMES.includes(value) ? value : null;
+  }
+  if (!Array.isArray(value)) return null;
+  for (const item of value) {
+    const found = findReason(item, depth - 1);
+    if (found !== null) return found;
+  }
+  return null;
 }

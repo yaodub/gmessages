@@ -34,6 +34,13 @@ export const ROTATION_USER_AGENT =
 /** int32 max, Google's "never ask again". In practice the signature of a refused User-Agent. */
 export const NEVER_AGAIN_SECONDS = 2147483647;
 
+/**
+ * The floor under every rotation interval: Google's own rotation bundle clamps whatever the response
+ * advertises to no less than this before it becomes the next timer (`db`: `a<60&&(a=60)`). The loop it
+ * seeds runs at 600 and never below 60, and a 429 is what polling faster earns.
+ */
+export const MIN_ROTATION_INTERVAL_SECONDS = 60;
+
 /** The only cookie whose movement is evidence a rotation did anything. */
 export const FRESHNESS_COOKIE = "__Secure-1PSIDTS";
 
@@ -241,14 +248,38 @@ export async function advanceSession(jar: CookieJar, deps: AdvanceDeps): Promise
 }
 
 /**
- * How long to wait before the next cycle.
+ * How long to wait before the next cycle that RETURNED — the cadence after a cycle that threw is
+ * {@link rotationBackoffSeconds}.
  *
  * Google advertises 600s but only offers a token roughly every 30 minutes, serving a stub in
  * between. Poll the advertised cadence and rotate opportunistically: a stub is one cheap GET, not
  * a failure. The int32-max reply is clamped because it means "wrong User-Agent", not "sleep".
+ *
+ * Never less than {@link MIN_ROTATION_INTERVAL_SECONDS}, the floor Google's bundle applies to the
+ * value it is told. The fallback is floored too: it stands in for the advertised value, and the
+ * bundle's loop has no path below 60 either.
  */
 export function nextPollSeconds(outcome: AdvanceOutcome, fallback = 600): number {
   const advertised = outcome.retryAfterSeconds;
-  if (advertised === null || advertised <= 0 || advertised >= NEVER_AGAIN_SECONDS) return fallback;
-  return advertised;
+  const seconds =
+    advertised === null || advertised <= 0 || advertised >= NEVER_AGAIN_SECONDS ? fallback : advertised;
+  return Math.max(seconds, MIN_ROTATION_INTERVAL_SECONDS);
+}
+
+/**
+ * How long to wait after a cycle that THREW — a network failure, an aborted request, a body that would
+ * not parse. Twice the interval the loop was running at.
+ *
+ * This is the one backoff Google's rotation bundle has: on any rejection it doubles its interval
+ * (`ab`: `.catch(()=>{a.g*=2})`) and retries nothing else. So the caller keeps the interval its last
+ * cycle was scheduled at, hands it here when a cycle throws, and runs the next one at the result — a run
+ * of failures backs off geometrically, and the first cycle that returns resets the cadence through
+ * {@link nextPollSeconds}. Floored like every interval; left uncapped because the timer that consumes it
+ * clamps at the int32 ceiling already, as the bundle's does. A previous interval that is not a positive
+ * finite number is taken as the floor.
+ */
+export function rotationBackoffSeconds(previousSeconds: number): number {
+  const previous =
+    Number.isFinite(previousSeconds) && previousSeconds > 0 ? previousSeconds : MIN_ROTATION_INTERVAL_SECONDS;
+  return Math.max(previous * 2, MIN_ROTATION_INTERVAL_SECONDS);
 }

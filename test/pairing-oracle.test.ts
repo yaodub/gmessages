@@ -10,18 +10,20 @@
 // have is `ha()` itself, the serializer built from that inline descriptor, which is if anything the
 // stronger oracle — it is the function the client actually serializes with, not a reconstruction.
 //
-// So a root here is either a descriptor array or a class, and the class route calls `ha()`. Both end
-// in protobuf bytes carrying a tag per field, which is the only thing the assertions read.
+// So a root here is either a descriptor array or a class, and the class route calls `ha()` (the
+// serializer method's name in 20260730; `serializeMethod` per build). Both end in protobuf bytes
+// carrying a tag per field, which is the only thing the assertions read.
 //
 // Nothing in this file implements pairing. It establishes what the shapes ARE, so that whatever
 // implements them later is checked against Google rather than against a single capture.
 //
-// Coordinates: `_.VEa`, `UEa`, `TUa`, `VUa`, `nsa`, `WUa`, `cz`, `aFa` and `_.n`/`_.zd` are minified
-// names into one build and move whenever Google rebuilds. A failure to resolve one means re-point the
-// name; it is not evidence the protocol changed.
+// Coordinates: every root below, the message base and the serializer factory are minified names into
+// one build and move whenever Google rebuilds; oracle-symbols.ts names them per build. A failure to
+// resolve one means re-point the name; it is not evidence the protocol changed.
 
 import { describe, expect, test } from "vitest";
 import { loadOracle } from "./js-oracle.js";
+import { S } from "./oracle-symbols.js";
 
 const VARINT = 0;
 const DELIMITED = 2;
@@ -115,13 +117,13 @@ const MESSAGES: PairingMessage[] = [
   // all, since no action the library implements carries them.
   {
     name: "GaiaPairingRequestContainer",
-    root: "_.VEa",
-    fields: { 1: "string", 2: "message", 3: "int64", 4: "message", 5: "int32", 6: "int32" },
+    root: S.gaiaPairingRequestContainer,
+    fields: { 1: "string", 2: "message", 3: "int64", 4: "message", 5: "int32", 6: "int32", 7: "int32", 8: "string" },
   },
 
   // The wrapper every handshake message travels in. Type 2 is CLIENT_INIT and 4 is CLIENT_FINISH,
   // which is how actions 44 and 45 are told apart on the wire.
-  { name: "Ukey2Message", root: "UEa", fields: { 1: "enum", 2: "bytes" } },
+  { name: "Ukey2Message", root: S.ukey2Message, fields: { 1: "enum", 2: "bytes" } },
 
   // Two messages from the sign-in call that PRECEDES the handshake. That call is what mints a token
   // from cookies alone, so it is the real entry point to pairing rather than the handshake itself.
@@ -129,28 +131,28 @@ const MESSAGES: PairingMessage[] = [
   // The request message it wraps these in has NO binary descriptor and serializes through `toJSON()`,
   // which means the sign-in body travels as pblite rather than protobuf. So only the parts with real
   // descriptors are checkable here, and the outer request is not one of them.
-  { name: "SignIn.DeviceId", root: "cz", fields: { 1: "int32", 2: "string" } },
-  { name: "SignIn.Nonce", root: "aFa", fields: { 1: "bool", 2: "int64", 3: "bytes", 4: "bool" } },
+  { name: "SignIn.DeviceId", root: S.signInDeviceIdDescriptor, fields: { 1: "int32", 2: "string" } },
+  { name: "SignIn.Nonce", root: S.signInNonceDescriptor, fields: { 1: "bool", 2: "int64", 3: "bytes", 4: "bool" } },
 
   // Action 44's inner message. The client's own builder plants exactly these: version 1, a 32-byte
   // random, and the literal "AES_256_CBC-HMAC_SHA256" — with field 3 carrying the commitment.
   {
     name: "Ukey2ClientInit",
-    root: "class:TUa",
+    root: `class:${S.ukey2ClientInitClass}`,
     fields: { 1: "int32", 2: "bytes", 3: "repeated message", 4: "string" },
   },
-  { name: "Ukey2ClientInit.CipherCommitment", root: "class:TUa", hops: [3], repeatedHops: [3], fields: { 1: "enum", 2: "bytes" } },
+  { name: "Ukey2ClientInit.CipherCommitment", root: `class:${S.ukey2ClientInitClass}`, hops: [3], repeatedHops: [3], fields: { 1: "enum", 2: "bytes" } },
 
   // The reply. The client REFUSES it unless field 1 is 1, field 2 is 32 bytes and field 3 is 100,
   // so those constants are pinned by Google's own validator rather than by observation.
-  { name: "Ukey2ServerInit", root: "VUa", fields: { 1: "int32", 2: "bytes", 3: "enum", 4: "bytes" } },
+  { name: "Ukey2ServerInit", root: S.ukey2ServerInit, fields: { 1: "int32", 2: "bytes", 3: "enum", 4: "bytes" } },
 
   // Action 45's inner message: the client's public key, and nothing else.
-  { name: "Ukey2ClientFinished", root: "class:nsa", fields: { 1: "bytes" } },
+  { name: "Ukey2ClientFinished", root: `class:${S.ukey2ClientFinishedClass}`, fields: { 1: "bytes" } },
 
   // The key itself. Only field 2 is ever populated here, since the handshake cipher is P-256.
-  { name: "GenericPublicKey", root: "WUa", fields: { 1: "enum", 2: "message", 3: "message", 4: "message" } },
-  { name: "EcP256PublicKey", root: "WUa", hops: [2], fields: { 1: "bytes", 2: "bytes" } },
+  { name: "GenericPublicKey", root: S.genericPublicKey, fields: { 1: "enum", 2: "message", 3: "message", 4: "message" } },
+  { name: "EcP256PublicKey", root: S.genericPublicKey, hops: [2], fields: { 1: "bytes", 2: "bytes" } },
 ];
 
 interface Finding {
@@ -160,8 +162,8 @@ interface Finding {
 
 function runProbes(): { checked: number; findings: Finding[] } {
   const oracle = loadOracle();
-  const Base = oracle.exports.n as new (a: unknown[]) => unknown;
-  const serializerFor = oracle.exports.zd as (d: unknown) => (m: unknown) => Uint8Array;
+  const Base = oracle.get<new (a: unknown[]) => unknown>(S.messageBase);
+  const serializerFor = oracle.get<(d: unknown) => (m: unknown) => Uint8Array>(S.serializerFactory);
 
   const findings: Finding[] = [];
   let checked = 0;
@@ -173,13 +175,13 @@ function runProbes(): { checked: number; findings: Finding[] } {
     let serialize: (backing: unknown[]) => Uint8Array;
     if (entry.root.startsWith("class:")) {
       const name = entry.root.slice("class:".length);
-      const Ctor = oracle.local<{ prototype: { ha: () => Uint8Array } }>(name);
-      const ha = Ctor.prototype.ha;
-      if (typeof ha !== "function") {
-        findings.push({ message: entry.name, detail: `class ${name} has no 'ha' serializer` });
+      const Ctor = oracle.local<{ prototype: Record<string, () => Uint8Array> }>(name);
+      const toBinary = Ctor.prototype[S.serializeMethod];
+      if (typeof toBinary !== "function") {
+        findings.push({ message: entry.name, detail: `class ${name} has no '${S.serializeMethod}' serializer` });
         continue;
       }
-      serialize = (backing) => ha.call(new (Ctor as unknown as new (a: unknown[]) => object)(backing));
+      serialize = (backing) => toBinary.call(new (Ctor as unknown as new (a: unknown[]) => object)(backing));
     } else {
       // A descriptor may be an export or a module-local, and the `_.` prefix is how the bundle's own
       // source distinguishes them. Stripping it and trying exports first mirrors the main suite.
@@ -289,8 +291,8 @@ describe("the pairing handshake's shapes against Google's binary serializer", ()
     // is the same message action 44 carried, so agreement here ties the recovered shape to a live
     // capture without either being derived from the other.
     const oracle = loadOracle();
-    const clientInit = oracle.local<() => { ha: () => Uint8Array }>("Ura")();
-    const tags = readTags(clientInit.ha());
+    const clientInit = oracle.local<() => Record<string, () => Uint8Array>>(S.clientInitBuilder)();
+    const tags = readTags(clientInit[S.serializeMethod]!());
     const shape = tags.map((t) => `${t.num}:${t.wt}`).join(",");
     expect(shape).toBe("1:0,2:2,4:2"); // version varint, random bytes, next_protocol string
     const random = tags.find((t) => t.num === 2)?.body;
@@ -304,9 +306,9 @@ describe("the pairing handshake's shapes against Google's binary serializer", ()
     // field 2 is bytes, and field 5 does not exist; if the probe could not tell these apart every
     // assertion above would pass for free.
     const oracle = loadOracle();
-    const Base = oracle.exports.n as new (a: unknown[]) => unknown;
-    const serialize = (oracle.exports.zd as (d: unknown) => (m: unknown) => Uint8Array)(
-      oracle.local<unknown[]>("VUa"),
+    const Base = oracle.get<new (a: unknown[]) => unknown>(S.messageBase);
+    const serialize = oracle.get<(d: unknown) => (m: unknown) => Uint8Array>(S.serializerFactory)(
+      oracle.local<unknown[]>(S.ukey2ServerInit),
     );
     const at = (field: number, value: unknown): string => {
       const arr: unknown[] = [];

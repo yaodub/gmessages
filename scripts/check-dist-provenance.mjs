@@ -5,28 +5,16 @@
 // months from now changes the build and forgets why the second pass exists: `prepublishOnly` runs it,
 // and a leak becomes a failed publish rather than a shipped artifact nobody re-audits.
 //
-// The patterns below are internal-only markers and byte-offset coordinates into Google's bundle that go
-// stale on every rebuild — bookkeeping meaningful to a maintainer and noise to a consumer. The `mw_`
-// pattern matches the CLASS of coordinate rather than a specific string, which a fixed denylist would
-// miss. None should appear in anything a consumer downloads.
+// The patterns (forbidden-markers.mjs, shared with the docs guard) are internal-only markers,
+// byte-offset coordinates into Google's bundle that go stale on every rebuild, and citations into
+// private working notes. None should appear in anything a consumer downloads.
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const DIST = new URL("../dist/", import.meta.url).pathname;
+import { FORBIDDEN } from "./forbidden-markers.mjs";
 
-// Word-boundary or exact-phrase patterns. Kept narrow on purpose: broad words (e.g. "reference") would
-// false-positive on legitimate hand-written prose that ships.
-const FORBIDDEN = [
-  /\bZone [ABC]\b/,
-  /@measured\b/,
-  /\bmw_[a-z_]+:\d{3,}/,
-  /\bcharter\b/i,
-  /\blibgm\b/i,
-  /\bAGPL\b/,
-  /NOT derived from Google/i,
-  /zero reference content/i,
-];
+const DIST = new URL("../dist/", import.meta.url).pathname;
 
 function walk(dir) {
   const out = [];

@@ -29,7 +29,7 @@ function spyDispatcher() {
     newRequestId: () => "req-1",
     device: () => ({ userId: "16", sourceId: "me@example.com", network: "GDitto" }),
     encrypt: async (p) => new Uint8Array([1, ...p]),
-    register: async () => new Uint8Array([9]),
+    register: async () => [new Uint8Array([9])],
     post: async (body): Promise<Ack> => {
       posted.push(body);
       return { ok: true, status: 200 };
@@ -99,6 +99,37 @@ describe("media send (derived M_oBa)", () => {
     // Still defaults to false, so nothing silently opts a caller into RCS either.
     const off = buildMediaSendPlaintext({ conversationId: "100", participantId: "2" }, MEDIA, "tmp_1");
     expect(fromBinary(M_QsSchema, off).f6).toBe(false);
+  });
+
+  test("field 14 goes out lowercased and trimmed, as Google's client writes it", () => {
+    // The upload header was already lowercased; the message field was passed through as given, so the
+    // two could disagree on case. Now they cannot.
+    const bytes = buildMediaSendPlaintext(
+      { conversationId: "100", participantId: "2" },
+      { ...MEDIA, mimeType: " Image/JPEG " },
+      "tmp_1",
+    );
+    const media = fromBinary(M_QsSchema, bytes).content?.f10?.[0]?.value.value as { f14: string; f1: number };
+    expect(media.f14).toBe("image/jpeg");
+    // And the format enum is derived from the same normalised string, so it still resolves.
+    expect(media.f1).toBe(1);
+  });
+
+  test("field 13 carries the duration when given, and is absent from the wire otherwise", () => {
+    const without = buildMediaSendPlaintext({ conversationId: "100", participantId: "2" }, MEDIA, "tmp_1");
+    const withDuration = buildMediaSendPlaintext(
+      { conversationId: "100", participantId: "2" },
+      { ...MEDIA, duration: 4200n },
+      "tmp_1",
+    );
+    const at13 = (u: Uint8Array) => (fromBinary(M_QsSchema, u).content?.f10?.[0]?.value.value as { f13: bigint }).f13;
+    expect(at13(withDuration)).toBe(4200n);
+    expect(at13(without)).toBe(0n);
+    // Zero is proto3's absent: an explicit 0 is byte-identical to leaving it out, which is what Google's
+    // own `f.file.ig &&` guard produces for a file with no duration.
+    const zero = buildMediaSendPlaintext({ conversationId: "100", participantId: "2" }, { ...MEDIA, duration: 0n }, "tmp_1");
+    expect(zero).toEqual(without);
+    expect(withDuration.length).toBeGreaterThan(without.length);
   });
 
   test("refuses an empty media id", () => {

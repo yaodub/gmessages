@@ -47,7 +47,7 @@ const OBSERVED: readonly ObservedName[] = [
   { action: 21, name: "GET_CONVERSATION_TYPE", evidence: ["live", "recovered"],
     because: "returned a response whose recovered accessors are `conversationId` and `type`" },
   { action: 22, name: "NOTIFY_ACTIVITY", evidence: ["capture"],
-    because: "a two-byte outbound bool with no response, captured while the client was in use" },
+    because: "a two-byte outbound enum captured while the client was in use; Google sends it with no response parser, so whether a reply ever comes is unmeasured" },
   { action: 23, name: "DELETE_MESSAGE", evidence: ["live"],
     because: "the message it named was gone from the thread on read-back" },
   { action: 28, name: "LIST_TOP_CONTACTS", evidence: ["live"],
@@ -69,10 +69,21 @@ const OBSERVED: readonly ObservedName[] = [
  *
  * Several have derived request shapes sitting ready (`operations.ts` records a `requestCtor`), which is
  * exactly why the distinction is worth keeping: having the shape is not knowing the purpose. Action 31 is
- * the sharpest case — this library has issued it live and received `true`, and still cannot say what the boolean
- * MEANS, so it stays a number.
+ * the sharpest case — this library has issued it live and received `true`; Google's client reads that
+ * boolean as its default-SMS-app capability (`the bundle, L58638-58650`), which is what
+ * `isDefaultSmsApp` in `api/reads.ts` exposes, but no live run here has watched the flag flip, so the
+ * action itself keeps its number.
  */
 export const UNNAMED_BUT_EXERCISED: readonly number[] = [31, 32, 53];
+
+/**
+ * Actions Google issues with NO response parser, so no waiter is registered and the POST's ack is the
+ * completion (`b.Xd ? a.mM(…) : _.E({…})`, `the bundle, L57683-57704`; the same six are the "expected" set its
+ * inbound router drops replies for, `U5a`, `the bundle, L57597`). A reply
+ * MAY still arrive — MARK_READ (10) was measured answering zero bytes live — and is
+ * dropped as unmatched. `issueOneWay` is the path for these.
+ */
+export const FIRE_AND_FORGET_ACTIONS: readonly number[] = [10, 12, 17, 22, 25, 27];
 
 /**
  * Actions whose wire effect is OUTWARD-VISIBLE even though Google's table labels them READ.

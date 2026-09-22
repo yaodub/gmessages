@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-all.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names.json
-// Regenerate: node tools/gen-protocol.js
+// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20260918.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -22,7 +22,7 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Header } from "./bugle_pb.js";
+import type { Header, M_AckMessagesResponse_field1 } from "./bugle_pb.js";
 import { file_bugle } from "./bugle_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -30,11 +30,10 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file abuse.proto.
  */
 export const file_abuse: GenFile = /*@__PURE__*/
-  fileDesc("CgthYnVzZS5wcm90bxIFYWJ1c2UiNAoTR2V0U3BhbVN0YXRlUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiNQoUR2V0U3BhbVN0YXRlUmVzcG9uc2USHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIjMKEkdldFVSTFN0YXRlUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiNAoTR2V0VVJMU3RhdGVSZXNwb25zZRIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXJiBnByb3RvMw", [file_bugle]);
+  fileDesc("CgthYnVzZS5wcm90bxIFYWJ1c2UiNAoTR2V0U3BhbVN0YXRlUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiSwoUR2V0U3BhbVN0YXRlUmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMSIzChJHZXRVUkxTdGF0ZVJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIkoKE0dldFVSTFN0YXRlUmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMWIGcHJvdG8z", [file_bugle]);
 
 /**
- * _.zGc  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.tbc  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message abuse.GetSpamStateRequest
@@ -58,21 +57,18 @@ export const GetSpamStateRequestSchema: GenMessage<GetSpamStateRequest> = /*@__P
   messageDesc(file_abuse, 0);
 
 /**
- * _.AGc  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.u6  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message abuse.GetSpamStateResponse
  */
 export type GetSpamStateResponse = Message<"abuse.GetSpamStateResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] accessor
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 };
 
 /**
@@ -83,8 +79,7 @@ export const GetSpamStateResponseSchema: GenMessage<GetSpamStateResponse> = /*@_
   messageDesc(file_abuse, 1);
 
 /**
- * _.BGc  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.ubc  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message abuse.GetURLStateRequest
@@ -108,21 +103,18 @@ export const GetURLStateRequestSchema: GenMessage<GetURLStateRequest> = /*@__PUR
   messageDesc(file_abuse, 2);
 
 /**
- * _.CGc  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.v6  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message abuse.GetURLStateResponse
  */
 export type GetURLStateResponse = Message<"abuse.GetURLStateResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] accessor
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 };
 
 /**

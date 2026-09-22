@@ -1,14 +1,15 @@
 // The outbound RPC envelope and the SUBSCRIBE subscribe.
 //
 // Two oracle differentials plus a full-body round-trip, all offline. The differentials serialize
-// through Google's own code — `_.zd(_.lAa)` for `OutgoingRPCData`, `hCa` for the `gCa` plaintext —
+// through Google's own code — the serializer factory over the `OutgoingRPCData` descriptor, and
+// Google's own `getUpdatesSerializer` for the `gCa` plaintext —
 // so a wrong field number or wire type is caught by Google's compiler, not laundered by a
 // shape-blind `toJSON()` (the standing hazard `descriptor-oracle.test.ts` documents). The round-trip
 // parses the body back through the lossless parser and reads the wire shape the relay sees.
 //
-// Coordinates that move on a Google rebuild: `_.n` (message base), `_.zd` (serializer factory),
-// `_.lAa` (OutgoingRPCData descriptor), and the module-local `hCa`. A failed lookup means re-point
-// the name, not that the protocol changed.
+// Coordinates that move on a Google rebuild: `messageBase`, `serializerFactory`, `outgoingRpcData`
+// (the OutgoingRPCData descriptor) and the module-local `getUpdatesSerializer`, named per build in
+// oracle-symbols.ts. A failed lookup means re-point the name, not that the protocol changed.
 
 import { describe, expect, test } from "vitest";
 import { fromBinary } from "@bufbuild/protobuf";
@@ -23,6 +24,7 @@ import {
   SubscribeError,
 } from "../src/dispatch/subscribe.js";
 import { loadOracle } from "./js-oracle.js";
+import { S } from "./oracle-symbols.js";
 
 interface Tag {
   num: number;
@@ -112,9 +114,9 @@ describe("OutgoingRPCData — the outbound RPC envelope", () => {
   // strings, the JSPB backing representation the descriptor oracle plants (bytes -> "delimited").
   function oracleBytes(sessionId: string, action: number, cipher: Uint8Array): Uint8Array {
     const oracle = loadOracle();
-    const Base = oracle.exports.n as new (a: unknown[]) => unknown;
-    const serialize = (oracle.exports.zd as (d: unknown) => (m: unknown) => Uint8Array)(
-      oracle.get("lAa"),
+    const Base = oracle.get<new (a: unknown[]) => unknown>(S.messageBase);
+    const serialize = oracle.get<(d: unknown) => (m: unknown) => Uint8Array>(S.serializerFactory)(
+      oracle.get(S.outgoingRpcData),
     );
     // field 1 -> index 0, field 2 -> 1, field 5 -> 4, field 6 -> 5.
     const arr: unknown[] = [];
@@ -147,9 +149,9 @@ describe("OutgoingRPCData — the outbound RPC envelope", () => {
     // Non-vacuity against the live oracle. If the differential could not tell field 2 from field 4,
     // mutation 2 would pass for free.
     const oracle = loadOracle();
-    const Base = oracle.exports.n as new (a: unknown[]) => unknown;
-    const serialize = (oracle.exports.zd as (d: unknown) => (m: unknown) => Uint8Array)(
-      oracle.get("lAa"),
+    const Base = oracle.get<new (a: unknown[]) => unknown>(S.messageBase);
+    const serialize = oracle.get<(d: unknown) => (m: unknown) => Uint8Array>(S.serializerFactory)(
+      oracle.get(S.outgoingRpcData),
     );
     const atField2: unknown[] = [];
     atField2[1] = GET_UPDATES_ACTION;
@@ -162,15 +164,15 @@ describe("OutgoingRPCData — the outbound RPC envelope", () => {
 describe("SUBSCRIBE plaintext gCa{2: correctedNowMs}", () => {
   function oraclePlaintext(nowMs: number): Uint8Array {
     const oracle = loadOracle();
-    const Base = oracle.exports.n as new (a: unknown[]) => unknown;
-    const hCa = oracle.local<(m: unknown) => Uint8Array>("hCa");
+    const Base = oracle.get<new (a: unknown[]) => unknown>(S.messageBase);
+    const serializeGetUpdates = oracle.local<(m: unknown) => Uint8Array>(S.getUpdatesSerializer);
     // int64 at field 2 -> backing index 1.
     const arr: unknown[] = [];
     arr[1] = nowMs;
-    return hCa(new Base(arr));
+    return serializeGetUpdates(new Base(arr));
   }
 
-  test("matches Google's own hCa serializer across timestamps", () => {
+  test("matches Google's own gCa serializer across timestamps", () => {
     for (const ms of [0, 1, 1000, 1_754_000_000_000, 4_503_599_627_370_495]) {
       expect([...buildGetUpdatesPlaintext(BigInt(ms))]).toEqual([...oraclePlaintext(ms)]);
     }
@@ -185,12 +187,12 @@ describe("SUBSCRIBE plaintext gCa{2: correctedNowMs}", () => {
 
   test("the probe is sensitive: field 1 instead of field 2 is a different message", () => {
     const oracle = loadOracle();
-    const Base = oracle.exports.n as new (a: unknown[]) => unknown;
-    const hCa = oracle.local<(m: unknown) => Uint8Array>("hCa");
+    const Base = oracle.get<new (a: unknown[]) => unknown>(S.messageBase);
+    const serializeGetUpdates = oracle.local<(m: unknown) => Uint8Array>(S.getUpdatesSerializer);
     const atField1: unknown[] = [];
     atField1[0] = 1_754_000_000_000;
     // gCa has no field 1, so Google emits nothing for it — distinct from the field-2 output.
-    expect([...hCa(new Base(atField1))]).not.toEqual([...buildGetUpdatesPlaintext(1_754_000_000_000n)]);
+    expect([...serializeGetUpdates(new Base(atField1))]).not.toEqual([...buildGetUpdatesPlaintext(1_754_000_000_000n)]);
   });
 
   test("a negative time is refused", () => {

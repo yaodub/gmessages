@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-all.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names.json
-// Regenerate: node tools/gen-protocol.js
+// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20260918.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -22,7 +22,7 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Header } from "./bugle_pb.js";
+import type { Header, M_AckMessagesResponse_field1 } from "./bugle_pb.js";
 import { file_bugle } from "./bugle_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -30,11 +30,10 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file group_.proto.
  */
 export const file_group_: GenFile = /*@__PURE__*/
-  fileDesc("Cgxncm91cF8ucHJvdG8SBmdyb3VwXyIzChJDcmVhdGVHcm91cFJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIkAKE0NyZWF0ZUdyb3VwUmVzcG9uc2USHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyEgoKAmY2GAYgASgMIjQKE0dldEdyb3VwSW5mb1JlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIkEKFEdldEdyb3VwSW5mb1Jlc3BvbnNlEh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlchIKCgJmMhgCIAEoDGIGcHJvdG8z", [file_bugle]);
+  fileDesc("Cgxncm91cF8ucHJvdG8SBmdyb3VwXyIzChJDcmVhdGVHcm91cFJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIlYKE0NyZWF0ZUdyb3VwUmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMRIKCgJmNhgGIAEoDCI0ChNHZXRHcm91cEluZm9SZXF1ZXN0Eh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlciJXChRHZXRHcm91cEluZm9SZXNwb25zZRIzCgZoZWFkZXIYASABKAsyIy5idWdsZS5NX0Fja01lc3NhZ2VzUmVzcG9uc2VfZmllbGQxEgoKAmYyGAIgASgMYgZwcm90bzM", [file_bugle]);
 
 /**
- * _.vGc  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.pbc  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message group_.CreateGroupRequest
@@ -58,21 +57,18 @@ export const CreateGroupRequestSchema: GenMessage<CreateGroupRequest> = /*@__PUR
   messageDesc(file_group_, 0);
 
 /**
- * _.wGc  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.qbc  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message group_.CreateGroupResponse
  */
 export type CreateGroupResponse = Message<"group_.CreateGroupResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] accessor
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 
   /**
    * message CreateGroupResponse_field6, which is not in the recovered graph — kept as an opaque slot
@@ -92,8 +88,7 @@ export const CreateGroupResponseSchema: GenMessage<CreateGroupResponse> = /*@__P
   messageDesc(file_group_, 1);
 
 /**
- * _.xGc  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.rbc  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message group_.GetGroupInfoRequest
@@ -117,21 +112,18 @@ export const GetGroupInfoRequestSchema: GenMessage<GetGroupInfoRequest> = /*@__P
   messageDesc(file_group_, 2);
 
 /**
- * _.yGc  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.sbc  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message group_.GetGroupInfoResponse
  */
 export type GetGroupInfoResponse = Message<"group_.GetGroupInfoResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] accessor
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 
   /**
    * message CreateGroupResponse_field6, which is not in the recovered graph — kept as an opaque slot

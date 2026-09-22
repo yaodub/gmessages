@@ -70,6 +70,12 @@ describe("mediaKindOf", () => {
     expect(mediaKindOf(25)).toBe("attachment"); // a PDF is an attachment, not its own kind
     expect(mediaKindOf(0)).toBe("attachment");
   });
+
+  test("format 5 (image/wbmp) is an attachment, the one exception inside 1-7", () => {
+    // The 2026-09-18 part-kind map moved 5 out of the image group; its neighbours stayed.
+    expect(mediaKindOf(5)).toBe("attachment");
+    for (const format of [1, 2, 3, 4, 6, 7]) expect(mediaKindOf(format)).toBe("image");
+  });
 });
 
 describe("the send uses the derived format", () => {

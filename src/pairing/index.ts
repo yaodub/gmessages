@@ -38,17 +38,27 @@ export { pairFromCookies, sessionFromPairing } from "./pair.js";
 export type { PairFromCookiesOptions, PairResult, VerificationPrompt } from "./pair.js";
 export {
   buildPairingRequest,
+  checkNegotiatedVersions,
   checkPairingResponse,
   parsePairingResponse,
   DEFAULT_BROWSER_DETAILS,
   PairingError,
+  UnsupportedVerificationRevisionError,
   PAIRING_FINISH_CHANNEL,
   PAIRING_INIT_CHANNEL,
   PAIRING_TTL_MICROS,
   PROPOSED_KEY_DERIVATION_VERSION,
   PROPOSED_VERIFICATION_CODE_VERSION,
 } from "./request.js";
-export type { BrowserDetails, PairingInitResponse, PairingRequestInit } from "./request.js";
+export type {
+  BrowserDetails,
+  PairingErrorDetails,
+  PairingFailureReason,
+  PairingInitResponse,
+  PairingRequestInit,
+} from "./request.js";
+// Thrown by `pairFromCookies` before anything is sent, for a jar `connect()` would refuse afterwards.
+export { MissingCookiesError } from "../session/session.js";
 export { derivePayloadKeys } from "../crypto/payload.js";
 export type { PayloadKeys } from "../crypto/payload.js";
 export type { CookieJar } from "../session/cookies.js";

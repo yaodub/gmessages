@@ -156,6 +156,15 @@ describe("malformed containers are rejected loudly", () => {
     await expect(encryptMedia(new Uint8Array(8), randomBytes(10))).rejects.toBeInstanceOf(MediaCipherError);
     await expect(decryptMedia(new Uint8Array(8), new Uint8Array([0, HEADER_EXPONENT]))).rejects.toBeInstanceOf(MediaCipherError);
   });
+
+  test("a 16-byte key round-trips: the primitive takes AES-128 as Google's does, the gate above it does not", async () => {
+    // Two layers, each matching its counterpart: the cipher accepts [16, 32]; `downloadMedia` decrypts
+    // only on 32 and passes a 16-byte key's bytes through (media.test.ts). A caller who holds a 16-byte
+    // key and wants it used calls this directly.
+    const key = randomBytes(16);
+    const plaintext = randomBytes(1000);
+    expect(await decryptMedia(key, await encryptMedia(key, plaintext))).toEqual(plaintext);
+  });
 });
 
 describe("key generation", () => {
@@ -166,5 +175,5 @@ describe("key generation", () => {
 
 // The fail-open gates that once lived here (`encryptIfEnabled` / `decryptIfKeyed`, modelling Google's
 // `azc` / `$yc`) were deleted with their suite: unused by the shipped paths and a misuse magnet
-//. The strict replacements are tested where they live — `uploadMedia` always encrypts
-// (media.test.ts) and `downloadMedia` refuses a wrong-length key rather than passing bytes through.
+//. The shipped paths are tested where they live — `uploadMedia` always encrypts (media.test.ts) and
+// `downloadMedia` applies the download gate's own test: 32 bytes decrypts, anything else passes through.

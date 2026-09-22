@@ -16,14 +16,16 @@ export class EndpointError extends GmessagesError {
 }
 
 /**
- * The two method paths on the Messaging service, both literals in Google's own client.
+ * The three method paths on the Messaging service, each a literal in Google's own client.
  *
- * The client holds ONE injected base and appends the whole method path to it, so the two URLs differ only
- * in the trailing method name. That is what makes deriving one from the other a fact rather than a guess.
+ * The client holds ONE injected base and appends the whole method path to it, so the URLs differ only
+ * in the trailing method name. That is what makes deriving one from another a fact rather than a guess.
+ * `AckMessages` is the delivery-ack stub (`the bundle, L46363`).
  */
 const MESSAGING_SERVICE_PATH = "/$rpc/google.internal.communications.instantmessaging.v1.Messaging";
 const RECEIVE_MESSAGES_PATH = `${MESSAGING_SERVICE_PATH}/ReceiveMessages`;
 const SEND_MESSAGE_PATH = `${MESSAGING_SERVICE_PATH}/SendMessage`;
+const ACK_MESSAGES_PATH = `${MESSAGING_SERVICE_PATH}/AckMessages`;
 
 /**
  * Where the client sends everything, credentials included.
@@ -73,18 +75,30 @@ export const GOOGLE_WEB_API_KEY = "AIzaSyCA4RsOZUFrm9whhtGosPlJLmVPnfSHKz8";
  * name instead of having a URL guessed off it.
  */
 export function deriveSendMessageUrl(receiveUrl: string): string {
+  return deriveMessagingUrl(receiveUrl, SEND_MESSAGE_PATH, "send");
+}
+
+/**
+ * The `AckMessages` URL, from the injected receive URL — the same derivation as the send URL, since
+ * Google's client appends this method path to the one base too (`the bundle, L46363`).
+ */
+export function deriveAckMessagesUrl(receiveUrl: string): string {
+  return deriveMessagingUrl(receiveUrl, ACK_MESSAGES_PATH, "ack");
+}
+
+function deriveMessagingUrl(receiveUrl: string, methodPath: string, label: string): string {
   let parsed: URL;
   try {
     parsed = new URL(receiveUrl);
   } catch {
-    throw new EndpointError("receiveUrl is not a URL, so no send URL can be derived from it");
+    throw new EndpointError(`receiveUrl is not a URL, so no ${label} URL can be derived from it`);
   }
   if (!parsed.pathname.endsWith(RECEIVE_MESSAGES_PATH)) {
     throw new EndpointError(
-      `receiveUrl does not end in ${RECEIVE_MESSAGES_PATH}, so the send URL cannot be derived from it. ` +
+      `receiveUrl does not end in ${RECEIVE_MESSAGES_PATH}, so the ${label} URL cannot be derived from it. ` +
         "Pass the URL the page injects, whole.",
     );
   }
   const base = parsed.pathname.slice(0, parsed.pathname.length - RECEIVE_MESSAGES_PATH.length);
-  return `${parsed.origin}${base}${SEND_MESSAGE_PATH}`;
+  return `${parsed.origin}${base}${methodPath}`;
 }

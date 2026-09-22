@@ -200,9 +200,22 @@ describe("download", () => {
     expect((await downloadMedia(deps(server), "m")).bytes).toEqual(raw);
   });
 
-  test("a wrong-length key is refused before it can produce garbage", async () => {
-    const server = (async () => new Response(new Uint8Array([1]), { status: 200 })) as typeof fetch;
-    await expect(downloadMedia(deps(server), "m", new Uint8Array(16))).rejects.toThrow(/32 bytes/);
+  test("a key of any length other than 32 passes the bytes through, as Google's download gate does", async () => {
+    // Google decrypts only on a 32-byte key and returns anything else's bytes untouched. A 16-byte key
+    // used to be refused here; it is now the same pass-through, so what Google's client would show,
+    // this shows. (`decryptMedia` itself still takes 16 bytes when called directly — media-cipher.test.ts.)
+    const raw = new Uint8Array([1, 2, 3]);
+    const server = (async () => new Response(raw, { status: 200 })) as typeof fetch;
+    expect((await downloadMedia(deps(server), "m", new Uint8Array(16))).bytes).toEqual(raw);
+    expect((await downloadMedia(deps(server), "m", new Uint8Array(31))).bytes).toEqual(raw);
+    expect((await downloadMedia(deps(server), "m", new Uint8Array(33))).bytes).toEqual(raw);
+  });
+
+  test("a 32-byte key is the one length that decrypts, so a wrong 32-byte key fails loudly", async () => {
+    // The gate is exact: the same bytes with a 32-byte key go through the cipher and are not plaintext.
+    const raw = new Uint8Array([1, 2, 3]);
+    const server = (async () => new Response(raw, { status: 200 })) as typeof fetch;
+    await expect(downloadMedia(deps(server), "m", new Uint8Array(MEDIA_KEY_LENGTH))).rejects.toThrow();
   });
 
   test("a zero-length key is treated as no key, not refused: an unencrypted attachment downloads", async () => {

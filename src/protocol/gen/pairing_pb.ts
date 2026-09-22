@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-all.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names.json
-// Regenerate: node tools/gen-protocol.js
+// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20260918.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -22,7 +22,7 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Header, Id, M_KSa } from "./bugle_pb.js";
+import type { Header, Id, M_AckMessagesResponse_field1, M_KSa } from "./bugle_pb.js";
 import { file_bugle } from "./bugle_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -30,24 +30,21 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file pairing.proto.
  */
 export const file_pairing: GenFile = /*@__PURE__*/
-  fileDesc("Cg1wYWlyaW5nLnByb3RvEgdwYWlyaW5nIkgKG0dldFdlYkVuY3J5cHRpb25LZXlSZXNwb25zZRIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXISCgoCZjIYAiABKAwiUgoZUmVmcmVzaFBob25lUmVsYXlSZXNwb25zZRIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXISCgoCZjIYAiABKAwSCgoCZjMYAyABKAMikAEKGlJlZ2lzdGVyUGhvbmVSZWxheVJlc3BvbnNlEh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlchIVCgJmMhgCIAEoCzIJLmJ1Z2xlLklkEgoKAmYzGAMgASgMEgoKAmY0GAQgASgDEhgKAmY1GAUgASgLMgwuYnVnbGUuTV9LU2ESCgoCZjYYBiABKAwiOwoaUmV2b2tlUmVsYXlQYWlyaW5nUmVzcG9uc2USHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIjkKGFJlZnJlc2hQaG9uZVJlbGF5UmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiOgoZUmVnaXN0ZXJQaG9uZVJlbGF5UmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiUQoZUmV2b2tlUmVsYXlQYWlyaW5nUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXISFQoCaWQYAiABKAsyCS5idWdsZS5JZCI7ChpHZXRXZWJFbmNyeXB0aW9uS2V5UmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXJiBnByb3RvMw", [file_bugle]);
+  fileDesc("Cg1wYWlyaW5nLnByb3RvEgdwYWlyaW5nIl4KG0dldFdlYkVuY3J5cHRpb25LZXlSZXNwb25zZRIzCgZoZWFkZXIYASABKAsyIy5idWdsZS5NX0Fja01lc3NhZ2VzUmVzcG9uc2VfZmllbGQxEgoKAmYyGAIgASgMImgKGVJlZnJlc2hQaG9uZVJlbGF5UmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMRIKCgJmMhgCIAEoDBIKCgJmMxgDIAEoAyKmAQoaUmVnaXN0ZXJQaG9uZVJlbGF5UmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMRIVCgJmMhgCIAEoCzIJLmJ1Z2xlLklkEgoKAmYzGAMgASgMEgoKAmY0GAQgASgDEhgKAmY1GAUgASgLMgwuYnVnbGUuTV9LU2ESCgoCZjYYBiABKAwiUQoaUmV2b2tlUmVsYXlQYWlyaW5nUmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMSI5ChhSZWZyZXNoUGhvbmVSZWxheVJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIjoKGVJlZ2lzdGVyUGhvbmVSZWxheVJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIlEKGVJldm9rZVJlbGF5UGFpcmluZ1JlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyEhUKAmlkGAIgASgLMgkuYnVnbGUuSWQiOwoaR2V0V2ViRW5jcnlwdGlvbktleVJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyYgZwcm90bzM", [file_bugle]);
 
 /**
- * _.c3a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.aPa  [stub]
  * Structure from a generated descriptor bound at class definition.
  *
  * @generated from message pairing.GetWebEncryptionKeyResponse
  */
 export type GetWebEncryptionKeyResponse = Message<"pairing.GetWebEncryptionKeyResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] both
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 
   /**
    * [placeholder] both
@@ -65,21 +62,18 @@ export const GetWebEncryptionKeyResponseSchema: GenMessage<GetWebEncryptionKeyRe
   messageDesc(file_pairing, 0);
 
 /**
- * _.e3a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.cPa  [stub]
  * Structure from a generated descriptor bound at class definition.
  *
  * @generated from message pairing.RefreshPhoneRelayResponse
  */
 export type RefreshPhoneRelayResponse = Message<"pairing.RefreshPhoneRelayResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] both
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 
   /**
    * [placeholder] descriptor-only
@@ -104,21 +98,18 @@ export const RefreshPhoneRelayResponseSchema: GenMessage<RefreshPhoneRelayRespon
   messageDesc(file_pairing, 1);
 
 /**
- * _.g3a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.ePa  [stub]
  * Structure from a generated descriptor bound at class definition.
  *
  * @generated from message pairing.RegisterPhoneRelayResponse
  */
 export type RegisterPhoneRelayResponse = Message<"pairing.RegisterPhoneRelayResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] both
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 
   /**
    * [placeholder] descriptor-only
@@ -164,21 +155,18 @@ export const RegisterPhoneRelayResponseSchema: GenMessage<RegisterPhoneRelayResp
   messageDesc(file_pairing, 2);
 
 /**
- * _.i3a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.gPa  [stub]
  * Structure from a generated descriptor bound at class definition.
  *
  * @generated from message pairing.RevokeRelayPairingResponse
  */
 export type RevokeRelayPairingResponse = Message<"pairing.RevokeRelayPairingResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] both
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 };
 
 /**
@@ -189,8 +177,7 @@ export const RevokeRelayPairingResponseSchema: GenMessage<RevokeRelayPairingResp
   messageDesc(file_pairing, 3);
 
 /**
- * M4a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * uTa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message pairing.RefreshPhoneRelayRequest
@@ -214,8 +201,7 @@ export const RefreshPhoneRelayRequestSchema: GenMessage<RefreshPhoneRelayRequest
   messageDesc(file_pairing, 4);
 
 /**
- * O4a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * wTa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message pairing.RegisterPhoneRelayRequest
@@ -239,8 +225,7 @@ export const RegisterPhoneRelayRequestSchema: GenMessage<RegisterPhoneRelayReque
   messageDesc(file_pairing, 5);
 
 /**
- * Q4a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * yTa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message pairing.RevokeRelayPairingRequest
@@ -271,8 +256,7 @@ export const RevokeRelayPairingRequestSchema: GenMessage<RevokeRelayPairingReque
   messageDesc(file_pairing, 6);
 
 /**
- * Y5a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * tXa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message pairing.GetWebEncryptionKeyRequest

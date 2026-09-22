@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-all.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names.json
-// Regenerate: node tools/gen-protocol.js
+// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20260918.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -22,7 +22,7 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Header, TachyonEnvelope } from "./bugle_pb.js";
+import type { Header, M_AckMessagesResponse_field1, TachyonEnvelope } from "./bugle_pb.js";
 import { file_bugle } from "./bugle_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -30,11 +30,10 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file relay.proto.
  */
 export const file_relay: GenFile = /*@__PURE__*/
-  fileDesc("CgtyZWxheS5wcm90bxIFcmVsYXkiMwoSQWNrTWVzc2FnZXNSZXF1ZXN0Eh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlciIsCgtFY2hvUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiNAoTUHVsbE1lc3NhZ2VzUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiNwoWUmVjZWl2ZU1lc3NhZ2VzUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiOAoXUmVjZWl2ZU1lc3NhZ2VzUmVzcG9uc2USHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIjQKE0Fja01lc3NhZ2VzUmVzcG9uc2USHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIjQKE1NlbmRNZXNzYWdlUmVzcG9uc2USHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIi0KDEVjaG9SZXNwb25zZRIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiNwoWUHJld2FybVJlY2VpdmVyUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiOAoXUHJld2FybVJlY2VpdmVyUmVzcG9uc2USHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIjUKFFB1bGxNZXNzYWdlc1Jlc3BvbnNlEh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlciJdChJTZW5kTWVzc2FnZVJlcXVlc3QSKAoIbWVzc2FnZV8YAiABKAsyFi5idWdsZS5UYWNoeW9uRW52ZWxvcGUSHQoGaGVhZGVyGAMgASgLMg0uYnVnbGUuSGVhZGVyYgZwcm90bzM", [file_bugle]);
+  fileDesc("CgtyZWxheS5wcm90bxIFcmVsYXkiMwoSQWNrTWVzc2FnZXNSZXF1ZXN0Eh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlciIsCgtFY2hvUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiNAoTUHVsbE1lc3NhZ2VzUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiNwoWUmVjZWl2ZU1lc3NhZ2VzUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiKQoXUmVjZWl2ZU1lc3NhZ2VzUmVzcG9uc2USDgoGaGVhZGVyGAEgASgMIkoKE0Fja01lc3NhZ2VzUmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMSJKChNTZW5kTWVzc2FnZVJlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDEiQwoMRWNob1Jlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDEiNwoWUHJld2FybVJlY2VpdmVyUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiTgoXUHJld2FybVJlY2VpdmVyUmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMSJLChRQdWxsTWVzc2FnZXNSZXNwb25zZRIzCgZoZWFkZXIYASABKAsyIy5idWdsZS5NX0Fja01lc3NhZ2VzUmVzcG9uc2VfZmllbGQxIl0KElNlbmRNZXNzYWdlUmVxdWVzdBIoCghtZXNzYWdlXxgCIAEoCzIWLmJ1Z2xlLlRhY2h5b25FbnZlbG9wZRIdCgZoZWFkZXIYAyABKAsyDS5idWdsZS5IZWFkZXJiBnByb3RvMw", [file_bugle]);
 
 /**
- * vSa  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * jLa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.AckMessagesRequest
@@ -58,8 +57,7 @@ export const AckMessagesRequestSchema: GenMessage<AckMessagesRequest> = /*@__PUR
   messageDesc(file_relay, 0);
 
 /**
- * xSa  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * lLa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.EchoRequest
@@ -83,8 +81,7 @@ export const EchoRequestSchema: GenMessage<EchoRequest> = /*@__PURE__*/
   messageDesc(file_relay, 1);
 
 /**
- * GSa  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * uLa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.PullMessagesRequest
@@ -108,8 +105,7 @@ export const PullMessagesRequestSchema: GenMessage<PullMessagesRequest> = /*@__P
   messageDesc(file_relay, 2);
 
 /**
- * HSa  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * vLa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.ReceiveMessagesRequest
@@ -133,21 +129,20 @@ export const ReceiveMessagesRequestSchema: GenMessage<ReceiveMessagesRequest> = 
   messageDesc(file_relay, 3);
 
 /**
- * _.Bz  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.vD  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.ReceiveMessagesResponse
  */
 export type ReceiveMessagesResponse = Message<"relay.ReceiveMessagesResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+   * message ReceiveMessagesResponse_field1, which is not in the recovered graph — kept as an opaque slot
    *
    * [accessor] accessor
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bytes header = 1;
    */
-  header?: Header | undefined;
+  header: Uint8Array;
 };
 
 /**
@@ -158,21 +153,18 @@ export const ReceiveMessagesResponseSchema: GenMessage<ReceiveMessagesResponse> 
   messageDesc(file_relay, 4);
 
 /**
- * _.$2a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.YOa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.AckMessagesResponse
  */
 export type AckMessagesResponse = Message<"relay.AckMessagesResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] accessor
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 };
 
 /**
@@ -183,21 +175,18 @@ export const AckMessagesResponseSchema: GenMessage<AckMessagesResponse> = /*@__P
   messageDesc(file_relay, 5);
 
 /**
- * _.tC  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.OE  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.SendMessageResponse
  */
 export type SendMessageResponse = Message<"relay.SendMessageResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] accessor
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 };
 
 /**
@@ -208,21 +197,18 @@ export const SendMessageResponseSchema: GenMessage<SendMessageResponse> = /*@__P
   messageDesc(file_relay, 6);
 
 /**
- * f5a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * NWa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.EchoResponse
  */
 export type EchoResponse = Message<"relay.EchoResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] accessor
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 };
 
 /**
@@ -233,8 +219,7 @@ export const EchoResponseSchema: GenMessage<EchoResponse> = /*@__PURE__*/
   messageDesc(file_relay, 7);
 
 /**
- * h5a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * PWa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.PrewarmReceiverRequest
@@ -258,21 +243,18 @@ export const PrewarmReceiverRequestSchema: GenMessage<PrewarmReceiverRequest> = 
   messageDesc(file_relay, 8);
 
 /**
- * i5a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * QWa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.PrewarmReceiverResponse
  */
 export type PrewarmReceiverResponse = Message<"relay.PrewarmReceiverResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] accessor
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 };
 
 /**
@@ -283,21 +265,18 @@ export const PrewarmReceiverResponseSchema: GenMessage<PrewarmReceiverResponse> 
   messageDesc(file_relay, 9);
 
 /**
- * k5a  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * SWa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.PullMessagesResponse
  */
 export type PullMessagesResponse = Message<"relay.PullMessagesResponse"> & {
   /**
-   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-   *
    * [accessor] accessor
    *
-   * @generated from field: bugle.Header header = 1;
+   * @generated from field: bugle.M_AckMessagesResponse_field1 header = 1;
    */
-  header?: Header | undefined;
+  header?: M_AckMessagesResponse_field1 | undefined;
 };
 
 /**
@@ -308,8 +287,7 @@ export const PullMessagesResponseSchema: GenMessage<PullMessagesResponse> = /*@_
   messageDesc(file_relay, 10);
 
 /**
- * _.aD  [stub]
- * Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+ * _.OF  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.SendMessageRequest

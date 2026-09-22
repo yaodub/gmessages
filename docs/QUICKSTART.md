@@ -70,7 +70,9 @@ const result = await pairFromCookies({
   onVerification: async ({ emoji, numeric }) => {
     // This is your code. Press enter to continue — your phone then shows a pairing request with the
     // same code, which you approve there. (The phone can only display it after this step, by design.)
-    // `emoji` is null if Google ships a table this build has not seen; `numeric` always works.
+    // A table revision this build does not know is refused before this callback runs
+    // (`UnsupportedVerificationRevisionError`), as Google's own client does; `emoji` is null only if
+    // the table lookup itself fails, and `numeric` has never been shown to a handset.
     await rl.question(`Your code is ${emoji ?? numeric}. Press enter, then approve on the phone: `);
   },
 });

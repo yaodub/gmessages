@@ -40,10 +40,14 @@ Every capability takes a dispatcher and a flat argument object. That is already 
 declaration, so exposing them to an agent is a table rather than thirty hand-written wrappers. A class with
 thirty methods would need a wrapper each; this needs a loop.
 
-One return-type convention to know: a mutation that resolves with `Uint8Array` is handing back the
-correlated response *as proof of completion*, not as data — the response shapes of writes are unverified,
-and this library does not decode what it cannot vouch for. Confirm a write's effect by reading: a send by
-listing the thread, an archive by listing the folder. Reads, by contrast, decode to typed shapes.
+One return-type convention to know: a mutation resolves with a small result object — `{ raw, ... }` —
+where `raw` is the correlated response bytes and the named fields are what Google's own descriptors say
+the reply carries (a send's server-assigned message id and status, a delete's success flag, an update's
+success/error and its undo context). Fire-and-forget actions (mark read, typing, activity) resolve with
+`void` once the relay has accepted the POST, because Google's client waits for nothing there. Still
+confirm a write's effect by reading: a send by listing the thread, an archive by listing the folder. A
+send that times out is NOT a send that failed — the relay accepted it and the phone may still act — so
+never retry one blindly.
 
 ### `onEvent` is the push, decoded
 

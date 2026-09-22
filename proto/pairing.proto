@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-all.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names.json
-// Regenerate: node tools/gen-protocol.js
+// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20260918.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -22,31 +22,25 @@ package pairing;
 
 import "bugle.proto";
 
-// _.c3a  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.aPa  [stub]
 // Structure from a generated descriptor bound at class definition.
 message GetWebEncryptionKeyResponse {
-  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-  bugle.Header header = 1;  // [accessor] both
+  bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] both
   bytes f2 = 2;  // [placeholder] both
 }
 
-// _.e3a  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.cPa  [stub]
 // Structure from a generated descriptor bound at class definition.
 message RefreshPhoneRelayResponse {
-  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-  bugle.Header header = 1;  // [accessor] both
+  bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] both
   bytes f2 = 2;  // [placeholder] descriptor-only
   int64 f3 = 3;  // [placeholder] both
 }
 
-// _.g3a  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.ePa  [stub]
 // Structure from a generated descriptor bound at class definition.
 message RegisterPhoneRelayResponse {
-  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-  bugle.Header header = 1;  // [accessor] both
+  bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] both
   bugle.Id f2 = 2;  // [placeholder] descriptor-only
   bytes f3 = 3;  // [placeholder] descriptor-only
   int64 f4 = 4;  // [placeholder] both
@@ -54,32 +48,27 @@ message RegisterPhoneRelayResponse {
   bytes f6 = 6;  // [placeholder] descriptor-only
 }
 
-// _.i3a  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.gPa  [stub]
 // Structure from a generated descriptor bound at class definition.
 message RevokeRelayPairingResponse {
-  // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
-  bugle.Header header = 1;  // [accessor] both
+  bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] both
 }
 
-// M4a  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// uTa  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message RefreshPhoneRelayRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
 }
 
-// O4a  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// wTa  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message RegisterPhoneRelayRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
 }
 
-// Q4a  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// yTa  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message RevokeRelayPairingRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
@@ -87,8 +76,7 @@ message RevokeRelayPairingRequest {
   bugle.Id id = 2;  // [accessor] accessor
 }
 
-// Y5a  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// tXa  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message GetWebEncryptionKeyRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.

@@ -62,6 +62,43 @@ describe("a conversation summary", () => {
     const original = record({ id: "keep-me" });
     expect(toConversationSummary(original).raw).toBe(original);
   });
+
+  test("field 2 is the NAME, verbatim; `participants` is that name split, which a group shows is wrong", () => {
+    // Google's own model reads field 2 as `name`. A named group is one string with no commas in it, so
+    // the split yields one "participant" — the compatibility field stays, the honest one is `name`.
+    const group = toConversationSummary(record({ participants: "Weekend plans" }));
+    expect(group.name).toBe("Weekend plans");
+    expect(group.participants).toEqual(["Weekend plans"]);
+    // Verbatim means untrimmed and unsplit.
+    expect(toConversationSummary(record({ participants: " Alice, Bob " })).name).toBe(" Alice, Bob ");
+    expect(toConversationSummary(record({})).name).toBe("");
+  });
+
+  test("a field-20 roster on the record is mapped the same way `participantsOf` maps it", () => {
+    const conv = create(ConversationSchema, {
+      conversationId: "c1",
+      f2: "Alice Chen",
+      participants: [
+        { id: { participantId: "p7", number: "+15550001111" }, firstName: "Alice", fullName: "Alice Chen", formattedNumber: "+1 555-000-1111" },
+        { id: { participantId: "p1" }, isMe: true },
+      ],
+    });
+    const summary = toConversationSummary(conv);
+    expect(summary.roster).toEqual(participantsOf(conv));
+    expect(summary.roster.map((p) => p.participantId)).toEqual(["p7", "p1"]);
+    // The roster does not feed `participants`, which stays the name split.
+    expect(summary.participants).toEqual(["Alice Chen"]);
+  });
+
+  test("no roster on the record is an empty array, the usual listing case", () => {
+    expect(toConversationSummary(record({})).roster).toEqual([]);
+  });
+
+  test("the group flag is field 10, as Google's model reads it, and defaults to false", () => {
+    expect(toConversationSummary(create(ConversationSchema, { conversationId: "g", f10: true })).isGroup).toBe(true);
+    expect(toConversationSummary(create(ConversationSchema, { conversationId: "g", f10: false })).isGroup).toBe(false);
+    expect(toConversationSummary(record({})).isGroup).toBe(false);
+  });
 });
 
 describe("a conversation's participant roster", () => {

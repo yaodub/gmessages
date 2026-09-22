@@ -81,10 +81,14 @@ class FakeClock implements SessionClock {
 }
 
 /** A store with no filesystem: enough of the surface for the adapter and the facade. */
-function makeStore(initial: { jar: CookieJar; pairing: PairingState | null }): SessionStateStore & {
+function makeStore(initial: {
+  jar: CookieJar;
+  pairing: PairingState | null;
+  lastSeen?: string | null;
+}): SessionStateStore & {
   setJarCalls: CookieJar[];
 } {
-  let state: SessionState = { jar: initial.jar, pairing: initial.pairing, lastSeen: null };
+  let state: SessionState = { jar: initial.jar, pairing: initial.pairing, lastSeen: initial.lastSeen ?? null };
   const setJarCalls: CookieJar[] = [];
   return {
     get state() {
@@ -146,16 +150,20 @@ interface HarnessConfig {
   readonly refreshScript?: readonly RefreshResponse[];
   readonly receive?: (signal?: AbortSignal) => Response;
   readonly newRequestId?: () => string;
+  /** The resume cursor the store holds at start; null is a fresh session. */
+  readonly lastSeen?: string | null;
 }
 
 function harness(config: HarnessConfig = {}) {
   const store = makeStore({
     jar: config.jar ?? jar("a"),
     pairing: config.pairing === undefined ? PAIRING : config.pairing,
+    lastSeen: config.lastSeen ?? null,
   });
   const clock = new FakeClock();
   const calls: Recorded[] = [];
   const receivedAuths: Array<{ requestId: string; token: Uint8Array }> = [];
+  const receivedResumes: Array<{ lastSeenMicros?: bigint; nowMs: number }> = [];
   const signedAt: bigint[] = [];
   const refreshScript = [...(config.refreshScript ?? [{ kind: "token", token: "token-fresh", ttlMicros: 3_600_000_000n } as RefreshResponse])];
 
@@ -185,8 +193,9 @@ function harness(config: HarnessConfig = {}) {
   }) as unknown as typeof fetch;
 
   const codecs: AdapterCodecs = {
-    buildReceiveRequest: (auth) => {
+    buildReceiveRequest: (auth, resume) => {
       receivedAuths.push({ requestId: auth.requestId, token: auth.tachyonAuthToken });
+      receivedResumes.push(resume);
       return "RECEIVE_BODY";
     },
     buildRegisterRefresh: (micros) => {
@@ -209,7 +218,7 @@ function harness(config: HarnessConfig = {}) {
     ...(config.newRequestId ? { newRequestId: config.newRequestId } : {}),
   });
 
-  return { adapter, store, clock, calls, receivedAuths, signedAt };
+  return { adapter, store, clock, calls, receivedAuths, receivedResumes, signedAt };
 }
 
 const matched = (calls: readonly Recorded[]): string[] =>
@@ -326,6 +335,37 @@ describe("runReceiveStream — auth rides in the body (hazard 2)", () => {
     );
     await settle();
     expect(h.receivedAuths[0]?.token).toEqual(enc.encode("token-refreshed"));
+    controller.abort();
+    await run;
+  });
+});
+
+describe("runReceiveStream — the resume cursor rides in the request", () => {
+  const streamOptions = (signal: AbortSignal): ReceiveStreamOptions => ({
+    signal,
+    onFrame: () => {},
+    sweep: () => {},
+    refresh: async () => {},
+  });
+
+  test("a held cursor reaches the codec as micros, with the host clock beside it", async () => {
+    // Past 2^53, so a store that had narrowed it to a number would hand the codec a different value.
+    const h = harness({ lastSeen: "9007199254740993" });
+    const controller = new AbortController();
+    const run = h.adapter.transport.runReceiveStream(streamOptions(controller.signal));
+    await settle();
+    expect(h.receivedResumes).toEqual([{ lastSeenMicros: 9_007_199_254_740_993n, nowMs: 0 }]);
+    controller.abort();
+    await run;
+  });
+
+  test("no cursor means the field is absent, not zero, so the codec falls back to now − 60 s", async () => {
+    const h = harness();
+    const controller = new AbortController();
+    const run = h.adapter.transport.runReceiveStream(streamOptions(controller.signal));
+    await settle();
+    expect(h.receivedResumes).toEqual([{ nowMs: 0 }]);
+    expect(h.receivedResumes[0]).not.toHaveProperty("lastSeenMicros");
     controller.abort();
     await run;
   });

@@ -185,8 +185,17 @@ message ListContactsRequest {
 
 // NOTIFY_DITTO_ACTIVITY (action 22). Measured: {2: 1}. Two bytes.
 // The last action whose shape structure could not settle — ten the descriptor tree messages fit `{2: varint}`.
+//
+// Field 2 is an ENUM, not a bool: Google's builder `IDa(a)` is `_.ko(b, 2, a)` (the enum setter,
+// mw_b:18147-18150), called with 1 for the active notice (`o3`, mw_b:61982) and 2 for the inactive one
+// (`q3`, mw_b:61995). A bool would have encoded "inactive" as nothing at all. The inactive notice also
+// writes a bool at field 3, `_.mo(b, 3, a.G2)` (mw_b:61996), from the tab-close activity's `G2` flag
+// (mw_b:55709); its meaning is not named by the bundle.
 message NotifyActivityRequest {
-  bool active = 2;
+  // 1 = active, 2 = inactive.
+  int32 state = 2;
+  // Set on the inactive notice only. Placeholder name: the bundle does not name it.
+  bool f3 = 3;
 }
 
 // No thumbnail request here on purpose. Actions 29 and 37 DO have derived shapes (`M_VAa`, `M_dCa`), and
@@ -287,10 +296,13 @@ message GetOrCreateConversationRequest {
 //
 // Field 2 is typed `bytes` so this package keeps no dependency on the descriptor tree, exactly as
 // `GetConversationResponse` does; the caller decodes the payload with Google's own derived `Conversation`.
-// Field 3 is a varint whose meaning is unobserved.
+// Field 3 is a status enum: Google reads it with `a.Hc()` and maps it through `cva` (mw_b:12710-12725):
+// 1→1, 2→2, 3→3, 4→4, 5→6, anything else→0. The bundle does not name the values; 1 is what a
+// successful create answered here.
 //
 // FALSIFIER: field 2 stops decoding as a Conversation.
 message GetOrCreateConversationResponse {
   bytes conversation = 2;
+  int32 status = 3;
 }
 

@@ -5,24 +5,33 @@
 // belongs to the layer above; see docs/AGENTS.md.
 
 import { fromBinary } from "@bufbuild/protobuf";
-import { pbliteParse } from "../codec/pblite.js";
+import { BinaryReader, WireType } from "@bufbuild/protobuf/wire";
+import { parseLossless, type JsonValue } from "../codec/json.js";
+import { pbliteDecode } from "../codec/pblite.js";
 import { readRefreshKey } from "../crypto/keys.js";
 import { createPayloadCrypto, type PayloadCrypto } from "../crypto/payload-keys.js";
 import { CorrelationRegistry } from "../dispatch/correlation.js";
-import { createDispatcher, type InboundEvent, type InboundEnvelope } from "../dispatch/dispatch.js";
+import {
+  createDispatcher,
+  PUSH_ACTION,
+  type InboundEvent,
+  type InboundEnvelope,
+} from "../dispatch/dispatch.js";
 import { OperationDispatcher } from "../dispatch/operation-dispatch.js";
-import { buildGetUpdatesPlaintext, buildSubscribeRequest } from "../dispatch/subscribe.js";
+import { buildSubscribeRequest } from "../dispatch/subscribe.js";
 import {
   M_oAaSchema,
   ServerEventUnionSchema,
   TachyonEnvelopeSchema,
 } from "../protocol/gen/bugle_pb.js";
+import { createAckQueue } from "../session/acks.js";
 import { createSessionAdapter } from "../session/adapter.js";
 import {
   createAuthHeader,
   type UnaryResponse,
 } from "../session/transport.js";
 import {
+  buildAckMessagesRequest,
   buildReceiveRequest,
   createRegisterRefreshBuilder,
   decodeAuthToken,
@@ -32,24 +41,271 @@ import {
 import { SessionStore } from "../session/persist.js";
 import { Session, type DeathReason, type RotationEvent } from "../session/session.js";
 import type { MediaDeps } from "../api/media.js";
-import { deriveSendMessageUrl, EndpointError, type Endpoints } from "./endpoints.js";
+import {
+  deriveAckMessagesUrl,
+  deriveSendMessageUrl,
+  EndpointError,
+  type Endpoints,
+} from "./endpoints.js";
 
-/** A decoded event off the read stream. Pushes and correlated responses both arrive here. */
-export type ClientEvent = InboundEvent<InboundEnvelope, ServerEventUnion_Event>;
 /** The push oneof a `ClientEvent` update carries — `ServerEventUnion.event`, straight off the schema. */
 export type ServerEventUnion_Event = ReturnType<typeof readUpdate>;
 
-/** The relay's inbound envelope, decrypted. Field 5 is plaintext; field 8 is ciphertext. */
-function createEnvelopeReader(cipher: PayloadCrypto): (raw: string) => Promise<InboundEnvelope> {
-  return async (raw: string): Promise<InboundEnvelope> => {
-    const envelope = pbliteParse(raw, TachyonEnvelopeSchema);
-    const rpc = fromBinary(M_oAaSchema, envelope.message);
-    const payload = rpc.f5.length === 0 && rpc.f8.length > 0 ? await cipher.decrypt(rpc.f8) : rpc.f5;
-    return { requestId: rpc.f1, action: rpc.f4, payload };
+/** Field 11 of an inbound block, decrypted: the relay saying which account this session now belongs to. */
+export interface AccountNotice {
+  /** The address the notice names, or `""` when it carries none. */
+  readonly email: string;
+}
+
+/**
+ * The inbound envelope as this client reads it: every `InboundEnvelope` field the reader can populate
+ * (the outer slots the ack queue, the cursor and the session-control signals key on; the inner
+ * multi-block and preemption flags), plus the decrypted field-11 notice when a block carried one.
+ */
+export interface ClientEnvelope extends InboundEnvelope {
+  /** Field 11, decrypted. Present only on a block that carried one; see `AccountNotice`. */
+  readonly accountNotice?: AccountNotice;
+}
+
+/**
+ * A decoded event off the read stream. Pushes and correlated responses both arrive here, and so do the
+ * signals the stream carries beside them. `account-notice` is emitted BEFORE, and instead of, the
+ * block's own push/response unless the action is 1 — the relay's own client stops there.
+ * `subscribe-failed` is also observable as `Client.subscribed` resolving false.
+ */
+export type ClientEvent =
+  | InboundEvent<ClientEnvelope, ServerEventUnion_Event>
+  /**
+   * A block on bugle route 14, the pair route. `revoked` is the one case Google's client acts on — the
+   * phone withdrew this pairing — and the session is terminated `unpaired` right after this is delivered.
+   * Any other pair event is passed through with its raw message bytes in `envelope.payload`.
+   */
+  | { readonly kind: "pair-event"; readonly envelope: ClientEnvelope; readonly revoked: boolean };
+
+/** Route 14 on the outer envelope: a pair event, not a data event (`the bundle, L59349`). */
+const BUGLE_ROUTE_PAIR_EVENT = 14;
+
+/** Actions whose payload travels in the clear at field 5: the GAIA pairing handshake (`the bundle, L59206`). */
+const PLAINTEXT_ACTIONS: ReadonlySet<number> = new Set([44, 45, 47]);
+
+/** The one action a field-11 notice does not pre-empt (`c !== 1`, `the bundle, L59205`). */
+const ACTION_UNAFFECTED_BY_NOTICE = 1;
+
+/** `UserAlertEvent.type` values the session acts on (`the bundle, L59284-59301`). */
+const ALERT_BROWSER_ACTIVE = 2;
+const ALERT_PREEMPTED = 1;
+const ALERT_INACTIVE_TIMEOUT = 7;
+const ALERT_LACK_OF_ACTIVITY = 8;
+
+/** A timeout alert inside this window of the session's start is ignored (`3E4`, `the bundle, L59298`). */
+const RECENT_SESSION_MS = 30_000;
+
+/**
+ * The session identity as the relay sees it: the id requests go out under, and whether the relay has
+ * confirmed this client as the active one. A BROWSER_ACTIVE alert does both at once, and may carry a new
+ * id.
+ */
+interface ActiveSession {
+  id(): string;
+  confirmed(): boolean;
+  /** A BROWSER_ACTIVE alert: confirm, and adopt the id it carries when it carries one. */
+  confirm(idFromAlert: string): void;
+}
+
+function createActiveSession(initialId: string): ActiveSession {
+  let state: { readonly status: "unconfirmed" | "active"; readonly id: string } = {
+    status: "unconfirmed",
+    id: initialId,
+  };
+  return {
+    id: () => state.id,
+    confirmed: () => state.status === "active",
+    confirm(idFromAlert) {
+      state = { status: "active", id: idFromAlert !== "" ? idFromAlert : state.id };
+    },
+  };
+}
+
+/** The outer envelope's slots this client reads, beside the inner message at field 12. */
+interface OuterEnvelope {
+  readonly messageId?: string;
+  readonly route?: number;
+  readonly timestampMicros?: bigint;
+  readonly ackClass?: number;
+  readonly message: Uint8Array;
+}
+
+function readInt64Slot(raw: JsonValue | undefined): bigint | undefined {
+  if (typeof raw === "bigint") return raw;
+  if (typeof raw === "number") return Number.isInteger(raw) ? BigInt(raw) : undefined;
+  if (typeof raw === "string" && /^-?\d+$/.test(raw)) return BigInt(raw);
+  return undefined;
+}
+
+function readIntSlot(raw: JsonValue | undefined): number | undefined {
+  return typeof raw === "number" && Number.isInteger(raw) ? raw : undefined;
+}
+
+/**
+ * The outer `TachyonEnvelope` (`_.qD`). The generated schema names only field 12, so the scalar slots
+ * are read straight off the pblite array: 1 message id (`_.V(b, 1)`, `the bundle, L37214`), 2 route
+ * (`_.gr(a, 2)`, `the bundle, L59183`), 3 int64 timestamp (`_.Xs(x, 3)`, `the bundle, L37353`), 5 ack class
+ * (`_.gr(a, 5)`, `the bundle, L37470`). Field 3 may arrive as a number, a bigint or a decimal string.
+ */
+function readOuterEnvelope(raw: string): OuterEnvelope {
+  const slots = parseLossless(raw);
+  if (!Array.isArray(slots)) throw new Error("envelope: block is not a pblite array");
+  const envelope = pbliteDecode(slots, TachyonEnvelopeSchema);
+  const messageId = typeof slots[0] === "string" ? slots[0] : undefined;
+  const route = readIntSlot(slots[1]);
+  const timestampMicros = readInt64Slot(slots[2]);
+  const ackClass = readIntSlot(slots[4]);
+  return {
+    ...(messageId !== undefined ? { messageId } : {}),
+    ...(route !== undefined ? { route } : {}),
+    ...(timestampMicros !== undefined ? { timestampMicros } : {}),
+    ...(ackClass !== undefined ? { ackClass } : {}),
+    message: envelope.message,
+  };
+}
+
+/** Whether plaintext at field 5 is an `UpdateEvents` case 14 (unpaired): the one push sent in the clear. */
+function isUnpairedUpdate(plaintext: Uint8Array): boolean {
+  try {
+    return fromBinary(ServerEventUnionSchema, plaintext).event.case === "unpaired";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Field 11's plaintext: `gva` (`the bundle, L17054-17058`) is a oneof over fields 1 and 2, and the notice is
+ * member 2, `{1: string email}` — `_.dv(d, eva, 2, fva)` then `_.V(e, 1)` in `q6a` (`the bundle, L57948`).
+ */
+function readAccountNotice(plaintext: Uint8Array): AccountNotice {
+  let email = "";
+  const outer = new BinaryReader(plaintext);
+  while (outer.pos < outer.len) {
+    const [field, wireType] = outer.tag();
+    if (field === 2 && wireType === WireType.LengthDelimited) {
+      const inner = new BinaryReader(outer.bytes());
+      while (inner.pos < inner.len) {
+        const [innerField, innerWire] = inner.tag();
+        if (innerField === 1 && innerWire === WireType.LengthDelimited) email = inner.string();
+        else inner.skip(innerWire, innerField);
+      }
+    } else {
+      outer.skip(wireType, field);
+    }
+  }
+  return { email };
+}
+
+/** `UserAlertEvent` is `[0, 1, _.Rv]` (`the bundle, L17600`): the alert type is the enum at field 2. */
+function readUserAlertType(payload: Uint8Array): number | undefined {
+  let type: number | undefined;
+  const reader = new BinaryReader(payload);
+  while (reader.pos < reader.len) {
+    const [field, wireType] = reader.tag();
+    if (field === 2 && wireType === WireType.Varint) type = reader.int32();
+    else reader.skip(wireType, field);
+  }
+  return type;
+}
+
+/**
+ * A pair-route message revokes the pairing when its oneof member 5 is set: `_.dv(b, _.VOa, 5, _.NE)`
+ * then "Revoke pairing" (`the bundle, L59349-59352`; the group `_.NE` and descriptor `WOa` at `the bundle, L40943-40946`).
+ */
+function pairEventRevoked(message: Uint8Array): boolean {
+  const reader = new BinaryReader(message);
+  while (reader.pos < reader.len) {
+    const [field, wireType] = reader.tag();
+    if (field === 5 && wireType === WireType.LengthDelimited) return true;
+    reader.skip(wireType, field);
+  }
+  return false;
+}
+
+/** What the reader reports for every block, before the inner message is even parsed. */
+interface EnvelopeHooks {
+  /**
+   * Every outer envelope, decodable or not. Google acks and advances its cursor off this same stream
+   * (`ij`, `the bundle, L37214`, `37353`), before any inner parse or decrypt, so a block that will not decode
+   * is still acknowledged and still moves the cursor.
+   */
+  readonly onOuter: (outer: OuterEnvelope) => void;
+}
+
+/**
+ * The relay's inbound envelope, decrypted.
+ *
+ * Which slot carries the payload is decided by ACTION, not by which slot is non-empty (`the bundle, L59205-59231`):
+ * field 5 is plaintext only for actions 44/45/47, and for a push whose field 5
+ * decodes to the unpaired case (the keys are gone, so it must be in the clear). Everything else decrypts
+ * field 8, whatever field 5 holds. Field 11 is checked first: a block carrying one is an account-switch
+ * notice, and its own payload is not read unless the action is 1.
+ */
+function createEnvelopeReader(
+  cipher: PayloadCrypto,
+  hooks: EnvelopeHooks,
+): (raw: string) => Promise<ClientEnvelope> {
+  return async (raw: string): Promise<ClientEnvelope> => {
+    const outer = readOuterEnvelope(raw);
+    hooks.onOuter(outer);
+    const outerSlots = {
+      ...(outer.messageId !== undefined ? { messageId: outer.messageId } : {}),
+      ...(outer.route !== undefined ? { route: outer.route } : {}),
+      ...(outer.timestampMicros !== undefined ? { timestampMicros: outer.timestampMicros } : {}),
+      ...(outer.ackClass !== undefined ? { ackClass: outer.ackClass } : {}),
+    };
+
+    // A pair-route message is not an `RPCMessageData` at all (`XOa`, `the bundle, L40946`); it is carried whole
+    // in `payload` for the emit wrapper to classify, under no action and no request id.
+    if (outer.route === BUGLE_ROUTE_PAIR_EVENT) {
+      return { ...outerSlots, requestId: "", action: 0, payload: outer.message };
+    }
+
+    const rpc = fromBinary(M_oAaSchema, outer.message);
+    const base: ClientEnvelope = {
+      ...outerSlots,
+      requestId: rpc.f1,
+      action: rpc.f4,
+      payload: new Uint8Array(0),
+      ...(rpc.f6 ? { finalBlock: true } : {}),
+      ...(rpc.f7 !== 0 ? { blockIndex: rpc.f7 } : {}),
+      ...(rpc.f9 ? { preempted: true } : {}),
+    };
+
+    let accountNotice: AccountNotice | undefined;
+    if (rpc.f11.length > 0) {
+      // `q6a` logs a decrypt failure and the gate still returns for every action but 1 (`the bundle, L59205`),
+      // so an undecodable notice is a notice with no address, not a block to process.
+      try {
+        accountNotice = readAccountNotice(await cipher.decrypt(rpc.f11));
+      } catch {
+        accountNotice = { email: "" };
+      }
+      if (rpc.f4 !== ACTION_UNAFFECTED_BY_NOTICE) return { ...base, accountNotice };
+    }
+
+    const plaintext =
+      PLAINTEXT_ACTIONS.has(rpc.f4) ||
+      (rpc.f4 === PUSH_ACTION && rpc.f5.length > 0 && isUnpairedUpdate(rpc.f5));
+    const payload = plaintext
+      ? rpc.f5
+      : rpc.f8.length > 0
+        ? await cipher.decrypt(rpc.f8)
+        : new Uint8Array(0);
+    return { ...base, payload, ...(accountNotice !== undefined ? { accountNotice } : {}) };
   };
 }
 
 const readUpdate = (payload: Uint8Array) => fromBinary(ServerEventUnionSchema, payload).event;
+
+function asError(cause: unknown): Error {
+  return cause instanceof Error ? cause : new Error(String(cause));
+}
 
 /**
  * Everything {@link connect} needs. Persistence is a controlled blob, not a file the library owns: you
@@ -110,10 +366,14 @@ export interface ConnectOptions {
   readonly onEvent?: (event: ClientEvent) => void;
   /** Aborts the run. */
   readonly stopSignal?: AbortSignal;
-  /** Injection seam for tests. Defaults to the real clock. */
+  /** Injection seam for tests. Defaults to the real clock and real timers. */
   readonly clock?: {
     /** Milliseconds since epoch. */
     now: () => number;
+    /** Timer source for the ack queue, sweep and rotation timers. Defaults to the global `setTimeout`. */
+    setTimeout?: (fn: () => void, ms: number) => unknown;
+    /** Cancels a timer `setTimeout` returned. Defaults to the global `clearTimeout`. */
+    clearTimeout?: (timer: unknown) => void;
   };
   /** Injection seam for tests. Defaults to a real timer. */
   readonly sleep?: (ms: number) => Promise<void>;
@@ -130,6 +390,22 @@ export interface ConnectOptions {
    * report. Worth logging in anything long-running.
    */
   readonly onRotation?: (event: RotationEvent) => void;
+  /**
+   * Delivery acks, on by default. Every inbound block's relay message id is acknowledged in batches
+   * (`Messaging/AckMessages`) the way Google's client does it; without them the relay redelivers each
+   * block on the next poll. An ack is a transport receipt to the relay — it notifies no sender and marks
+   * nothing read — so this is not an outward-visible act. `false` is for a strictly passive diagnostic.
+   */
+  readonly acks?: boolean;
+  /** An `AckMessages` POST that failed after the transport's retries. Those ids are dropped. */
+  readonly onAckError?: (error: unknown) => void;
+  /**
+   * Rebind the stream when no frame (heartbeats count) has arrived for this long. OFF by default:
+   * Google's own threshold is page-injected and not in the bundle, so there is no value to copy. Set
+   * one from a measured heartbeat cadence, with margin — too low and every quiet stretch becomes a
+   * reconnect.
+   */
+  readonly silenceTimeoutMs?: number;
 }
 
 /**
@@ -143,6 +419,11 @@ export interface Client {
   readonly media: MediaDeps | null;
   /** The live session store, for callers that persist or inspect state alongside the stream. */
   readonly store: SessionStore;
+  /**
+   * Whether the subscribe that makes the relay push anything was accepted. Resolves once, false after a
+   * `subscribe-failed` event: the stream is up but will carry only heartbeats.
+   */
+  readonly subscribed: Promise<boolean>;
   /** Resolves with why the stream died, or null on a clean stop. */
   finished(): Promise<DeathReason | null>;
   /** Tear down the stream, timers and store, then settle `finished()` with null. Idempotent. */
@@ -165,8 +446,11 @@ export async function connect(options: ConnectOptions): Promise<Client> {
   const now = options.clock?.now ?? (() => Date.now());
   const clock = {
     now,
-    setTimeout: (fn: () => void, ms: number) => setTimeout(fn, ms),
-    clearTimeout: (timer: unknown) => clearTimeout(timer as ReturnType<typeof setTimeout>),
+    setTimeout:
+      options.clock?.setTimeout ?? ((fn: () => void, ms: number) => setTimeout(fn, ms)),
+    clearTimeout:
+      options.clock?.clearTimeout ??
+      ((timer: unknown) => clearTimeout(timer as ReturnType<typeof setTimeout>)),
   };
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const newId = options.newId ?? (() => crypto.randomUUID());
@@ -192,6 +476,7 @@ export async function connect(options: ConnectOptions): Promise<Client> {
   const payload = await createPayloadCrypto(pairing);
 
   const sendMessageUrl = deriveSendMessageUrl(options.endpoints.receiveUrl);
+  const ackMessagesUrl = deriveAckMessagesUrl(options.endpoints.receiveUrl);
 
   const adapter = createSessionAdapter({
     fetchImpl: options.fetchImpl,
@@ -214,17 +499,151 @@ export async function connect(options: ConnectOptions): Promise<Client> {
     },
   });
 
-  const correlation = new CorrelationRegistry<InboundEnvelope>(() => now(), 30_000);
-  const dispatcher = createDispatcher<InboundEnvelope, ServerEventUnion_Event>({
-    readEnvelope: createEnvelopeReader(payload),
+  // The session is assigned below; everything that needs it at runtime reaches it through this ref so
+  // nothing here closes over a binding before it exists.
+  let sessionRef: Session | null = null;
+  const liveSession = (): Session => {
+    if (sessionRef === null) throw new EndpointError("the session is not open yet");
+    return sessionRef;
+  };
+
+  /**
+   * The header's own request id EQUALS the envelope's: Google mints it from the request's id
+   * (`_.kD(…, {requestId: h})` → `Di({requestId})`, `the bundle, L45196-45200`, `37219-37223`).
+   * A header-only call (ack, media) mints a fresh id and passes it here.
+   */
+  const authFor = async (requestId: string) =>
+    createAuthHeader({
+      requestId,
+      tachyonAuthToken: decodeAuthToken(await liveSession().ensureFreshToken()),
+    });
+
+  const acksEnabled = options.acks ?? true;
+  const acks = createAckQueue({
+    send: async (ids) => {
+      await adapter.httpTransport.callUnary({
+        url: ackMessagesUrl,
+        kind: "relay",
+        body: buildAckMessagesRequest(await authFor(newId()), ids),
+      });
+    },
+    setTimeout: clock.setTimeout,
+    clearTimeout: clock.clearTimeout,
+    sleep,
+    ...(options.onAckError ? { onError: options.onAckError } : {}),
+  });
+
+  const sessionStartedAtMs = now();
+  // The session identity as the relay sees it — one object with verbs, not two locals mutated from the
+  // event path, so "which id" and "confirmed active" cannot drift apart. The id is minted here and
+  // REPLACED by a BROWSER_ACTIVE alert (`the bundle, L59285-59288`); the same alert
+  // is the confirmation (`JN`, `the bundle, L59286`), and field-9 preemption on a response is honoured only
+  // after it (`d = a.JN`, `the bundle, L57679`, `57692`). Read through `active.id()` on every request,
+  // never captured.
+  const active = createActiveSession(newId());
+  /** The session id each in-flight request went out under, so a stale preemption is not acted on. */
+  const requestSession = new Map<string, string>();
+
+  const deliver = (event: ClientEvent): void => {
+    try {
+      options.onEvent?.(event);
+    } catch {
+      // See `onEvent`. One listener's failure must not stop the stream.
+    }
+  };
+
+  const terminate = (reason: DeathReason): void => {
+    acks.stop();
+    void liveSession()
+      .terminate(reason)
+      .catch((error: unknown) => options.onSessionError?.(error));
+  };
+
+  const onPush = (event: Extract<ClientEvent, { kind: "push" }>): void => {
+    const update = event.update;
+    if (update.case === "unpaired") {
+      // "Unpair G pairing" (`the bundle, L59328-59331`): the phone withdrew this pairing.
+      terminate({ kind: "unpaired" });
+      return;
+    }
+    if (update.case !== "userAlert") return;
+    const alertType = readUserAlertType(update.value);
+    switch (alertType) {
+      case ALERT_BROWSER_ACTIVE:
+        active.confirm(event.envelope.requestId);
+        break;
+      case ALERT_PREEMPTED:
+      case ALERT_LACK_OF_ACTIVITY:
+        terminate({ kind: "preempted", source: "alert", alertType });
+        break;
+      case ALERT_INACTIVE_TIMEOUT:
+        // Ignored while the session is young (`the bundle, L59298`): the relay may still be settling which client
+        // is active when a new one has just claimed the session.
+        if (now() - sessionStartedAtMs >= RECENT_SESSION_MS) {
+          terminate({ kind: "preempted", source: "alert", alertType });
+        }
+        break;
+      default:
+        break;
+    }
+  };
+
+  const onResponse = (event: Extract<ClientEvent, { kind: "response" }>): void => {
+    const envelope = event.envelope;
+    if (
+      envelope.preempted === true &&
+      active.confirmed() &&
+      requestSession.get(envelope.requestId) === active.id()
+    ) {
+      terminate({ kind: "preempted", source: "response" });
+    }
+  };
+
+  const correlation = new CorrelationRegistry<ClientEnvelope>(() => now(), 600_000);
+  const dispatcher = createDispatcher<ClientEnvelope, ServerEventUnion_Event>({
+    readEnvelope: createEnvelopeReader(payload, {
+      onOuter: (outer) => {
+        if (acksEnabled && outer.messageId !== undefined) acks.enqueue(outer.messageId, outer.ackClass);
+        // The cursor is the LATEST envelope's field 3, not the greatest (`wi`, `the bundle, L37353`), kept as a
+        // decimal string because the value exceeds 2^53. Persisted where Google only holds it in memory.
+        if (outer.timestampMicros !== undefined && outer.timestampMicros > 0n) {
+          store.setLastSeen(outer.timestampMicros.toString());
+        }
+      },
+    }),
     readUpdate,
-    correlator: correlation,
+    correlator: {
+      // A pair-route block has no request id, and a block carrying a field-11 notice is not processed
+      // past the notice unless its action is 1 (`the bundle, L59205`), so neither may settle a waiter.
+      settle: (requestId, envelope) =>
+        envelope.route === BUGLE_ROUTE_PAIR_EVENT ||
+        (envelope.accountNotice !== undefined && envelope.action !== ACTION_UNAFFECTED_BY_NOTICE)
+          ? false
+          : correlation.settle(requestId, envelope),
+    },
+    // Every session-control signal is read here, off the same events the caller sees, and nothing here
+    // throws into the stream: a terminate is a request to the session, delivered off-stack.
     emit: (event) => {
-      try {
-        options.onEvent?.(event);
-      } catch {
-        // See `onEvent`. One listener's failure must not stop the stream.
+      if (event.kind !== "push" && event.kind !== "response") {
+        deliver(event);
+        return;
       }
+      const envelope = event.envelope;
+      if (envelope.route === BUGLE_ROUTE_PAIR_EVENT) {
+        const revoked = pairEventRevoked(envelope.payload);
+        deliver({ kind: "pair-event", envelope, revoked });
+        if (revoked) terminate({ kind: "unpaired" });
+        return;
+      }
+      if (envelope.accountNotice !== undefined) {
+        // `flag` is what `q6a` hardcodes for a field-11 notice (`nN: !0`, `the bundle, L57953`); only the
+        // case-15 push carries it on the wire, at its field 2.
+        deliver({ kind: "account-notice", email: envelope.accountNotice.email, flag: true });
+        if (envelope.action !== ACTION_UNAFFECTED_BY_NOTICE) return;
+      }
+      if (event.kind === "push") onPush(event);
+      else onResponse(event);
+      deliver(event);
     },
   });
 
@@ -240,9 +659,14 @@ export async function connect(options: ConnectOptions): Promise<Client> {
     clock,
     correlation,
     onFrame: dispatcher.onFrame,
-    onDead: (reason) => settle(reason),
+    onDead: (reason) => {
+      acks.stop();
+      settle(reason);
+    },
     ...(options.onRotation ? { onRotation: options.onRotation } : {}),
+    ...(options.silenceTimeoutMs !== undefined ? { silenceTimeoutMs: options.silenceTimeoutMs } : {}),
   });
+  sessionRef = session;
 
   // `stopSignal` is wired to the real teardown at the end of this function, once `stop` exists — it has
   // to tear down the session, not just settle `finished`.
@@ -256,40 +680,49 @@ export async function connect(options: ConnectOptions): Promise<Client> {
   // `Set-Cookie` is absorbed by the single sink. And `destRegistrationIDs` is deliberately absent — a
   // registration id this client did not mint makes the relay answer 404.
   //
-  // A failure is swallowed: the session, the poll and the framing are all still working, and tearing them
-  // down would destroy the evidence that says so.
-  const sessionId = newId();
+  // A failure does not tear anything down: the session, the poll and the framing are all still working,
+  // and destroying them would destroy the evidence that says so. It is REPORTED — as a `subscribe-failed`
+  // event and as `subscribed` resolving false — because "connected, heartbeats, no pushes" is otherwise
+  // indistinguishable from a quiet account. Google sends GET_UPDATES once per connect and never again on
+  // a rebind, so neither does this.
+  let resolveSubscribed: (ok: boolean) => void = () => {};
+  const subscribed = new Promise<boolean>((resolve) => {
+    resolveSubscribed = resolve;
+  });
   try {
-    const subscribeAuth = createAuthHeader({
-      requestId: newId(),
-      tachyonAuthToken: decodeAuthToken(await session.ensureFreshToken()),
-    });
     const pairing2 = store.state.pairing;
     await adapter.httpTransport.callUnary({
       url: sendMessageUrl,
       kind: "relay",
       body: buildSubscribeRequest({
-        auth: subscribeAuth,
-        sessionId,
+        // The header's request id is the envelope's, and GET_UPDATES goes out under the session id
+        // (`requestId: a.sessionId`, `the bundle, L58038`).
+        auth: await authFor(active.id()),
+        sessionId: active.id(),
         ...(pairing2?.device ? { device: pairing2.device } : {}),
       }),
     });
-  } catch {
-    // Left to the caller to notice through `finished()` or an absence of pushes.
+    resolveSubscribed(true);
+  } catch (cause) {
+    deliver({ kind: "subscribe-failed", cause: asError(cause) });
+    resolveSubscribed(false);
   }
 
-  const auth = async () =>
-    createAuthHeader({
-      requestId: newId(),
-      tachyonAuthToken: decodeAuthToken(await session.ensureFreshToken()),
-    });
-
   const operations = new OperationDispatcher({
-    auth,
-    sessionId,
+    auth: authFor,
+    // A getter, not a value: the id is replaced by a BROWSER_ACTIVE alert, and every later request must
+    // go out under the new one.
+    sessionId: () => active.id(),
     newRequestId: newId,
     encrypt: (plaintext) => payload.encrypt(plaintext),
-    register: async (requestId) => (await correlation.register(requestId)).payload,
+    register: async (requestId, registerOptions) => {
+      requestSession.set(requestId, active.id());
+      try {
+        return (await correlation.register(requestId, registerOptions)).map((e) => e.payload);
+      } finally {
+        requestSession.delete(requestId);
+      }
+    },
     // Read per call from the store, like `auth`, so a session replaced mid-run is picked up.
     device: () => store.state.pairing?.device,
     destRegistrationId: () => store.state.pairing?.destRegistrationId,
@@ -309,12 +742,14 @@ export async function connect(options: ConnectOptions): Promise<Client> {
       ? null
       : {
           mediaUrl: options.endpoints.mediaUrl,
-          auth,
+          auth: () => authFor(newId()),
           device: () => store.state.pairing?.device,
           fetchImpl: options.fetchImpl,
         };
 
   const stop = async (): Promise<void> => {
+    // Acks first: nothing is sent after a stop begins, and the timer must not outlive the session.
+    acks.stop();
     try {
       await session.stop();
       await dispatcher.idle();
@@ -348,6 +783,7 @@ export async function connect(options: ConnectOptions): Promise<Client> {
     operations,
     media,
     store,
+    subscribed,
     finished: () => finished,
     stop,
   };

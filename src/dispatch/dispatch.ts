@@ -18,13 +18,32 @@ export const PUSH_ACTION = 16;
  * choice — so it is supplied, never done here. A reader may return a wider object; it travels
  * through to the correlator and the event untouched.
  */
-/** The relay's inbound envelope, decrypted: routing id, action, and the payload bytes a `ClientEvent` carries. */
+/**
+ * The relay's inbound envelope, decrypted: routing id, action, and the payload bytes a `ClientEvent`
+ * carries, plus the outer-envelope and `RPCMessageData` fields the ack, resume and multi-block paths
+ * read. Every optional field is populated by the reader when the wire carries it; a reader that does
+ * not know them leaves them absent and the envelope still dispatches.
+ */
 export interface InboundEnvelope {
   /** Routing id: the originating request id on a response, the session id on a push. */
   readonly requestId: string;
   readonly action: number;
   /** The decoded payload bytes, already decrypted if they arrived encrypted. */
   readonly payload: Uint8Array;
+  /** Outer pblite envelope field 1: the relay's message id — what an ack names. */
+  readonly messageId?: string;
+  /** Outer field 2: the bugle route. 19 = data event, 14 = pair event. */
+  readonly route?: number;
+  /** Outer field 3, int64 microseconds: the resume-cursor source. */
+  readonly timestampMicros?: bigint;
+  /** Outer field 5: the ack class. 2 and 5 are never acked. */
+  readonly ackClass?: number;
+  /** RPCMessageData field 6: this is the final block of a multi-block reply. */
+  readonly finalBlock?: boolean;
+  /** RPCMessageData field 7: 1-based block index. */
+  readonly blockIndex?: number;
+  /** RPCMessageData field 9: the relay says this client is not the active one. */
+  readonly preempted?: boolean;
 }
 
 /** A decoded `UpdateEvents` oneof. `case: undefined` means no member was set. */
@@ -45,10 +64,19 @@ export type InboundEvent<Env extends InboundEnvelope, Update extends UpdateOneof
   /** A server push. `update.case` may be undefined: an undeclared case reads as an empty update. */
   | { readonly kind: "push"; readonly envelope: Env; readonly update: Update }
   /**
-   * A response to one of the requests. `matched` false means nothing was waiting for it — an id this client
-   * never sent, or one already settled. The relay redelivers, so that is expected traffic.
+   * A response block for one of the requests. `matched` true means a pending request accepted it — whether
+   * or not it was the block that completed the reply. False means nothing was waiting for it: an id this
+   * client never sent, or one already completed. The relay redelivers, so that is expected traffic.
    */
   | { readonly kind: "response"; readonly envelope: Env; readonly matched: boolean }
+  /** The SUBSCRIBE (action 16) request the connect layer issues failed; pushes will not arrive. */
+  | { readonly kind: "subscribe-failed"; readonly cause: Error }
+  /**
+   * `RPCMessageData` field 11: a separately encrypted account-switch / migration notice carrying an
+   * email and a flag. The connect layer decrypts and emits it; nothing is dispatched
+   * beyond the event.
+   */
+  | { readonly kind: "account-notice"; readonly email: string; readonly flag: boolean }
   | { readonly kind: "heartbeat" }
   | { readonly kind: "batch-open" }
   | { readonly kind: "batch-close" }
@@ -63,7 +91,10 @@ export type InboundEvent<Env extends InboundEnvelope, Update extends UpdateOneof
       readonly cause: Error;
     };
 
-/** The settle half of the registry. `CorrelationRegistry` satisfies it structurally. */
+/**
+ * The settle half of the registry. `CorrelationRegistry` satisfies it structurally. `settle` returns true
+ * when a pending request accepted the block, complete or not — a multi-block reply settles once per block.
+ */
 export interface ResponseCorrelator<Env> {
   settle(requestId: string, value: Env): boolean;
 }

@@ -1,69 +1,124 @@
 {
-  "capturedUtc": "2026-08-02",
-  "clientVersion": "20260730",
-  "serverVersion": "comms-messages.web-server_20260730.00_p0",
-  "baseUrl": "https://www.gstatic.com/_/messagesweb/_/js/k=messagesweb.mw.en_US.uMtR9zMXOZA.O/am=BIgAZwAQAAAB/d=1/rs=AIp04d_VYdA3QcoCZt6314-qIWcbLyjfbw",
-  "bundleUrlFile": "https://www.gstatic.com/_/messagesweb/_/js/k=messagesweb.mw.en_US.uMtR9zMXOZA.O/am=BIgAZwAQAAAB/d=1/rs=AIp04d_VYdA3QcoCZt6314-qIWcbLyjfbw/m=mw_b",
+  "capturedUtc": "2026-09-22",
+  "clientVersion": "20260918",
+  "serverVersion": "comms-messages.web-server_20260918.01_p0",
+  "baseUrl": "https://www.gstatic.com/_/messagesweb/_/js/k=messagesweb.mw.en_US.p7hm3OdjVuw.O/am=CAAAYwAEAIA/d=1/rs=AIp04d9_KNasaS_C38nRsrf9iPko1xpTcg",
   "note": "Bundle URL embeds a content hash and CHANGES every Google build. Rediscover it from the page: fetch https://messages.google.com/web/ and read the single <script src>.",
-  "readsRaw": [
-    "mw_pair.js",
-    "mw_rcs_chat.js",
-    "mw_cloud_store_module.js",
-    "messagesweb-mw_b.js"
-  ],
-  "readsPretty": [
-    "messagesweb-mw_b.js",
-    "mw_bootstrap.js",
-    "mw_bugle.js",
-    "mw_pnl.js"
-  ],
-  "prettyNote": "The oracle navigates a beautified copy of four modules. A mismatch on a pretty/ hash means a different beautifier, not a different bundle; the raw hashes are what pin Google's bytes.",
   "modules": {
     "messagesweb-mw_b.js": {
-      "sha256": "c14100370b899fe5d2e653fe991f299607869e97d939959b01223bbbc1b0b258",
-      "bytes": 1310344
+      "sha256": "b5db242303a7e1e2a4a9b988689288983f0978fa6042c4db6f5b8467ada283ea",
+      "bytes": 1215809
+    },
+    "mw_authentication.js": {
+      "sha256": "7ac14eeff9012f1c8936f432845989ac7ab13de519c551362eea9506bb464cc8",
+      "bytes": 1337900
     },
     "mw_bootstrap.js": {
-      "sha256": "707e675d25a3a0f15ec8cb859933f6c4d6767eef28b0ebf84f24da93acb1969f",
-      "bytes": 1476983
+      "sha256": "bcb19d096de82c6dfef3b2cf74b9c640e3475d81e39f649afb989e40bad72c8a",
+      "bytes": 1381801
     },
     "mw_bugle.js": {
-      "sha256": "b9f7d0077aa4087d329f029b83cf2f285c186f8bec70c5f00d5743b8e00f02aa",
-      "bytes": 1418139
+      "sha256": "752b3c1f3ba7e37c1feb354d5aac6e51e10e8e771e01a5975acf50182427e9ce",
+      "bytes": 1329209
     },
-    "mw_cloud_store_module.js": {
-      "sha256": "c15a41f77760c896a4a83f70876181f6c1e9f0b38a9bd5bb1b9a8d71fafd8be5",
-      "bytes": 1733733
+    "mw_conversation.js": {
+      "sha256": "281ef540fd3c6d2edccaeab9fc9be7b4507cc8752174477742e3d612ef3e9ec8",
+      "bytes": 2575357
+    },
+    "mw_dark_theme.js": {
+      "sha256": "848649f9babfd00b54175c44db0ad1accf018da637d9767100d4bf66df7f0f10",
+      "bytes": 1320499
+    },
+    "mw_emoji_metadata_loader_current_module.js": {
+      "sha256": "a7f32d689d96539533f5eac6d1d9452343269b32dc7afbd774b217fa10de4a88",
+      "bytes": 1541237
+    },
+    "mw_emoji_metadata_loader_new_module.js": {
+      "sha256": "6fdc044ce932d2ebf58b85812e8d47dd214aed5b4b30c39741b7d284c41f1403",
+      "bytes": 1541217
+    },
+    "mw_hammerjs.js": {
+      "sha256": "31fa16a78c9c45e828b9dda64fc6a0a67c275d7328147887d739e7c86eb5ef31",
+      "bytes": 1232987
+    },
+    "mw_high_contrast_theme.js": {
+      "sha256": "ab457d7495b1a6203c66a47875191bc19b892867cc34462fc05ecda27807838b",
+      "bytes": 1257047
+    },
+    "mw_intro.js": {
+      "sha256": "0602cd008de64204638e318ad1ebcc731e9ec7c9b1a4e159613bb291e3d1b161",
+      "bytes": 1550404
+    },
+    "mw_main.js": {
+      "sha256": "ddbd737721031ea01e9b192e3159e6b79e121650ec0cae351f8e57f8b5d8b006",
+      "bytes": 1972093
+    },
+    "mw_new_conversation.js": {
+      "sha256": "fe7055a90cdbeeac3c25f894d8fa0cb2da49f872f1bde88417714168bdb77962",
+      "bytes": 1544261
+    },
+    "mw_one_google_bar.js": {
+      "sha256": "9226dde500998b06c71191244dc9f4c5a148119c4c6e99e109869dbf05374a56",
+      "bytes": 1219275
     },
     "mw_pair.js": {
-      "sha256": "b9778377dc52410a3ae7e834b495cbd1f230fb188259e51b91b507a2524039a7",
-      "bytes": 1915276
+      "sha256": "d356e4221ef65e7a14782b72ebfda0b7c2ee25cd3f99b2e3505c99329f55acf5",
+      "bytes": 1758126
     },
     "mw_pnl.js": {
-      "sha256": "640818ea2306e3ef416d7e018b22aea52dcf1861f213ea8e74bafe60632e6655",
-      "bytes": 1570031
+      "sha256": "c78eaaa755166a7ef4cfb55aacfd47c06d314010e5759186210eb812ac11b38b",
+      "bytes": 1474843
     },
     "mw_rcs_chat.js": {
-      "sha256": "74bcf8bbe371e3df5ccfe28ab4e40ad570d50244c2471c151720800beec982de",
-      "bytes": 1416012
+      "sha256": "fccf3c0dd0637ae04c812856cc0d8ce8ca26f59e21932648bd6f45020b9057ba",
+      "bytes": 1331723
+    },
+    "mw_settings.js": {
+      "sha256": "3cc1b67f2244b86e791afcdd40565e6a1052e42be5aa954b73b7b2ca8da84fb4",
+      "bytes": 1630826
+    },
+    "mw_share.js": {
+      "sha256": "141a28d52b5526ec2341d9b2fa02d5fe7ddde5c9026b4bfac2ef5c50de74a2cb",
+      "bytes": 1595896
+    },
+    "mw_web_only.js": {
+      "sha256": "41b4a4ebbb56b2dd4f7d1f74df0975292399d50fcd56d30f8ae4cafaecda6906",
+      "bytes": 1274786
+    },
+    "mw_welcome.js": {
+      "sha256": "533a22f0336a43b7920b7dec8544886d476b5e7717530a05d4109e78da4342d5",
+      "bytes": 1559165
     }
   },
+  "bundleUrlFile": "https://www.gstatic.com/_/messagesweb/_/js/k=messagesweb.mw.en_US.p7hm3OdjVuw.O/am=CAAAYwAEAIA/d=1/rs=AIp04d9_KNasaS_C38nRsrf9iPko1xpTcg/m=mw_b",
   "pretty": {
     "messagesweb-mw_b.js": {
-      "sha256": "6469c1b363f527e52a9f760d3be7d4f13bf204099efee1e0e45e5ef9dae8a753",
-      "bytes": 2652381
+      "sha256": "3d803652bf0a2b89d4c69d14ffe5d1ceb50fc6f7243f5b318f7bff8de4e602d6",
+      "bytes": 2486524
+    },
+    "mw_authentication.js": {
+      "sha256": "d3097c7a01e879f32ebd4d33b4994abec68cf012fe44e768e0ff5c851b0ffa79",
+      "bytes": 2696493
     },
     "mw_bootstrap.js": {
-      "sha256": "26de7eaf569a6459cd4ec6a93ae2ffffccff3e0cbb7cdf3508c85b26faace0ab",
-      "bytes": 2941260
+      "sha256": "53920bb8696b0f3844695103d65390c6f0a3b51193f9a8281c458f5276021ad9",
+      "bytes": 2773545
     },
     "mw_bugle.js": {
-      "sha256": "3b9cf3895a46abbf3b89777fbda445fbf12fea974b57d800a153fc8d4aa2bc3d",
-      "bytes": 2849946
+      "sha256": "fac798148e00fdbd82873ef9280bd63f63883542d5acd760772f1faa05c78eac",
+      "bytes": 2696685
+    },
+    "mw_pair.js": {
+      "sha256": "35e921a87c555d0f940a43d598cca490913c1f508b4d506d73cd2bb7ceca5064",
+      "bytes": 3586261
     },
     "mw_pnl.js": {
-      "sha256": "d6b1ef2ef436deae7396491aa9700f59d022de89344e02187913a0b61c1c3193",
-      "bytes": 3067840
+      "sha256": "71f0e65f59f1dee6ba378a462744744132198e550dfe5a43f6accbf5dd20bb4e",
+      "bytes": 2901422
     }
+  },
+  "page": {
+    "sha256": "90a08d94674b61feb79533faadb7a91a385844dc3fe0f2925663954e29a8cd9b",
+    "bytes": 85128
   }
 }

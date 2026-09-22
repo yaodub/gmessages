@@ -15,12 +15,16 @@
 // independence is the whole point: the defect this fixes rode past a 30,218-slot differential
 // precisely because that test built Google's side empty too, so both sides agreed on a shape the
 // relay rejects ("An oracle must be INDEPENDENTLY constructed").
+//
+// The minified names in these comments (`_.$y`, `LRa`, `_.lo`, `_.ko`, `SRa`) are build 20260730's;
+// the code reads each by role from oracle-symbols.ts, per build.
 
 import { describe, expect, test } from "vitest";
 import { create, toBinary } from "@bufbuild/protobuf";
 import { AuthHeaderSchema, ConfigVersionSchema } from "../src/measured/gen/measured_pb.js";
 import { pbliteEncode } from "../src/codec/pblite.js";
 import { loadOracle } from "./js-oracle.js";
+import { S } from "./oracle-symbols.js";
 
 // The client version the header carries. The triple 2026/7/30 was observed on the live wire
 //; the constants 4 and 6 are literal in the bundle at `_.ko(b, 7, 4)` and
@@ -64,17 +68,18 @@ const sample = () =>
   });
 
 /**
- * The config version as Google's own client builds it: a real `LRa`, its five fields set through
- * Google's own `_.lo` (int32, fields 3/4/5) and `_.ko` (enum, fields 7/9) setters, then its own
- * `toJSON()`. This is the expected side, constructed with nothing from this proto — the check is
- * whether the recovered descriptor reproduces the array Google's serializer emits from the same values.
+ * The config version as Google's own client builds it: a real `clientInfo` (`LRa` in 20260730), its
+ * five fields set through Google's own `setInt32` (fields 3/4/5) and `setEnum` (fields 7/9) setters,
+ * then its own `toJSON()`. This is the expected side, constructed with nothing from this proto — the
+ * check is whether the recovered descriptor reproduces the array Google's serializer emits from the
+ * same values.
  */
 function googleClientVersion(): unknown[] {
   const oracle = loadOracle();
-  const LRa = oracle.local<new () => { toJSON(): unknown[] }>("LRa");
-  const setInt32 = oracle.get<(m: object, field: number, value: number) => void>("lo");
-  const setEnum = oracle.get<(m: object, field: number, value: number) => void>("ko");
-  const clientInfo = new LRa();
+  const ClientInfo = oracle.local<new () => { toJSON(): unknown[] }>(S.clientInfo);
+  const setInt32 = oracle.get<(m: object, field: number, value: number) => void>(S.setInt32);
+  const setEnum = oracle.get<(m: object, field: number, value: number) => void>(S.setEnum);
+  const clientInfo = new ClientInfo();
   setInt32(clientInfo, 3, VERSION.f3);
   setInt32(clientInfo, 4, VERSION.f4);
   setInt32(clientInfo, 5, VERSION.f5);
@@ -123,7 +128,7 @@ describe("measured auth header — config version is a submessage on the pblite 
     expect(typeof field7).not.toBe("string");
   });
 
-  test("matches Google's own LRa array, built through Google's own setters", () => {
+  test("matches Google's own client-info array, built through Google's own setters", () => {
     // The independent differential. Expected side is `googleClientVersion` — Google's `LRa` +
     // `_.lo`/`_.ko` + `toJSON()` — with nothing from this proto in it. If the descriptor put a field at
     // the wrong number, or rendered field 7 as bytes, the arrays would diverge here.

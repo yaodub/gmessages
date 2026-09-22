@@ -70,12 +70,55 @@ export function buildGetOrCreateConversationPlaintext(numbers: readonly string[]
   return toBinary(GetOrCreateConversationRequestSchema, request);
 }
 
+/** Reply field 3 of GET_OR_CREATE_CONVERSATION on the live create that returned a thread. */
+export const GET_OR_CREATE_STATUS_SUCCESS = 1;
+
+/** What GET_OR_CREATE_CONVERSATION answered: `{2: Conversation, 3: enum status}`. */
+export interface GetOrCreateConversationResult {
+  readonly raw: Uint8Array;
+  /**
+   * Field 3. Google reads it with `a.Oc()` and maps it through `oqa` (`the bundle, L12560-12575`): 1→1, 2→2,
+   * 3→3, 4→4, 5→6, else 0 — six distinct outcomes the bundle does not name. Only 1 has been observed
+   * here, on a create that carried a conversation.
+   */
+  readonly status: number;
+  /** Field 2, decoded with Google's own `Conversation`; null when the reply carried none. */
+  readonly conversation: Conversation | null;
+}
+
+/** Decode a GET_OR_CREATE_CONVERSATION reply. */
+export function parseGetOrCreateConversationReply(raw: Uint8Array): GetOrCreateConversationResult {
+  const envelope = fromBinary(GetOrCreateConversationResponseSchema, raw);
+  return {
+    raw,
+    status: envelope.status,
+    conversation:
+      envelope.conversation.length === 0 ? null : fromBinary(ConversationSchema, envelope.conversation),
+  };
+}
+
+/**
+ * {@link getOrCreateConversation} with the reply's status and raw bytes kept, for a caller that wants
+ * to see a refusal's code rather than an error.
+ */
+export async function getOrCreateConversationResult(
+  dispatcher: OperationDispatcher,
+  numbers: readonly string[],
+): Promise<GetOrCreateConversationResult> {
+  return parseGetOrCreateConversationReply(
+    await dispatcher.issueRaw(
+      operationByName("GET_OR_CREATE_CONVERSATION"),
+      buildGetOrCreateConversationPlaintext(numbers),
+    ),
+  );
+}
+
 /**
  * Get the conversation for these numbers, creating it if it does not exist.
  *
- * Returns the CONVERSATION, decoded. The reply envelope is `{2: Conversation, 3: varint}`, which comes from
+ * Returns the CONVERSATION, decoded. The reply envelope is `{2: Conversation, 3: status}`, which comes from
  * a capture because Google's bundle carries no schema for it. Field 2 is decoded with the generated
- * `Conversation`.
+ * `Conversation`; a reply without one throws, naming the status it came with.
  *
  * IDEMPOTENT, as the name says: called for a number that already has a thread, it returns that thread rather
  * than making a second one. Confirmed live — it returned the conversation the browser had created minutes
@@ -88,13 +131,11 @@ export async function getOrCreateConversation(
   dispatcher: OperationDispatcher,
   numbers: readonly string[],
 ): Promise<Conversation> {
-  const bytes = await dispatcher.issueRaw(
-    operationByName("GET_OR_CREATE_CONVERSATION"),
-    buildGetOrCreateConversationPlaintext(numbers),
-  );
-  const envelope = fromBinary(GetOrCreateConversationResponseSchema, bytes);
-  if (envelope.conversation.length === 0) {
-    throw new ConversationError("the response carried no conversation at field 2");
+  const result = await getOrCreateConversationResult(dispatcher, numbers);
+  if (result.conversation === null) {
+    throw new ConversationError(
+      `the response carried no conversation at field 2 (status ${result.status})`,
+    );
   }
-  return fromBinary(ConversationSchema, envelope.conversation);
+  return result.conversation;
 }

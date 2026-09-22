@@ -56,15 +56,17 @@ export function numericVerificationCode(authKey: Uint8Array): string {
  * The emoji table at `revision`, with each revision's additions and removals applied in order.
  *
  * A revision beyond what the captured build described is refused rather than approximated: showing the
- * wrong emoji makes a legitimate pairing look like an attack, so a caller that hits this should fall
- * back to `numericVerificationCode`.
+ * wrong emoji makes a legitimate pairing look like an attack. `pairFromCookies` refuses such a revision
+ * before any code is shown, as Google's own client does, so a pairing never reaches this with one; a
+ * caller driving the table directly gets the same refusal. The numeric code is not the fallback — no
+ * handset has been seen to show it — and a newer build carrying the revision is the fix.
  */
 export function pairingEmojiTable(revision: number): readonly string[] {
   if (revision === 0) return PAIRING_EMOJI;
   if (!Number.isInteger(revision) || revision < 0 || revision > PAIRING_EMOJI_REVISIONS.length) {
     throw new VerificationError(
       `emoji table revision ${revision} is unknown (this build describes up to ` +
-        `${PAIRING_EMOJI_REVISIONS.length}); use the numeric code instead of guessing`,
+        `${PAIRING_EMOJI_REVISIONS.length}); a build carrying that revision is the fix, not a guess`,
     );
   }
   // A Set because Google uses one. Its revision path indexes `Array.from` over a Set built from the base

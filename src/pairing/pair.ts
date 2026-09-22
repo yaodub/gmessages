@@ -3,9 +3,12 @@
 // `connect()` cannot serve this, because connecting requires a pairing and creating one is the point, so
 // the transport, stream, framer and correlation are assembled here directly.
 //
-// The ordering cannot be rearranged. The stream must be open BEFORE the init request goes out, because
-// the reply arrives on the stream rather than in the POST response, and the POST answers 200 either way.
-// Sending first loses the reply and looks exactly like a request the relay ignored.
+// The ordering matters. The reply to the init request arrives on the stream rather than in the POST
+// response, and the POST answers 200 either way — so the stream request is ISSUED before init goes out.
+// What the code does not do is wait for the stream to be open: the request is started and the flow moves
+// on, which is the same ordering Google's own client uses. Whether the relay would hold a reply that beat
+// the stream is an open question; every live pairing so far has answered on the stream, and the relay's
+// 300 s hold on the message may be what covers the gap.
 
 import { createDispatcher, type InboundEnvelope } from "../dispatch/dispatch.js";
 import { CorrelationRegistry } from "../dispatch/correlation.js";
@@ -16,7 +19,8 @@ import { M_oAaSchema, TachyonEnvelopeSchema } from "../protocol/gen/bugle_pb.js"
 import { buildRpcRequestBody } from "../dispatch/subscribe.js";
 import { buildReceiveRequest, decodeAuthToken } from "../session/codecs.js";
 import { createAuthHeader, Transport } from "../session/transport.js";
-import type { CookieJar } from "../session/cookies.js";
+import { missingRequired, type CookieJar } from "../session/cookies.js";
+import { MissingCookiesError } from "../session/session.js";
 import { derivePayloadKeys, type PayloadKeys } from "../crypto/payload.js";
 import { generateRefreshKey } from "../crypto/keys.js";
 import type { SessionFileV1 } from "../session/import.js";
@@ -32,6 +36,7 @@ import {
 } from "./sign-in.js";
 import {
   buildPairingRequest,
+  checkNegotiatedVersions,
   checkPairingResponse,
   parsePairingResponse,
   PairingError,
@@ -51,14 +56,16 @@ const PAIRING_REPLY_TIMEOUT_MS = 300_000;
 /** What a person is shown so they can compare it with their phone. */
 export interface VerificationPrompt {
   /**
-   * The emoji form, which is what every observed pairing displayed — or NULL when this build cannot
+   * The emoji form, which is what every observed pairing displayed — or NULL when this build could not
    * render it.
    *
-   * Nullable on purpose. The emoji comes from a versioned table and Google can ship a revision this
-   * build has never seen; rendering the wrong glyph would make a legitimate pairing look like an
-   * attack, so `emojiVerificationCode` refuses rather than guesses. That refusal must not take the
-   * pairing down with it: the numeric code below derives from the same number with no table and stays
-   * correct across revisions, so a null here means "show `numeric` instead", not "something failed".
+   * Null is rarer than the type suggests. A table revision this build does not describe is NOT what
+   * produces it: that is refused with `UnsupportedVerificationRevisionError` before this prompt
+   * exists, as Google's own client refuses it, because rendering the wrong glyph would make a legitimate
+   * pairing look like an attack and no handset has been seen to show the numeric form instead. With the
+   * revision already accepted, this is null only if the table lookup itself fails — a defect in the
+   * table, not a version gap — and a caller seeing it should treat the pairing as unconfirmable rather
+   * than fall back to `numeric`.
    */
   readonly emoji: string | null;
   /** The three-digit form. Implemented, never yet shown to a handset. */
@@ -190,6 +197,13 @@ export async function pairFromCookies(options: PairFromCookiesOptions): Promise<
     );
   }
 
+  // The same required-cookie check `connect()` runs, and for the same reason it runs BEFORE anything is
+  // sent: a jar missing one of these can sign in and complete the handshake — the relay floor is smaller
+  // than the rotation floor — so without this gate a person confirms a code on their phone and is then
+  // refused by `connect()` for a jar that was never going to sustain a session.
+  const missing = missingRequired(jar);
+  if (missing.length > 0) throw new MissingCookiesError(missing);
+
   const transport = new Transport({
     fetchImpl: options.fetchImpl,
     now,
@@ -261,7 +275,7 @@ export async function pairFromCookies(options: PairFromCookiesOptions): Promise<
       url: options.endpoints.receiveUrl,
       kind: "relay",
       method: "POST",
-      body: buildReceiveBody(newId(), token),
+      body: buildReceiveBody(newId(), token, now()),
       signal: streamAbort.signal,
     })
     .then(async (response) => {
@@ -290,6 +304,11 @@ export async function pairFromCookies(options: PairFromCookiesOptions): Promise<
     // ── the handshake ────────────────────────────────────────────────────────────────────────────
     const handshake = await beginHandshake();
     const attemptId = newId();
+    // ONE timestamp for the attempt, carried by both legs. Google's client computes it once when the
+    // attempt starts and reuses it on init and finish (the bundle, 59874 → 59882 and 59793). Its value
+    // is server-corrected from `/web/timesource`; that endpoint is not consulted here, so this is the
+    // host clock. Uncorrected but consistent, which is the property the two legs share.
+    const startedAtMs = now();
     const send = async (action: number, payload: Uint8Array, messageType: number): Promise<Uint8Array> => {
       const requestId = newId();
       const body = buildRpcRequestBody({
@@ -319,20 +338,26 @@ export async function pairFromCookies(options: PairFromCookiesOptions): Promise<
       // it, and no amount of waiting produces a better answer.
       let timer: ReturnType<typeof setTimeout> | undefined;
       try {
-        return (
-          await Promise.race([
-            wait,
-            new Promise<never>((_resolve, reject) => {
-              timer = setTimeout(() => {
-                reject(
-                  new PairingError(
-                    `pairing: action ${action} went unanswered for ${PAIRING_REPLY_TIMEOUT_MS}ms`,
-                  ),
-                );
-              }, PAIRING_REPLY_TIMEOUT_MS);
-            }),
-          ])
-        ).payload;
+        const blocks = await Promise.race([
+          wait,
+          new Promise<never>((_resolve, reject) => {
+            timer = setTimeout(() => {
+              reject(
+                new PairingError(
+                  `pairing: action ${action} went unanswered for ${PAIRING_REPLY_TIMEOUT_MS}ms`,
+                ),
+              );
+            }, PAIRING_REPLY_TIMEOUT_MS);
+          }),
+        ]);
+        // A handshake reply is one block: the envelope read above carries no block fields, so the
+        // registry settles it on arrival. Anything beyond the first would be a second reply to the same
+        // request, which the protocol does not send.
+        const reply = blocks[0];
+        if (reply === undefined) {
+          throw new PairingError(`pairing: action ${action} resolved with no reply block`);
+        }
+        return reply.payload;
       } finally {
         if (timer !== undefined) clearTimeout(timer);
       }
@@ -344,7 +369,7 @@ export async function pairFromCookies(options: PairFromCookiesOptions): Promise<
         buildPairingRequest({
           attemptId,
           ukey2Message: handshake.clientInit,
-          startedAtMs: now(),
+          startedAtMs,
           proposeVersions: true,
           ...(options.browser ? { browser: options.browser } : {}),
         }),
@@ -357,10 +382,13 @@ export async function pairFromCookies(options: PairFromCookiesOptions): Promise<
     }
 
     const secrets = await acceptServerInit(handshake, init.serverInit);
-    // The emoji is rendered DEFENSIVELY. An unknown table revision makes
-    // `emojiVerificationCode` refuse, and letting that propagate would abort a pairing whose numeric
-    // code is still perfectly good — turning a cosmetic gap into a total outage the caller was told
-    // to work around but never got the chance to. Null here, numeric below, pairing continues.
+    // Versions last of the init checks, as Google reads them (the bundle, 59943-59944), and BEFORE any
+    // code is shown: a revision this build cannot render is a pairing the person cannot confirm, and the
+    // key-derivation version is otherwise only consulted after they have.
+    checkNegotiatedVersions(init);
+    // The revision is known by now, so the table cannot refuse it for being unknown. What is left for
+    // the catch is the lookup itself failing — a defect in the table, not a version gap — and that is
+    // the only case the prompt's `emoji` is null. See `VerificationPrompt.emoji`.
     let emoji: string | null;
     try {
       emoji = emojiVerificationCode(secrets.authKey, init.verificationCodeVersion);
@@ -380,7 +408,7 @@ export async function pairFromCookies(options: PairFromCookiesOptions): Promise<
         buildPairingRequest({
           attemptId,
           ukey2Message: secrets.clientFinished,
-          startedAtMs: now(),
+          startedAtMs,
           // Finish must not re-propose: the versions were settled on the init reply.
           proposeVersions: false,
           ...(options.browser ? { browser: options.browser } : {}),
@@ -427,7 +455,11 @@ function deriveSignInUrl(registerRefreshUrl: string): string {
 
 const sendUrl = (endpoints: Endpoints): string => deriveSendMessageUrl(endpoints.receiveUrl);
 
-/** The long-poll body: the auth header alone, which is what the live relay accepts. */
-function buildReceiveBody(requestId: string, token: Uint8Array): string {
-  return buildReceiveRequest(createAuthHeader({ requestId, tachyonAuthToken: token }));
+/**
+ * The long-poll body. Pairing holds no stream cursor — it establishes no position in the stream — so
+ * the resume carries only the clock, and the codec's fallback window (now − 60 s, what Google's client
+ * sends on a fresh load) applies. Earlier pairings were answered on a body carrying the header alone.
+ */
+function buildReceiveBody(requestId: string, token: Uint8Array, nowMs: number): string {
+  return buildReceiveRequest(createAuthHeader({ requestId, tachyonAuthToken: token }), { nowMs });
 }

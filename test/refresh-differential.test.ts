@@ -322,7 +322,7 @@ describe("the client version, which the relay answers 501 without", () => {
   test("rides on the long poll's header too, because one path mints both", () => {
     // `Xi` (the bundle) sets field 7 on every header Google's client mints, not on refreshes only.
     const auth = createAuthHeader({ requestId: REQUEST_ID, tachyonAuthToken: TOKEN_BYTES });
-    const header = parseLossless(buildReceiveRequest(auth)) as unknown[];
+    const header = parseLossless(buildReceiveRequest(auth, { nowMs: 0 })) as unknown[];
     expect((header[0] as unknown[])[6]).toEqual(encodeClientVersion());
   });
 

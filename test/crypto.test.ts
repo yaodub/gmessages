@@ -5,10 +5,10 @@
 //
 // Inputs are seeded rather than random: a differential that fails must fail again on re-run.
 
-import { readFileSync } from "node:fs";
 import { createCipheriv } from "node:crypto";
 import { describe, expect, test } from "vitest";
 import { extractFunction, loadOracle } from "./js-oracle.js";
+import { BUILD, S, readCapture } from "./oracle-symbols.js";
 import {
   CryptoError,
   D2D_SALT,
@@ -26,8 +26,9 @@ import {
 } from "../src/crypto/payload.js";
 
 // ---------------------------------------------------------------------------------------------
-// The oracle: Google's crypto, by minified name. `w3a` builds the payload cipher, `Dn` is HKDF,
-// `isa` is byteHash, `ksa` the rev-1 ordering rule, `gsa` the D2D salt, `Keb` the rev-1 deriver.
+// The oracle: Google's crypto, by role (names per build in oracle-symbols.ts). `payloadCipher`
+// builds the payload cipher, `hkdf` is HKDF, `byteHash` is byteHash, `rev1Digest` the rev-1
+// ordering rule, `d2dSalt` the D2D salt, `rev1KeysToken` the rev-1 deriver.
 // ---------------------------------------------------------------------------------------------
 
 interface GoogleCipher {
@@ -35,30 +36,39 @@ interface GoogleCipher {
   decrypt(frame: Uint8Array): Promise<Uint8Array>;
 }
 
-/** Google carries the pair as `{zv, Gz}` from the ECDH forward; `zv` is the AES key. */
-interface GoogleKeys {
-  zv: Uint8Array;
-  Gz: Uint8Array;
-}
+/**
+ * Google carries the pair as `{<enc>, <hmac>}` from the ECDH forward, the AES key first. The two
+ * property names are minified too (`{zv, Gz}` in 20260730), so the pair is built and read by role.
+ */
+type GoogleKeys = Record<string, Uint8Array>;
+const googleKeys = (enc: Uint8Array, hmac: Uint8Array): GoogleKeys => ({
+  [S.keyPairEnc]: enc,
+  [S.keyPairHmac]: hmac,
+});
+const encOf = (keys: GoogleKeys): Uint8Array => keys[S.keyPairEnc]!;
+const hmacOf = (keys: GoogleKeys): Uint8Array => keys[S.keyPairHmac]!;
 
 const oracle = loadOracle();
-const googleCipher = oracle.local<(a: Uint8Array, b: Uint8Array) => Promise<GoogleCipher>>("w3a");
+const googleCipher = oracle.local<(a: Uint8Array, b: Uint8Array) => Promise<GoogleCipher>>(
+  S.payloadCipher,
+);
 const googleHkdf =
   oracle.local<(a: { key: Uint8Array; salt: Uint8Array; info: Uint8Array }) => Promise<Uint8Array>>(
-    "Dn",
+    S.hkdf,
   );
-const googleByteHash = oracle.local<(a: Uint8Array) => number>("isa");
-const googleRev1Digest = oracle.local<(a: GoogleKeys) => Promise<Uint8Array>>("ksa");
-const googleD2dSalt = oracle.constant<Uint8Array>("gsa");
-const googleRev1Keys = oracle
-  .local<{ Fa: { Aa: () => (a: GoogleKeys) => Promise<GoogleKeys> } }>("Keb")
-  .Fa.Aa();
+const googleByteHash = oracle.local<(a: Uint8Array) => number>(S.byteHash);
+const googleRev1Digest = oracle.local<(a: GoogleKeys) => Promise<Uint8Array>>(S.rev1Digest);
+const googleD2dSalt = oracle.constant<Uint8Array>(S.d2dSalt);
+/** An InjectionToken; its provider's factory returns the deriver. */
+const rev1Token = oracle.local<Record<string, Record<string, () => (a: GoogleKeys) => Promise<GoogleKeys>>>>(
+  S.rev1KeysToken,
+);
+const googleRev1Keys = rev1Token[S.tokenProvider]![S.providerFactory]!();
 const googleStorageKey = (name: string): string => oracle.local<{ name: string }>(name).name;
 
-const BUNDLE = readFileSync(
-  new URL("../capture/pretty/messagesweb-mw_b.js", import.meta.url),
-  "utf8",
-);
+const BUNDLE = readCapture(BUILD.base);
+/** The regex-escaped form of a minified name, since `$` is a legal identifier character. */
+const re = (name: string): string => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // ---------------------------------------------------------------------------------------------
 
@@ -319,7 +329,7 @@ describe("HKDF-SHA256", () => {
     expect(DERIVED_KEY_BYTES).toBe(32);
   });
 
-  test("every triple matches Google's Dn byte for byte", async () => {
+  test("every triple matches Google's HKDF byte for byte", async () => {
     for (const [ikm, salt, info] of TRIPLES) {
       expect(hex(await hkdfSha256(ikm, salt, info))).toBe(
         hex(await googleHkdf({ key: ikm, salt, info })),
@@ -358,7 +368,7 @@ describe("byteHash", () => {
     seeded(83, 4096), // long enough to wrap int32 many times over
   ];
 
-  test("matches Google's isa over the whole corpus", () => {
+  test("matches Google's byteHash over the whole corpus", () => {
     for (const input of CORPUS) expect(byteHash(input)).toBe(googleByteHash(input));
   });
 
@@ -392,22 +402,22 @@ describe("key derivation", () => {
   const NEXT_KEY = seeded(0x5eed, 32);
 
   test("the four rev-1 string constants are the bundle's, byte for byte", () => {
-    expect(hex(utf8("Ditto salt 1"))).toBe(hex(oracle.constant<Uint8Array>("Geb")));
-    expect(hex(utf8("Ditto info 1"))).toBe(hex(oracle.constant<Uint8Array>("Heb")));
-    expect(hex(utf8("Ditto salt 2"))).toBe(hex(oracle.constant<Uint8Array>("Ieb")));
-    expect(hex(utf8("Ditto info 2"))).toBe(hex(oracle.constant<Uint8Array>("Jeb")));
+    expect(hex(utf8("Ditto salt 1"))).toBe(hex(oracle.constant<Uint8Array>(S.dittoSalt1)));
+    expect(hex(utf8("Ditto info 1"))).toBe(hex(oracle.constant<Uint8Array>(S.dittoInfo1)));
+    expect(hex(utf8("Ditto salt 2"))).toBe(hex(oracle.constant<Uint8Array>(S.dittoSalt2)));
+    expect(hex(utf8("Ditto info 2"))).toBe(hex(oracle.constant<Uint8Array>(S.dittoInfo2)));
   });
 
   test('the base derivation is "client" and "server" over the D2D salt', () => {
     // These two literals are inline in the bundle's handshake function, so the transcription is
     // checked against its source rather than against a value.
-    const source = extractFunction(BUNDLE, "$ra");
+    const source = extractFunction(BUNDLE, S.acceptServerInit);
     expect(source).toContain('encode("client")');
     expect(source).toContain('encode("server")');
-    expect(source.match(/salt:\s*gsa/g)).toHaveLength(2);
+    expect(source.match(new RegExp(`salt:\\s*${re(S.d2dSalt)}`, "g"))).toHaveLength(2);
   });
 
-  test("version 0 keys are Google's own Dn over those inputs", async () => {
+  test("version 0 keys are Google's own HKDF over those inputs", async () => {
     const keys = await derivePayloadKeys(NEXT_KEY, 0);
     expect(hex(keys.encKey)).toBe(
       hex(await googleHkdf({ key: NEXT_KEY, salt: googleD2dSalt, info: utf8("client") })),
@@ -417,11 +427,11 @@ describe("key derivation", () => {
     );
   });
 
-  test("the rev-1 digest matches ksa in both orderings", async () => {
+  test("the rev-1 digest matches Google's in both orderings", async () => {
     for (const seed of [101, 103, 107, 109, 113]) {
       const keys: PayloadKeys = { encKey: seeded(seed, 32), hmacKey: seeded(seed + 1, 32) };
       expect(hex(await rev1KeyDigest(keys))).toBe(
-        hex(await googleRev1Digest({ zv: keys.encKey, Gz: keys.hmacKey })),
+        hex(await googleRev1Digest(googleKeys(keys.encKey, keys.hmacKey))),
       );
     }
     // Both branches of the min/max rule are exercised above only if both actually occur.
@@ -433,7 +443,7 @@ describe("key derivation", () => {
     expect(orderings).toEqual(new Set([true, false]));
   });
 
-  test("on a byteHash tie the HMAC key leads, as the strict < in ksa does", async () => {
+  test("on a byteHash tie the HMAC key leads, as the strict < in Google's digest does", async () => {
     // Two distinct keys with the same hash: the last byte contributes its own value and the one
     // before it contributes 31 times as much, so 31 in the last slot and 1 in the previous one
     // land on the same accumulator.
@@ -447,7 +457,7 @@ describe("key derivation", () => {
     expect(hex(encKey)).not.toBe(hex(hmacKey));
 
     const keys: PayloadKeys = { encKey, hmacKey };
-    expect(hex(await rev1KeyDigest(keys))).toBe(hex(await googleRev1Digest({ zv: encKey, Gz: hmacKey })));
+    expect(hex(await rev1KeyDigest(keys))).toBe(hex(await googleRev1Digest(googleKeys(encKey, hmacKey))));
     // Explicitly: the tie puts the HMAC key first, not the AES key.
     const digest = new Uint8Array(
       await crypto.subtle.digest("SHA-256", bufferSource(concat(D2D_SALT, hmacKey, encKey))),
@@ -459,31 +469,32 @@ describe("key derivation", () => {
     for (const seed of [131, 137, 139]) {
       const keys: PayloadKeys = { encKey: seeded(seed, 32), hmacKey: seeded(seed + 1, 32) };
       const mine = await deriveGaiaPairingRev1Keys(keys);
-      const google = await googleRev1Keys({ zv: keys.encKey, Gz: keys.hmacKey });
-      expect(hex(mine.encKey)).toBe(hex(google.zv));
-      expect(hex(mine.hmacKey)).toBe(hex(google.Gz));
+      const google = await googleRev1Keys(googleKeys(keys.encKey, keys.hmacKey));
+      expect(hex(mine.encKey)).toBe(hex(encOf(google)));
+      expect(hex(mine.hmacKey)).toBe(hex(hmacOf(google)));
     }
   });
 
-  test("zv drives AES and Gz drives HMAC, end to end", async () => {
-    const base = {
-      zv: await googleHkdf({ key: NEXT_KEY, salt: googleD2dSalt, info: utf8("client") }),
-      Gz: await googleHkdf({ key: NEXT_KEY, salt: googleD2dSalt, info: utf8("server") }),
-    };
+  test("the pair's enc key drives AES and its hmac key drives HMAC, end to end", async () => {
+    const base = googleKeys(
+      await googleHkdf({ key: NEXT_KEY, salt: googleD2dSalt, info: utf8("client") }),
+      await googleHkdf({ key: NEXT_KEY, salt: googleD2dSalt, info: utf8("server") }),
+    );
     const google = await googleRev1Keys(base);
-    // Built exactly as the client builds it: `w3a(zv, Gz)`.
-    const googlesCipher = await googleCipher(google.zv, google.Gz);
+    // Built exactly as the client builds it: `payloadCipher(enc, hmac)`.
+    const googlesCipher = await googleCipher(encOf(google), hmacOf(google));
     const mine = await PayloadCipher.create(await derivePayloadKeys(NEXT_KEY, 1));
     const plaintext = utf8("derived on both sides, exchanged once");
     expect(await googlesCipher.decrypt(await mine.encrypt(plaintext))).toEqual(plaintext);
     expect(await mine.decrypt(await googlesCipher.encrypt(plaintext))).toEqual(plaintext);
 
-    // And the assignment itself: zv is persisted under the enc-key slot, Gz under the HMAC slot.
-    const persist = extractFunction(BUNDLE, "tgb");
-    expect(persist).toContain("set($Ya, d.zv)");
-    expect(persist).toContain("set(aZa, d.Gz)");
-    expect(googleStorageKey("$Ya")).toBe("g_crypto_msg_enc_key");
-    expect(googleStorageKey("aZa")).toBe("g_crypto_msg_hmac");
+    // And the assignment itself: enc is persisted under the enc-key slot, hmac under the HMAC slot.
+    const persist = extractFunction(BUNDLE, S.persistPairing);
+    const pair = S.persistResultParam;
+    expect(persist).toContain(`set(${S.storageEncKey}, ${pair}.${S.keyPairEnc})`);
+    expect(persist).toContain(`set(${S.storageHmacKey}, ${pair}.${S.keyPairHmac})`);
+    expect(googleStorageKey(S.storageEncKey)).toBe("g_crypto_msg_enc_key");
+    expect(googleStorageKey(S.storageHmacKey)).toBe("g_crypto_msg_hmac");
   });
 
   test("version 1 is the rev-1 tail applied to version 0's keys", async () => {

@@ -12,7 +12,8 @@
 // A token planted at the wrong slot reads back empty through `_.An(_.yn(e, 1))`, so the differential
 // fails rather than agreeing with a wrong reading of a wrong array.
 //
-// Minified coordinates (`hSa`, `HSa`, `_.Az`, `_.rz`, `_.dz`, `_.$y`, and the accessors) move on
+// Minified coordinates (the request/response classes, the header, and the accessors — all named per
+// build in oracle-symbols.ts; the mw_b line numbers in the comments below are 20260730's) move on
 // every Google rebuild. A failure to resolve one means re-point the name, not that the protocol
 // changed.
 
@@ -23,6 +24,7 @@ import { create } from "@bufbuild/protobuf";
 import { AuthHeaderSchema } from "../src/measured/gen/measured_pb.js";
 import type { AdapterCodecs } from "../src/session/adapter.js";
 import {
+  buildAckMessagesRequest,
   buildReceiveRequest,
   CLIENT_VERSION,
   CodecError,
@@ -33,10 +35,12 @@ import {
   parseConfigIdentity,
   parseRefreshResponse,
   refreshSigningMessage,
+  resumeStartMicros,
   signRegisterRefresh,
 } from "../src/session/codecs.js";
 import { parseLossless } from "../src/codec/json.js";
 import { loadOracle } from "./js-oracle.js";
+import { S } from "./oracle-symbols.js";
 
 const REQUEST_ID = "11111111-2222-4333-8444-555555555555";
 const NETWORK = "GDitto";
@@ -58,7 +62,10 @@ const authHeader = (): ReturnType<typeof create<typeof AuthHeaderSchema>> =>
 // The claim under test is that the bytes on the wire agree, so the diff belongs at the bytes.
 interface Bundle {
   header(): string;
-  receiveRequest(): string;
+  /** `Hp`'s request: the header at field 1 and `FSa{1: startMicros}` at field 4 (`mw_b:38783-38787`). */
+  receiveRequest(startMicros: number): string;
+  /** `wSa(ids)` with the header set the way `PSa` sets it (`mw_b:38338`, `38597`). */
+  ackRequest(ids: readonly string[]): string;
   refreshRequest(signature: Uint8Array): string;
   refreshResponse(array: unknown[]): {
     token: string | null;
@@ -75,26 +82,30 @@ function bundle(): Bundle {
   const get = (name: string): any => oracle.get(name);
   const local = (name: string): any => oracle.local(name);
 
-  const setString = get("p");
-  const setBytes = get("Xq");
-  const setInt64 = get("Uq");
-  const setInt32 = get("lo");
-  const setEnum = get("ko");
-  const setMessage = get("U");
-  const getInt64 = get("Xo");
-  const asDecimal = get("Dm");
-  const getBytes = get("yn");
-  const asU8 = get("An");
-  const getBool = get("fp");
-  const getMessage = get("T");
+  const setString = get(S.setString);
+  const setBytes = get(S.setBytes);
+  const setInt64 = get(S.setInt64);
+  const setInt32 = get(S.setInt32);
+  const setEnum = get(S.setEnum);
+  const setMessage = get(S.setMessage);
+  const getInt64 = get(S.getInt64);
+  const asDecimal = get(S.int64ToDecimal);
+  const getBytes = get(S.getBytes);
+  const asU8 = get(S.bytesToU8);
+  const getBool = get(S.getBool);
+  const getMessage = get(S.getMessage);
 
-  const HeaderClass = get("$y");
-  const InnerClass = get("dz");
-  const ClientInfoClass = local("LRa");
-  const RefreshRequestClass = get("hSa");
-  const RefreshResponseClass = get("Az");
-  const TokenClass = get("rz");
-  const ReceiveRequestClass = local("HSa");
+  const HeaderClass = get(S.authHeader);
+  const InnerClass = get(S.registerInner);
+  const ClientInfoClass = local(S.clientInfo);
+  const RefreshRequestClass = get(S.refreshRequest);
+  const RefreshResponseClass = get(S.refreshResponse);
+  const TokenClass = get(S.tokenData);
+  const ReceiveRequestClass = local(S.receiveRequest);
+  const ResumeClass = local(S.resumeCursor);
+  const buildAck = local(S.ackBuilder);
+  /** The request classes' own header setter (`setHeader` in 20260730, minified since). */
+  const setHeader = (request: any, value: unknown): void => request[S.setHeaderMethod](value);
 
   const header = (): unknown => {
     const h = new HeaderClass();
@@ -123,14 +134,23 @@ function bundle(): Bundle {
     header(): string {
       return JSON.stringify((header() as { toJSON(): unknown }).toJSON());
     },
-    receiveRequest(): string {
+    receiveRequest(startMicros: number): string {
       const request = new ReceiveRequestClass();
-      request.setHeader(header());
+      setHeader(request, header());
+      // `VSa` builds `FSa` and `_.Uq(b, 1, …)` sets the int64; `Hp` then `_.U(m, 4, v)`.
+      const resume = new ResumeClass();
+      setInt64(resume, 1, startMicros);
+      setMessage(request, 4, resume);
+      return request.serialize();
+    },
+    ackRequest(ids: readonly string[]): string {
+      const request = buildAck([...ids]);
+      setHeader(request, header());
       return request.serialize();
     },
     refreshRequest(signature: Uint8Array): string {
       const request = new RefreshRequestClass();
-      request.setHeader(header());
+      setHeader(request, header());
       setInt64(request, 3, Number(SIGNED_AT));
       setBytes(request, 4, signature);
       // `Qp` sets three empty values on this inner message; every one is a proto3 default, so
@@ -203,29 +223,90 @@ describe("the auth header on the pblite wire", () => {
   });
 });
 
+/** A cursor past 2^53, so the int64 rule (a decimal string above the safe range) is exercised too. */
+const LAST_SEEN_MICROS = 9_007_199_254_740_993n;
+const NOW_MS = 1_785_000_000_000;
+
 describe("buildReceiveRequest", () => {
-  test("is byte-identical to Google's own ReceiveMessagesRequest", () => {
-    expect(buildReceiveRequest(authHeader())).toBe(bundle().receiveRequest());
+  // The body once carried the header ALONE — and the live relay accepted that, so the earlier version
+  // of this suite pinned a one-field envelope. Google's own client always sets field 4 (`Hp`,
+  // `mw_b:38783-38788`): the resume cursor, `lastSeen - 1`, or now−60 s when none
+  // is held. The shape asserted here is therefore two fields, and the differential below is against
+  // Google's own serializer building both.
+  test("is byte-identical to Google's own ReceiveMessagesRequest, cursor held", () => {
+    expect(
+      buildReceiveRequest(authHeader(), { lastSeenMicros: 1_785_000_000_000_000n, nowMs: NOW_MS }),
+    ).toBe(bundle().receiveRequest(1_785_000_000_000_000 - 1));
   });
 
-  test("puts the auth header at envelope field 1, in the BODY", () => {
-    const body = parseLossless(buildReceiveRequest(authHeader())) as unknown[];
+  test("is byte-identical to Google's own ReceiveMessagesRequest, no cursor", () => {
+    expect(buildReceiveRequest(authHeader(), { nowMs: NOW_MS })).toBe(
+      bundle().receiveRequest((NOW_MS - 60_000) * 1000),
+    );
+  });
+
+  test("puts the auth header at envelope field 1, in the BODY, and the cursor at field 4", () => {
+    const body = parseLossless(buildReceiveRequest(authHeader(), { nowMs: NOW_MS })) as unknown[];
     expect(Array.isArray(body[0])).toBe(true);
     expect((body[0] as unknown[])[0]).toBe(REQUEST_ID);
-    // There is no header slot anywhere else: the envelope is exactly one field long.
-    expect(body).toHaveLength(1);
+    expect(body).toHaveLength(4);
+    expect(body[1]).toBeNull();
+    expect(body[2]).toBeNull();
+    expect(body[3]).toEqual([(NOW_MS - 60_000) * 1000]);
+  });
+
+  test("the start timestamp is lastSeen − 1 when a cursor is held, else (now − 60 s) × 1000", () => {
+    expect(resumeStartMicros({ lastSeenMicros: LAST_SEEN_MICROS, nowMs: NOW_MS })).toBe(
+      LAST_SEEN_MICROS - 1n,
+    );
+    expect(resumeStartMicros({ nowMs: NOW_MS })).toBe(BigInt(NOW_MS - 60_000) * 1000n);
+    // `VSa` tests the cursor for truth (`c ? … : …`): a zero cursor is no cursor.
+    expect(resumeStartMicros({ lastSeenMicros: 0n, nowMs: NOW_MS })).toBe(
+      BigInt(NOW_MS - 60_000) * 1000n,
+    );
+  });
+
+  test("a cursor past 2^53 rides as a decimal string, the int64 rule", () => {
+    const body = parseLossless(
+      buildReceiveRequest(authHeader(), { lastSeenMicros: LAST_SEEN_MICROS, nowMs: NOW_MS }),
+    ) as unknown[];
+    // `parseLossless` promotes the string? No — it is a JSON string on the wire, read back as one.
+    const raw = JSON.parse(buildReceiveRequest(authHeader(), { lastSeenMicros: LAST_SEEN_MICROS, nowMs: NOW_MS })) as unknown[];
+    expect((raw[3] as unknown[])[0]).toBe((LAST_SEEN_MICROS - 1n).toString());
+    expect(body[3]).toEqual([(LAST_SEEN_MICROS - 1n).toString()]);
   });
 
   test("the body is a string a fetch can send as-is", () => {
-    expect(typeof buildReceiveRequest(authHeader())).toBe("string");
+    expect(typeof buildReceiveRequest(authHeader(), { nowMs: NOW_MS })).toBe("string");
   });
 
   test("refuses to build a poll with no token", () => {
     const empty = create(AuthHeaderSchema, { requestId: REQUEST_ID, network: NETWORK });
     // the `createAuthHeader` refuses to mint one; this is the second line, at the envelope.
-    expect(parseLossless(buildReceiveRequest(empty))).not.toContainEqual(
+    expect(parseLossless(buildReceiveRequest(empty, { nowMs: NOW_MS }))).not.toContainEqual(
       expect.arrayContaining([TOKEN_B64]),
     );
+  });
+});
+
+describe("buildAckMessagesRequest", () => {
+  test("is byte-identical to Google's own AckMessagesRequest", () => {
+    const ids = ["tachyon-id-1", "tachyon-id-2"];
+    expect(buildAckMessagesRequest(authHeader(), ids)).toBe(bundle().ackRequest(ids));
+  });
+
+  test("is `{1: header, 2: repeated string}` — bare ids, no device, no per-id submessage", () => {
+    const body = parseLossless(buildAckMessagesRequest(authHeader(), ["a", "b"])) as unknown[];
+    expect(body).toHaveLength(2);
+    expect((body[0] as unknown[])[0]).toBe(REQUEST_ID);
+    expect(body[1]).toEqual(["a", "b"]);
+  });
+
+  test("does not alias the caller's id array", () => {
+    const ids = ["a"];
+    const body = parseLossless(buildAckMessagesRequest(authHeader(), ids)) as unknown[];
+    ids.push("b");
+    expect(body[1]).toEqual(["a"]);
   });
 });
 

@@ -1,8 +1,11 @@
 // The mutating operations other than send: reactions, mark-read, and the conversation-level changes.
 
 import { GmessagesError } from "../errors.js";
-import { create, toBinary } from "@bufbuild/protobuf";
+import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
 import {
+  Action15ResponseSchema,
+  Action3ResponseSchema,
+  Action38ResponseSchema,
   M_DBaSchema,
   M_FDaSchema,
   M_gEaSchema,
@@ -12,8 +15,9 @@ import {
   M_tCaSchema,
   M_uEaSchema,
   M_zEaSchema,
+  type M_oEa,
 } from "../protocol/gen/bugle_pb.js";
-import { REACTIONS } from "../protocol/reactions.js";
+import { REACTIONS, reactionWireCode } from "../protocol/reactions.js";
 import { operationByName } from "../dispatch/operation-names.js";
 import type { OperationDispatcher } from "../dispatch/operation-dispatch.js";
 
@@ -53,18 +57,22 @@ export interface ReactionParams {
  * SEND_REACTION (action 38), from Google's own descriptors:
  *
  *     M_gEa  1 messageId   2 reactionData(M_DBa)   3 action
- *     M_DBa  1 emoji(glyph)   2 type(the numeric code)
+ *     M_DBa  1 emoji(glyph)   2 type(the WIRE code)
  *
  * The shape and the emoji table corroborate each other, which is why this is worth more than a
  * transcription: `M_DBa` has a string field beside an int32 named `type` (a recovered accessor
  * name, not a placeholder), and the table is exactly a glyph→code map read out of the bundle's
- * own `_.iG`. Two independent extractions from the same bundle agreeing on the same pairing.
+ * own `_.XJ`. Two independent extractions from the same bundle agreeing on the same pairing.
+ *
+ * Field 2 is NOT the `_.XJ` code itself. Google's reaction write `vk` (`the bundle, L59078-59090`) maps that
+ * display code through the `m4a` bimap before writing it, and ❤️/😢/😡 change under the map
+ * (10→12, 11→10, 12→11). `reactionWireCode` is that map.
  */
 export function buildReactionPlaintext(params: ReactionParams): Uint8Array {
   if (params.messageId === "") throw new WriteError("the message id is empty");
-  const code = REACTIONS.get(params.emoji);
-  if (code === undefined) {
-    // Sending an unlisted glyph would ask the relay to key a reaction by a code this client invented.
+  if (!REACTIONS.has(params.emoji)) {
+    // Google would send an unlisted glyph as code 8; this client refuses instead, because asking the
+    // relay to key a reaction by the CUSTOM slot is not something a live run has watched work.
     throw new WriteError(
       `${JSON.stringify(params.emoji)} is not one of the ${REACTIONS.size} reaction emoji Google's ` +
         `client offers`,
@@ -72,18 +80,66 @@ export function buildReactionPlaintext(params: ReactionParams): Uint8Array {
   }
   const request = create(M_gEaSchema, {
     f1: params.messageId,
-    f2: create(M_DBaSchema, { f1: params.emoji, type: code }),
+    f2: create(M_DBaSchema, { f1: params.emoji, type: reactionWireCode(params.emoji) }),
     f3: params.action ?? REACTION_ADD,
   });
   return toBinary(M_gEaSchema, request);
 }
 
-/** React to a message. */
-export function sendReaction(
+/** What SEND_REACTION answered: the reply's one enum, and the bytes it was decoded from. */
+export interface ReactionResult {
+  readonly raw: Uint8Array;
+  /**
+   * Reply field 1 (`Oya = [0, _.Rv]`, an enum, not a bool). Google's caller passes 1 and 2 through
+   * and collapses everything else to 0 (`the bundle, L59099-59107`) without naming either; a live add and
+   * remove both answered 1 here. What 2 signifies is not stated by the bundle.
+   */
+  readonly status: number;
+}
+
+/** Decode a SEND_REACTION reply. Zero bytes decode to status 0. */
+export function parseReactionReply(raw: Uint8Array): ReactionResult {
+  return { raw, status: fromBinary(Action38ResponseSchema, raw).f1 };
+}
+
+/** React to a message. The raw reply stays reachable at `result.raw`. */
+export async function sendReaction(
   dispatcher: OperationDispatcher,
   params: ReactionParams,
-): Promise<Uint8Array> {
-  return dispatcher.issueRaw(operationByName("SEND_REACTION"), buildReactionPlaintext(params));
+): Promise<ReactionResult> {
+  return parseReactionReply(
+    await dispatcher.issueRaw(operationByName("SEND_REACTION"), buildReactionPlaintext(params)),
+  );
+}
+
+/** Reply field 3 of SEND_MESSAGE on a send the relay accepted: measured live. */
+export const SEND_STATUS_SUCCESS = 1;
+
+/** What SEND_MESSAGE answered, decoded with Google's own `Action3Response`. */
+export interface SendReply {
+  readonly raw: Uint8Array;
+  /**
+   * Field 2: the server-assigned message id, read as `id: _.V(b, 2)` (`the bundle, L58745`). Measured EMPTY
+   * on the only live send whose reply has been decoded (the reply was `18 01`, field 3 alone), so a
+   * caller matches its send on the push stream and treats this as a bonus when present.
+   */
+  readonly messageId: string;
+  /**
+   * Field 3, the status: {@link SEND_STATUS_SUCCESS} on the measured send. Google's `pqa`
+   * (`the bundle, L12576-12588`) passes 1, 2, 3 and 4 through and collapses anything else to 0 — four
+   * distinct outcomes, of which only 1 has been observed here. The bundle does not name 2, 3 or 4.
+   */
+  readonly status: number;
+}
+
+/**
+ * Decode a SEND_MESSAGE reply — the bytes `sendMessage` returns. Kept as a separate parser so the raw
+ * escape hatch stays. A timeout on the send itself is NOT a failed send: the relay accepted the POST
+ * and the phone may still deliver; `OperationDispatcher` says so in its error.
+ */
+export function parseSendReply(raw: Uint8Array): SendReply {
+  const reply = fromBinary(Action3ResponseSchema, raw);
+  return { raw, messageId: reply.f2, status: reply.f3 };
 }
 
 /** What `markRead` needs. Marking read fires a read receipt to the sender — an outward-visible act. */
@@ -113,12 +169,18 @@ export function buildMarkReadPlaintext(params: MarkReadParams): Uint8Array {
   return toBinary(M_FDaSchema, request);
 }
 
-/** Mark a conversation read. The sender of an RCS message sees the read receipt this fires. */
+/**
+ * Mark a conversation read. The sender of an RCS message sees the read receipt this fires.
+ *
+ * ONE-WAY: Google issues action 10 with no response parser, so it registers no waiter and the ack is
+ * the completion (`the bundle, L58684-58688`, `57683`). A zero-byte correlated reply was
+ * measured live; with no waiter it is reported unmatched and dropped, harmlessly.
+ */
 export function markRead(
   dispatcher: OperationDispatcher,
   params: MarkReadParams,
-): Promise<Uint8Array> {
-  return dispatcher.issueRaw(operationByName("MARK_READ"), buildMarkReadPlaintext(params));
+): Promise<void> {
+  return dispatcher.issueOneWay(operationByName("MARK_READ"), buildMarkReadPlaintext(params));
 }
 
 /** Typing state. Field 3 of the inner message is a bool, so there are exactly two values. */
@@ -154,7 +216,9 @@ export function buildTypingPlaintext(params: TypingParams): Uint8Array {
  * Send a typing indicator.
  *
  * ONE-WAY: measured, the relay accepts this and answers nothing, so awaiting a correlated response
- * times out after the full 30s window rather than succeeding.
+ * times out after the full window rather than succeeding; Google registers no waiter for it either
+ * (`the bundle, L57683-57704`). The dispatcher also marks the outer envelope's ack class 2 and sets the 24 h
+ * TTL for action 12, as Google does (`dH: 2`, `Ff: 864E5`, `the bundle, L59071-59075`).
  */
 export function setTyping(
   dispatcher: OperationDispatcher,
@@ -264,14 +328,54 @@ export function buildConversationActionPlaintext(params: ConversationActionParam
   );
 }
 
-/** Archive, unarchive, block or unblock a conversation, per `params.action`. */
-export function updateConversation(
+/**
+ * The `Tya` block an UPDATE_CONVERSATION reply carries at field 3: `{1: Participant, 2: enum, 3: enum,
+ * 4: message}`. An ALIAS of the generated message, as `ContactRecord` is: none of
+ * its fields has a surviving accessor name, so there is nothing to name inside it.
+ */
+export type ConversationUpdateContext = M_oEa;
+
+/**
+ * What UPDATE_CONVERSATION answered (confirmed in the bundle). The reply's oneof grew a third
+ * arm in the 2026-09-18 build: `_.cx = [3, 4, 5]` (`the bundle, L18164`), arm 5 being
+ * `{1: enum, 2: packed repeated enum}`. Nothing in Google's client reads arm 5, so it is not named here;
+ * a reply that took it reads as neither `error` nor `context`, and its bytes are in `raw`.
+ */
+export interface ConversationUpdateResult {
+  readonly raw: Uint8Array;
+  /** Field 1, read as `success: _.bt(d, 1)` (`the bundle, L59049`). A 200 ack means "parsed"; this means "done". */
+  readonly success: boolean;
+  /** Field 4's `{1: enum}` when the oneof took that arm (`_.dv(b, _.Ww, 4, _.cx)`, `the bundle, L58609`); the bundle does not name the values. */
+  readonly error: number | null;
+  /**
+   * Field 3's `Tya` when the oneof took that arm. Google caches it per conversation after every
+   * block-family action (2, 7, 8, 9) because the undo, action 13, requires it and throws without it
+   * (`the bundle, L58858-58870`). Hand it back to a later call that needs it.
+   */
+  readonly context: ConversationUpdateContext | null;
+}
+
+/** Decode an UPDATE_CONVERSATION reply. */
+export function parseConversationUpdateReply(raw: Uint8Array): ConversationUpdateResult {
+  const reply = fromBinary(Action15ResponseSchema, raw);
+  return {
+    raw,
+    success: reply.f1,
+    error: reply.value.case === "f4" ? reply.value.value.f1 : null,
+    context: reply.value.case === "f3" ? reply.value.value : null,
+  };
+}
+
+/** Archive, unarchive, block or unblock a conversation, per `params.action`. The raw reply stays at `result.raw`. */
+export async function updateConversation(
   dispatcher: OperationDispatcher,
   params: ConversationActionParams,
-): Promise<Uint8Array> {
-  return dispatcher.issueRaw(
-    operationByName("UPDATE_CONVERSATION"),
-    buildConversationActionPlaintext(params),
+): Promise<ConversationUpdateResult> {
+  return parseConversationUpdateReply(
+    await dispatcher.issueRaw(
+      operationByName("UPDATE_CONVERSATION"),
+      buildConversationActionPlaintext(params),
+    ),
   );
 }
 

@@ -1,13 +1,35 @@
 //. Starting a conversation, offline, against the captured bytes.
 
 import { describe, expect, test } from "vitest";
-import { fromBinary } from "@bufbuild/protobuf";
-import { GetOrCreateConversationRequestSchema } from "../src/measured/gen/measured_pb.js";
+import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
+import { ConversationSchema } from "../src/protocol/gen/bugle_pb.js";
+import {
+  AuthHeaderSchema,
+  GetOrCreateConversationRequestSchema,
+  GetOrCreateConversationResponseSchema,
+} from "../src/measured/gen/measured_pb.js";
+import { OperationDispatcher, type Ack } from "../src/dispatch/operation-dispatch.js";
 import {
   CONTACT_NUMBER_F1,
   ConversationError,
+  GET_OR_CREATE_STATUS_SUCCESS,
   buildGetOrCreateConversationPlaintext,
+  getOrCreateConversation,
+  getOrCreateConversationResult,
+  parseGetOrCreateConversationReply,
 } from "../src/api/conversations.js";
+
+function replyingDispatcher(reply: Uint8Array) {
+  return new OperationDispatcher({
+    auth: async () => create(AuthHeaderSchema, { requestId: "r", network: "GDitto" }),
+    sessionId: "s",
+    newRequestId: () => "req-1",
+    device: () => ({ userId: "16", sourceId: "me", network: "GDitto" }),
+    encrypt: async (p) => new Uint8Array([1, ...p]),
+    register: async () => [reply],
+    post: async (): Promise<Ack> => ({ ok: true, status: 200 }),
+  });
+}
 
 const NUMBER = "+15550005678";
 
@@ -54,5 +76,31 @@ describe("get-or-create-conversation", () => {
     // NOT a claim that this creates a group: the reference models a separate group flag that the capture
     // never showed, so a multi-recipient request is untested.
     expect(back.numbers.map((x) => x.number)).toEqual([NUMBER, "+15550001234"]);
+  });
+});
+
+describe("the get-or-create reply", () => {
+  const withConversation = toBinary(GetOrCreateConversationResponseSchema, create(GetOrCreateConversationResponseSchema, {
+    conversation: toBinary(ConversationSchema, create(ConversationSchema, { conversationId: "c-9" })),
+    status: GET_OR_CREATE_STATUS_SUCCESS,
+  }));
+  const statusOnly = toBinary(GetOrCreateConversationResponseSchema, create(GetOrCreateConversationResponseSchema, { status: 4 }));
+
+  test("decodes field 3 as the status and field 2 as the conversation", () => {
+    const result = parseGetOrCreateConversationReply(withConversation);
+    expect(result.status).toBe(1);
+    expect(result.conversation?.conversationId).toBe("c-9");
+    expect(result.raw).toBe(withConversation);
+    expect(parseGetOrCreateConversationReply(statusOnly)).toMatchObject({ status: 4, conversation: null });
+  });
+
+  test("the result form keeps a refusal's status; the plain form throws naming it", async () => {
+    await expect(getOrCreateConversationResult(replyingDispatcher(statusOnly), [NUMBER])).resolves.toMatchObject({
+      status: 4,
+      conversation: null,
+    });
+    await expect(getOrCreateConversation(replyingDispatcher(statusOnly), [NUMBER])).rejects.toThrow(/status 4/);
+    await expect(getOrCreateConversation(replyingDispatcher(statusOnly), [NUMBER])).rejects.toBeInstanceOf(ConversationError);
+    expect((await getOrCreateConversation(replyingDispatcher(withConversation), [NUMBER])).conversationId).toBe("c-9");
   });
 });

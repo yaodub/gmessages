@@ -60,11 +60,19 @@ function messagePushBytes(fields: { id: string; conversationId: string; type: nu
 }
 
 /** Block case 2's payload: `RPCMessageData` at `TachyonEnvelope` field 12, pblite-serialized. */
-function envelopeJson(parts: { requestId: string; action: number; payload?: Uint8Array }): string {
+function envelopeJson(parts: {
+  requestId: string;
+  action: number;
+  payload?: Uint8Array;
+  finalBlock?: boolean;
+  blockIndex?: number;
+}): string {
   const rpc = create(M_oAaSchema, {
     f1: parts.requestId,
     f4: parts.action,
     f5: parts.payload ?? new Uint8Array(),
+    ...(parts.finalBlock !== undefined ? { f6: parts.finalBlock } : {}),
+    ...(parts.blockIndex !== undefined ? { f7: parts.blockIndex } : {}),
   });
   const envelope = create(TachyonEnvelopeSchema, { message: toBinary(M_oAaSchema, rpc) });
   return pbliteSerialize(envelope, TachyonEnvelopeSchema);
@@ -268,7 +276,37 @@ describe("correlation", () => {
 
     const event = only(h.events, "response");
     expect(event.matched).toBe(true);
-    await expect(pending).resolves.toBe(event.envelope);
+    await expect(pending).resolves.toEqual([event.envelope]);
+    expect(h.registry.size).toBe(0);
+  });
+
+  test("a multi-block reply settles every block as matched and resolves once the final one lands", async () => {
+    // RPCMessageData field 6 = final block, field 7 = 1-based index. The reader
+    // here copies both off the wire, as the connect layer's does.
+    const h = harness({
+      readEnvelope: (raw: string): InboundEnvelope => {
+        const envelope = pbliteParse(raw, TachyonEnvelopeSchema);
+        const rpc = fromBinary(M_oAaSchema, envelope.message);
+        return { requestId: rpc.f1, action: rpc.f4, payload: rpc.f5, finalBlock: rpc.f6, blockIndex: rpc.f7 };
+      },
+    });
+    const pending = h.registry.register("req-1");
+    const block = (i: number, final: boolean, byte: number): string =>
+      dataBlock(
+        envelopeJson({
+          requestId: "req-1",
+          action: RESPONSE_ACTION,
+          payload: new Uint8Array([byte]),
+          blockIndex: i,
+          finalBlock: final,
+        }),
+      );
+    await h.stream(streamBody([block(1, false, 0xa1), block(2, false, 0xa2), block(3, true, 0xa3)]));
+
+    const responses = h.events.filter((e) => e.kind === "response");
+    expect(responses.map((e) => e.kind === "response" && e.matched)).toEqual([true, true, true]);
+    const blocks = await pending;
+    expect(blocks.map((b) => b.payload[0])).toEqual([0xa1, 0xa2, 0xa3]);
     expect(h.registry.size).toBe(0);
   });
 

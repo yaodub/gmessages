@@ -42,8 +42,15 @@ export interface AdapterEndpoints {
  * token bytes are 013's. This module only routes their results.
  */
 export interface AdapterCodecs {
-  /** Places the minted auth header at the `ReceiveMessages` envelope field and returns the body. */
-  readonly buildReceiveRequest: (auth: AuthHeader) => NonNullable<RequestInit["body"]>;
+  /**
+   * Places the minted auth header at the `ReceiveMessages` envelope field, the resume cursor at field 4,
+   * and returns the body. `resume.lastSeenMicros` is the store's cursor when one is held; `nowMs` is the
+   * host clock (Google's is skew-corrected, and that source is not wired here).
+   */
+  readonly buildReceiveRequest: (
+    auth: AuthHeader,
+    resume: { readonly lastSeenMicros?: bigint; readonly nowMs: number },
+  ) => NonNullable<RequestInit["body"]>;
   /** Builds the `RegisterRefresh` body, signed against `signedAtMicros` (007/008). */
   readonly buildRegisterRefresh: (signedAtMicros: bigint) => NonNullable<RequestInit["body"]>;
   /** Classifies a `RegisterRefresh` pblite response into the obligation union. */
@@ -94,12 +101,16 @@ export function createSessionAdapter(deps: AdapterDeps): SessionAdapter {
   const httpTransport = new Transport({
     fetchImpl,
     now,
+    // The one sleep and the one jitter source, so the unary retry ladder runs on the same injected
+    // clock as the receive loop's — a test pins both, and a real run cannot mix a fake with a real one.
+    sleep,
+    ...(deps.random !== undefined ? { random: deps.random } : {}),
     getJar: () => store.state.jar,
     onJarUpdate: (update) => store.setJar(update.jar),
     ...(deps.apiKey !== undefined ? { apiKey: deps.apiKey } : {}),
-      // SAPISIDHASH is not required by the Tachyon relay, which was measured. That says nothing about
-      // messages.google.com/web/config, a different service that answers 403 without the header. The
-      // measurement was scoped to one endpoint rather than to all of them, so the header is sent.
+    // SAPISIDHASH is not required by the Tachyon relay, which was measured. Whether
+    // messages.google.com/web/config needs it is unmeasured on a live jar (the 2026-08-03 probes all
+    // answered 200 on a stale one, with and without it), so the header is sent because it costs nothing.
     sapisidHash: true,
     ...(deps.origin !== undefined ? { origin: deps.origin } : {}),
   });
@@ -120,9 +131,19 @@ export function createSessionAdapter(deps: AdapterDeps): SessionAdapter {
       });
     }
     const auth = createAuthHeader({ requestId: newRequestId(), tachyonAuthToken: token });
+    // Read per attempt, never captured: the cursor advances with every block, and a reconnect must ask
+    // for what arrived after the LAST one, not after the one the loop started on.
+    const lastSeen = store.state.lastSeen;
+    const lastSeenMicros = lastSeen !== null && /^\d+$/.test(lastSeen) ? BigInt(lastSeen) : undefined;
     return {
       url: endpoints.receiveUrl,
-      init: { method: "POST", body: codecs.buildReceiveRequest(auth) },
+      init: {
+        method: "POST",
+        body: codecs.buildReceiveRequest(auth, {
+          ...(lastSeenMicros !== undefined ? { lastSeenMicros } : {}),
+          nowMs: now(),
+        }),
+      },
     };
   };
 
@@ -156,6 +177,9 @@ export function createSessionAdapter(deps: AdapterDeps): SessionAdapter {
         refresh: options.refresh,
         buildRequest: buildReceiveStreamRequest,
         ...(deps.random !== undefined ? { random: deps.random } : {}),
+        // The silence watchdog is off unless the caller names a threshold (Google's is page-injected
+        // and unmeasured); forwarded here or it never reaches the loop at all.
+        ...(options.silenceTimeoutMs !== undefined ? { silenceTimeoutMs: options.silenceTimeoutMs } : {}),
       });
     },
   };

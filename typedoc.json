@@ -33,11 +33,11 @@
   // reaches it structurally through the value that carries it.
   "intentionallyNotExported": [
     "Action21Response", "AuthHeader", "Conversation", "Cursor", "M_Tza", "M_Xr", "M_ZAa_f1",
-    "M_jCa", "M_mCa", "M_oCa", "M_zAa", "Message", "MessagePush", "SettingsPush",
+    "M_jCa", "M_mCa", "M_oCa", "M_oEa", "M_zAa", "Message", "MessagePush", "SettingsPush",
     // Internal plumbing reachable only through a public type's structural shape — the dispatcher's
     // wiring, the framing primitives, the rotation source type. Exporting them would widen the surface
     // to no consumer's benefit; a caller reaches what it needs through the value that carries it.
     "AdvanceOutcome", "readUpdate", "DeviceIdentity", "UpdateOneof", "BlockCase", "RawFrame",
-    "DecodeStage", "DispatchDeps", "IssueOptions", "StripJar"
+    "DecodeStage", "DispatchDeps", "StripJar"
   ]
 }

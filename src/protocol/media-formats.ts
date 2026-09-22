@@ -71,10 +71,14 @@ export function mediaFormatFor(mimeType: string): number {
 }
 
 /**
- * The enum's own grouping, from the bundle's `xbb` part-kind map. Useful for deciding how to present
+ * The enum's own grouping, from the bundle's part-kind map (`b5a`). Useful for deciding how to present
  * something without re-deriving ranges from the MIME string.
  */
 export function mediaKindOf(format: number): "image" | "video" | "audio" | "vcard" | "calendar" | "attachment" {
+  // Format 5 (`image/wbmp`) is an image by its MIME and an ATTACHMENT by Google's part-kind map: the
+  // 2026-09-18 build's `b5a` (`the bundle, L56669`) returns "attachment" for 5 alone among 1-7, where
+  // the 2026-07-30 build grouped all seven as images.
+  if (format === 5) return "attachment";
   if (format >= 1 && format <= 7) return "image";
   if (format >= 8 && format <= 13) return "video";
   if (format >= 14 && format <= 23) return "audio";

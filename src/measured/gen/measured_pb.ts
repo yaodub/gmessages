@@ -17,7 +17,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file measured.proto.
  */
 export const file_measured: GenFile = /*@__PURE__*/
-  fileDesc("Cg5tZWFzdXJlZC5wcm90bxIJZ21lYXN1cmVkIn8KCkF1dGhIZWFkZXISEgoKcmVxdWVzdF9pZBgBIAEoCRIPCgduZXR3b3JrGAMgASgJEhoKEnRhY2h5b25fYXV0aF90b2tlbhgGIAEoDBIwCg5jb25maWdfdmVyc2lvbhgHIAEoCzIYLmdtZWFzdXJlZC5Db25maWdWZXJzaW9uIksKDUNvbmZpZ1ZlcnNpb24SCgoCZjMYAyABKAUSCgoCZjQYBCABKAUSCgoCZjUYBSABKAUSCgoCZjcYByABKAUSCgoCZjkYCSABKAUiLwoXR2V0Q29udmVyc2F0aW9uUmVzcG9uc2USFAoMY29udmVyc2F0aW9uGAEgASgMIioKFERlbGV0ZU1lc3NhZ2VSZXF1ZXN0EhIKCm1lc3NhZ2VfaWQYAiABKAkiPgoXR2V0RnVsbFNpemVNZWRpYVJlcXVlc3QSEgoKbWVzc2FnZV9pZBgBIAEoCRIPCgdwYXJ0X2lkGAIgASgJIisKGEdldEZ1bGxTaXplTWVkaWFSZXNwb25zZRIPCgdtZXNzYWdlGAEgASgMIkIKBkN1cnNvchIUCgxsYXN0X2l0ZW1faWQYASABKAkSIgoabGFzdF9pdGVtX3RpbWVzdGFtcF9taWxsaXMYAiABKAMiXAoYTGlzdENvbnZlcnNhdGlvbnNSZXF1ZXN0Eg0KBWNvdW50GAIgASgFEg4KBmZvbGRlchgEIAEoBRIhCgZjdXJzb3IYBSABKAsyES5nbWVhc3VyZWQuQ3Vyc29yIocBChNMaXN0TWVzc2FnZXNSZXF1ZXN0EhcKD2NvbnZlcnNhdGlvbl9pZBgCIAEoCRINCgVjb3VudBgDIAEoAxIhCgZjdXJzb3IYBSABKAsyES5nbWVhc3VyZWQuQ3Vyc29yEiUKBnRhcmdldBgGIAEoCzIVLmdtZWFzdXJlZC5MaXN0VGFyZ2V0ImYKCkxpc3RUYXJnZXQSFwoPY29udmVyc2F0aW9uX2lkGAEgASgJEiIKBWdyb3VwGAIgASgLMhMuZ21lYXN1cmVkLkdyb3VwUmVmEhsKE3BhcnRpY2lwYW50X2FkZHJlc3MYAyABKAkiHAoIR3JvdXBSZWYSEAoIZ3JvdXBfaWQYASABKAkiOQoTTGlzdENvbnRhY3RzUmVxdWVzdBIKCgJmNRgFIAEoBRIKCgJmNhgGIAEoBRIKCgJmNxgHIAEoBSInChVOb3RpZnlBY3Rpdml0eVJlcXVlc3QSDgoGYWN0aXZlGAIgASgIIjoKBkRldmljZRIMCgR0eXBlGAEgASgFEhEKCXNvdXJjZV9pZBgCIAEoCRIPCgduZXR3b3JrGAMgASgJIjEKCU1lZGlhSW5mbxIQCghtZWRpYV9pZBgBIAEoCRISCgptZWRpYV90eXBlGAIgASgFIngKF1N0YXJ0TWVkaWFVcGxvYWRSZXF1ZXN0EhMKC3VwbG9hZF90eXBlGAEgASgFEiUKBmhlYWRlchgCIAEoCzIVLmdtZWFzdXJlZC5BdXRoSGVhZGVyEiEKBmRldmljZRgDIAEoCzIRLmdtZWFzdXJlZC5EZXZpY2UiOgoTVXBsb2FkTWVkaWFSZXNwb25zZRIjCgVtZWRpYRgBIAEoCzIULmdtZWFzdXJlZC5NZWRpYUluZm8iZgoZRG93bmxvYWRBdHRhY2htZW50UmVxdWVzdBIiCgRpbmZvGAEgASgLMhQuZ21lYXN1cmVkLk1lZGlhSW5mbxIlCgZoZWFkZXIYAiABKAsyFS5nbWVhc3VyZWQuQXV0aEhlYWRlciJBCg1Db250YWN0TnVtYmVyEgoKAmYxGAEgASgFEg4KBm51bWJlchgCIAEoCRIUCgxudW1iZXJfYWdhaW4YAyABKAkiJQoLU2ltU2VsZWN0b3ISCgoCZjEYASABKAUSCgoCZjIYAiABKAUicAoeR2V0T3JDcmVhdGVDb252ZXJzYXRpb25SZXF1ZXN0EikKB251bWJlcnMYAiADKAsyGC5nbWVhc3VyZWQuQ29udGFjdE51bWJlchIjCgNzaW0YBSABKAsyFi5nbWVhc3VyZWQuU2ltU2VsZWN0b3IiNwofR2V0T3JDcmVhdGVDb252ZXJzYXRpb25SZXNwb25zZRIUCgxjb252ZXJzYXRpb24YAiABKAxiBnByb3RvMw");
+  fileDesc("Cg5tZWFzdXJlZC5wcm90bxIJZ21lYXN1cmVkIn8KCkF1dGhIZWFkZXISEgoKcmVxdWVzdF9pZBgBIAEoCRIPCgduZXR3b3JrGAMgASgJEhoKEnRhY2h5b25fYXV0aF90b2tlbhgGIAEoDBIwCg5jb25maWdfdmVyc2lvbhgHIAEoCzIYLmdtZWFzdXJlZC5Db25maWdWZXJzaW9uIksKDUNvbmZpZ1ZlcnNpb24SCgoCZjMYAyABKAUSCgoCZjQYBCABKAUSCgoCZjUYBSABKAUSCgoCZjcYByABKAUSCgoCZjkYCSABKAUiLwoXR2V0Q29udmVyc2F0aW9uUmVzcG9uc2USFAoMY29udmVyc2F0aW9uGAEgASgMIioKFERlbGV0ZU1lc3NhZ2VSZXF1ZXN0EhIKCm1lc3NhZ2VfaWQYAiABKAkiPgoXR2V0RnVsbFNpemVNZWRpYVJlcXVlc3QSEgoKbWVzc2FnZV9pZBgBIAEoCRIPCgdwYXJ0X2lkGAIgASgJIisKGEdldEZ1bGxTaXplTWVkaWFSZXNwb25zZRIPCgdtZXNzYWdlGAEgASgMIkIKBkN1cnNvchIUCgxsYXN0X2l0ZW1faWQYASABKAkSIgoabGFzdF9pdGVtX3RpbWVzdGFtcF9taWxsaXMYAiABKAMiXAoYTGlzdENvbnZlcnNhdGlvbnNSZXF1ZXN0Eg0KBWNvdW50GAIgASgFEg4KBmZvbGRlchgEIAEoBRIhCgZjdXJzb3IYBSABKAsyES5nbWVhc3VyZWQuQ3Vyc29yIocBChNMaXN0TWVzc2FnZXNSZXF1ZXN0EhcKD2NvbnZlcnNhdGlvbl9pZBgCIAEoCRINCgVjb3VudBgDIAEoAxIhCgZjdXJzb3IYBSABKAsyES5nbWVhc3VyZWQuQ3Vyc29yEiUKBnRhcmdldBgGIAEoCzIVLmdtZWFzdXJlZC5MaXN0VGFyZ2V0ImYKCkxpc3RUYXJnZXQSFwoPY29udmVyc2F0aW9uX2lkGAEgASgJEiIKBWdyb3VwGAIgASgLMhMuZ21lYXN1cmVkLkdyb3VwUmVmEhsKE3BhcnRpY2lwYW50X2FkZHJlc3MYAyABKAkiHAoIR3JvdXBSZWYSEAoIZ3JvdXBfaWQYASABKAkiOQoTTGlzdENvbnRhY3RzUmVxdWVzdBIKCgJmNRgFIAEoBRIKCgJmNhgGIAEoBRIKCgJmNxgHIAEoBSIyChVOb3RpZnlBY3Rpdml0eVJlcXVlc3QSDQoFc3RhdGUYAiABKAUSCgoCZjMYAyABKAgiOgoGRGV2aWNlEgwKBHR5cGUYASABKAUSEQoJc291cmNlX2lkGAIgASgJEg8KB25ldHdvcmsYAyABKAkiMQoJTWVkaWFJbmZvEhAKCG1lZGlhX2lkGAEgASgJEhIKCm1lZGlhX3R5cGUYAiABKAUieAoXU3RhcnRNZWRpYVVwbG9hZFJlcXVlc3QSEwoLdXBsb2FkX3R5cGUYASABKAUSJQoGaGVhZGVyGAIgASgLMhUuZ21lYXN1cmVkLkF1dGhIZWFkZXISIQoGZGV2aWNlGAMgASgLMhEuZ21lYXN1cmVkLkRldmljZSI6ChNVcGxvYWRNZWRpYVJlc3BvbnNlEiMKBW1lZGlhGAEgASgLMhQuZ21lYXN1cmVkLk1lZGlhSW5mbyJmChlEb3dubG9hZEF0dGFjaG1lbnRSZXF1ZXN0EiIKBGluZm8YASABKAsyFC5nbWVhc3VyZWQuTWVkaWFJbmZvEiUKBmhlYWRlchgCIAEoCzIVLmdtZWFzdXJlZC5BdXRoSGVhZGVyIkEKDUNvbnRhY3ROdW1iZXISCgoCZjEYASABKAUSDgoGbnVtYmVyGAIgASgJEhQKDG51bWJlcl9hZ2FpbhgDIAEoCSIlCgtTaW1TZWxlY3RvchIKCgJmMRgBIAEoBRIKCgJmMhgCIAEoBSJwCh5HZXRPckNyZWF0ZUNvbnZlcnNhdGlvblJlcXVlc3QSKQoHbnVtYmVycxgCIAMoCzIYLmdtZWFzdXJlZC5Db250YWN0TnVtYmVyEiMKA3NpbRgFIAEoCzIWLmdtZWFzdXJlZC5TaW1TZWxlY3RvciJHCh9HZXRPckNyZWF0ZUNvbnZlcnNhdGlvblJlc3BvbnNlEhQKDGNvbnZlcnNhdGlvbhgCIAEoDBIOCgZzdGF0dXMYAyABKAViBnByb3RvMw");
 
 /**
  * The relay auth header.
@@ -429,13 +429,28 @@ export const ListContactsRequestSchema: GenMessage<ListContactsRequest> = /*@__P
  * NOTIFY_DITTO_ACTIVITY (action 22). Measured: {2: 1}. Two bytes.
  * The last action whose shape structure could not settle — ten the descriptor tree messages fit `{2: varint}`.
  *
+ * Field 2 is an ENUM, not a bool: Google's builder `IDa(a)` is `_.ko(b, 2, a)` (the enum setter,
+ * mw_b:18147-18150), called with 1 for the active notice (`o3`, mw_b:61982) and 2 for the inactive one
+ * (`q3`, mw_b:61995). A bool would have encoded "inactive" as nothing at all. The inactive notice also
+ * writes a bool at field 3, `_.mo(b, 3, a.G2)` (mw_b:61996), from the tab-close activity's `G2` flag
+ * (mw_b:55709); its meaning is not named by the bundle.
+ *
  * @generated from message gmeasured.NotifyActivityRequest
  */
 export type NotifyActivityRequest = Message<"gmeasured.NotifyActivityRequest"> & {
   /**
-   * @generated from field: bool active = 2;
+   * 1 = active, 2 = inactive.
+   *
+   * @generated from field: int32 state = 2;
    */
-  active: boolean;
+  state: number;
+
+  /**
+   * Set on the inactive notice only. Placeholder name: the bundle does not name it.
+   *
+   * @generated from field: bool f3 = 3;
+   */
+  f3: boolean;
 };
 
 /**
@@ -674,7 +689,9 @@ export const GetOrCreateConversationRequestSchema: GenMessage<GetOrCreateConvers
  *
  * Field 2 is typed `bytes` so this package keeps no dependency on the descriptor tree, exactly as
  * `GetConversationResponse` does; the caller decodes the payload with Google's own derived `Conversation`.
- * Field 3 is a varint whose meaning is unobserved.
+ * Field 3 is a status enum: Google reads it with `a.Hc()` and maps it through `cva` (mw_b:12710-12725):
+ * 1→1, 2→2, 3→3, 4→4, 5→6, anything else→0. The bundle does not name the values; 1 is what a
+ * successful create answered here.
  *
  * FALSIFIER: field 2 stops decoding as a Conversation.
  *
@@ -685,6 +702,11 @@ export type GetOrCreateConversationResponse = Message<"gmeasured.GetOrCreateConv
    * @generated from field: bytes conversation = 2;
    */
   conversation: Uint8Array;
+
+  /**
+   * @generated from field: int32 status = 3;
+   */
+  status: number;
 };
 
 /**

@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-all.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names.json
-// Regenerate: node tools/gen-protocol.js
+// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20260918.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -20,47 +20,9 @@ syntax = "proto3";
 
 package people;
 
-// t7b  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
-// Structure from accessor call sites; no generated descriptor was bound.
-message ListContactPeopleRequest {
-  // message Context, which is not in the recovered graph — kept as an opaque slot
-  bytes context = 8;  // [accessor] accessor
-}
-
-// _.u7b  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
-// Structure from accessor call sites; no generated descriptor was bound.
-message ListPeopleByKnownIdRequest {
-  // no wire type recovered
-  bytes id = 1;  // [accessor] accessor
-  int32 type = 2;  // [accessor] accessor
-  // message Context, which is not in the recovered graph — kept as an opaque slot
-  bytes context = 5;  // [accessor] accessor
-}
-
-// _.v7b  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
-// Structure from accessor call sites; no generated descriptor was bound.
-message ListStarredPeopleRequest {
-  // message Context, which is not in the recovered graph — kept as an opaque slot
-  bytes context = 7;  // [accessor] accessor
-}
-
-// _.b8b  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.bWb  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message GetPeopleRequest {
   // message Context, which is not in the recovered graph — kept as an opaque slot
   bytes context = 4;  // [accessor] accessor
-}
-
-// _.qC  [stub]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
-// Structure from accessor call sites; no generated descriptor was bound.
-message ListStarredPeopleResponse {
-  // no wire type recovered
-  bytes f1 = 1;  // [placeholder] accessor
-  // no wire type recovered
-  bytes f6 = 6;  // [placeholder] accessor
 }

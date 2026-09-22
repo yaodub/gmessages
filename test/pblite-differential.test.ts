@@ -8,26 +8,24 @@
 // slot to `1`, so an encoder that emitted `true` would be caught here. Reverting the bool fix in
 // pblite.ts makes this suite fail — that mutation check is the meta-test the entry demands.
 
-import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { create, ScalarType } from "@bufbuild/protobuf";
 import type { DescField, DescMessage, Message } from "@bufbuild/protobuf";
 import { loadOracle } from "./js-oracle.js";
+import { BUILD, requireProtoManifest } from "./oracle-symbols.js";
 import { pbliteEncode, pbliteDecode } from "../src/codec/pblite.js";
 import * as abuse from "../src/protocol/gen/abuse_pb.js";
 import * as bugle from "../src/protocol/gen/bugle_pb.js";
 import * as group_ from "../src/protocol/gen/group__pb.js";
-import * as multidevice from "../src/protocol/gen/multidevice_pb.js";
 import * as pairing from "../src/protocol/gen/pairing_pb.js";
 import * as people from "../src/protocol/gen/people_pb.js";
 import * as registration from "../src/protocol/gen/registration_pb.js";
 import * as relay from "../src/protocol/gen/relay_pb.js";
 import * as smartmessaging from "../src/protocol/gen/smartmessaging_pb.js";
-import * as store from "../src/protocol/gen/store_pb.js";
 
 const MODULES = [
-  abuse, bugle, group_, multidevice, pairing,
-  people, registration, relay, smartmessaging, store,
+  abuse, bugle, group_, pairing,
+  people, registration, relay, smartmessaging,
 ];
 
 function allSchemas(): DescMessage[] {
@@ -40,11 +38,12 @@ function allSchemas(): DescMessage[] {
   return out;
 }
 
-/** typeName -> the minified symbol the manifest recorded for it. */
+/**
+ * typeName -> the minified symbol the manifest recorded for it, from the manifest keyed to the loaded
+ * build. Every test here needs it; with none keyed to the build, each fails naming the build.
+ */
 function symbolIndex(): Map<string, string> {
-  const manifest = JSON.parse(
-    readFileSync(new URL("../proto/manifest.json", import.meta.url), "utf8"),
-  ) as { messages: Record<string, { package: string; name: string }> };
+  const manifest = requireProtoManifest<{ messages: Record<string, { package: string; name: string }> }>();
   const index = new Map<string, string>();
   for (const [symbol, info] of Object.entries(manifest.messages)) {
     index.set(`${info.package}.${info.name}`, symbol);
@@ -198,26 +197,34 @@ function runDifferential(): DifferentialResult {
 }
 
 describe("pblite differential vs Google's toJSON", () => {
-  const result = runDifferential();
-
-  // eslint-disable-next-line no-console
-  console.log(
-    `[pblite-differential] messages=${result.tested} slots=${result.slots} ` +
-      `failed=${result.failures.length} skipped(not-a-class)=${result.skippedNotAClass.length} ` +
-      `skipped(no-symbol)=${result.skippedNoSymbol.length}`,
-  );
+  // Run once, lazily: without a manifest keyed to the loaded build this throws, and each test that
+  // reads it fails with that reason rather than the whole file failing at collection.
+  let memo: DifferentialResult | undefined;
+  const result = (): DifferentialResult => (memo ??= runDifferential());
+  try {
+    const r = result();
+    // eslint-disable-next-line no-console
+    console.log(
+      `[pblite-differential] messages=${r.tested} slots=${r.slots} ` +
+        `failed=${r.failures.length} skipped(not-a-class)=${r.skippedNotAClass.length} ` +
+        `skipped(no-symbol)=${r.skippedNoSymbol.length}`,
+    );
+  } catch {
+    // Reported by every test below.
+  }
 
   test("every recovered message encodes exactly as Google's serializer does", () => {
-    expect(result.failures).toEqual([]);
+    expect(result().failures).toEqual([]);
   });
 
   test("decode is the inverse of encode", () => {
-    expect(result.roundTripFailures).toEqual([]);
+    expect(result().roundTripFailures).toEqual([]);
   });
 
   test("coverage: every schema resolves to a symbol, most to a message class", () => {
-    expect(result.skippedNoSymbol).toEqual([]);
-    expect(result.tested).toBeGreaterThanOrEqual(320);
+    expect(result().skippedNoSymbol).toEqual([]);
+    // Per build: the schema's size is a fact about the build (see `floors` in oracle-symbols.ts).
+    expect(result().tested).toBeGreaterThanOrEqual(BUILD.floors.pbliteTested);
   });
 
   test("the comparison is sensitive to the bool rule", () => {

@@ -12,9 +12,9 @@ import { PayloadCipher, type PayloadKeys } from "./payload.js";
 /**
  * Both stored keys are 32 bytes, and this module accepts nothing else.
  *
- * the cipher permits a 16-byte AES key (`u3a = [16, 32]`, the bundle) and this narrows that on
+ * the cipher permits a 16-byte AES key (`yPa = [16, 32]`, the bundle) and this narrows that on
  * purpose. Both confirmed key-provisioning paths yield 32: the GAIA chain's HKDF output is fixed at
- * 32, and the QR path is `_.z3a.hS`, 32 random bytes (CRYPTO-PAIRING note). Nothing
+ * 32, and the QR path is `_.DPa.cM`, 32 random bytes. Nothing
  * produces a 16-byte key, so a 16-byte reading here is a truncated decode wearing a valid length,
  * and the length gate is the ONLY defence this module has — see `readPayloadKey`.
  */
@@ -330,9 +330,9 @@ export interface PayloadKeyReadings {
  * Both stored keys, decoded independently and kept in their own slots.
  *
  * The assignment is the load-bearing part and it is deliberately not symmetric: `aesKey` is the
- * AES-256-CTR key and `hmacKey` is the HMAC-SHA256 key, which is `w3a(encKey, hmacKey)`'s argument
- * order where `_.z3a.init` feeds it `g_crypto_msg_enc_key` then `g_crypto_msg_hmac`
- * (CRYPTO-PAIRING, the bundle, 43934, 43937). Swapping the two produces a cipher that
+ * AES-256-CTR key and `hmacKey` is the HMAC-SHA256 key, which is `APa(encKey, hmacKey)`'s argument
+ * order where `_.DPa.init` feeds it `g_crypto_msg_enc_key` then `g_crypto_msg_hmac`
+ * (`the bundle, L42788`, `42791`). Swapping the two produces a cipher that
  * round-trips perfectly against itself, passes every test that only encrypts and decrypts here, and
  * is silently undecryptable by the phone — the same class of invisible defect the mutation matrix
  * found in `rev1KeyDigest`. `test/payload-crypto.test.ts` decrypts across an independently built
@@ -359,9 +359,9 @@ export interface PayloadCrypto {
 /**
  * Key the `PayloadCipher` from a stored pairing. The gap and both named.
  *
- * The stored keys are the cipher's keys directly, with no derivation in between: `tgb`
- * (the bundle) persists the chain's `{zv, Gz}` outputs and `_.z3a.init` (the bundle) loads
- * them straight into `w3a`. Running `derivePayloadKeys` over them here would derive a second time
+ * The stored keys are the cipher's keys directly, with no derivation in between: `O7a`
+ * (the bundle) persists the chain's `{Bs, aw}` outputs and `_.DPa.init` (the bundle) loads
+ * them straight into `APa`. Running `derivePayloadKeys` over them here would derive a second time
  * and produce keys the phone has never seen.
  *
  * A wrong-but-well-formed key is NOT undetectable the way `keys.ts`'s is: the first inbound
