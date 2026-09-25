@@ -584,6 +584,43 @@ describe("session-control signals", () => {
     await expect(h.client.finished()).resolves.toEqual({ kind: "preempted", source: "alert", alertType: 7 });
   });
 
+  // A restart on the same pairing: the relay retires the predecessor with an alert stamped with ITS id and
+  // delivers it on this stream. Google's client drops a push stamped with another session's id before its
+  // alert switch (`the bundle, L59189`, `59233`), so the alert says nothing about this session.
+  test.each([1, 7, 8])("alert type %i stamped with another session's id leaves the session running", async (alertType) => {
+    const h = await harness();
+    await h.clock.advance(30_000); // past the young-session window, so type 7 is judged on its id alone
+    const alert = async (sessionId: string): Promise<void> => {
+      h.stream().push(
+        dataBlock({ messageId: nextMessageId(), message: rpcBytes({ f1: sessionId, f4: 16, f8: await h.cipher.encrypt(userAlert(alertType)) }) }),
+      );
+    };
+    await alert("predecessor-session");
+    await until(() => h.ofKind("push").length === 1, "the foreign alert");
+    expect(await deathOf(h.client.finished())).toBeNull();
+
+    await alert(h.sessionId);
+    await expect(h.client.finished()).resolves.toEqual({ kind: "preempted", source: "alert", alertType });
+  });
+
+  test("once BROWSER_ACTIVE reassigns the id, a preemption counts only when stamped with the adopted id", async () => {
+    const h = await harness();
+    const alert = async (sessionId: string, type: number): Promise<void> => {
+      h.stream().push(
+        dataBlock({ messageId: nextMessageId(), message: rpcBytes({ f1: sessionId, f4: 16, f8: await h.cipher.encrypt(userAlert(type)) }) }),
+      );
+    };
+    await alert("server-session", 2);
+    await until(() => h.ofKind("push").length === 1, "the BROWSER_ACTIVE alert");
+
+    await alert(h.sessionId, 1); // the id this client minted, now superseded
+    await until(() => h.ofKind("push").length === 2, "the stale alert");
+    expect(await deathOf(h.client.finished())).toBeNull();
+
+    await alert("server-session", 1);
+    await expect(h.client.finished()).resolves.toEqual({ kind: "preempted", source: "alert", alertType: 1 });
+  });
+
   test("the unpaired push (case 14, in the clear at field 5) terminates the session as unpaired", async () => {
     const h = await harness();
     // Field 5 plaintext and NO field 8: the keys are gone on the phone's side, so nothing is encrypted.

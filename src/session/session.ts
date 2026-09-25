@@ -115,7 +115,8 @@ export interface CorrelationSink {
  * recovery is a fresh session import, not a retry; `unpaired` means the relay or the phone revoked the
  * pairing (gRPC NOT_FOUND, "re-registration needed", the bundle, L37445), so a fresh jar will not help and only
  * re-pairing will. `preempted` means another client took the active session; `source` says whether a
- * user-alert push or a response's not-active flag said so, and `alertType` carries the alert's type.
+ * user-alert push or a response's not-active flag said so, and `alertType` carries the alert's type. Either
+ * signal counts only for THIS session's id, so a restart that retires its predecessor does not report it.
  */
 export type DeathReason =
   | { readonly kind: "jar-dead" }

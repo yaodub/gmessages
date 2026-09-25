@@ -1,6 +1,6 @@
 {
   "name": "gmessages",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A TypeScript client for Google Messages for web, with per-field provenance verified against Google's own descriptors. The protocol layer of Cast.",
   "license": "MIT",
   "type": "module",

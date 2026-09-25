@@ -538,8 +538,8 @@ export async function connect(options: ConnectOptions): Promise<Client> {
   // event path, so "which id" and "confirmed active" cannot drift apart. The id is minted here and
   // REPLACED by a BROWSER_ACTIVE alert (`the bundle, L59285-59288`); the same alert
   // is the confirmation (`JN`, `the bundle, L59286`), and field-9 preemption on a response is honoured only
-  // after it (`d = a.JN`, `the bundle, L57679`, `57692`). Read through `active.id()` on every request,
-  // never captured.
+  // after it (`d = a.JN`, `the bundle, L57679`, `57692`); a preemption alert only when stamped with this id
+  // (`onPush`). Read through `active.id()` on every request, never captured.
   const active = createActiveSession(newId());
   /** The session id each in-flight request went out under, so a stale preemption is not acted on. */
   const requestSession = new Map<string, string>();
@@ -568,10 +568,16 @@ export async function connect(options: ConnectOptions): Promise<Client> {
     }
     if (update.case !== "userAlert") return;
     const alertType = readUserAlertType(update.value);
+    if (alertType === ALERT_BROWSER_ACTIVE) {
+      active.confirm(event.envelope.requestId);
+      return;
+    }
+    // Every other alert counts only when it is stamped with this session's id. Google's client drops a push
+    // carrying any other id before its alert switch, letting only a genuine BROWSER_ACTIVE through
+    // (`the bundle, L59189`, `59233`). A restart on the same pairing shows why: the relay retires the old
+    // session with a type-1 alert stamped with the OLD id and delivers it on the new session's stream.
+    if (event.envelope.requestId !== active.id()) return;
     switch (alertType) {
-      case ALERT_BROWSER_ACTIVE:
-        active.confirm(event.envelope.requestId);
-        break;
       case ALERT_PREEMPTED:
       case ALERT_LACK_OF_ACTIVITY:
         terminate({ kind: "preempted", source: "alert", alertType });
