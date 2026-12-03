@@ -29,6 +29,23 @@ describe("a conversation summary", () => {
     expect(reportsDelivery(summary.type)).toBe(true);
   });
 
+  test("the id falls back to the identity block when field 1 is absent, as the relay now sends it", () => {
+    // Measured 2026-12-03: every record arrived without field 1 and with the id only at f31.f1. Before this
+    // fallback every summary's id read "", and a caller keyed on it found nothing.
+    const identityOnly = create(ConversationSchema, {
+      type: CONVERSATION_TYPE_RCS,
+      f31: { f1: "42", f2: { f1: "group-id" } },
+    } as Parameters<typeof create<typeof ConversationSchema>>[1]);
+    expect(toConversationSummary(identityOnly).conversationId).toBe("42");
+    // Field 1 wins where both are present, so an older record reads exactly as before.
+    const both = create(ConversationSchema, {
+      conversationId: "from-field-1",
+      f31: { f1: "from-identity" },
+    } as Parameters<typeof create<typeof ConversationSchema>>[1]);
+    expect(toConversationSummary(both).conversationId).toBe("from-field-1");
+    expect(toConversationSummary(create(ConversationSchema, {})).conversationId).toBe("");
+  });
+
   test("an unrecognised type reports `unknown` rather than being forced into a bucket", () => {
     // Google declares the field int32 and only two values have been observed, so the set is open. A third
     // value must not silently read as SMS or RCS — a caller switching on `kind` sees that it does not know.

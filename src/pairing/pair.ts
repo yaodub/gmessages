@@ -411,6 +411,8 @@ export async function pairFromCookies(options: PairFromCookiesOptions): Promise<
           startedAtMs,
           // Finish must not re-propose: the versions were settled on the init reply.
           proposeVersions: false,
+          // Since late August 2026 the relay refuses a finish without the attestation (detail 32).
+          attestationRevision: init.attestationRevision,
           ...(options.browser ? { browser: options.browser } : {}),
         }),
         PAIRING_FINISH_CHANNEL,

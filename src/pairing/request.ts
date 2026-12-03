@@ -66,12 +66,42 @@ export interface PairingRequestInit {
    * so re-proposing on finish would be arguing with a settled negotiation.
    */
   readonly proposeVersions: boolean;
+  /**
+   * The attestation revision the init reply confirmed. FINISH ONLY: when present, the container carries the
+   * attestation for that revision at field 8 (see {@link PAIRING_ATTESTATION_NOTICE}); init leaves it out.
+   */
+  readonly attestationRevision?: number;
 }
 
 /** The verification-code version this client proposes. Pinned to 1, like {@link PROPOSED_KEY_DERIVATION_VERSION}. */
 export const PROPOSED_VERIFICATION_CODE_VERSION = 1;
 /** The key-derivation version this client proposes. Pinned to 1; v1 is HKDF over the handshake's next key. */
 export const PROPOSED_KEY_DERIVATION_VERSION = 1;
+/**
+ * The client-attestation revision this client proposes on init (field 7), and the highest it accepts back.
+ * Google's client proposes 0 and refuses anything higher from the init reply (`U6a`, the bundle, L59784; `Teb`
+ * in 20261201). A 0 is the protobuf default, so the proposal is invisible on the wire, as Google's is.
+ */
+export const SUPPORTED_ATTESTATION_REVISION = 0;
+
+/**
+ * The client attestation for revision 0, sent at field 8 of the pairing FINISH request.
+ *
+ * Google's own client sends this fixed sentence (`V6a`, the bundle, L59789-59803; unchanged in 20261201, where
+ * the flag gate `FUroQb` was removed and it is always sent). Since late August 2026 the relay refuses a finish
+ * without it: status 3, detail 32. It is a notice, not a credential. Sending it means the client states, as
+ * Google's own client does, that use of this undocumented API without express authorization is prohibited by
+ * the Google API Terms of Service. The library sends it because pairing cannot complete without it. See
+ * docs/PAIRING.md.
+ */
+export const PAIRING_ATTESTATION_NOTICE =
+  "This is an undocumented API. Use or access of undocumented Google APIs without express authorization is " +
+  "prohibited per the Google API Terms of Service (https://developers.google.com/terms).";
+
+/** The attestation for a confirmed revision, as Google's switch maps it: revision 0 is the notice, any other "". */
+function attestationFor(revision: number): string {
+  return revision === 0 ? PAIRING_ATTESTATION_NOTICE : "";
+}
 
 /** The container both pairing actions send, as binary protobuf. */
 export function buildPairingRequest(init: PairingRequestInit): Uint8Array {
@@ -89,8 +119,13 @@ export function buildPairingRequest(init: PairingRequestInit): Uint8Array {
     // into the container's own message type rather than re-encoded from parts.
     f4: fromBinary(M_UEaSchema, init.ukey2Message),
     ...(init.proposeVersions
-      ? { f5: PROPOSED_VERIFICATION_CODE_VERSION, f6: PROPOSED_KEY_DERIVATION_VERSION }
+      ? {
+          f5: PROPOSED_VERIFICATION_CODE_VERSION,
+          f6: PROPOSED_KEY_DERIVATION_VERSION,
+          f7: SUPPORTED_ATTESTATION_REVISION,
+        }
       : {}),
+    ...(init.attestationRevision !== undefined ? { f8: attestationFor(init.attestationRevision) } : {}),
   });
   return toBinary(M_ctSchema, container);
 }
@@ -105,6 +140,8 @@ export interface PairingInitResponse {
   readonly serverInit: Uint8Array | null;
   readonly verificationCodeVersion: number;
   readonly keyDerivationVersion: number;
+  /** Field 9: the client-attestation revision the relay confirmed. 0 when absent, which is the default. */
+  readonly attestationRevision: number;
 }
 
 /**
@@ -114,9 +151,10 @@ export interface PairingInitResponse {
  * the phone's error detail 5 is a wrong verification code chosen on the handset, 7 is a cancel on the
  * handset, 2, 3 and 6 are all a timeout, and 32, 33 and 35 are the relay refusing the pairing over a
  * client attestation — none supplied, one that did not match, or a revision above what the client
- * declared. This library sends no attestation, so `attestation-required` means the relay now demands a
- * step this client does not perform; it is reported, never worked around. Every other detail, and every
- * failure that is not a relay status at all, is `unknown` — the raw numbers are on the error for those.
+ * declared. This library sends the revision-0 attestation ({@link PAIRING_ATTESTATION_NOTICE}), so
+ * `attestation-required` now means the relay wants something other than what Google's client sent when
+ * this was written: upgrade rather than retry. Every other detail, and every failure that is not a relay
+ * status at all, is `unknown` — the raw numbers are on the error for those.
  */
 export type PairingFailureReason = "wrong-code" | "cancelled" | "timed-out" | "attestation-required" | "unknown";
 
@@ -193,7 +231,7 @@ const REASON_TEXT: Record<PairingFailureReason, string> = {
   "wrong-code": "the wrong verification code was chosen on the phone",
   cancelled: "the pairing was cancelled on the phone",
   "timed-out": "the pairing timed out",
-  "attestation-required": "the relay requires a client attestation, which this library does not send",
+  "attestation-required": "the relay refused the client attestation this library sent",
   unknown: "the relay refused the pairing",
 };
 
@@ -213,6 +251,7 @@ export function parsePairingResponse(payload: Uint8Array): PairingInitResponse {
     serverInit: message.f5 ? toBinary(M_UEaSchema, message.f5) : null,
     verificationCodeVersion: message.f6,
     keyDerivationVersion: message.f7,
+    attestationRevision: message.f9,
   };
 }
 
@@ -260,6 +299,8 @@ export function checkPairingResponse(
 export function checkNegotiatedVersions(response: {
   verificationCodeVersion: number;
   keyDerivationVersion: number;
+  /** Optional for callers that predate it; absent reads as 0, the protobuf default. */
+  attestationRevision?: number;
 }): void {
   if (response.verificationCodeVersion > PROPOSED_VERIFICATION_CODE_VERSION) {
     throw new UnsupportedVerificationRevisionError(response.verificationCodeVersion);
@@ -268,6 +309,16 @@ export function checkNegotiatedVersions(response: {
     throw new PairingError(
       `pairing init: the relay confirmed key-derivation version ${response.keyDerivationVersion}, and ` +
         `this build supports up to ${PROPOSED_KEY_DERIVATION_VERSION}; upgrade rather than retry`,
+    );
+  }
+  const attestationRevision = response.attestationRevision ?? 0;
+  if (attestationRevision > SUPPORTED_ATTESTATION_REVISION) {
+    // Google's `U6a` throws here too, and reports it as detail 35. There is no attestation to send for an
+    // unknown revision, and sending none earns detail 32 after the person has confirmed.
+    throw new PairingError(
+      `pairing init: the relay confirmed client-attestation revision ${attestationRevision}, and this ` +
+        `build supports up to ${SUPPORTED_ATTESTATION_REVISION}; upgrade rather than retry`,
+      { reason: "attestation-required" },
     );
   }
 }

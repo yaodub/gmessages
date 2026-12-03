@@ -22,7 +22,7 @@ import { Ukey2ServerInitSchema, Ukey2MessageSchema } from "../src/protocol/gen/u
 import { EcP256PublicKeySchema, GenericPublicKeySchema } from "../src/protocol/gen/ukey2_pb.js";
 import { pbliteParse, pbliteSerialize } from "../src/codec/pblite.js";
 import { pairFromCookies, sessionFromPairing } from "../src/pairing/pair.js";
-import { PairingError, UnsupportedVerificationRevisionError } from "../src/pairing/request.js";
+import { PAIRING_ATTESTATION_NOTICE, PairingError, UnsupportedVerificationRevisionError } from "../src/pairing/request.js";
 import { MissingCookiesError } from "../src/session/session.js";
 import { readRefreshKey } from "../src/crypto/keys.js";
 
@@ -170,7 +170,7 @@ function requestIdOf(body: string): string {
 
 describe("pairFromCookies", () => {
   /** An init reply confirming the given versions, followed by a plain finish acknowledgement. */
-  function replyingWithVersions(serverInit: Uint8Array, versions: { f6: number; f7: number }): Harness {
+  function replyingWithVersions(serverInit: Uint8Array, versions: { f6: number; f7: number; f9?: number }): Harness {
     let stage = 0;
     return harness({
       onPost: (body, api) => {
@@ -239,6 +239,40 @@ describe("pairFromCookies", () => {
         },
       }),
     ).rejects.toThrow(/key-derivation version 99/);
+    expect(shown).toBe(false);
+    expect(h.posts).toHaveLength(1);
+  });
+
+  test("the finish leg carries the attestation, and the init leg does not", async () => {
+    // Since late August 2026 the relay refuses a finish without it (status 3, detail 32), after the
+    // person has already confirmed. This is the seam: the revision from the init reply has to reach the
+    // finish builder.
+    const h = replyingWithVersions(await serverInitEnvelope(), { f6: 1, f7: 1, f9: 0 });
+    await pairFromCookies({
+      endpoints: ENDPOINTS,
+      cookies: COOKIES,
+      fetchImpl: h.fetchImpl,
+      newId: idSequence(["session-id", "receive-id", "attempt-id"]),
+      onVerification: () => {},
+    });
+    const attestations = h.posts.map((body) => containerOf(body).f8);
+    expect(attestations).toEqual(["", PAIRING_ATTESTATION_NOTICE]);
+  });
+
+  test("an attestation revision this build does not know is refused before any code is shown", async () => {
+    const h = replyingWithVersions(await serverInitEnvelope(), { f6: 1, f7: 1, f9: 1 });
+    let shown = false;
+    await expect(
+      pairFromCookies({
+        endpoints: ENDPOINTS,
+        cookies: COOKIES,
+        fetchImpl: h.fetchImpl,
+        newId: idSequence(["session-id", "receive-id", "attempt-id"]),
+        onVerification: () => {
+          shown = true;
+        },
+      }),
+    ).rejects.toThrow(/client-attestation revision 1/);
     expect(shown).toBe(false);
     expect(h.posts).toHaveLength(1);
   });
@@ -480,10 +514,15 @@ describe("pairFromCookies", () => {
  * container is that rpc's field 3.
  */
 function containerTimestampOf(body: string): bigint {
+  return containerOf(body).f3;
+}
+
+/** The plaintext pairing container out of a SendMessage POST body (see `containerTimestampOf`). */
+function containerOf(body: string) {
   const parsed = JSON.parse(body) as unknown[];
   const envelope = pbliteParse(JSON.stringify(parsed[1]), TachyonEnvelopeSchema);
   const rpc = fromBinary(M_gAaSchema, envelope.message);
-  return fromBinary(M_ctSchema, rpc.f3).f3;
+  return fromBinary(M_ctSchema, rpc.f3);
 }
 
 /** Deterministic ids, falling back to counted ones once the script runs out. */

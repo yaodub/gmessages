@@ -66,7 +66,10 @@ Read this part before adopting.
 - **Not run unattended for long.** Reconnect and cookie rotation are implemented and not yet proven over
   days.
 - **Google's terms may prohibit automated access.** Your account, your call. This library never attempts to
-  circumvent a sign-in check, and acquiring cookies is a manual step for that reason.
+  circumvent a sign-in check, and acquiring cookies is a manual step for that reason. Pairing sends the
+  notice Google's own client sends, which states that using this undocumented API without express
+  authorization is prohibited by the Google API Terms of Service. Since August 2026 the relay refuses a
+  pairing without it. See [docs/PAIRING.md](docs/PAIRING.md).
 
 ## Verification
 

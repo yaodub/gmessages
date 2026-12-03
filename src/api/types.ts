@@ -127,11 +127,24 @@ function rosterOf(conversation: Conversation): readonly ConversationParticipant[
   }));
 }
 
+/**
+ * A conversation record's id: field 1, or else the identity block's id at `f31.f1`.
+ *
+ * Measured 2026-12-03: the relay had stopped sending field 1 on every record, from both listings and
+ * GET_CONVERSATION, and the id arrived only inside field 31 (`_.Ps`, `{1: id, 2: {1: group id}, 3: …}`).
+ * Field 31 is where Google's own client takes a conversation's identity from (the "GCI" mapping, 20260918
+ * L55404-55444, fed from `_.T(b, _.Ps, 31)` at L57312). Field 1 is still preferred where present, so
+ * a record from before the change reads as it did.
+ */
+export function conversationIdOf(conversation: Conversation): string {
+  return conversation.conversationId || conversation.f31?.f1 || "";
+}
+
 /** One conversation record from the listing. */
 export function toConversationSummary(conversation: Conversation): ConversationSummary {
   const name = conversation.f2 ?? "";
   return {
-    conversationId: conversation.conversationId,
+    conversationId: conversationIdOf(conversation),
     type: conversation.type,
     kind: conversationKind(conversation.type),
     name,

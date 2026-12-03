@@ -123,6 +123,23 @@ about how long a person takes.
 Same container, `proposeVersions: false` — the versions were settled on the init reply and re-proposing
 argues with a closed negotiation. It travels on `PAIRING_FINISH_CHANNEL`, which differs from init.
 
+```ts
+buildPairingRequest({ attemptId, ukey2Message: secrets.clientFinished, startedAtMs,
+  proposeVersions: false, attestationRevision: response.attestationRevision });
+```
+
+**The finish carries Google's attestation, at field 8.** It isn't a credential. It is a fixed sentence,
+`PAIRING_ATTESTATION_NOTICE`, the same one Google's own web client sends:
+
+> This is an undocumented API. Use or access of undocumented Google APIs without express authorization is
+> prohibited per the Google API Terms of Service (https://developers.google.com/terms).
+
+Since late August 2026 the relay refuses a finish without it: status 3, detail 32, reported as
+`attestation-required`. That refusal arrives after the person has confirmed on the handset. By sending it,
+the client states what Google's client states. Decide whether you are comfortable doing that before you pair.
+The revision comes from the init reply (field 9). This build knows only revision 0, and
+`checkNegotiatedVersions` refuses a higher one before any code is shown.
+
 **Do not require the acknowledged flag here.** `checkPairingResponse(…, "finish")` deliberately ignores it:
 Google's finish handler validates the attempt id and a zero status and never reads field 3. Requiring it
 rejects a pairing the phone has already accepted, which is the worst moment to fail — the user has

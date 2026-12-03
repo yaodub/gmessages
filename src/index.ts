@@ -85,7 +85,7 @@ export {
   FOLDER_ARCHIVE,
   FOLDER_INBOX,
 } from "./api/reads.js";
-export { conversationKind, toConversationSummary, toConversationTypeInfo } from "./api/types.js";
+export { conversationIdOf, conversationKind, toConversationSummary, toConversationTypeInfo } from "./api/types.js";
 export type { ListConversationsOptions, ListPage } from "./api/reads.js";
 export type {
   ContactRecord,

@@ -6,13 +6,15 @@
 // rather than a type error.
 
 import { describe, expect, test } from "vitest";
-import { fromBinary, toBinary } from "@bufbuild/protobuf";
-import { M_ctSchema, M_UEaSchema } from "../src/protocol/gen/bugle_pb.js";
+import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
+import { Action44ResponseSchema, M_ctSchema, M_UEaSchema } from "../src/protocol/gen/bugle_pb.js";
 import {
   buildPairingRequest,
   checkNegotiatedVersions,
   checkPairingResponse,
   DEFAULT_BROWSER_DETAILS,
+  PAIRING_ATTESTATION_NOTICE,
+  parsePairingResponse,
   PAIRING_FINISH_CHANNEL,
   PAIRING_INIT_CHANNEL,
   PAIRING_TTL_MICROS,
@@ -74,6 +76,49 @@ describe("the pairing request container", () => {
     expect(container.f1).toBe("the-attempt");
     expect(container.f3).toBe(1_700_000_000_123n);
     expect(container.f2?.f1).toBe(DEFAULT_BROWSER_DETAILS.userAgent);
+  });
+
+  test("finish carries the attestation at field 8, and init does not", async () => {
+    // Since late August 2026 the relay refuses a finish without it: status 3, detail 32. The text is
+    // Google's literal (`V6a`, 20260918 L59797; unchanged in 20261201), pinned here verbatim because a
+    // paraphrase is a different attestation.
+    expect(PAIRING_ATTESTATION_NOTICE).toBe(
+      "This is an undocumented API. Use or access of undocumented Google APIs without express authorization " +
+        "is prohibited per the Google API Terms of Service (https://developers.google.com/terms).",
+    );
+    const handshake = await beginHandshake();
+    const common = { attemptId: "attempt-3", startedAtMs: 1 };
+
+    const initBytes = buildPairingRequest({ ...common, ukey2Message: handshake.clientInit, proposeVersions: true });
+    expect(fromBinary(M_ctSchema, initBytes).f8).toBe("");
+    expect(fromBinary(M_ctSchema, initBytes).f7).toBe(0); // proposed 0, which the wire omits like Google's
+
+    const finish = fromBinary(
+      M_ctSchema,
+      buildPairingRequest({
+        ...common,
+        ukey2Message: handshake.clientFinished,
+        proposeVersions: false,
+        attestationRevision: 0,
+      }),
+    );
+    expect(finish.f8).toBe(PAIRING_ATTESTATION_NOTICE);
+    // Google's switch maps any other revision to "", but a revision above 0 never gets this far:
+    // `checkNegotiatedVersions` refuses it on the init reply.
+    const other = buildPairingRequest({
+      ...common,
+      ukey2Message: handshake.clientFinished,
+      proposeVersions: false,
+      attestationRevision: 1,
+    });
+    expect(fromBinary(M_ctSchema, other).f8).toBe("");
+  });
+
+  test("the init reply's field 9 is read as the attestation revision", () => {
+    const reply = (f9: number) =>
+      parsePairingResponse(toBinary(Action44ResponseSchema, create(Action44ResponseSchema, { f4: "a", f9 })));
+    expect(reply(0).attestationRevision).toBe(0);
+    expect(reply(1).attestationRevision).toBe(1);
   });
 
   test("the two actions travel on different channels", () => {
@@ -176,6 +221,23 @@ describe("the versions the init reply confirms", () => {
     expect(error.revision).toBe(2);
     expect(error.code).toBe("UnsupportedVerificationRevisionError");
     expect(error.reason).toBe("unknown");
+  });
+
+  test("an attestation revision above 0 is refused on the init reply, before any code is shown", () => {
+    // Google's `U6a`. There is no attestation this build could send for it, and sending none is refused
+    // with detail 32 only after the person has confirmed on the handset.
+    expect(() =>
+      checkNegotiatedVersions({ verificationCodeVersion: 1, keyDerivationVersion: 1, attestationRevision: 0 }),
+    ).not.toThrow();
+    let caught: unknown;
+    try {
+      checkNegotiatedVersions({ verificationCodeVersion: 1, keyDerivationVersion: 1, attestationRevision: 1 });
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(PairingError);
+    expect((caught as PairingError).reason).toBe("attestation-required");
+    expect((caught as PairingError).message).toMatch(/client-attestation revision 1/);
   });
 
   test("a key-derivation version above 1 is refused on the init reply, not after the person confirmed", () => {
