@@ -18,9 +18,9 @@ import { fromBinary } from "@bufbuild/protobuf";
 import { M_oAaSchema, TachyonEnvelopeSchema } from "../protocol/gen/bugle_pb.js";
 import { buildRpcRequestBody } from "../dispatch/subscribe.js";
 import { buildReceiveRequest, decodeAuthToken } from "../session/codecs.js";
-import { createAuthHeader, Transport } from "../session/transport.js";
+import { createAuthHeader, isAttestationChallenge, Transport } from "../session/transport.js";
 import { missingRequired, type CookieJar } from "../session/cookies.js";
-import { MissingCookiesError } from "../session/session.js";
+import { AttestationRequiredError, MissingCookiesError } from "../session/session.js";
 import { derivePayloadKeys, type PayloadKeys } from "../crypto/payload.js";
 import { generateRefreshKey } from "../crypto/keys.js";
 import type { SessionFileV1 } from "../session/import.js";
@@ -219,8 +219,9 @@ export async function pairFromCookies(options: PairFromCookiesOptions): Promise<
 
   // ── sign in ────────────────────────────────────────────────────────────────────────────────────
   const signInUrl = deriveSignInUrl(options.endpoints.registerRefreshUrl);
-  const signIn = parseSignInGaiaResponse(
-    (
+  let signInBody: Parameters<typeof parseSignInGaiaResponse>[0];
+  try {
+    signInBody = (
       await transport.callUnary({
         url: signInUrl,
         kind: "relay",
@@ -229,8 +230,14 @@ export async function pairFromCookies(options: PairFromCookiesOptions): Promise<
           nonce: crypto.getRandomValues(new Uint8Array(32)),
         }),
       })
-    ).body,
-  );
+    ).body;
+  } catch (error) {
+    // SignInGaia is one of the two calls Google's 20261201 client attests with BotGuard. A challenge is
+    // terminal for this library: name it rather than surface a bare 403.
+    if (isAttestationChallenge(error)) throw new AttestationRequiredError();
+    throw error;
+  }
+  const signIn = parseSignInGaiaResponse(signInBody);
 
   const ownDevice = signIn.ownDevice;
   if (ownDevice === null) {

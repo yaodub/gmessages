@@ -20,6 +20,7 @@ import {
   ROTATION_USER_AGENT,
   Transport,
   TransportError,
+  isAttestationChallenge,
   UNARY_RELAY_ATTEMPTS,
   createAuthHeader,
   isPbliteContentType,
@@ -526,6 +527,45 @@ describe("what a failed body says", () => {
     expect((error as TransportError).message).toBe(
       "transport: HTTP 401 UNAUTHENTICATED SESSION_COOKIE_INVALID",
     );
+  });
+
+  test("the attestation challenge: PERMISSION_DENIED with a TachyonError 49 detail", async () => {
+    // Google's 20261201 client checks code 7 plus a TachyonError detail whose field 1 is 49 (`oxa`) and
+    // answers with BotGuard. The detail is an Any, `[typeUrl, value]`, its value a nested pblite array.
+    const body =
+      '[7,"The caller does not have permission",' +
+      '[["type.googleapis.com/google.internal.communications.instantmessaging.v1.TachyonError",[49]]]]';
+    const h = harness([{ status: 403, body }]);
+    const error = await h.transport.callUnary({ url: RELAY_URL }).catch((e: unknown) => e);
+    expect(error).toMatchObject({ kind: "http", status: 403, grpcStatus: "PERMISSION_DENIED", tachyonErrorCode: 49 });
+    expect(isAttestationChallenge(error)).toBe(true);
+    expect((error as TransportError).message).toBe("transport: HTTP 403 PERMISSION_DENIED TachyonError 49");
+    expect(h.calls).toHaveLength(1); // a 4xx is never retried
+  });
+
+  test("the TachyonError code is read from the bytes form too, and only 49 is the challenge", async () => {
+    // base64 of {1: 49} is "CDE=". A relay sending the Any value as bytes must not read as "no code".
+    const asBytes =
+      '[7,"denied",[["type.googleapis.com/google.internal.communications.instantmessaging.v1.TachyonError","CDE="]]]';
+    const bytesError = await harness([{ status: 403, body: asBytes }])
+      .transport.callUnary({ url: RELAY_URL })
+      .catch((e: unknown) => e);
+    expect((bytesError as TransportError).tachyonErrorCode).toBe(49);
+    expect(isAttestationChallenge(bytesError)).toBe(true);
+
+    const other =
+      '[7,"denied",[["type.googleapis.com/google.internal.communications.instantmessaging.v1.TachyonError",[48]]]]';
+    const otherError = await harness([{ status: 403, body: other }])
+      .transport.callUnary({ url: RELAY_URL })
+      .catch((e: unknown) => e);
+    expect((otherError as TransportError).tachyonErrorCode).toBe(48);
+    expect(isAttestationChallenge(otherError)).toBe(false);
+
+    const plain = await harness([{ status: 403, body: '[7,"denied",[]]' }])
+      .transport.callUnary({ url: RELAY_URL })
+      .catch((e: unknown) => e);
+    expect((plain as TransportError).tachyonErrorCode).toBeNull();
+    expect(isAttestationChallenge(plain)).toBe(false);
   });
 
   test("the JSON error shape yields the same facts", async () => {

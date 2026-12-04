@@ -441,12 +441,35 @@ export function isRenderable(message: Message): boolean {
   return parts.length > 0 && parts.every((part) => part.value?.case !== undefined);
 }
 
+/**
+ * A message's id: field 1, or else the first id in the block at field 24.
+ *
+ * The relay has started leaving field 1 empty, as it already does for a conversation's (see
+ * `conversationIdOf`). Google's 20261201 client handles it the same way: its dedupe key is
+ * `f1 || f24.f1` (the bundle, L60071), and the id its model writes into delete, reaction and full-size
+ * media requests is f24's first string (L58480, via `_.nq`). The 20260918 client read field 1 alone.
+ * Field 1 is still preferred where present, so a record from before the change reads exactly as it did.
+ */
+export function messageIdOf(message: Message): string {
+  return message.f1 || message.f24?.f1 || "";
+}
+
+/**
+ * The conversation a message belongs to: field 7, or else the conversation-identity block at field 23.
+ *
+ * Field 23 is the same identity block a `Conversation` carries at field 31, and it is where Google's client
+ * takes a message's conversation from, in both 20260918 and 20261201 (the bundle, L58403).
+ */
+export function messageConversationIdOf(message: Message): string {
+  return message.conversationId || message.f23?.f1 || "";
+}
+
 /** Decode one raw `Message` into an {@link InboundMessage}. `messagesOf` is the per-push wrapper. */
 export function describeMessage(message: Message): InboundMessage {
   const status = message.f4;
   return {
-    messageId: message.f1,
-    conversationId: message.conversationId,
+    messageId: messageIdOf(message),
+    conversationId: messageConversationIdOf(message),
     participantId: message.f9,
     text: textOf(message),
     timestampMicros: BigInt(message.f5 ?? 0),

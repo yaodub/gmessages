@@ -72,6 +72,23 @@ describe("describeMessage", () => {
     expect(m.timestampMicros).toBe(1785987929055000n);
   });
 
+  test("ids fall back to the nested blocks when field 1 and field 7 are empty, as the relay now sends them", () => {
+    // Google's 20261201 client takes a message's id from f24.f1 when f1 is empty, and its conversation
+    // from the identity block at f23. Without this, every message id reads "" and every message-keyed
+    // write (delete, react, full-size media) and the tracker's dedupe break.
+    const nested = describeMessage(
+      sample({ f1: "", conversationId: "", f24: { f1: "4711", f2: "rcs-id" }, f23: { f1: "42" } }),
+    );
+    expect(nested.messageId).toBe("4711");
+    expect(nested.conversationId).toBe("42");
+    // Field 1 and field 7 win where present, so an older record reads exactly as before.
+    const both = describeMessage(sample({ f24: { f1: "nested" }, f23: { f1: "nested-conv" } }));
+    expect(both.messageId).toBe("90011");
+    expect(both.conversationId).toBe("100");
+    // f24.f2 is a different id (Google's display id for RCS); it is not the request id.
+    expect(describeMessage(sample({ f1: "", f24: { f2: "only-f2" } })).messageId).toBe("");
+  });
+
   test("the timestamp stays a bigint, so microsecond precision survives", () => {
     // Number(1785987929055000) is representable, but adding a rounding step to a value that arrives
     // exact is a loss for no gain, and it would only show up on comparisons.

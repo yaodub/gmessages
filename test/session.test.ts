@@ -13,6 +13,7 @@ import type { LoopExit } from "../src/session/reconnect.js";
 import type { AdvanceOutcome } from "../src/session/rotation.js";
 import {
   CORRELATION_SWEEP_MS,
+  AttestationRequiredError,
   ClockSkewError,
   JarDeadError,
   MAX_TIMER_DELAY_MS,
@@ -840,6 +841,49 @@ describe("dying mid-stream", () => {
     expect(h.clock.pending).toBe(0);
   });
 
+  test("a mid-run refresh answered with the attestation challenge is terminal, not retried", async () => {
+    // gRPC PERMISSION_DENIED + TachyonError 49: Google's 20261201 client answers it with BotGuard. Retrying
+    // inside the token's remaining life would only re-ask a question this library cannot answer.
+    const h = harness({ refreshes: [token("first", 60n * 1_000_000n), { fails: attestationChallenge() }] });
+    const session = await Session.connect(h.options);
+    await settle();
+    await h.clock.advance(54_000);
+    expect(session.status).toBe("dead");
+    expect(h.deaths).toEqual([{ kind: "attestation-required" }]);
+    expect(h.clock.pending).toBe(0);
+  });
+
+  test("a plain 403 without TachyonError 49 is not the challenge: retried as before", async () => {
+    const plain = Object.assign(new Error("transport: HTTP 403"), {
+      kind: "http",
+      status: 403,
+      grpcStatus: "PERMISSION_DENIED",
+      tachyonErrorCode: null,
+    });
+    const h = harness({ refreshes: [token("first", 60n * 1_000_000n), { fails: plain }] });
+    const session = await Session.connect(h.options);
+    await settle();
+    await h.clock.advance(54_000);
+    expect(session.status).toBe("live");
+    expect(h.deaths).toEqual([]);
+  });
+
+  test("the challenge rethrown by the stream's refresh hook is `attestation-required`", async () => {
+    const h = harness();
+    const session = await Session.connect(h.options);
+    h.streams[0]?.fail(attestationChallenge());
+    await settle();
+    expect(session.status).toBe("dead");
+    expect(h.deaths).toEqual([{ kind: "attestation-required" }]);
+  });
+
+  test("the challenge on the first refresh fails startup with AttestationRequiredError", async () => {
+    const h = harness({ refreshes: [{ fails: attestationChallenge() }] });
+    const error = await Session.connect(h.options).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(AttestationRequiredError);
+    expect((error as AttestationRequiredError).code).toBe("AttestationRequiredError");
+  });
+
   test("the rotator really does stop: no further cycles once the session is dead", async () => {
     const h = harness({ rotations: [{ kind: "not-due", jar: jar("a"), retryAfterSeconds: 600 }] });
     await Session.connect(h.options);
@@ -1112,3 +1156,13 @@ describe("stop", () => {
     expect(h.streams).toHaveLength(1);
   });
 });
+
+/** The relay's attestation challenge, shaped like the transport's error: 403, PERMISSION_DENIED, TachyonError 49. */
+function attestationChallenge(): Error {
+  return Object.assign(new Error("transport: HTTP 403 PERMISSION_DENIED TachyonError 49"), {
+    kind: "http",
+    status: 403,
+    grpcStatus: "PERMISSION_DENIED",
+    tachyonErrorCode: 49,
+  });
+}

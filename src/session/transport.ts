@@ -61,6 +61,7 @@ export interface TransportErrorInit {
   readonly status?: number | null;
   readonly grpcStatus?: string | null;
   readonly reason?: string | null;
+  readonly tachyonErrorCode?: number | null;
   readonly bodyExcerpt?: string | null;
   readonly cause?: unknown;
 }
@@ -77,6 +78,12 @@ export class TransportError extends GmessagesError {
    */
   readonly reason: string | null;
   /**
+   * The relay's own error code, from a `TachyonError` among the failed body's details: field 1 of the detail
+   * whose type URL ends in `google.internal.communications.instantmessaging.v1.TachyonError`. Null when the
+   * body carried none. {@link TACHYON_ERROR_ATTESTATION_REQUIRED} is the one with a known meaning.
+   */
+  readonly tachyonErrorCode: number | null;
+  /**
    * The first {@link ERROR_BODY_EXCERPT_BYTES} of the failed body, for a caller that wants what the
    * parser did not. Kept OFF the message on purpose: the message is what gets logged.
    */
@@ -90,6 +97,7 @@ export class TransportError extends GmessagesError {
     this.status = init.status ?? null;
     this.grpcStatus = init.grpcStatus ?? null;
     this.reason = init.reason ?? null;
+    this.tachyonErrorCode = init.tachyonErrorCode ?? null;
     this.bodyExcerpt = init.bodyExcerpt ?? null;
   }
 }
@@ -257,13 +265,20 @@ export class Transport {
       // from a refused token, and that distinction is the whole of the recovery advice.
       const excerpt = await readExcerpt(res, ERROR_BODY_EXCERPT_BYTES);
       const facts = parseErrorBody(excerpt);
-      const detail = [facts.grpcStatus, facts.reason].filter((part) => part !== null).join(" ");
+      const detail = [
+        facts.grpcStatus,
+        facts.reason,
+        facts.tachyonErrorCode === null ? null : `TachyonError ${facts.tachyonErrorCode}`,
+      ]
+        .filter((part) => part !== null)
+        .join(" ");
       throw new TransportError(`transport: HTTP ${res.status}${detail === "" ? "" : ` ${detail}`}`, {
         kind: res.status === 401 ? "unauthorized" : "http",
         url: request.url,
         status: res.status,
         grpcStatus: facts.grpcStatus,
         reason: facts.reason,
+        tachyonErrorCode: facts.tachyonErrorCode,
         bodyExcerpt: excerpt,
       });
     }
@@ -493,6 +508,34 @@ async function readExcerpt(res: Response, limit: number): Promise<string | null>
 interface ErrorBodyFacts {
   readonly grpcStatus: string | null;
   readonly reason: string | null;
+  readonly tachyonErrorCode: number | null;
+}
+
+/**
+ * The relay's "attestation required" code: gRPC PERMISSION_DENIED (7) carrying a `TachyonError` detail whose
+ * field 1 is 49.
+ *
+ * Google's 20261201 client checks for exactly this (`oxa`, the bundle, L14206) on `Registration/SignInGaia`
+ * and `Registration/RegisterRefresh`, and answers it by running BotGuard, Google's in-browser anti-abuse
+ * program, and retrying with the token it produces. This library does not run BotGuard and does not retry:
+ * the challenge is reported as itself, so a consumer sees "attestation required" rather than a refresh
+ * that silently fails until the token expires. See {@link isAttestationChallenge}.
+ */
+export const TACHYON_ERROR_ATTESTATION_REQUIRED = 49;
+
+const TACHYON_ERROR_TYPE = "google.internal.communications.instantmessaging.v1.TachyonError";
+
+/**
+ * Whether an error is the relay demanding a client attestation ({@link TACHYON_ERROR_ATTESTATION_REQUIRED}).
+ * Structural, so it applies to anything carrying the transport's fields, wrapped or not.
+ */
+export function isAttestationChallenge(error: unknown): boolean {
+  if (typeof error !== "object" || error === null) return false;
+  const candidate = error as { tachyonErrorCode?: unknown; grpcStatus?: unknown; status?: unknown };
+  return (
+    candidate.tachyonErrorCode === TACHYON_ERROR_ATTESTATION_REQUIRED &&
+    (candidate.grpcStatus === "PERMISSION_DENIED" || candidate.status === 403)
+  );
 }
 
 /** The canonical gRPC status names, indexed by code. */
@@ -538,7 +581,7 @@ const JsonErrorBody = z.object({
  * or null — the excerpt is kept for anything sharper.
  */
 function parseErrorBody(text: string | null): ErrorBodyFacts {
-  const none: ErrorBodyFacts = { grpcStatus: null, reason: null };
+  const none: ErrorBodyFacts = { grpcStatus: null, reason: null, tachyonErrorCode: null };
   if (text === null || text === "") return none;
   let parsed: JsonValue;
   try {
@@ -551,6 +594,7 @@ function parseErrorBody(text: string | null): ErrorBodyFacts {
     return {
       grpcStatus: typeof code === "number" ? (GRPC_STATUS_NAMES[code] ?? null) : null,
       reason: findReason(parsed[2], 4),
+      tachyonErrorCode: findTachyonErrorCode(parsed[2]),
     };
   }
   const body = JsonErrorBody.safeParse(parsed);
@@ -559,7 +603,49 @@ function parseErrorBody(text: string | null): ErrorBodyFacts {
   return {
     grpcStatus: status ?? null,
     reason: details.find((detail) => detail.reason !== undefined)?.reason ?? null,
+    // The JSON shape of a TachyonError detail is unmeasured, and the relay calls this matters for are
+    // pblite; not guessed.
+    tachyonErrorCode: null,
   };
+}
+
+/**
+ * The `TachyonError` code among a pblite `RpcStatus`'s details, or null.
+ *
+ * Each detail is an `Any`, `[typeUrl, value]`. Google's client accepts the detail when the type URL's last
+ * path segment is the TachyonError type and reads the code at the value's field 1 (`oxa`/`nxa`, the bundle,
+ * L14206). The value arrives as a nested pblite array. A base64 string is also read (as protobuf), so a
+ * relay that sends the bytes form is not misread as "no code".
+ */
+function findTachyonErrorCode(details: unknown): number | null {
+  if (!Array.isArray(details)) return null;
+  for (const detail of details) {
+    if (!Array.isArray(detail) || typeof detail[0] !== "string") continue;
+    if (detail[0].split("/").pop() !== TACHYON_ERROR_TYPE) continue;
+    const value: unknown = detail[1];
+    if (Array.isArray(value)) return typeof value[0] === "number" ? value[0] : null;
+    if (typeof value === "string") return firstVarintField1(value);
+    return null;
+  }
+  return null;
+}
+
+/** Field 1 of a base64-encoded protobuf message when it is a varint, else null. */
+function firstVarintField1(base64: string): number | null {
+  let bytes: Uint8Array;
+  try {
+    bytes = Uint8Array.from(atob(base64.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+  } catch {
+    return null;
+  }
+  if (bytes[0] !== 0x08) return null; // field 1, wire type 0
+  let result = 0;
+  for (let i = 1, shift = 0; i < bytes.length && shift < 35; i += 1, shift += 7) {
+    const byte = bytes[i] as number;
+    result += (byte & 0x7f) * 2 ** shift;
+    if ((byte & 0x80) === 0) return result;
+  }
+  return null;
 }
 
 /** An `ErrorInfo` reason is an UPPER_SNAKE identifier; type URLs, prose and status names are not. */

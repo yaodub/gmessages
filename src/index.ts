@@ -48,6 +48,11 @@ export { parseCookieJar, CookieParseError } from "./session/cookies.js";
 export type { CookieJar } from "./session/cookies.js";
 // A jar missing a required cookie is refused by `connect()` and by `pairFromCookies` alike, with this.
 export { MissingCookiesError } from "./session/session.js";
+// The relay demanding a BotGuard attestation: thrown by `connect()` and `pairFromCookies`, and reported as
+// the `attestation-required` death reason on a live session. `isAttestationChallenge` recognises the
+// underlying transport error anywhere else.
+export { AttestationRequiredError } from "./session/session.js";
+export { isAttestationChallenge, TACHYON_ERROR_ATTESTATION_REQUIRED } from "./session/transport.js";
 export type { DeathReason, RotationEvent, RotationOutcome } from "./session/session.js";
 
 // ── Pairing ───────────────────────────────────────────────────────────────────────────────────────
@@ -178,6 +183,8 @@ export {
   isOwnMessage,
   isRenderable,
   isSystemRow,
+  messageConversationIdOf,
+  messageIdOf,
   messagesOf,
   mmsDownloadStateOf,
   reportsDelivery,

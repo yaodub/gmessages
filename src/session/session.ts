@@ -117,6 +117,9 @@ export interface CorrelationSink {
  * re-pairing will. `preempted` means another client took the active session; `source` says whether a
  * user-alert push or a response's not-active flag said so, and `alertType` carries the alert's type. Either
  * signal counts only for THIS session's id, so a restart that retires its predecessor does not report it.
+ * `attestation-required` means the relay refused a token refresh until the client proves, through BotGuard,
+ * that it is a real browser (gRPC PERMISSION_DENIED with TachyonError 49). This library cannot, so neither
+ * a retry nor a fresh jar helps. See `TACHYON_ERROR_ATTESTATION_REQUIRED`.
  */
 export type DeathReason =
   | { readonly kind: "jar-dead" }
@@ -124,6 +127,7 @@ export type DeathReason =
   | { readonly kind: "stream-error"; readonly error: unknown }
   | { readonly kind: "refresh-failed"; readonly error: unknown }
   | { readonly kind: "unpaired" }
+  | { readonly kind: "attestation-required" }
   | { readonly kind: "preempted"; readonly source: "alert" | "response"; readonly alertType?: number };
 
 /**
@@ -268,6 +272,20 @@ export class NotPairedError extends GmessagesError {
   }
 }
 
+/**
+ * The relay demanded a client attestation (BotGuard) before it would issue a token. Terminal: this library
+ * does not run BotGuard, and retrying or importing fresh cookies gets the same answer.
+ */
+export class AttestationRequiredError extends GmessagesError {
+  constructor() {
+    super(
+      "the relay requires a client attestation (BotGuard) for this account, which this library cannot " +
+        "provide: gRPC PERMISSION_DENIED with TachyonError 49",
+    );
+    this.name = "AttestationRequiredError";
+  }
+}
+
 export class JarDeadError extends GmessagesError {
   constructor() {
     super("these cookies no longer authenticate: the relay refused them with HTTP 401");
@@ -293,6 +311,20 @@ function isUnauthorized(error: unknown): boolean {
  * Does this error say the registration no longer exists? HTTP 404 is gRPC NOT_FOUND (`xpa`, the bundle, L11758),
  * which Google's client treats as "re-registration needed" (the bundle, L37445). Structural, as above.
  */
+/**
+ * Is this the relay's attestation challenge (PERMISSION_DENIED plus TachyonError 49)? Structural for the same
+ * reason as {@link isUnauthorized}. The transport exports the same check as `isAttestationChallenge`, and the
+ * code is `TACHYON_ERROR_ATTESTATION_REQUIRED` there.
+ */
+function isAttestationRequired(error: unknown): boolean {
+  if (typeof error !== "object" || error === null) return false;
+  const candidate = error as { tachyonErrorCode?: unknown; grpcStatus?: unknown; status?: unknown };
+  return (
+    candidate.tachyonErrorCode === 49 &&
+    (candidate.grpcStatus === "PERMISSION_DENIED" || candidate.status === 403)
+  );
+}
+
 function isNotFound(error: unknown): boolean {
   if (typeof error !== "object" || error === null) return false;
   return (error as { status?: unknown }).status === 404;
@@ -467,6 +499,10 @@ export class Session {
     } catch (error) {
       // Only an authorization failure means the jar. A network blip or a clock skew is not a verdict
       // about credentials, and killing the session on one would turn weather into death.
+      if (isAttestationRequired(error)) {
+        this.die({ kind: "attestation-required" });
+        return "dead";
+      }
       if (!isUnauthorized(error)) throw error;
       this.die({ kind: "jar-dead" });
       return "dead";
@@ -557,6 +593,7 @@ export class Session {
       // and `JarDeadError` says so; re-throwing the raw transport error leaves a caller to guess
       // between dead cookies, a revoked pairing and a broken relay. Diagnosing exactly that took a
       // whole session once.
+      if (isAttestationRequired(error)) throw new AttestationRequiredError();
       throw isUnauthorized(error) ? new JarDeadError() : error;
     }
 
@@ -757,6 +794,12 @@ export class Session {
     if (this.currentStatus !== "live") return;
     const token = this.token;
     const remainingMs = token ? token.expiresAtMs - this.clock.now() : 0;
+    if (isAttestationRequired(error)) {
+      // Before the auth check, though a 403 is not a 401 anyway: retrying inside the token's remaining
+      // life only re-asks a question whose answer is a BotGuard token this library cannot produce.
+      this.die({ kind: "attestation-required" });
+      return;
+    }
     if (isUnauthorized(error)) {
       // Dead credentials, reported as `jar-dead` — the same verdict `checkLiveness`, `start` and the
       // stream handler give, and the one a consumer keys on to prompt the documented recovery: stop,
@@ -818,6 +861,7 @@ export class Session {
             // the attempt answers `unauthorized` and the loop's own recovery path handles it with the
             // cause intact.
             if (
+              isAttestationRequired(error) ||
               isUnauthorized(error) ||
               isNotFound(error) ||
               error instanceof MissingTokenDataError ||
@@ -840,7 +884,8 @@ export class Session {
           // fresh session import. `checkLiveness` and `start` already classify this way, and the
           // proactive-refresh timer already reports `refresh-failed` for the identical failure, so
           // without this the DeathReason depended on which noticed first.
-          if (isUnauthorized(error)) this.die({ kind: "jar-dead" });
+          if (isAttestationRequired(error)) this.die({ kind: "attestation-required" });
+          else if (isUnauthorized(error)) this.die({ kind: "jar-dead" });
           else if (isNotFound(error)) this.die({ kind: "unpaired" });
           else if (error instanceof MissingTokenDataError || error instanceof ClockSkewError) {
             this.die({ kind: "refresh-failed", error });

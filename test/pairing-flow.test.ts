@@ -23,7 +23,7 @@ import { EcP256PublicKeySchema, GenericPublicKeySchema } from "../src/protocol/g
 import { pbliteParse, pbliteSerialize } from "../src/codec/pblite.js";
 import { pairFromCookies, sessionFromPairing } from "../src/pairing/pair.js";
 import { PAIRING_ATTESTATION_NOTICE, PairingError, UnsupportedVerificationRevisionError } from "../src/pairing/request.js";
-import { MissingCookiesError } from "../src/session/session.js";
+import { AttestationRequiredError, MissingCookiesError } from "../src/session/session.js";
 import { readRefreshKey } from "../src/crypto/keys.js";
 
 const subtle = globalThis.crypto.subtle;
@@ -421,6 +421,31 @@ describe("pairFromCookies", () => {
     expect(file.pairing.ecdsaRefreshKey).toBe(result.ecdsaRefreshKey);
     expect(file.pairing.destRegistrationId).toBe("phone-registration-id");
     expect(file.lastSeen).toBeNull();
+  });
+
+  test("a BotGuard challenge at sign-in is AttestationRequiredError, and nothing else is sent", async () => {
+    // SignInGaia is one of the two calls Google's 20261201 client attests. The challenge is gRPC 7 with a
+    // TachyonError 49 detail; the library names it rather than surfacing a bare 403.
+    const h = harness({ onPost: () => {} });
+    const challenged = (async (url: string | URL | Request, init?: RequestInit) => {
+      const href = typeof url === "string" ? url : url instanceof URL ? url.href : url.url;
+      if (href.includes("SignInGaia")) {
+        return new Response(
+          '[7,"The caller does not have permission",' +
+            '[["type.googleapis.com/google.internal.communications.instantmessaging.v1.TachyonError",[49]]]]',
+          { status: 403, headers: { "content-type": "application/json+protobuf" } },
+        );
+      }
+      return h.fetchImpl(url, init);
+    }) as unknown as typeof fetch;
+    const error = await pairFromCookies({
+      endpoints: ENDPOINTS,
+      cookies: COOKIES,
+      fetchImpl: challenged,
+      onVerification: () => {},
+    }).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(AttestationRequiredError);
+    expect(h.posts).toHaveLength(0);
   });
 
   test("an account with no phone registered is refused before anything is sent", async () => {

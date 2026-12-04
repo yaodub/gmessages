@@ -70,6 +70,11 @@ Read this part before adopting.
   notice Google's own client sends, which states that using this undocumented API without express
   authorization is prohibited by the Google API Terms of Service. Since August 2026 the relay refuses a
   pairing without it. See [docs/PAIRING.md](docs/PAIRING.md).
+- **No BotGuard.** Since December 2026, Google's own web client attaches a BotGuard attestation (Google's
+  in-browser anti-abuse check) to sign-in and token refresh, and can be challenged for one. The relay has
+  not required it of this library so far. If it starts to, this library reports it as
+  `AttestationRequiredError`, or the `attestation-required` death reason on a live session. It does not
+  retry or work around it, because only a real browser can produce the token.
 
 ## Verification
 
