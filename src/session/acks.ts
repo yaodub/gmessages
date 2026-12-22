@@ -3,21 +3,21 @@
 // nothing more — no sender is notified and nothing is marked read — which is why they are ungated and on
 // by default.
 //
-// The cadence is Google's own (`the bundle, L37214`, `37469-37477`, `37274-37289`): every
+// The cadence is Google's own (`the bundle, L40527`, `40817-40826`, `40587-40602`): every
 // inbound data envelope's field-1 message id is queued unless its field 5 is an unacked class; the first
 // id to land in an EMPTY set arms a 500 ms timer; the flush sends at most 50 ids per POST with 100 ms
 // between batches until the set is empty. The timer re-arms only once the set has emptied.
 
-/** `setTimeout(() => { MLa(this) }, 500)` in `nd` (`the bundle, L37473`). */
+/** `setTimeout(() => { OVa(this) }, 500)` in `Nc` (`the bundle, L40822`). */
 export const ACK_FLUSH_DELAY_MS = 500;
-/** `b.slice(0, 50)` in `MLa` (`the bundle, L37278`). */
+/** `b.slice(0, 50)` in `OVa` (`the bundle, L40591`). */
 export const ACK_BATCH_SIZE = 50;
-/** `setTimeout(e, 100)` between batches in `MLa` (`the bundle, L37287`). */
+/** `setTimeout(e, 100)` between batches in `OVa` (`the bundle, L40600`). */
 export const ACK_BATCH_GAP_MS = 100;
 
 /**
- * Outer envelope field-5 values that are never acked: `Ki` returns false for 2 and 5 (`the bundle, L37470`).
- * Google's client writes 0 everywhere and 2 for typing (`the bundle, L45191`, `59071`); 5 appears in no write
+ * Outer envelope field-5 values that are never acked: `Fh` returns false for 2 and 5 (`the bundle, L40818-40819`).
+ * Google's client writes 0 everywhere and 2 for typing (`the bundle, L61346`, `60849`); 5 appears in no write
  * site, so the class is an ephemeral / no-ack marker rather than a message type.
  */
 export const UNACKED_CLASSES: ReadonlySet<number> = new Set([2, 5]);
@@ -64,7 +64,7 @@ export function createAckQueue(deps: AckQueueDeps): AckQueue {
   let running: Promise<void> = Promise.resolve();
 
   const flush = async (): Promise<void> => {
-    // `MLa` (`the bundle, L37274-37289`) verbatim in shape: take a batch, replace the set with the remainder,
+    // `OVa` (`the bundle, L40587-40602`) verbatim in shape: take a batch, replace the set with the remainder,
     // send, pause, and loop while a remainder was left. A batch that fails is dropped rather than
     // retried here — the transport retries a 5xx on its own — and the loop goes on to the rest, where
     // Google's would leave them parked with no timer to drain them.
@@ -89,7 +89,7 @@ export function createAckQueue(deps: AckQueueDeps): AckQueue {
   return {
     enqueue(messageId: string, ackClass?: number): void {
       if (stopped || !isAckable(ackClass) || messageId === "") return;
-      // Armed only when the set is EMPTY (`nd`, `the bundle, L37472-37476`): a burst is coalesced into the one
+      // Armed only when the set is EMPTY (`Nc`, `the bundle, L40821-40825`): a burst is coalesced into the one
       // flush 500 ms after its first id, and a steady drip never starves it.
       if (pending.size === 0 && timer === null) {
         timer = deps.setTimeout(() => {

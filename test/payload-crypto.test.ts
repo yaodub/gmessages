@@ -1,11 +1,10 @@
-// the payload cipher, keyed from a stored pairing Offline, no account.
+// The payload cipher, keyed from a stored pairing. Offline, no account.
 //
 // The decisive check is a differential against Google's own cipher: `payloadCipher(encKey, hmacKey)` built
 // from the same raw bytes decrypts what this module produces, and the SWAPPED pairing does not.
 // That is what makes the enc/hmac assignment falsifiable instead of self-consistent — a module that
 // read `aesKey` into the HMAC slot round-trips against itself perfectly, passes every test that only
-// encrypts and decrypts here, and is silently undecryptable by the phone. A mutation matrix found exactly
-// that shape of defect in `rev1KeyDigest`.
+// encrypts and decrypts here, and is silently undecryptable by the phone.
 //
 // The rest is the decoder discipline `keys.ts` established applied to a field with
 // no scalar check to fall back on: every 32 bytes is a usable symmetric key, so the strict encodings
@@ -140,7 +139,7 @@ describe("what is refused, and refused by name", () => {
     expect(error.message).toContain("aesKey");
   });
 
-  test("16 bytes, which 007's cipher would accept and this module will not", () => {
+  test("16 bytes, which the payload cipher would accept and this module will not", () => {
     // Deliberately narrower than the cipher's `[16, 32]` gate (`u3a` in 20260730): no confirmed
     // provisioning path yields a 16-byte key, so a 16-byte reading is a truncated decode wearing a
     // valid AES length.

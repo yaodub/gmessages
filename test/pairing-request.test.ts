@@ -1,7 +1,7 @@
 // The pairing request and the sign-in response reading, against what a live pairing showed.
 //
 // These facts came off the wire rather than out of a descriptor, so there is no oracle to probe: nothing
-// channel action 44 travels on, or that the mobile identity has to be populated. What each assertion
+// in a descriptor says which channel action 44 travels on, or that the mobile identity has to be populated. What each assertion
 // pins is a specific refusal that a real request earned, so a regression here reproduces a 403 or a 404
 // rather than a type error.
 
@@ -19,8 +19,13 @@ import {
   PAIRING_INIT_CHANNEL,
   PAIRING_TTL_MICROS,
   PairingError,
+  PROPOSED_KEY_DERIVATION_VERSION,
+  PROPOSED_VERIFICATION_CODE_VERSION,
+  SUPPORTED_ATTESTATION_REVISION,
   UnsupportedVerificationRevisionError,
 } from "../src/pairing/request.js";
+import { PAIRING_EMOJI_REVISIONS } from "../src/pairing/emoji-table.js";
+import { BUILD, readCapture } from "./oracle-symbols.js";
 import { mobileIdentity, parseSignInGaiaResponse, SignInError } from "../src/pairing/sign-in.js";
 import { beginHandshake } from "../src/pairing/ukey2.js";
 
@@ -33,7 +38,7 @@ describe("the pairing request container", () => {
       M_ctSchema,
       buildPairingRequest({ ...common, ukey2Message: handshake.clientInit, proposeVersions: true }),
     );
-    expect(init.f5).toBe(1);
+    expect(init.f5).toBe(2); // verification-code revision: Google's client proposes a fixed 2
     expect(init.f6).toBe(1);
 
     // Finish must not re-propose: the server already confirmed the versions on the init reply.
@@ -80,7 +85,7 @@ describe("the pairing request container", () => {
 
   test("finish carries the attestation at field 8, and init does not", async () => {
     // Since late August 2026 the relay refuses a finish without it: status 3, detail 32. The text is
-    // Google's literal (`V6a`, 20260918 L59797; unchanged in 20261201), pinned here verbatim because a
+    // Google's literal (`beb`, the bundle, L62775-62789), pinned here verbatim because a
     // paraphrase is a different attestation.
     expect(PAIRING_ATTESTATION_NOTICE).toBe(
       "This is an undocumented API. Use or access of undocumented Google APIs without express authorization " +
@@ -154,7 +159,7 @@ describe("checking a pairing response", () => {
   });
 
   test("a non-zero status is explained from the error DETAIL, on both legs alike", () => {
-    // Google's own client switches on field 2 once field 1 is non-zero (`Web`), and runs the same switch
+    // Google's own client switches on field 2 once field 1 is non-zero (`Ydb`), and runs the same switch
     // on the init reply and the finish reply: 5 is a wrong code chosen on the phone, 7 a cancel on the
     // phone, 2/3/6 a timeout. A caller must not have to parse message text to tell those apart.
     const thrownFor = (stage: "init" | "finish", errorDetail: number): PairingError => {
@@ -197,34 +202,77 @@ describe("checking a pairing response", () => {
 });
 
 describe("the versions the init reply confirms", () => {
-  test("0 and 1 are accepted, as proposed", () => {
-    expect(() =>
-      checkNegotiatedVersions({ verificationCodeVersion: 0, keyDerivationVersion: 0 }),
-    ).not.toThrow();
-    expect(() =>
-      checkNegotiatedVersions({ verificationCodeVersion: 1, keyDerivationVersion: 1 }),
-    ).not.toThrow();
+  test("verification-code revisions 0, 1 and 2 are accepted, and key derivation 0 and 1", () => {
+    // The relay may confirm less than was proposed; every revision up to the proposal is one this
+    // build renders.
+    for (const verificationCodeVersion of [0, 1, 2]) {
+      for (const keyDerivationVersion of [0, 1]) {
+        expect(() => checkNegotiatedVersions({ verificationCodeVersion, keyDerivationVersion })).not.toThrow();
+      }
+    }
   });
 
-  test("a verification-code revision above 1 is a typed refusal carrying the revision", () => {
-    // Google's `Xeb`: clamp to 1, throw if it was higher — before any code is shown. Typed, so a caller
-    // can tell "upgrade this library" from every other pairing failure without reading the message.
+  test("the proposed revision is the newest one the emoji table carries", () => {
+    // Two files, one fact: proposing a revision the table cannot render would be accepted by the check
+    // above and then fail at the prompt.
+    expect(PROPOSED_VERIFICATION_CODE_VERSION).toBe(PAIRING_EMOJI_REVISIONS.length);
+  });
+
+  test("the proposals and the ceilings are the ones Google's client carries", () => {
+    // Read out of the captured bundle by structure, never by minified name. The init builder's three
+    // fixed setters sit together, fields 5, 6 and 7; each ceiling is a clamp-and-throw function, tied
+    // to its field by the one call that reads that field off the init reply.
+    const bundle = readCapture(BUILD.base.replace(/^pretty\//, ""));
+    const id = String.raw`[\w$]+`;
+    const setter = (field: number): string =>
+      String.raw`${id}=function\(a\)\{return _\.${id}\(a,${field},_\.${id}\((\d+)\),0\)\}`;
+    const proposals = [...bundle.matchAll(new RegExp([setter(5), setter(6), setter(7)].join(String.raw`;\s*`), "g"))];
+    expect(proposals).toHaveLength(1);
+    expect(proposals[0]!.slice(1).map(Number)).toEqual([
+      PROPOSED_VERIFICATION_CODE_VERSION,
+      PROPOSED_KEY_DERIVATION_VERSION,
+      SUPPORTED_ATTESTATION_REVISION,
+    ]);
+
+    const clamp = new RegExp(
+      String.raw`(${id})=function\(a\)\{var b=Math\.min\(a,(\d+)\);if\(b<a\)throw new ${id};return b\}`,
+      "g",
+    );
+    const ceilings = new Map<number, number>();
+    for (const [, name, ceiling] of bundle.matchAll(clamp)) {
+      const call = new RegExp(String.raw`[=,\s]${name!.replace(/\$/g, "\\$")}\(_\.${id}\(\w+,(\d+)\)\)`, "g");
+      const fields = [...bundle.matchAll(call)].map((match) => Number(match[1]));
+      expect(fields).toHaveLength(1);
+      ceilings.set(fields[0]!, Number(ceiling));
+    }
+    // Reply field 6 is the verification-code revision, 7 key derivation, 9 the attestation revision.
+    expect([...ceilings].sort(([a], [b]) => a - b)).toEqual([
+      [6, PROPOSED_VERIFICATION_CODE_VERSION],
+      [7, PROPOSED_KEY_DERIVATION_VERSION],
+      [9, SUPPORTED_ATTESTATION_REVISION],
+    ]);
+  });
+
+  test("a verification-code revision above 2 is a typed refusal carrying the revision", () => {
+    // Google's client clamps to 2 and throws if it was higher — before any code is shown. Typed, so a
+    // caller can tell "upgrade this library" from every other pairing failure without reading the message.
     let caught: unknown;
     try {
-      checkNegotiatedVersions({ verificationCodeVersion: 2, keyDerivationVersion: 1 });
+      checkNegotiatedVersions({ verificationCodeVersion: 3, keyDerivationVersion: 1 });
     } catch (error) {
       caught = error;
     }
     expect(caught).toBeInstanceOf(UnsupportedVerificationRevisionError);
     expect(caught).toBeInstanceOf(PairingError); // still a pairing error to a catch-all
     const error = caught as UnsupportedVerificationRevisionError;
-    expect(error.revision).toBe(2);
+    expect(error.revision).toBe(3);
+    expect(error.message).toMatch(/describes up to 2/);
     expect(error.code).toBe("UnsupportedVerificationRevisionError");
     expect(error.reason).toBe("unknown");
   });
 
   test("an attestation revision above 0 is refused on the init reply, before any code is shown", () => {
-    // Google's `U6a`. There is no attestation this build could send for it, and sending none is refused
+    // Google's `aeb`. There is no attestation this build could send for it, and sending none is refused
     // with detail 32 only after the person has confirmed on the handset.
     expect(() =>
       checkNegotiatedVersions({ verificationCodeVersion: 1, keyDerivationVersion: 1, attestationRevision: 0 }),
@@ -241,7 +289,7 @@ describe("the versions the init reply confirms", () => {
   });
 
   test("a key-derivation version above 1 is refused on the init reply, not after the person confirmed", () => {
-    // Google's `Yeb`. This client otherwise consulted the version only when deriving keys after finish.
+    // Google's `$db`. This client otherwise consulted the version only when deriving keys after finish.
     expect(() =>
       checkNegotiatedVersions({ verificationCodeVersion: 1, keyDerivationVersion: 2 }),
     ).toThrow(PairingError);
@@ -291,7 +339,7 @@ describe("reading the sign-in response", () => {
 
   test("the mobile identity is the own device with a lowercased source id", () => {
     // Sending an EMPTY mobile identity is refused HTTP 403 "The caller does not have permission", and
-    // the lowercasing is what the reference does. Both were measured.
+    // one sent with the lowercased source id is accepted. Both were measured.
     const own = { type: 16, sourceId: "AbCdEf123", network: "GDitto" };
     expect(mobileIdentity(own)).toEqual({ type: 16, sourceId: "abcdef123", network: "GDitto" });
   });

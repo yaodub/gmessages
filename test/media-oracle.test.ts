@@ -1,12 +1,12 @@
 // The media shapes, checked against Google's own binary serializer.
 //
 // Everything in the generated tree is already verified this way by descriptor-oracle.test.ts. The media
-// shapes were not, because the recovery produced hollow stubs for them: `M_Dyc` and `M_yyc` kept one field
+// shapes were not, because the recovered schema has hollow stubs for them: `M_Dyc` and `M_yyc` kept one field
 // each and `M_tyc` none, so their fields were read by hand.
 //
-// But the DESCRIPTORS are in the bundle regardless of what the recovery made of them. So the same oracle
+// But the DESCRIPTORS are in the bundle whatever the recovered schema holds for them. So the same oracle
 // applies: plant one type-appropriate value in one slot, ask GOOGLE to serialize, and read the tag back.
-// That replaces "the spec says field 2 is a message" with "Google's compiler emits field 2 as
+// That replaces "a hand reading says field 2 is a message" with "Google's compiler emits field 2 as
 // length-delimited", which is a different class of evidence.
 //
 // The second direction matters as much as the first: a field number the descriptor never declared must come
@@ -98,7 +98,7 @@ describe("StartMediaUploadRequest, against Google's serializer", () => {
   const d = descriptor(S.startMediaUpload);
 
   test("field 1 is a VARINT, which is the bug that cost the most", () => {
-    // this library first wrote the device's field 1 as a string because pblite tolerates it. Google's compiler
+    // This library first wrote the device's field 1 as a string because pblite tolerates it. Google's compiler
     // settles the wire type without needing a live 400 to discover it.
     expect(wireTypeOf(d, 1)).toBe(VARINT);
   });
@@ -109,7 +109,7 @@ describe("StartMediaUploadRequest, against Google's serializer", () => {
   });
 
   test("a field this library does NOT send is still declared, so omitting it is a choice", () => {
-    // Arms 4 and 5 of the oneof, and field 6. The spec records them as `could not determine`, and this library omits
+    // Arms 4 and 5 of the oneof, and field 6. Nothing establishes what they carry, and this library omits
     // them. This asserts they exist — so their absence is deliberate rather than an unnoticed gap.
     for (const f of [4, 5]) expect(wireTypeOf(d, f), `field ${f}`).toBe(DELIMITED);
   });

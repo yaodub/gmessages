@@ -27,7 +27,7 @@ export interface RawFrame {
 
 export type FrameSink = (frame: RawFrame) => void;
 
-/** The `_.vD` oneof group is `[2,3,4,5,6,7]`; 6 and 7 exist but are never referenced. */
+/** The `_.iB` oneof group is `[2,3,4,5,6,7]`; 6 and 7 exist but are never referenced. */
 export type BlockCase = 2 | 3 | 4 | 5 | 6 | 7;
 
 export const BLOCK_DATA = 2;
@@ -275,7 +275,7 @@ class ElementScanner {
  *     [ [ <block>, <block>, … ], <grpc-status> ]
  *
  * Frames are delivered to the sink the moment they complete; the body does not end until the
- * connection does. Errors carry the entry's messages and permanently break the framer.
+ * connection does. An error permanently breaks the framer.
  */
 export class StreamFramer {
   private readonly sink: FrameSink;
@@ -324,7 +324,7 @@ export class StreamFramer {
         this.scanner = null;
         // The `]` that just closed the data array does NOT end the stream: the gRPC-web status
         // trailer follows it, and it is where the server reports failure. Treating this `]` as
-        // end-of-stream is Google's client bug see the codec exists to kill.
+        // end-of-stream is the mistake this framer exists to avoid.
         this.state = this.state === 2 ? 3 : 5;
         continue;
       }

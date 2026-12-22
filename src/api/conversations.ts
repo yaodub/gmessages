@@ -77,7 +77,7 @@ export const GET_OR_CREATE_STATUS_SUCCESS = 1;
 export interface GetOrCreateConversationResult {
   readonly raw: Uint8Array;
   /**
-   * Field 3. Google reads it with `a.Oc()` and maps it through `oqa` (`the bundle, L12560-12575`): 1→1, 2→2,
+   * Field 3. Google reads it with `a.Zc()` and maps it through `Ywa` (`the bundle, L14107-14122`): 1→1, 2→2,
    * 3→3, 4→4, 5→6, else 0 — six distinct outcomes the bundle does not name. Only 1 has been observed
    * here, on a create that carried a conversation.
    */

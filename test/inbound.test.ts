@@ -1,4 +1,4 @@
-//. Decoding a push into an application-facing message, offline.
+// Decoding a push into an application-facing message, offline.
 
 import { describe, expect, test } from "vitest";
 import { create, toBinary, fromBinary } from "@bufbuild/protobuf";
@@ -364,11 +364,17 @@ describe("direction", () => {
     expect(directionOf(200)).not.toBe("incoming");
   });
 
-  test("system rows are exactly 200-211 and 217; other 2xx and 300 are unknown", () => {
+  test("system rows are exactly Google's list; other 2xx and 300 are unknown", () => {
     for (const code of SYSTEM_STATUS_CODES) expect(directionOf(code), String(code)).toBe("system");
-    expect([...SYSTEM_STATUS_CODES].sort((a, b) => a - b)).toEqual([200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 217]);
-    // 229 was seen live and is not in Google's list; 212-216 are gaps in it.
-    for (const code of [212, 216, 229, STATUS_DELETED, 999]) expect(directionOf(code), String(code)).toBe("unknown");
+    // 200-211 and 217, plus the ten the 2026-12-18 build added to the same switch.
+    expect([...SYSTEM_STATUS_CODES].sort((a, b) => a - b)).toEqual([
+      200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 217,
+      255, 256, 257, 258, 262, 263, 266, 267, 269, 270,
+    ]);
+    // 229 was seen live and is not in Google's list; 212-216, 259-261, 264, 265 and 268 are gaps in it.
+    for (const code of [212, 216, 229, 254, 259, 260, 261, 264, 265, 268, 271, STATUS_DELETED, 999]) {
+      expect(directionOf(code), String(code)).toBe("unknown");
+    }
   });
 });
 
@@ -394,6 +400,12 @@ describe("system rows", () => {
     expect(isSystemRow(withStatus(217))).toBe(true);
     expect(isSystemRow(sample({ f16: true }))).toBe(true); // status 5 + field 16
     expect(isSystemRow(withStatus(229))).toBe(false); // seen live, not in the list
+    // The ten codes the 2026-12-18 build added, and the gaps between them.
+    for (const code of [255, 256, 257, 258, 262, 263, 266, 267, 269, 270]) {
+      expect(isSystemRow(withStatus(code)), String(code)).toBe(true);
+      expect(describeMessage(withStatus(code)).isSystemRow, String(code)).toBe(true);
+    }
+    for (const code of [254, 259, 264, 268, 271]) expect(isSystemRow(withStatus(code)), String(code)).toBe(false);
     expect(isSystemRow(sample())).toBe(false);
     expect(isSystemRow(sample({ f4: undefined }))).toBe(false);
   });

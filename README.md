@@ -31,8 +31,8 @@ that file anywhere: it holds account-wide credentials.
 - **Receive** — holds the long-poll stream open and decodes every push into a typed message, with text,
   attachments, reactions and delivery status.
 - **Read** — conversations (inbox and archive, paged), message history, contacts, thumbnails.
-- **Pair** — from an account's cookies, with a person confirming a code on the handset. No browser export
-  needed.
+- **Pair** — from an account's cookies, with a person confirming a code on the handset. No exported
+  browser session needed.
 - **Send** — text and media, into an existing thread or a number you have never messaged.
 - **Act** — reactions, mark read, mark unread, typing, archive, unarchive, block, unblock, delete.
 - **Media** — encrypted upload and download, both directions, chunked AES-GCM as the client does it.
@@ -65,16 +65,20 @@ Read this part before adopting.
 - **Tested against one account.** Broad in capability, narrow in population.
 - **Not run unattended for long.** Reconnect and cookie rotation are implemented and not yet proven over
   days.
-- **Google's terms may prohibit automated access.** Your account, your call. This library never attempts to
-  circumvent a sign-in check, and acquiring cookies is a manual step for that reason. Pairing sends the
-  notice Google's own client sends, which states that using this undocumented API without express
-  authorization is prohibited by the Google API Terms of Service. Since August 2026 the relay refuses a
-  pairing without it. See [docs/PAIRING.md](docs/PAIRING.md).
-- **No BotGuard.** Since December 2026, Google's own web client attaches a BotGuard attestation (Google's
-  in-browser anti-abuse check) to sign-in and token refresh, and can be challenged for one. The relay has
-  not required it of this library so far. If it starts to, this library reports it as
-  `AttestationRequiredError`, or the `attestation-required` death reason on a live session. It does not
-  retry or work around it, because only a real browser can produce the token.
+- **Google's terms may prohibit automated access.** Your account, your call. Acquiring cookies is a
+  manual step, and so is the browser attestation below. Pairing sends the notice Google's own client
+  sends, which states that using this undocumented API without express authorization is prohibited by
+  the Google API Terms of Service. Since August 2026 the relay refuses a pairing without it. See
+  [docs/PAIRING.md](docs/PAIRING.md).
+- **Sign-in can require a browser attestation, and a person has to mint it.** Since December 2026
+  Google's web client attaches a BotGuard attestation (Google's in-browser anti-abuse check) to sign-in,
+  and the relay refuses some accounts without one. This library cannot produce an attestation, because
+  the program inspects the browser it runs in. It ships a script you run yourself, in your own browser,
+  signed in to the account you are pairing, and it carries the result on one retry of sign-in. That is
+  a way past an anti-automation check, taken with a person present. Read
+  [docs/ATTESTATION.md](docs/ATTESTATION.md) and decide whether you are comfortable with it before you
+  pair. Nothing is minted in the background, and a challenge on a running session is still reported as
+  the `attestation-required` death reason and never answered.
 
 ## Verification
 
@@ -84,8 +88,8 @@ emits — so every field number and wire type comes from Google's compiler rathe
 of minified source.
 
 ```
-descriptor oracle     193 messages,  769 fields, 0 mismatched, 0 unchecked
-codec differential     904 slots,  0 failed
+descriptor oracle     220 messages,  892 fields, 0 mismatched, 0 unchecked
+codec differential    1138 slots,  0 failed
 ```
 
 Those suites need Google's bundle, which is not redistributable. They are excluded from collection when it

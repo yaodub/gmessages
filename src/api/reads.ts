@@ -3,7 +3,7 @@
 import { GmessagesError } from "../errors.js";
 import { create, toBinary, fromBinary, type DescMessage, type MessageShape } from "@bufbuild/protobuf";
 // The conversation id sits at field 1 for GET_CONVERSATION and at field 2 for GET_CONVERSATION_TYPE. Two
-// recovered field names say so and a live probe found it the hard way, so it is not a transcription slip.
+// recovered field names say so and a live probe confirmed it, so it is not a transcription slip.
 import {
   Action29ResponseSchema,
   ConversationSchema,
@@ -141,9 +141,9 @@ export interface ListConversationsOptions {
  * `conversationId` and `participants` instead of destructuring `f2` twice — once for the list and again for
  * the participants inside each record.
  *
- * The reply DOES carry a cursor, at field 5, and a total at field 4 (`Lxa = [0, 1, _.Kv, tw, _.X, _.Fv,
- * Exa]`, the bundle); Google reads the cursor as `uo: _.T(f, Dxa, 5)`
- * (`the bundle, L58419`) and feeds it to the next page. {@link listConversationsPage} returns both. This
+ * The reply DOES carry a cursor, at field 5, and a total at field 4 (`KJa = [0, 1, _.tt, Vu, _.Y, _.nt,
+ * DJa]`, the bundle); Google reads the cursor as `Lq: _.V(f, CJa, 5)`
+ * (`the bundle, L60187`) and feeds it to the next page. {@link listConversationsPage} returns both. This
  * function keeps its original shape, the items alone.
  */
 export async function listConversations(
@@ -191,8 +191,8 @@ function pageOf<T>(response: unknown, items: readonly T[]): ListPage<T> {
 }
 
 /**
- * The block a page is read from. Google's LIST_CONVERSATIONS and LIST_MESSAGES callers end in `_.ak()`
- * (`the bundle, L58421`, `58482`), which is `first()` (`the bundle, L6215`: filter, `take(1)`, throw on empty) — so for a
+ * The block a page is read from. Google's LIST_CONVERSATIONS and LIST_MESSAGES callers end in `_.Yj()`
+ * (`the bundle, L60189`, `60250`), which is `first()` (`the bundle, L7310`: filter, `take(1)`, throw on empty) — so for a
  * reply that spans blocks they keep the FIRST, unlike the contact listings, which merge every block, and
  * the single-answer writes, which keep the last. Matched here; no multi-block reply to either listing has
  * been observed.
@@ -265,8 +265,8 @@ export async function listMessages(
 
 /**
  * LIST_MESSAGES (action 2) as a page: the messages plus the reply's cursor and total
- * (`Zxa = [0, 1, _.Kv, Pw, _.X, _.Fv, Sxa]`, the bundle). Google reads the cursor as
- * `uo: _.T(d, Rxa, 5)` (`the bundle, L58478`). Pass `cursor` back as `options.cursor` for the next page.
+ * (`YJa = [0, 1, _.tt, nv, _.Y, _.nt, RJa]`, the bundle). Google reads the cursor as
+ * `Lq: _.V(d, QJa, 5)` (`the bundle, L60247`). Pass `cursor` back as `options.cursor` for the next page.
  */
 export async function listMessagesPage(
   dispatcher: OperationDispatcher,
@@ -290,10 +290,10 @@ export async function listMessagesPage(
  * what they mean, so they are passed through at their observed numbers with no semantic claim.
  *
  * Every block of the reply is merged: Google's caller `scan`s over the blocks, concatenating each one's
- * field 2 (`the bundle, L58230-58235`), and the dispatcher hands them back in
+ * field 2 (`the bundle, L59995-60000`), and the dispatcher hands them back in
  * block order because action 6 is one Google resequences. The same merge is what its callers for
- * actions 52 (`the bundle, L58253-58258`) and 53 (`the bundle, L58270-58274`) do, and action 49's reads its list off the
- * last block after `Gx` resequencing (`the bundle, L58345`); none of those three is implemented here.
+ * actions 52 (`the bundle, L60012-60018`) and 53 (`the bundle, L60030-60034`) do, and action 49's reads its list off the
+ * last block after `oB` resequencing (`the bundle, L60113`); none of those three is implemented here.
  */
 export async function listContacts(dispatcher: OperationDispatcher): Promise<readonly ContactRecord[]> {
   const blocks = await readBlocks(
@@ -324,9 +324,9 @@ export async function getParticipantThumbnails(
     throw new ReadError("getParticipantThumbnails: no ids given");
   }
   // Does NOT go through `read`: the generated `Action37Response` is an EMPTY stub, so decoding with it
-  // would put every byte in `$unknown` and return nothing. Google's descriptor for the reply, `Hwa =
-  // [0, _.Kv, [0, _.X, $v]]`, is the same `{1: repeated {1: id, 2: thumbnail}}` as action 29's `Kva`
-  // (read at `the bundle, L58321-58327`), so it is decoded with action 29's schema.
+  // would put every byte in `$unknown` and return nothing. Google's descriptor for the reply, `_.BIa =
+  // [0, _.tt, [0, _.Y, zu]]`, is the same `{1: repeated {1: id, 2: thumbnail}}` as action 29's `yHa`
+  // (read at `the bundle, L60086-60094`), so it is decoded with action 29's schema.
   const op = operationByName("GET_PARTICIPANT_THUMBNAILS");
   const bytes = await dispatcher.issueRaw(
     op,
@@ -377,9 +377,7 @@ export function groupIdOf(conversation: Conversation): string | null {
  * `participantId` is the join key: it is the same id an inbound message carries as
  * `InboundMessage.participantId`, which is what lets a group thread's sender be resolved to a name.
  * Names come from the account's address book, so expect `fullName`/`firstName` populated only for
- * saved contacts; an unsaved group member usually carries just `formattedNumber`. Field names were
- * established by cross-reference: an independently recovered proto agrees field-for-field, types
- * included.
+ * saved contacts; an unsaved group member usually carries just `formattedNumber`.
  */
 export function participantsOf(conversation: Conversation): readonly ConversationParticipant[] {
   return (conversation.participants ?? []).map((p) => ({
@@ -449,7 +447,7 @@ export async function listTopContacts(
 /**
  * GET_CONVERSATION (action 43). Note: id at field 1 here, field 2 in the type probe below.
  *
- * Does NOT go through `read`. The generated `Action43Response` is an empty stub: the recovery recovered
+ * Does NOT go through `read`. The generated `Action43Response` is an empty stub: the recovered schema has
  * the codec's name and none of its fields, so decoding with it put every byte in `$unknown` and the read
  * appeared to succeed while returning nothing. The envelope is decoded with the captured shape and the
  * payload with the generated `Conversation`.
@@ -491,8 +489,8 @@ export async function getConversationType(
  * Whether the paired phone's Messages app is the default SMS app — action 31's one boolean, as
  * Google's client reads it.
  *
- * `getCapabilities` (`the bundle, L58638-58650`) issues the empty request at session open, reads field 1
- * (`_.bt(a, 1)`) and fans it out to three capability flags that gate create-conversation, delete and
+ * `getCapabilities` (`the bundle, L60434-60446`) issues the empty request at session open, reads field 1
+ * (`_.Uq(a, 1)`) and fans it out to three capability flags that gate create-conversation, delete and
  * send LOCALLY — each of those paths returns a refusal without touching the relay when it is false
  * (confirmed in the bundle). A client that wants Google's behaviour reads this once after
  * connecting and refuses those three itself; the relay is not known to enforce it.
@@ -508,9 +506,8 @@ export async function isDefaultSmsApp(dispatcher: OperationDispatcher): Promise<
   return boolAt(response, 1);
 }
 
-/** Build a pagination cursor from a previous response's last item. */
 /**
- * Build a pagination cursor. The timestamp is MILLISECONDS — the unit the wire field
+ * Build a pagination cursor from a previous response's last item. The timestamp is MILLISECONDS — the unit the wire field
  * `lastItemTimestampMillis` carries — but an `InboundMessage` exposes `timestampMicros`, a thousand
  * times larger. Passing a message's micros in directly pages from the wrong point, silently, since both
  * are `bigint`. The parameter is named for its unit so that mismatch shows at the call site;

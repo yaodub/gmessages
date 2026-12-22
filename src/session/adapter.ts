@@ -23,7 +23,7 @@ export interface AdapterEndpoints {
   readonly receiveUrl: string;
   /** `Registration/RegisterRefresh`. Mints the Tachyon token; signed, never bearer-authenticated. */
   readonly registerRefreshUrl: string;
-  /** `messages.google.com/web/config`. A missing account email means the jar is dead (001, 018). */
+  /** `messages.google.com/web/config`. A missing account email means the jar is dead. */
   readonly configUrl: string;
   /**
    * The media endpoint, used by BOTH upload and download. Optional: absent means the media
@@ -38,8 +38,8 @@ export interface AdapterEndpoints {
 /**
  * The gen-derived seams. Injected rather than imported: `src/protocol/gen/` is regenerated
  * concurrently, so naming a generated message here would couple this module to a rename. The
- * envelope, its signature and the response shape are 007/008's; the config email is 001's; the
- * token bytes are 013's. This module only routes their results.
+ * envelope, its signature, the response shape, the config email and the token bytes all belong to
+ * the codecs (`codecs.ts`). This module only routes their results.
  */
 export interface AdapterCodecs {
   /**
@@ -51,13 +51,13 @@ export interface AdapterCodecs {
     auth: AuthHeader,
     resume: { readonly lastSeenMicros?: bigint; readonly nowMs: number },
   ) => NonNullable<RequestInit["body"]>;
-  /** Builds the `RegisterRefresh` body, signed against `signedAtMicros` (007/008). */
+  /** Builds the `RegisterRefresh` body, signed against `signedAtMicros`. */
   readonly buildRegisterRefresh: (signedAtMicros: bigint) => NonNullable<RequestInit["body"]>;
   /** Classifies a `RegisterRefresh` pblite response into the obligation union. */
   readonly parseRefreshResponse: (body: readonly JsonValue[]) => RefreshResponse;
   /** Pulls the account email out of the config probe body, or null when it identifies nobody. */
   readonly parseConfigIdentity: (text: string) => string | null;
-  /** The Tachyon token as stored is a string; the auth header wants its bytes (013, 104 bytes). */
+  /** The Tachyon token as stored is a string; the auth header wants its bytes (104 bytes). */
   readonly decodeAuthToken: (token: string) => Uint8Array;
 }
 
@@ -89,8 +89,7 @@ export interface SessionAdapter {
 }
 
 /**
- * Wire the `Transport` to satisfy the `SessionTransport` and `Rotator`. Pure assembly: the
- * design decisions and the two-writer hazard finding are in.
+ * Wire the `Transport` to satisfy the `SessionTransport` and `Rotator`. Pure assembly.
  */
 export function createSessionAdapter(deps: AdapterDeps): SessionAdapter {
   const { store, endpoints, codecs, fetchImpl, now, sleep } = deps;

@@ -1,5 +1,5 @@
 // `connect()` end to end, offline: a scripted fetch that plays the relay, a controllable long-poll body,
-// an injected clock and a real pairing's keys. What is asserted is the wiring the unit suites cannot see
+// an injected clock and a synthetic pairing's keys. What is asserted is the wiring the unit suites cannot see
 // — that every inbound block reaches the ack POST with Google's cadence and shape, that the cursor
 // advances into the store and back out in the next poll, that the payload slot is chosen by action, and
 // that the session-control signals on the stream (alerts, unpair, pair-route revoke, field 9, field 11)
@@ -14,6 +14,7 @@ import { generateRefreshKey } from "../src/crypto/keys.js";
 import { createPayloadCrypto } from "../src/crypto/payload-keys.js";
 import { NAMED_OPERATIONS, type NamedOperation } from "../src/dispatch/operation-names.js";
 import {
+  M_LIaSchema,
   M_gAaSchema,
   M_oAaSchema,
   ServerEventUnionSchema,
@@ -175,6 +176,8 @@ interface Recorded {
 interface HarnessConfig {
   readonly acks?: boolean;
   readonly sendMessageStatus?: () => number;
+  /** The session blob to connect with. Defaults to `SESSION_BLOB`. */
+  readonly session?: string;
 }
 
 async function harness(config: HarnessConfig = {}) {
@@ -207,7 +210,7 @@ async function harness(config: HarnessConfig = {}) {
 
   const options: ConnectOptions = {
     endpoints: ENDPOINTS,
-    session: SESSION_BLOB,
+    session: config.session ?? SESSION_BLOB,
     fetchImpl,
     onEvent: (event) => events.push(event),
     clock,
@@ -395,6 +398,35 @@ describe("delivery acks", () => {
   });
 });
 
+describe("the token refresh", () => {
+  const DEVICE_ID = "messages-web-0f9c1b2a-3d4e-5f60-7182-93a4b5c6d7e8";
+  const refreshBodies = (h: Awaited<ReturnType<typeof harness>>): unknown[][] =>
+    h.calls.filter((c) => c.url.includes("RegisterRefresh")).map((c) => parseLossless(c.body ?? "") as unknown[]);
+
+  test("carries the session's stored sign-in device id at field 13.1, and no attestation", async () => {
+    const h = await harness({
+      session: JSON.stringify({
+        version: 1,
+        jar: JAR,
+        pairing: { ...PAIRING, signInDeviceId: DEVICE_ID },
+        lastSeen: null,
+      }),
+    });
+    const bodies = refreshBodies(h);
+    expect(bodies.length).toBeGreaterThan(0);
+    for (const body of bodies) expect(body[12]).toEqual([[3, DEVICE_ID]]);
+    await h.client.stop();
+  });
+
+  test("a session written before the id was kept refreshes with field 13 empty, as it always did", async () => {
+    const h = await harness();
+    const bodies = refreshBodies(h);
+    expect(bodies.length).toBeGreaterThan(0);
+    for (const body of bodies) expect(body[12]).toEqual([]);
+    await h.client.stop();
+  });
+});
+
 describe("the resume cursor", () => {
   test("the first poll asks for the last minute; a block's field 3 becomes lastSeen and the next poll asks for lastSeen − 1", async () => {
     const h = await harness();
@@ -423,17 +455,65 @@ describe("the resume cursor", () => {
 });
 
 describe("payload slot routing", () => {
-  test("a response decrypts field 8 even when field 5 is non-empty", async () => {
+  test("a response decrypts field 8 when field 5 is empty", async () => {
     const h = await harness();
     h.stream().push(
       dataBlock({
         messageId: nextMessageId(),
-        message: rpcBytes({ f1: "req", f4: 6, f5: enc.encode("decoy"), f8: await h.cipher.encrypt(enc.encode("real")) }),
+        message: rpcBytes({ f1: "req", f4: 6, f8: await h.cipher.encrypt(enc.encode("real")) }),
       }),
     );
     await until(() => h.ofKind("response").length === 1, "the response");
     expect(new TextDecoder().decode(h.ofKind("response")[0]!.envelope.payload)).toBe("real");
     expect(h.ofKind("response")[0]!.envelope.messageId).toMatch(/^tachyon-/);
+    expect(h.ofKind("undecodable")).toHaveLength(0);
+    await h.client.stop();
+  });
+
+  test("a response with anything in field 5 is dropped: not decrypted, not delivered, its waiter left pending, still acked", async () => {
+    // Google's handler returns on such a block before it decrypts field 8 (the bundle, L59316-59319), with
+    // no flag since the 2026-12-18 build. Here that is an `undecodable` at the envelope stage, the event a
+    // failed decrypt produces. The field-8 ciphertext is VALID, so a reader that still decrypted it would
+    // settle the waiter below.
+    const h = await harness();
+    const listContacts = h.client.operations.issueRaw(op(6), enc.encode("q"));
+    await until(() => h.sendCalls().length >= 2, "the request POST");
+    const { requestId } = readSendBody(h.sendCalls()[1]!.body);
+
+    h.stream().push(
+      dataBlock({
+        messageId: "m-dropped",
+        message: rpcBytes({
+          f1: requestId,
+          f4: 6,
+          f5: enc.encode("decoy"),
+          f6: true,
+          f7: 1,
+          f8: await h.cipher.encrypt(enc.encode("would-settle")),
+        }),
+      }),
+    );
+    await until(() => h.ofKind("undecodable").length === 1, "the dropped block");
+    const dropped = h.ofKind("undecodable")[0]!;
+    expect(dropped.stage).toBe("envelope");
+    expect(dropped.cause.message).toMatch(/field 5/);
+    expect(h.ofKind("response")).toHaveLength(0);
+    const outcome = await Promise.race([listContacts.then(() => "settled"), settle().then(() => "pending")]);
+    expect(outcome).toBe("pending");
+
+    // The receipt is for the envelope: the dropped block is acked like any other.
+    await h.clock.advance(500);
+    await until(() => h.ackCalls().length === 1, "the ack POST");
+    expect((parseLossless(h.ackCalls()[0]!.body ?? "") as unknown[])[1]).toEqual(["m-dropped"]);
+
+    // And the stream goes on: the well-formed answer settles the same waiter.
+    h.stream().push(
+      dataBlock({
+        messageId: nextMessageId(),
+        message: rpcBytes({ f1: requestId, f4: 6, f6: true, f7: 1, f8: await h.cipher.encrypt(enc.encode("answer")) }),
+      }),
+    );
+    expect(new TextDecoder().decode(await listContacts)).toBe("answer");
     await h.client.stop();
   });
 
@@ -455,17 +535,44 @@ describe("payload slot routing", () => {
     await h.client.stop();
   });
 
-  test("a push whose field 5 is not the unpaired case still decrypts field 8", async () => {
+  test("a push whose field 5 is set and is not the unpaired case is dropped, whatever field 8 holds", async () => {
+    // Field 5 on a push is plaintext only when it parses to update case 14. Any other content there makes
+    // the block one Google's handler returns on, so neither slot is acted on: field 8 here is a VALID
+    // preemption alert stamped with this session's id, which would end the session if it were read.
+    const h = await harness();
+    for (const f5 of [userAlert(1), new Uint8Array([0xff, 0xff, 0xff])]) {
+      h.stream().push(
+        dataBlock({
+          messageId: nextMessageId(),
+          message: rpcBytes({ f1: h.sessionId, f4: 16, f5, f8: await h.cipher.encrypt(userAlert(1)) }),
+        }),
+      );
+    }
+    await until(() => h.ofKind("undecodable").length === 2, "the dropped pushes");
+    expect(h.ofKind("undecodable").map((e) => e.stage)).toEqual(["envelope", "envelope"]);
+    expect(h.ofKind("push")).toHaveLength(0);
+    expect(await deathOf(h.client.finished())).toBeNull();
+
+    // The same alert with field 5 empty IS read, so the drop above is the rule and not a dead harness.
+    h.stream().push(
+      dataBlock({ messageId: nextMessageId(), message: rpcBytes({ f1: h.sessionId, f4: 16, f8: await h.cipher.encrypt(userAlert(1)) }) }),
+    );
+    await expect(h.client.finished()).resolves.toEqual({ kind: "preempted", source: "alert", alertType: 1 });
+    expect(h.ofKind("push")).toHaveLength(1);
+  });
+
+  test("the pairing actions are never subject to the drop, even with both slots populated", async () => {
+    // 44/45/47 are plaintext by action, so a non-empty field 5 is their payload and not a violation.
     const h = await harness();
     h.stream().push(
       dataBlock({
         messageId: nextMessageId(),
-        message: rpcBytes({ f1: h.sessionId, f4: 16, f5: userAlert(5), f8: await h.cipher.encrypt(userAlert(6)) }),
+        message: rpcBytes({ f1: "req-45", f4: 45, f5: enc.encode("clear"), f8: await h.cipher.encrypt(enc.encode("ignored")) }),
       }),
     );
-    await until(() => h.ofKind("push").length === 1, "the push");
-    expect(h.ofKind("push")[0]!.update.case).toBe("userAlert");
-    expect(h.ofKind("push")[0]!.envelope.payload).toEqual(userAlert(6));
+    await until(() => h.ofKind("response").length === 1, "the response");
+    expect(new TextDecoder().decode(h.ofKind("response")[0]!.envelope.payload)).toBe("clear");
+    expect(h.ofKind("undecodable")).toHaveLength(0);
     await h.client.stop();
   });
 
@@ -476,6 +583,64 @@ describe("payload slot routing", () => {
     );
     await until(() => h.ofKind("response").length === 1, "the response");
     expect(h.ofKind("response")[0]!.envelope).toMatchObject({ finalBlock: true, blockIndex: 3, preempted: true });
+    await h.client.stop();
+  });
+});
+
+describe("push members this build does not act on", () => {
+  // The update oneof gained member 16 in the 2026-12-18 build (the bundle, L22636-22637), and Google's
+  // own push switch has no arm for it. A member this library has no handler for, or one a later build
+  // adds and the schema here does not declare, must pass through as an event and leave the stream alive.
+  const push = async (h: Awaited<ReturnType<typeof harness>>, update: Uint8Array): Promise<void> => {
+    h.stream().push(
+      dataBlock({ messageId: nextMessageId(), message: rpcBytes({ f1: h.sessionId, f4: 16, f8: await h.cipher.encrypt(update) }) }),
+    );
+  };
+  /** A oneof member the schema does not declare, as a submessage `{1: "x"}`. */
+  const undeclaredMember = (field: number): Uint8Array =>
+    new BinaryWriter().tag(field, WireType.LengthDelimited).bytes(new Uint8Array([0x0a, 0x01, 0x78])).finish();
+
+  test("member 16 is delivered as a push under its generated case, and nothing acts on it", async () => {
+    const h = await harness();
+    await push(h, updateBytes({ case: "f16", value: create(M_LIaSchema, { f2: 1785000000000000n }) }));
+    await until(() => h.ofKind("push").length === 1, "the member-16 push");
+    const event = h.ofKind("push")[0]!;
+    expect(event.update.case).toBe("f16");
+    expect(h.ofKind("undecodable")).toHaveLength(0);
+    expect(await deathOf(h.client.finished())).toBeNull();
+    await h.client.stop();
+  });
+
+  test("a member the schema does not declare reads as an empty update; the stream and the session go on", async () => {
+    const h = await harness();
+    await push(h, undeclaredMember(17));
+    await push(h, undeclaredMember(900));
+    await until(() => h.ofKind("push").length === 2, "the undeclared pushes");
+    for (const event of h.ofKind("push")) {
+      expect(event.update.case).toBeUndefined();
+      // The bytes are still there for a caller that knows the member.
+      expect(event.envelope.payload.length).toBeGreaterThan(0);
+    }
+    expect(h.ofKind("undecodable")).toHaveLength(0);
+    expect(await deathOf(h.client.finished())).toBeNull();
+
+    // A declared push after them is still read and still acted on.
+    await push(h, userAlert(2));
+    await until(() => h.ofKind("push").length === 3, "the alert after them");
+    expect(h.ofKind("push")[2]!.update.case).toBe("userAlert");
+    await h.client.stop();
+  });
+
+  test("a declared member that will not parse is an `undecodable` at the update stage, never a throw", async () => {
+    // Member 16 as a truncated submessage: a length prefix promising more bytes than follow.
+    const h = await harness();
+    await push(h, new Uint8Array([0x82, 0x01, 0x05, 0x0a]));
+    await until(() => h.ofKind("undecodable").length === 1, "the undecodable push");
+    expect(h.ofKind("undecodable")[0]!.stage).toBe("update");
+    expect(await deathOf(h.client.finished())).toBeNull();
+
+    await push(h, userAlert(2));
+    await until(() => h.ofKind("push").length === 1, "the alert after it");
     await h.client.stop();
   });
 });
@@ -641,6 +806,30 @@ describe("session-control signals", () => {
     h.stream().push(dataBlock({ messageId: nextMessageId(), route: 14, message: pairEventBytes(5) }));
     await expect(h.client.finished()).resolves.toEqual({ kind: "unpaired" });
     expect(h.ofKind("pair-event")[1]?.revoked).toBe(true);
+  });
+
+  test("a block on any other route is not read: nothing is emitted, nothing breaks, and the stream goes on", async () => {
+    // Google's handler reads a block as RPC data only on route 19 and looks at route 14 for a revoke; any
+    // other route it leaves alone. Such a block is not an RPC message, so parsing it as one fails: that
+    // was the `undecodable` seen in the backlog right after a live pairing.
+    const h = await harness();
+    const notRpcData = new Uint8Array([0xff, 0xff, 0xff, 0xff, 0x0f, 0x07, 0x01]);
+    h.stream().push(dataBlock({ messageId: nextMessageId(), route: 7, message: notRpcData }));
+    // A real pair event afterwards proves the stream kept going past it.
+    h.stream().push(dataBlock({ messageId: nextMessageId(), route: 14, message: pairEventBytes(1) }));
+    await until(() => h.ofKind("pair-event").length === 1, "the pair event after the other-route block");
+    expect(h.ofKind("undecodable")).toHaveLength(0);
+    expect(h.ofKind("response")).toHaveLength(0);
+    expect(h.ofKind("push")).toHaveLength(0);
+    expect(await deathOf(h.client.finished())).toBeNull();
+  });
+
+  test("the same bytes on the data route ARE read, and reported as undecodable", async () => {
+    // The control for the test above: it is the route that spares the block, not the bytes.
+    const h = await harness();
+    h.stream().push(dataBlock({ messageId: nextMessageId(), route: 19, message: new Uint8Array([0xff, 0xff, 0xff, 0xff, 0x0f, 0x07, 0x01]) }));
+    await until(() => h.ofKind("undecodable").length === 1, "the undecodable event");
+    expect(h.ofKind("undecodable")[0]).toMatchObject({ stage: "envelope" });
   });
 
   test("response field 9 terminates as preempted only once BROWSER_ACTIVE has confirmed us, for a request under the current session id", async () => {

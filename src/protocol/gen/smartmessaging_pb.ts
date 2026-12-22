@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names-20260918.json
-// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
+// Source: build/union-20261218.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20261218.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20261218.json --codecs=build/codecs-20261218.json --overlay=gm/overlay/names-20261218.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -33,7 +33,7 @@ export const file_smartmessaging: GenFile = /*@__PURE__*/
   fileDesc("ChRzbWFydG1lc3NhZ2luZy5wcm90bxIOc21hcnRtZXNzYWdpbmciUwocR2V0Q29udGVudERlY29yYXRpb25SZXNwb25zZRIzCgZoZWFkZXIYASABKAsyIy5idWdsZS5NX0Fja01lc3NhZ2VzUmVzcG9uc2VfZmllbGQxIkoKG0dldENvbnRlbnREZWNvcmF0aW9uUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXISDAoEdHlwZRgCIAEoBWIGcHJvdG8z", [file_bugle]);
 
 /**
- * _.kPa  [stub]
+ * _.sZa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message smartmessaging.GetContentDecorationResponse
@@ -55,7 +55,7 @@ export const GetContentDecorationResponseSchema: GenMessage<GetContentDecoration
   messageDesc(file_smartmessaging, 0);
 
 /**
- * aYa  [stub]
+ * Bbb  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message smartmessaging.GetContentDecorationRequest

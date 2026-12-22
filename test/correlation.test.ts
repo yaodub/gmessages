@@ -1,4 +1,4 @@
-// Verifies. The assertion that matters most is the last one in every suite: the
+// Verifies the correlation registry. The assertion that matters most is the last one in every suite: the
 // pending map is EMPTY after each terminal outcome, because a leak here is one entry per lost
 // response, forever, and size-zero is the cheap check that catches it.
 //
@@ -103,8 +103,8 @@ describe("timeouts", () => {
   });
 
   test("a per-request timeout overrides the registry's, and the error names the one that applied", async () => {
-    // UPDATE_CONVERSATION waits 15 s in Google's client where everything else waits 600 s
-    // (`rW: 15E3`, mw_b:62223); the override is what carries that difference.
+    // Google's 2026-07-30 build gave UPDATE_CONVERSATION 15 s where everything else waits 600 s
+    // (`rW: 15E3`); the override is what carries such a difference.
     const { registry, advance } = makeRegistry();
     const short = registry.register("short", { timeoutMs: 1_000 });
     const long = registry.register("long");
@@ -179,7 +179,7 @@ describe("multi-block replies", () => {
   });
 
   test("a single-block reply flagged final with index 1 resolves at once", async () => {
-    // The corollary in §4.2: ordinary replies carry field 6 set and field 7 = 1.
+    // Ordinary replies carry field 6 set and field 7 = 1.
     const { registry } = makeBlockRegistry();
     const a = registry.register("a");
     expect(registry.settle("a", { tag: "only", blockIndex: 1, finalBlock: true })).toBe(true);

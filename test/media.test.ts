@@ -1,4 +1,4 @@
-//. The media flows, offline. `fetch` is a stub, so nothing leaves the process.
+// The media flows, offline. `fetch` is a stub, so nothing leaves the process.
 
 import { describe, expect, test } from "vitest";
 import { create, toBinary } from "@bufbuild/protobuf";
@@ -219,7 +219,7 @@ describe("download", () => {
   });
 
   test("a zero-length key is treated as no key, not refused: an unencrypted attachment downloads", async () => {
-    // #19: an empty key is how an unencrypted attachment arrives, the same normal case as `undefined`.
+    // An empty key is how an unencrypted attachment arrives, the same normal case as `undefined`.
     // It used to throw the "32 bytes" error, making the download of an unencrypted file impossible.
     const raw = new Uint8Array([1, 2, 3]);
     const server = (async () => new Response(raw, { status: 200 })) as typeof fetch;
@@ -233,7 +233,7 @@ describe("download", () => {
 
   test("mime defaults when the server sends none", async () => {
     const server = (async () => new Response(new Uint8Array([1]), { status: 200 })) as typeof fetch;
-    // Response adds a text default, so assert this client pass through whatever arrives rather than inventing.
+    // Response adds a text default, so assert that whatever arrives is passed through rather than invented.
     expect((await downloadMedia(deps(server), "m")).mimeType).toBeTruthy();
   });
 });

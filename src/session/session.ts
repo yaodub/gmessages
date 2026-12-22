@@ -20,7 +20,7 @@ export const DEFAULT_ROTATION_FALLBACK_SECONDS = 600;
 /**
  * Cadence of the timer-driven correlation sweep. The loop also sweeps per received chunk, but a stalled
  * stream delivers no chunks, so without a clock of its own a pending request never times out. One second
- * is what Google's stream watchdog polls at (`_.Ih(1E3)`, the bundle, L37400).
+ * is what Google's stream watchdog polls at (`_.ei(1E3)`, the bundle, L40747).
  */
 export const CORRELATION_SWEEP_MS = 1000;
 
@@ -59,11 +59,11 @@ export type RefreshResponse =
   /** The token submessage is absent. Not a default, not a degraded mode. */
   | { readonly kind: "no-token-data" };
 
-/** The policy hooks the session hands to the receive loop. Everything else is 017's. */
+/** The policy hooks the session hands to the receive loop. Everything else is the loop's own. */
 export interface ReceiveStreamOptions {
   readonly signal: AbortSignal;
   readonly onFrame: (frame: RawFrame) => void;
-  /** the `expireOverdue`, driven per chunk and per iteration by the loop. */
+  /** The registry's `expireOverdue`, driven per chunk and per iteration by the loop. */
   readonly sweep: () => void;
   /**
    * Runs before every attempt: every attempt bears the token, so every attempt is gated. With
@@ -113,13 +113,14 @@ export interface CorrelationSink {
  * Why a session stopped being usable, from `finished()` or `onDead`. Safe to log — no arm carries a
  * credential. Two arms name a recovery: `jar-dead` means the cookies no longer authenticate and the
  * recovery is a fresh session import, not a retry; `unpaired` means the relay or the phone revoked the
- * pairing (gRPC NOT_FOUND, "re-registration needed", the bundle, L37445), so a fresh jar will not help and only
+ * pairing (gRPC NOT_FOUND, "re-registration needed", the bundle, L40794), so a fresh jar will not help and only
  * re-pairing will. `preempted` means another client took the active session; `source` says whether a
  * user-alert push or a response's not-active flag said so, and `alertType` carries the alert's type. Either
  * signal counts only for THIS session's id, so a restart that retires its predecessor does not report it.
  * `attestation-required` means the relay refused a token refresh until the client proves, through BotGuard,
- * that it is a real browser (gRPC PERMISSION_DENIED with TachyonError 49). This library cannot, so neither
- * a retry nor a fresh jar helps. See `TACHYON_ERROR_ATTESTATION_REQUIRED`.
+ * that it is a real browser (gRPC PERMISSION_DENIED with TachyonError 49). On a running session this
+ * library never answers that: there is no person to mint an attestation, so neither a retry nor a fresh
+ * jar helps. Pairing is different, see `pairFromCookies`' `onAttestationRequired`.
  */
 export type DeathReason =
   | { readonly kind: "jar-dead" }
@@ -208,8 +209,8 @@ export type RotationEvent =
     };
 
 /**
- * Consecutive no-effect rotations before this client call the session dying. Three: one no-effect is a
- * timing coincidence, but the controlled run showed a superseded session no-effects on EVERY
+ * Consecutive no-effect rotations before the session counts as dying. Three: one no-effect is a
+ * timing coincidence, but a superseded session was measured to no-effect on EVERY
  * offered token, so a short run is unambiguous and fires well before the ~2h death.
  */
 const STALL_THRESHOLD = 3;
@@ -252,7 +253,7 @@ export interface SessionOptions {
   readonly rotationFallbackSeconds?: number;
   /**
    * Silence watchdog for the receive stream: rebind when no frame (heartbeats count) has arrived for
-   * this long. OFF by default. Google's threshold is page-injected (`B0j7sf`, the bundle, L42301) and not in the
+   * this long. OFF by default. Google's threshold is page-injected (`B0j7sf`, the bundle, L45828) and not in the
    * bundle, so there is no value to copy — set one from a measured heartbeat cadence, with margin.
    */
   readonly silenceTimeoutMs?: number;
@@ -273,14 +274,20 @@ export class NotPairedError extends GmessagesError {
 }
 
 /**
- * The relay demanded a client attestation (BotGuard) before it would issue a token. Terminal: this library
- * does not run BotGuard, and retrying or importing fresh cookies gets the same answer.
+ * The relay demanded a client attestation (BotGuard) before it would issue a token, and none it accepts
+ * was supplied.
+ *
+ * From `pairFromCookies`: no `onAttestationRequired` was given, it resolved with null, or the relay refused
+ * the one retry that carried its result. From `connect()` and on a running session: always terminal,
+ * because nothing there asks a person. This library does not run BotGuard. It carries an attestation a
+ * person minted in their own browser, at pairing only: see docs/ATTESTATION.md.
  */
 export class AttestationRequiredError extends GmessagesError {
   constructor() {
     super(
-      "the relay requires a client attestation (BotGuard) for this account, which this library cannot " +
-        "provide: gRPC PERMISSION_DENIED with TachyonError 49",
+      "the relay requires a browser attestation (BotGuard) for this account and none it accepts was " +
+        "supplied: gRPC PERMISSION_DENIED with TachyonError 49. At pairing, a person can mint one in their " +
+        "own browser (see onAttestationRequired)",
     );
     this.name = "AttestationRequiredError";
   }
@@ -308,10 +315,6 @@ function isUnauthorized(error: unknown): boolean {
 }
 
 /**
- * Does this error say the registration no longer exists? HTTP 404 is gRPC NOT_FOUND (`xpa`, the bundle, L11758),
- * which Google's client treats as "re-registration needed" (the bundle, L37445). Structural, as above.
- */
-/**
  * Is this the relay's attestation challenge (PERMISSION_DENIED plus TachyonError 49)? Structural for the same
  * reason as {@link isUnauthorized}. The transport exports the same check as `isAttestationChallenge`, and the
  * code is `TACHYON_ERROR_ATTESTATION_REQUIRED` there.
@@ -325,6 +328,10 @@ function isAttestationRequired(error: unknown): boolean {
   );
 }
 
+/**
+ * Does this error say the registration no longer exists? HTTP 404 is gRPC NOT_FOUND (`Pda`, the bundle, L2467),
+ * which Google's client treats as "re-registration needed" (the bundle, L40794). Structural, as above.
+ */
 function isNotFound(error: unknown): boolean {
   if (typeof error !== "object" || error === null) return false;
   return (error as { status?: unknown }).status === 404;
@@ -591,8 +598,7 @@ export class Session {
       this.stopTimers();
       // Name the cause. A 401 from the first authenticated call means these credentials are finished,
       // and `JarDeadError` says so; re-throwing the raw transport error leaves a caller to guess
-      // between dead cookies, a revoked pairing and a broken relay. Diagnosing exactly that took a
-      // whole session once.
+      // between dead cookies, a revoked pairing and a broken relay.
       if (isAttestationRequired(error)) throw new AttestationRequiredError();
       throw isUnauthorized(error) ? new JarDeadError() : error;
     }
@@ -625,8 +631,8 @@ export class Session {
       failure = error;
       failed = true;
     }
-    // Re-check AFTER the await: the session may have died, been stopped, or been revived under a new
-    // loop while `rotator.cycle` was in flight. Any of those means this cycle no longer owns the loop.
+    // Re-check AFTER the await: the session may have died or been stopped, or a newer loop may
+    // have started, while `rotator.cycle` was in flight. Any of those means this cycle no longer owns the loop.
     if (!this.rotationCurrent(epoch)) return;
     if (failed) this.emitRotation({ kind: "error", error: failure });
 
@@ -811,7 +817,7 @@ export class Session {
       return;
     }
     if (isNotFound(error)) {
-      // NOT_FOUND from RegisterRefresh: the registration is gone (the bundle, L37445), so no later attempt can
+      // NOT_FOUND from RegisterRefresh: the registration is gone (the bundle, L40794), so no later attempt can
       // mint a token. Retrying to expiry, as before, only postponed the verdict and hid its name.
       this.die({ kind: "unpaired" });
       return;
@@ -846,7 +852,7 @@ export class Session {
           try {
             // Forced past the freshness gate on `"unauthorized"`: the relay has just refused a token the
             // gate still reads as fresh, and Google answers that with RegisterRefresh then a rebind
-            // (the bundle, L37443).
+            // (the bundle, L40791-40792).
             if (cause === "unauthorized") await this.refreshNow();
             else await this.ensureFreshToken();
           } catch (error) {
@@ -896,11 +902,11 @@ export class Session {
   }
 
   private handleStreamExit(exit: LoopExit): void {
-    // "aborted" only ever happens because this client asked: stop, terminate, or a jar swap.
+    // "aborted" only ever happens because this client asked.
     if (exit.kind !== "fatal") return;
     // The loop has already spent its one refresh-and-rebind on a 401, so a 401
     // that reaches here survived it: the credentials are finished, the verdict every other path gives.
-    // A 404 is gRPC NOT_FOUND, "re-registration needed" (the bundle, L37445): the pairing is gone.
+    // A 404 is gRPC NOT_FOUND, "re-registration needed" (the bundle, L40794): the pairing is gone.
     if (exit.status === 401) this.die({ kind: "jar-dead" });
     else if (exit.status === 404) this.die({ kind: "unpaired" });
     else this.die({ kind: "stream-fatal", status: exit.status });

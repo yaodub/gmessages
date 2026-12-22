@@ -13,7 +13,7 @@ import type { ServerEventUnion } from "../protocol/gen/bugle_pb.js";
  *     1 "SMS"       delivered over SMS
  *
  * Only the codes the relay NAMED are listed. Field 5 is not special to these two: Google's own client
- * reads it for EVERY code and shows it verbatim as the status text (the bundle, L56662), and
+ * reads it for EVERY code and shows it verbatim as the status text (the bundle, L58058), and
  * `InboundMessage.statusLabel` passes it through the same way. The relay simply populated it on these
  * two and left it empty on every other code seen so far, so this map stays at two entries and the rest
  * are recorded as bare numbers in `SEEN_STATUS_CODES` — an unnamed code is still worth knowing about,
@@ -48,19 +48,21 @@ export const STATUS_DELETED = 300;
 
 /**
  * The codes Google's client marks as system rows (thread created, protocol switch and the like) rather
- * than messages: 200–211 and 217, from the bundle's own switch (L56578-56594). The same passage marks a
- * row a system row when `Message` field 16 is set, whatever the status; {@link isSystemRow} checks both.
+ * than messages: 200–211 and 217, and since the 2026-12-18 build also 255–258, 262, 263, 266, 267, 269
+ * and 270, from the bundle's own switch (L57940-57966). The same passage marks a row a system row when
+ * `Message` field 16 is set, whatever the status; {@link isSystemRow} checks both.
  * 229, seen live, is NOT in Google's list and reads as `unknown` from {@link directionOf}.
  */
 export const SYSTEM_STATUS_CODES: ReadonlySet<number> = new Set([
   200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 217,
+  255, 256, 257, 258, 262, 263, 266, 267, 269, 270,
 ]);
 
 /**
  * Which way a message went, read off its status code the way Google's client does.
  *
  * `outgoing` is the range [1, 100): the bundle derives its outgoing flag as `status >= 1 && status < 100`
- * (L56639). `incoming` is 100–199, which is where every received message and every MMS-download state
+ * (L58019). `incoming` is 100–199, which is where every received message and every MMS-download state
  * sits ({@link mmsDownloadStateOf}). `system` is {@link SYSTEM_STATUS_CODES}. Everything else, including
  * 0 (no status block), {@link STATUS_DELETED} and the live-seen 229, is `unknown`.
  */
@@ -108,8 +110,8 @@ export const STATUS_RCS_DISPLAYED = 11;
 export const STATUS_SENDING = 5;
 
 /**
- * Google's own grouping of outbound codes, from the status switch in its message model (`j5a`, the
- * bundle, L56486-56533). The bundle groups by NUMBER only — its app-status enum carries no names — so
+ * Google's own grouping of outbound codes, from the status switch in its message model (`Oab`, the
+ * bundle, L57848-57895). The bundle groups by NUMBER only — its app-status enum carries no names — so
  * the state names below are this library's measured ones ({@link STATUS_SENDING} and friends), and
  * each set is the switch's arm verbatim.
  *
@@ -148,7 +150,7 @@ export type DeliveryState =
  * so an application that waits for one waits forever. Passing the type makes that answerable — `accepted` on
  * an SMS thread is a terminal state, and the same code on RCS is not.
  *
- * The groupings are Google's (the bundle, L56486): the measured codes 5/1/2/11 each sit in an arm with
+ * The groupings are Google's (the bundle, L57848): the measured codes 5/1/2/11 each sit in an arm with
  * others, and every arm is honoured, so a send that fails no longer reads as `unknown` forever.
  */
 export function deliveryStateOf(statusCode: number, conversationType?: number): DeliveryState {
@@ -163,8 +165,8 @@ export function deliveryStateOf(statusCode: number, conversationType?: number): 
           : STATUS_FAILED_CODES.has(statusCode)
             ? "failed"
             : "unknown";
-  // Honour `conversationType`, which the doc above promises is load-bearing and the body previously
-  // ignored: SMS has no delivery signal, so a code that reads as `delivered`/`read` cannot mean that on
+  // Honour `conversationType`, which the doc above says is load-bearing:
+  // SMS has no delivery signal, so a code that reads as `delivered`/`read` cannot mean that on
   // an SMS thread — cap it at the terminal `accepted`. Only cap when the type is KNOWN to be SMS; an
   // absent type leaves the raw reading rather than guessing SMS and hiding a real RCS delivery.
   if (conversationType === CONVERSATION_TYPE_SMS && (state === "delivered" || state === "read")) {
@@ -182,8 +184,8 @@ export function reportsDelivery(conversationType: number): boolean {
 }
 
 /**
- * Google's failure-reason index for a failed code: the bundle's `l5a` switch (L56553-56574), consulted
- * only once a message reads as `failed` (L56662). The bundle maps a reason to a NUMBER and never to a
+ * Google's failure-reason index for a failed code: the bundle's `Qab` switch (L57915-57936), consulted
+ * only once a message reads as `failed` (L58058). The bundle maps a reason to a NUMBER and never to a
  * string, so the values are reproduced as numbers and nothing here pretends to know what 6 means.
  * Code 8 is `failed` with no arm here at all, so it maps to nothing.
  */
@@ -209,7 +211,7 @@ export function failureReasonOf(statusCode: number): number | null {
 }
 
 /**
- * The three arms Google's status switch (the bundle, L56517-56530) reserves for incoming MMS whose
+ * The three arms Google's status switch (the bundle, L57879-57892) reserves for incoming MMS whose
  * media is still on the carrier's server. The bundle assigns them its app-status values 9, 10 and 11
  * and labels none of them, so these names are those values — a grouping, not a meaning. What is
  * known: all three sit in the incoming range, and 105 is the one code the not-ready filter singles out
@@ -251,7 +253,7 @@ export function mmsDownloadStateOf(statusCode: number): MmsDownloadState | null 
  * not, which is a legitimate state (encryption is flag-gated in the client) rather than an error.
  *
  * `fileName` is advisory in both directions and useless as an identifier: the relay renamed a sent
- * `this library-probe.png` to `14525`, and an inbound photo arrived as `Attachment0`.
+ * PNG to `14525`, and an inbound photo arrived as `Attachment0`.
  */
 export interface InboundAttachment {
   /**
@@ -277,19 +279,21 @@ export interface InboundAttachment {
   readonly sizeBytes: bigint;
   readonly fileName: string;
   /**
-   * `M_oBa` field 7: an inline preview, which Google's client renders as `image/jpeg` unconditionally
-   * for both images and videos (a video's poster frame) — the bundle, L57141-57146 and L57187-57192.
+   * `M_oBa` field 7: an inline preview. For an image Google's client renders it as `image/jpeg`
+   * unconditionally (the bundle, L57653-57665). For a video it is the poster frame, typed by the
+   * thumbnail block's MIME when that is one of the image types Google's client knows and as `image/jpeg`
+   * otherwise (the bundle, L57698-57702); {@link thumbnailMimeType} carries the block's value.
    * No fetch needed, and empty when the relay sent none. A preview, not the media: the full bytes are
    * behind {@link mediaId}.
    */
   readonly previewBytes: Uint8Array;
   /**
    * The thumbnail's own handle on the media endpoint, with {@link thumbnailKey} as its key — the pair
-   * Google's model surfaces beside the full-size id (L56263-56264). Read the way the 2026-09-18 build
-   * reads it (`the bundle, L56341-56346`): the field-15 thumbnail block's field 15 when present, else
+   * Google's model surfaces beside the full-size id (L57612-57613). Read the way the 2026-09-18 build
+   * reads it (`the bundle, L57693-57699`): the field-15 thumbnail block's field 15 when present, else
    * `M_oBa` field 9. A video carries its thumbnail in the block; everything else in 9/12.
    * Fetching it with `downloadMedia(thumbnailMediaId, thumbnailKey)` is the natural reading and is
-   * how the bundle treats the id (as an already-uploaded one, L53762), but that fetch has not been
+   * how the bundle treats the id (as an already-uploaded one, L54793), but that fetch has not been
    * exercised here. Empty when absent.
    */
   readonly thumbnailMediaId: string;
@@ -300,13 +304,13 @@ export interface InboundAttachment {
   readonly thumbnailKey: Uint8Array;
   /**
    * The thumbnail's MIME type: the field-15 block's field 17, else `image/jpeg`, which is Google's own
-   * fallback (`the bundle, L56347-56348`). Only the block can say otherwise, so for everything but a
+   * fallback (`the bundle, L57700-57701`). Only the block can say otherwise, so for everything but a
    * video with a thumbnail block this is `image/jpeg`.
    */
   readonly thumbnailMimeType: string;
   /**
-   * `M_oBa` field 13, the int64 Google's own accessor calls `getDuration` (L17250) and its readers pass
-   * through for audio and video (L56254, L56332). The UNIT is not established: the bundle copies the
+   * `M_oBa` field 13, the int64 Google's own accessor calls `getDuration` (L22233) and its readers pass
+   * through for audio and video (L57603, L57685). The UNIT is not established: the bundle copies the
    * number without scaling it anywhere in the captured chunks, so it is passed through the same way,
    * as the raw value. Zero when absent or for anything that is not audio or video.
    */
@@ -333,7 +337,7 @@ export interface InboundMessage {
   readonly statusLabel: string | null;
   /**
    * `Message` field 11, the message type. Google's model passes 1–6 through and reads anything else as
-   * 0 (the bundle, L56535); the raw value is kept here. The one type with an established consequence is
+   * 0 (the bundle, L57897); the raw value is kept here. The one type with an established consequence is
    * 3, which changes what {@link isRenderable} means.
    */
   readonly messageType: number;
@@ -368,11 +372,13 @@ function textOf(message: Message): string {
     .join("");
 }
 
-/** Attachments: `M_sBa`'s oneof at case f3, the branch text does not take. */
 /**
- * The thumbnail triple, block first: `f15.f15 || f9`, `f15.f16 || f12`, `f15.f17 ?? "image/jpeg"`, in
- * the order the 2026-09-18 build reads them (`the bundle, L56341-56348`). An empty block value falls
- * through exactly as Google's `||` does.
+ * The thumbnail triple, block first, in the order Google's client reads them (`the bundle, L57693-57701`):
+ * the id is `f15.f15 || f9`; the key is the block's `f16` when its `byteLength > 0` and `f12` otherwise,
+ * an explicit length test since the 2026-12-18 build; the MIME is `f15.f17`, which Google's client then
+ * passes through its list of known image types and replaces with `"image/jpeg"` when it is not on it.
+ * This reader applies the same empty-falls-through rule to all three and carries the block's MIME as
+ * sent, defaulting only an empty one.
  */
 function thumbnailOf(
   media: M_oBa,
@@ -386,6 +392,7 @@ function thumbnailOf(
   };
 }
 
+/** Attachments: `M_sBa`'s oneof at case f3, the branch text does not take. */
 function attachmentsOf(message: Message): readonly InboundAttachment[] {
   const out: InboundAttachment[] = [];
   for (const part of message.f10 ?? []) {
@@ -417,7 +424,7 @@ function reactionsOf(message: Message): readonly string[] {
 /**
  * Is this raw row a system event rather than a message? Google's client answers yes when `Message`
  * field 16 is set, or else when the status is one of {@link SYSTEM_STATUS_CODES} (the bundle,
- * L56578-56594), and renders such rows as events, not bubbles. Exposed on the raw `Message` because
+ * L57940-57966), and renders such rows as events, not bubbles. Exposed on the raw `Message` because
  * field 16 lives there; {@link InboundMessage.isSystemRow} carries the same answer downstream.
  */
 export function isSystemRow(message: Message): boolean {
@@ -426,9 +433,9 @@ export function isSystemRow(message: Message): boolean {
 
 /**
  * Would Google's client render this update, or log it as "parts are not ready for rendering" and
- * drop it? Exactly the bundle's predicate (L57982-57988): the update passes when the status is
+ * drop it? Exactly the bundle's predicate (L59765-59771): the update passes when the status is
  * {@link STATUS_DELETED} (300), or the message type is 3 and the status is not 105, or the message has
- * at least one part and every part has its content oneof set (L58016-58019). An MMS the phone is still
+ * at least one part and every part has its content oneof set (L59800-59803). An MMS the phone is still
  * downloading arrives as a part with no content and fails the last test; its content follows on a
  * later push. `messagesOf` yields it regardless, so a consumer that only wants renderable rows checks
  * here or reads {@link InboundMessage.isRenderable}.
@@ -446,8 +453,8 @@ export function isRenderable(message: Message): boolean {
  *
  * The relay has started leaving field 1 empty, as it already does for a conversation's (see
  * `conversationIdOf`). Google's 20261201 client handles it the same way: its dedupe key is
- * `f1 || f24.f1` (the bundle, L60071), and the id its model writes into delete, reaction and full-size
- * media requests is f24's first string (L58480, via `_.nq`). The 20260918 client read field 1 alone.
+ * `f1 || f24.f1` (the bundle, L59763), and the id its model writes into delete, reaction and full-size
+ * media requests is f24's first string (L58048, via `_.Sq`). The 20260918 client read field 1 alone.
  * Field 1 is still preferred where present, so a record from before the change reads exactly as it did.
  */
 export function messageIdOf(message: Message): string {
@@ -458,7 +465,7 @@ export function messageIdOf(message: Message): string {
  * The conversation a message belongs to: field 7, or else the conversation-identity block at field 23.
  *
  * Field 23 is the same identity block a `Conversation` carries at field 31, and it is where Google's client
- * takes a message's conversation from, in both 20260918 and 20261201 (the bundle, L58403).
+ * takes a message's conversation from, in both 20260918 and 20261201 (the bundle, L57970).
  */
 export function messageConversationIdOf(message: Message): string {
   return message.conversationId || message.f23?.f1 || "";
@@ -549,7 +556,7 @@ export type MessageEvent =
  * wins over any content change on the same push. With the status unchanged, `update` fires when the
  * text, the attachments' media ids or the reaction set differ from the last sighting, and nothing else
  * counts. Google's own client keeps only a per-message push timestamp and drops an update solely for
- * being OLDER than the last one (the bundle, L57971-57981): a same-status re-push with new content is
+ * being OLDER than the last one (the bundle, L59758-59764 and L59794-59799): a same-status re-push with new content is
  * a legitimate update there, and this tracker now agrees rather than swallowing a resolved attachment.
  * The push timestamp itself is not on {@link InboundMessage}, so a stale re-push is not detected here.
  */

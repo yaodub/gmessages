@@ -1,9 +1,5 @@
-//. The send path, offline. No account, no network, and the dispatcher is a spy that
+// The send path, offline. No account, no network, and the dispatcher is a spy that
 // records whether it was called at all.
-//
-// The suite that matters is the allowlist. Every other test here checks a shape; these check that a
-// message cannot reach a phone it was not meant for, which is the only failure in this file that
-// cannot be undone.
 
 import { describe, expect, test, vi } from "vitest";
 import { create, fromBinary } from "@bufbuild/protobuf";
@@ -74,7 +70,7 @@ describe("media send (derived M_oBa)", () => {
   };
 
   test("selects the MEDIA branch of the oneof, not the text branch", () => {
-    // The whole point: `M_sBa` case f3 rather than f2. this library could not construct this branch at all before.
+    // The whole point: `M_sBa` case f3 rather than f2.
     const bytes = buildMediaSendPlaintext({ conversationId: "100", participantId: "2" }, MEDIA, "tmp_1");
     const part = fromBinary(M_QsSchema, bytes).content?.f10?.[0];
     expect(part?.value.case).toBe("f3");
@@ -88,8 +84,7 @@ describe("media send (derived M_oBa)", () => {
 
   test("honours forceRcs, which the media path used to discard", () => {
     // `Omit<SendParams, "text">` KEEPS `forceRcs`, so the parameter was accepted and then ignored: an
-    // explicit RCS request went out as MMS. Same defect `SendParams.forceRcs` documents for text, which
-    // was fixed there and missed here.
+    // explicit RCS request went out as MMS. Same defect `SendParams.forceRcs` documents for text.
     const on = buildMediaSendPlaintext(
       { conversationId: "100", participantId: "2", forceRcs: true },
       MEDIA,

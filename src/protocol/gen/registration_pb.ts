@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names-20260918.json
-// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
+// Source: build/union-20261218.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20261218.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20261218.json --codecs=build/codecs-20261218.json --overlay=gm/overlay/names-20261218.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -30,10 +30,10 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file registration.proto.
  */
 export const file_registration: GenFile = /*@__PURE__*/
-  fileDesc("ChJyZWdpc3RyYXRpb24ucHJvdG8SDHJlZ2lzdHJhdGlvbiJOChZSZWdpc3RlclJlZnJlc2hSZXF1ZXN0Eh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlchIVCgJpZBgCIAEoCzIJLmJ1Z2xlLklkIloKF1JlZ2lzdGVyUmVmcmVzaFJlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDESCgoCZjkYCSABKAwiVQoSU2lnbkluR2FpYVJlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDESCgoCZjMYAyABKAwiNQoURGVsZXRlQWNjb3VudFJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIkwKFURlbGV0ZUFjY291bnRSZXNwb25zZRIzCgZoZWFkZXIYASABKAsyIy5idWdsZS5NX0Fja01lc3NhZ2VzUmVzcG9uc2VfZmllbGQxIjQKE0xpbmtJZGVudGl0eVJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIksKFExpbmtJZGVudGl0eVJlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDEiNgoVTGlzdElkZW50aXRpZXNSZXF1ZXN0Eh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlciJNChZMaXN0SWRlbnRpdGllc1Jlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDEiOAoXTG9va3VwUmVnaXN0ZXJlZFJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIk8KGExvb2t1cFJlZ2lzdGVyZWRSZXNwb25zZRIzCgZoZWFkZXIYASABKAsyIy5idWdsZS5NX0Fja01lc3NhZ2VzUmVzcG9uc2VfZmllbGQxIkcKD1JlZ2lzdGVyUmVxdWVzdBIdCgZoZWFkZXIYBiABKAsyDS5idWdsZS5IZWFkZXISFQoCaWQYCiABKAsyCS5idWdsZS5JZCJHChBSZWdpc3RlclJlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDEiMgoRU2lnbkluR2FpYVJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIk4KFlNpZ25JblNlY29uZGFyeVJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyEhUKAmlkGAMgASgLMgkuYnVnbGUuSWQiTgoXU2lnbkluU2Vjb25kYXJ5UmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMSIyChFVbnJlZ2lzdGVyUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiSQoSVW5yZWdpc3RlclJlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDFiBnByb3RvMw", [file_bugle]);
+  fileDesc("ChJyZWdpc3RyYXRpb24ucHJvdG8SDHJlZ2lzdHJhdGlvbiJOChZSZWdpc3RlclJlZnJlc2hSZXF1ZXN0Eh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlchIVCgJpZBgCIAEoCzIJLmJ1Z2xlLklkIloKF1JlZ2lzdGVyUmVmcmVzaFJlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDESCgoCZjkYCSABKAwiVQoSU2lnbkluR2FpYVJlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDESCgoCZjMYAyABKAwiNQoURGVsZXRlQWNjb3VudFJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIkwKFURlbGV0ZUFjY291bnRSZXNwb25zZRIzCgZoZWFkZXIYASABKAsyIy5idWdsZS5NX0Fja01lc3NhZ2VzUmVzcG9uc2VfZmllbGQxIjQKE0xpbmtJZGVudGl0eVJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIksKFExpbmtJZGVudGl0eVJlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDEiNgoVTGlzdElkZW50aXRpZXNSZXF1ZXN0Eh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlciJNChZMaXN0SWRlbnRpdGllc1Jlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDEiOAoXTG9va3VwUmVnaXN0ZXJlZFJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIk8KGExvb2t1cFJlZ2lzdGVyZWRSZXNwb25zZRIzCgZoZWFkZXIYASABKAsyIy5idWdsZS5NX0Fja01lc3NhZ2VzUmVzcG9uc2VfZmllbGQxIlQKD1JlZ2lzdGVyUmVxdWVzdBIdCgZoZWFkZXIYBiABKAsyDS5idWdsZS5IZWFkZXISFQoCaWQYCiABKAsyCS5idWdsZS5JZBILCgNmMjIYFiABKAUiRwoQUmVnaXN0ZXJSZXNwb25zZRIzCgZoZWFkZXIYASABKAsyIy5idWdsZS5NX0Fja01lc3NhZ2VzUmVzcG9uc2VfZmllbGQxIj4KEVNpZ25JbkdhaWFSZXF1ZXN0Eh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlchIKCgJmMxgDIAEoBSJOChZTaWduSW5TZWNvbmRhcnlSZXF1ZXN0Eh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlchIVCgJpZBgDIAEoCzIJLmJ1Z2xlLklkIk4KF1NpZ25JblNlY29uZGFyeVJlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDEiMgoRVW5yZWdpc3RlclJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIkkKElVucmVnaXN0ZXJSZXNwb25zZRIzCgZoZWFkZXIYASABKAsyIy5idWdsZS5NX0Fja01lc3NhZ2VzUmVzcG9uc2VfZmllbGQxYgZwcm90bzM", [file_bugle]);
 
 /**
- * _.ZC  [stub]
+ * _.NA  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.RegisterRefreshRequest
@@ -64,7 +64,7 @@ export const RegisterRefreshRequestSchema: GenMessage<RegisterRefreshRequest> = 
   messageDesc(file_registration, 0);
 
 /**
- * _.uD  [stub]
+ * _.hB  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.RegisterRefreshResponse
@@ -95,7 +95,7 @@ export const RegisterRefreshResponseSchema: GenMessage<RegisterRefreshResponse> 
   messageDesc(file_registration, 1);
 
 /**
- * _.iPa  [stub]
+ * _.qZa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.SignInGaiaResponse
@@ -126,7 +126,7 @@ export const SignInGaiaResponseSchema: GenMessage<SignInGaiaResponse> = /*@__PUR
   messageDesc(file_registration, 2);
 
 /**
- * _.yXa  [stub]
+ * _.W8a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.DeleteAccountRequest
@@ -150,7 +150,7 @@ export const DeleteAccountRequestSchema: GenMessage<DeleteAccountRequest> = /*@_
   messageDesc(file_registration, 3);
 
 /**
- * zXa  [stub]
+ * X8a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.DeleteAccountResponse
@@ -172,7 +172,7 @@ export const DeleteAccountResponseSchema: GenMessage<DeleteAccountResponse> = /*
   messageDesc(file_registration, 4);
 
 /**
- * _.DXa  [stub]
+ * _.a9a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.LinkIdentityRequest
@@ -196,7 +196,7 @@ export const LinkIdentityRequestSchema: GenMessage<LinkIdentityRequest> = /*@__P
   messageDesc(file_registration, 5);
 
 /**
- * EXa  [stub]
+ * b9a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.LinkIdentityResponse
@@ -218,7 +218,7 @@ export const LinkIdentityResponseSchema: GenMessage<LinkIdentityResponse> = /*@_
   messageDesc(file_registration, 6);
 
 /**
- * _.GXa  [stub]
+ * _.d9a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.ListIdentitiesRequest
@@ -242,7 +242,7 @@ export const ListIdentitiesRequestSchema: GenMessage<ListIdentitiesRequest> = /*
   messageDesc(file_registration, 7);
 
 /**
- * _.HXa  [stub]
+ * _.e9a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.ListIdentitiesResponse
@@ -264,7 +264,7 @@ export const ListIdentitiesResponseSchema: GenMessage<ListIdentitiesResponse> = 
   messageDesc(file_registration, 8);
 
 /**
- * _.JXa  [stub]
+ * _.g9a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.LookupRegisteredRequest
@@ -288,7 +288,7 @@ export const LookupRegisteredRequestSchema: GenMessage<LookupRegisteredRequest> 
   messageDesc(file_registration, 9);
 
 /**
- * _.KXa  [stub]
+ * _.h9a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.LookupRegisteredResponse
@@ -310,7 +310,7 @@ export const LookupRegisteredResponseSchema: GenMessage<LookupRegisteredResponse
   messageDesc(file_registration, 10);
 
 /**
- * _.MXa  [stub]
+ * _.j9a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.RegisterRequest
@@ -331,6 +331,15 @@ export type RegisterRequest = Message<"registration.RegisterRequest"> & {
    * @generated from field: bugle.Id id = 10;
    */
   id?: Id | undefined;
+
+  /**
+   * enum on the wire; the compiler inlines its constants, so no value names survive
+   *
+   * [placeholder] accessor
+   *
+   * @generated from field: int32 f22 = 22;
+   */
+  f22: number;
 };
 
 /**
@@ -341,7 +350,7 @@ export const RegisterRequestSchema: GenMessage<RegisterRequest> = /*@__PURE__*/
   messageDesc(file_registration, 11);
 
 /**
- * _.NXa  [stub]
+ * _.k9a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.RegisterResponse
@@ -363,7 +372,7 @@ export const RegisterResponseSchema: GenMessage<RegisterResponse> = /*@__PURE__*
   messageDesc(file_registration, 12);
 
 /**
- * QXa  [stub]
+ * _.n9a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.SignInGaiaRequest
@@ -377,6 +386,15 @@ export type SignInGaiaRequest = Message<"registration.SignInGaiaRequest"> & {
    * @generated from field: bugle.Header header = 1;
    */
   header?: Header | undefined;
+
+  /**
+   * enum on the wire; the compiler inlines its constants, so no value names survive
+   *
+   * [placeholder] accessor
+   *
+   * @generated from field: int32 f3 = 3;
+   */
+  f3: number;
 };
 
 /**
@@ -387,7 +405,7 @@ export const SignInGaiaRequestSchema: GenMessage<SignInGaiaRequest> = /*@__PURE_
   messageDesc(file_registration, 13);
 
 /**
- * _.hG  [stub]
+ * _.$F  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.SignInSecondaryRequest
@@ -418,7 +436,7 @@ export const SignInSecondaryRequestSchema: GenMessage<SignInSecondaryRequest> = 
   messageDesc(file_registration, 14);
 
 /**
- * _.iG  [stub]
+ * _.aG  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.SignInSecondaryResponse
@@ -440,7 +458,7 @@ export const SignInSecondaryResponseSchema: GenMessage<SignInSecondaryResponse> 
   messageDesc(file_registration, 15);
 
 /**
- * _.TXa  [stub]
+ * _.q9a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.UnregisterRequest
@@ -464,7 +482,7 @@ export const UnregisterRequestSchema: GenMessage<UnregisterRequest> = /*@__PURE_
   messageDesc(file_registration, 16);
 
 /**
- * UXa  [stub]
+ * r9a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message registration.UnregisterResponse

@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names-20260918.json
-// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
+// Source: build/union-20261218.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20261218.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20261218.json --codecs=build/codecs-20261218.json --overlay=gm/overlay/names-20261218.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -20,13 +20,13 @@ syntax = "proto3";
 
 package bugle;
 
-// Vta  [placeholder]
+// GFa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_mza {
   string f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.Xv  [placeholder]
+// _.wu  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Tr {
   bool f1 = 1;  // [placeholder] descriptor-only
@@ -67,40 +67,42 @@ message M_Tr {
   bool f36 = 36;  // [placeholder] descriptor-only
   bool f37 = 37;  // [placeholder] descriptor-only
   bool f38 = 38;  // [placeholder] descriptor-only
+  bool f39 = 39;  // [placeholder] descriptor-only
+  bool f40 = 40;  // [placeholder] descriptor-only
 }
 
-// _.Nua  [chosen]
+// _.zGa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action23Response {
   bool f2 = 2;  // [placeholder] descriptor-only
 }
 
-// hva  [placeholder]
+// TGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_wAa {
   string f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.Cva  [chosen]
+// _.qHa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action26Response {
   bool f1 = 1;  // [placeholder] descriptor-only
   bool f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.Gva  [placeholder]
+// _.uHa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_VAa {
   repeated string f1 = 1;  // [placeholder] descriptor-only
 }
 
-// _.Jva  [chosen]
+// _.xHa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action29Response {
   repeated M_ZAa_f1 f1 = 1;  // [placeholder] descriptor-only
 }
 
-// _.wwa  [placeholder]
+// _.pIa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_VBa {
   repeated M_Rr f2 = 2;  // [placeholder] descriptor-only
@@ -110,30 +112,30 @@ message M_VBa {
   M_Awa_f6 f6 = 6;  // [placeholder] descriptor-only
 }
 
-// _.Wwa  [placeholder]
+// _.SIa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_uCa {
   repeated M_tCa f2 = 2;  // [placeholder] descriptor-only
 }
 
-// gxa  [placeholder]
+// fJa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_FCa {
 }
 
-// _.hxa  [chosen]
+// _.gJa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action31Response {
   bool f1 = 1;  // [placeholder] descriptor-only
 }
 
-// _.mxa  [chosen]
+// _.lJa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action19Response {
   bool f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.xxa  [placeholder]
+// _.wJa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_WCa {
   int32 f2 = 2;  // [placeholder] descriptor-only
@@ -144,7 +146,7 @@ message M_WCa {
   int32 f7 = 7;  // [placeholder] descriptor-only
 }
 
-// _.Kxa  [chosen]
+// _.JJa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action1Response {
   repeated Conversation f2 = 2;  // [placeholder] descriptor-only
@@ -153,30 +155,30 @@ message Action1Response {
   M_cDa f5 = 5;  // [placeholder] descriptor-only
 }
 
-// _.Vw  [placeholder]
+// _.tv  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Ps {
   M_zAa f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.Oxa  [chosen]
+// _.NJa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action33Response {
   repeated string f1 = 1;  // [placeholder] descriptor-only
 }
 
-// _.bya  [placeholder]
+// _.aKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_ADa {
   int32 f1 = 1;  // [placeholder] descriptor-only
 }
 
-// xya  [placeholder]
+// tKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_VDa {
 }
 
-// _.Iya  [chosen]
+// _.wv  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action3Response {
   string f2 = 2;  // [placeholder] descriptor-only
@@ -184,48 +186,45 @@ message Action3Response {
   M_as f4 = 4;  // [placeholder] descriptor-only
 }
 
-// Uya  [placeholder]
+// NKa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_lEa {
+  repeated M_is f2 = 2;  // [placeholder] descriptor-only
+  M_fAa f3 = 3;  // [placeholder] descriptor-only
+  M_qCa f4 = 4;  // [placeholder] descriptor-only
+}
+
+// RKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_pEa {
 }
 
-// _.Wya  [chosen]
+// _.TKa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action32Response {
   M_rEa f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.$ya  [placeholder]
+// _.XKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_uEa {
   M_tCa f2 = 2;  // [placeholder] descriptor-only
   M_Sr f3 = 3;  // [placeholder] descriptor-only
 }
 
-// bza  [placeholder]
+// ZKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_wEa {
   string f1 = 1;  // [placeholder] descriptor-only
 }
 
-// iza  [placeholder]
+// eLa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_iza_20260918 {
   string f1 = 1;  // [placeholder] descriptor-only
 }
 
-// kza  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_LEa {
-  string f1 = 1;  // [placeholder] descriptor-only
-  int32 f2 = 2;  // [placeholder] descriptor-only
-  string f3 = 3;  // [placeholder] descriptor-only
-  string f4 = 4;  // [placeholder] descriptor-only
-  bool f5 = 5;  // [placeholder] descriptor-only
-  int32 f6 = 6;  // [placeholder] descriptor-only
-}
-
-// _.gx  [placeholder]
+// _.Fv  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_ct {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -238,7 +237,7 @@ message M_ct {
   string f8 = 8;  // [placeholder] descriptor-only
 }
 
-// _.vza  [chosen]
+// _.rLa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action44Response {
   int32 f1 = 1;  // [placeholder] descriptor-only
@@ -252,7 +251,7 @@ message Action44Response {
   uint32 f9 = 9;  // [placeholder] descriptor-only
 }
 
-// yza  [placeholder]
+// uLa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_ZEa {
   bool f1 = 1;  // [placeholder] descriptor-only
@@ -261,13 +260,7 @@ message M_ZEa {
   bool f4 = 4;  // [placeholder] descriptor-only
 }
 
-// goa  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_nsa {
-  bytes f1 = 1;  // [placeholder] descriptor-only
-}
-
-// LNa  [placeholder]
+// dYa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_TUa {
   int32 f1 = 1;  // [placeholder] descriptor-only
@@ -276,16 +269,21 @@ message M_TUa {
   string f4 = 4;  // [placeholder] descriptor-only
 }
 
-// _.MNa  [placeholder]
+// V2a  [placeholder]
 // Structure from a generated descriptor bound at class definition.
-message M_UUa {
+message M_C3a {
   int32 f1 = 1;  // [placeholder] descriptor-only
-  bytes f2 = 2;  // [placeholder] descriptor-only
-  int32 f3 = 3;  // [placeholder] descriptor-only
-  bytes f4 = 4;  // [placeholder] descriptor-only
+  M_D3a_f2 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.ME  [placeholder]
+// _.nfb  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Qgb {
+  int64 f1 = 1;  // [placeholder] descriptor-only
+  repeated string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// Ibb  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_UA {
   oneof value {
@@ -302,21 +300,48 @@ message M_UA {
   }
 }
 
-// dSa  [placeholder]
+// _.lHa  [chosen]
 // Structure from a generated descriptor bound at class definition.
-message M_C3a {
-  int32 f1 = 1;  // [placeholder] descriptor-only
-  M_D3a_f2 f2 = 2;  // [placeholder] descriptor-only
+message Action56Response {
+  repeated M_HGa f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+  M_gHa f3 = 3;  // [placeholder] descriptor-only
 }
 
-// _.Bza  [placeholder]
+// _.AIa  [chosen]
+// Structure from a generated descriptor bound at class definition.
+message Action37Response {
+  repeated M_BIa_f1 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.cJa  [chosen]
+// Structure from a generated descriptor bound at class definition.
+message Action49Response {
+  repeated Conversation f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.xLa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_dFa {
   bytes f1 = 1;  // [placeholder] descriptor-only
   string f2 = 2;  // [placeholder] descriptor-only
 }
 
-// N1a  [placeholder]
+// _.pwa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_pwa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.qwa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_qwa {
+  // unrecognised wire descriptor "_.ht"
+  bytes f1 = 1;  // [placeholder] descriptor-only
+}
+
+// K3a  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_p_a {
   bytes f1 = 1;  // [placeholder] descriptor-only
@@ -325,38 +350,20 @@ message M_p_a {
   int64 f5 = 5;  // [placeholder] descriptor-only
 }
 
-// Zv  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_Vr {
-  string f1 = 1;  // [placeholder] descriptor-only
-  string f2 = 2;  // [placeholder] descriptor-only
-  bytes f3 = 3;  // [placeholder] descriptor-only
-  int32 f4 = 4;  // [placeholder] descriptor-only
-  M_yza f5 = 5;  // [placeholder] descriptor-only
-}
-
-// _.uw  [placeholder]
+// _.Wu  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Xza {
   repeated Conversation f2 = 2;  // [placeholder] descriptor-only
   string f3 = 3;  // [placeholder] descriptor-only
 }
 
-// _.Qwa  [placeholder]
+// _.MIa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_oCa {
   repeated string f1 = 1;  // [placeholder] descriptor-only
 }
 
-// AckMessagesResponse_field1  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_AckMessagesResponse_field1 {
-  uint64 f2 = 2;  // [placeholder] descriptor-only
-  int64 f4 = 4;  // [placeholder] descriptor-only
-  M_sD_f103 f103 = 103;  // [placeholder] descriptor-only
-}
-
-// tw_f4  [placeholder]
+// Vu_f4  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_ms_f4 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -367,21 +374,32 @@ message M_ms_f4 {
   M_mBa f6 = 6;  // [placeholder] descriptor-only
 }
 
-// tw_f33  [placeholder]
+// Vu_f33  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_ms_f33 {
   M_as f1 = 1;  // [placeholder] descriptor-only
   int64 f2 = 2;  // [placeholder] descriptor-only
+  int64 f3 = 3;  // [placeholder] descriptor-only
 }
 
-// tw_f38  [placeholder]
+// Vu_f38  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_ms_f38 {
   bool f1 = 1;  // [placeholder] descriptor-only
   string f2 = 2;  // [placeholder] descriptor-only
 }
 
-// iwa_f101  [placeholder]
+// RGa_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_qAa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  M_pAa f5 = 5;  // [placeholder] descriptor-only
+  int32 f6 = 6;  // [placeholder] descriptor-only
+}
+
+// $Ha_f101  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_GBa_f101 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -391,13 +409,13 @@ message M_GBa_f101 {
   M_GBa_f101_f100 f100 = 100;  // [placeholder] descriptor-only
 }
 
-// Pw_f6  [placeholder]
+// nv_f6  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_xBa {
   M_pBa f1 = 1;  // [placeholder] descriptor-only
 }
 
-// Pw_f10  [placeholder]
+// nv_f10  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_sBa {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -410,7 +428,7 @@ message M_sBa {
   }
 }
 
-// Pw_f13  [placeholder]
+// nv_f13  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_ABa {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -421,22 +439,14 @@ message M_ABa {
   string f6 = 6;  // [placeholder] descriptor-only
 }
 
-// Pw_f17  [placeholder]
+// nv_f17  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_BBa {
   // unrecognised wire descriptor "repeated"
   repeated bytes f1 = 1;  // [placeholder] descriptor-only
 }
 
-// Pw_f19  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_HBa {
-  M_DBa f1 = 1;  // [placeholder] descriptor-only
-  repeated string f2 = 2;  // [placeholder] descriptor-only
-  repeated ParticipantId f3 = 3;  // [placeholder] descriptor-only
-}
-
-// Pw_f21  [placeholder]
+// nv_f21  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Js_f21 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -447,96 +457,103 @@ message M_Js_f21 {
   M_as f6 = 6;  // [placeholder] descriptor-only
 }
 
-// Pw_f22  [placeholder]
+// nv_f22  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_uBa {
   repeated string f1 = 1;  // [placeholder] descriptor-only
   string f2 = 2;  // [placeholder] descriptor-only
 }
 
-// Pw_f28  [placeholder]
+// nv_f28  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Pw_f28 {
   bool f1 = 1;  // [placeholder] descriptor-only
   int64 f2 = 2;  // [placeholder] descriptor-only
   M_as f3 = 3;  // [placeholder] descriptor-only
+  int64 f4 = 4;  // [placeholder] descriptor-only
 }
 
-// Twa_f6  [placeholder]
+// PIa_f6  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_rCa_f6 {
   int32 f1 = 1;  // [placeholder] descriptor-only
 }
 
-// Twa_f9  [placeholder]
+// PIa_f9  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_rCa_f9 {
   int64 f1 = 1;  // [placeholder] descriptor-only
   M_jCa f2 = 2;  // [placeholder] descriptor-only
 }
 
-// Zwa_f6  [placeholder]
+// VIa_f6  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_xCa_f6 {
   int32 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.fza_f7  [placeholder]
+// _.cLa_f7  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_AEa_f7 {
   string f1 = 1;  // [placeholder] descriptor-only
 }
 
-// hza_f5  [placeholder]
+// _.cLa_f10  [placeholder]
 // Structure from a generated descriptor bound at class definition.
-message M_hza_f5 {
-  int32 f1 = 1;  // [placeholder] descriptor-only
-  // unrecognised wire descriptor "repeated"
-  repeated bytes f2 = 2;  // [placeholder] descriptor-only
+message M_cLa_f10 {
+  repeated M_KIa f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.RC_f5  [placeholder]
+// _.EA_f5  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Yy_f5 {
   string f1 = 1;  // [placeholder] descriptor-only
   int32 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// ONa_f2  [placeholder]
+// gYa_f2  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_WUa_f2 {
   bytes f1 = 1;  // [placeholder] descriptor-only
   bytes f2 = 2;  // [placeholder] descriptor-only
 }
 
-// ONa_f3  [placeholder]
+// gYa_f3  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_WUa_f3 {
   bytes f1 = 1;  // [placeholder] descriptor-only
   int32 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// ONa_f4  [placeholder]
+// gYa_f4  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_WUa_f4 {
   bytes f1 = 1;  // [placeholder] descriptor-only
 }
 
-// ppa_f1  [placeholder]
+// gYa_f5  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_gYa_f5 {
+  bytes f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+}
+
+// fxa_f1  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_gua_f1 {
   int32 f1 = 1;  // [placeholder] descriptor-only
   uint32 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// Kva_f1  [placeholder]
+// yHa_f1  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_ZAa_f1 {
   string f1 = 1;  // [placeholder] descriptor-only
   M_Vr f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.Awa_f6  [placeholder]
+// _.tIa_f6  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Awa_f6 {
   int32 f1 = 1;  // [placeholder] descriptor-only
@@ -546,14 +563,34 @@ message M_Awa_f6 {
   string f5 = 5;  // [placeholder] descriptor-only
 }
 
-// LNa_f3  [placeholder]
+// _.qLa_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_LEa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  string f4 = 4;  // [placeholder] descriptor-only
+  bool f5 = 5;  // [placeholder] descriptor-only
+  int32 f6 = 6;  // [placeholder] descriptor-only
+}
+
+// dYa_f3  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_TUa_f3 {
   int32 f1 = 1;  // [placeholder] descriptor-only
   bytes f2 = 2;  // [placeholder] descriptor-only
 }
 
-// WOa_f1  [placeholder]
+// W2a_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_D3a_f2 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  bytes f3 = 3;  // [placeholder] descriptor-only
+  bytes f4 = 4;  // [placeholder] descriptor-only
+}
+
+// Ibb_f1  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_eWa_f1 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -561,7 +598,7 @@ message M_eWa_f1 {
   int64 f3 = 3;  // [placeholder] descriptor-only
 }
 
-// WOa_f2  [placeholder]
+// Ibb_f2  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_eWa_f2 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -569,7 +606,7 @@ message M_eWa_f2 {
   int64 f3 = 3;  // [placeholder] descriptor-only
 }
 
-// WOa_f3  [placeholder]
+// Ibb_f3  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_eWa_f3 {
   int32 f1 = 1;  // [placeholder] descriptor-only
@@ -577,7 +614,7 @@ message M_eWa_f3 {
   string f3 = 3;  // [placeholder] descriptor-only
 }
 
-// WOa_f4  [placeholder]
+// Ibb_f4  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_eWa_f4 {
   Id f1 = 1;  // [placeholder] descriptor-only
@@ -586,20 +623,20 @@ message M_eWa_f4 {
   bytes f4 = 4;  // [placeholder] descriptor-only
 }
 
-// WOa_f5  [placeholder]
+// Ibb_f5  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_eWa_f5 {
   Id f1 = 1;  // [placeholder] descriptor-only
 }
 
-// WOa_f7  [placeholder]
+// Ibb_f7  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_eWa_f7 {
   int32 f1 = 1;  // [placeholder] descriptor-only
   int64 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// WOa_f8  [placeholder]
+// Ibb_f8  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_eWa_f8 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -612,7 +649,7 @@ message M_eWa_f8 {
   M_eWa_f8_f6 f6 = 6;  // [placeholder] descriptor-only
 }
 
-// WOa_f9  [placeholder]
+// Ibb_f9  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_eWa_f9 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -623,23 +660,14 @@ message M_eWa_f9 {
   M_eWa_f9_f5 f5 = 5;  // [placeholder] descriptor-only
 }
 
-// eSa_f2  [placeholder]
+// _.BIa_f1  [placeholder]
 // Structure from a generated descriptor bound at class definition.
-message M_D3a_f2 {
-  int32 f1 = 1;  // [placeholder] descriptor-only
-  bytes f2 = 2;  // [placeholder] descriptor-only
-  bytes f3 = 3;  // [placeholder] descriptor-only
-  bytes f4 = 4;  // [placeholder] descriptor-only
+message M_BIa_f1 {
+  string f1 = 1;  // [placeholder] descriptor-only
+  M_Vr f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.sD_f103  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_sD_f103 {
-  int32 f1 = 1;  // [placeholder] descriptor-only
-  int32 f2 = 2;  // [placeholder] descriptor-only
-}
-
-// mw_f21  [placeholder]
+// Ou_f21  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_fs_f21 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -647,14 +675,14 @@ message M_fs_f21 {
   string f3 = 3;  // [placeholder] descriptor-only
 }
 
-// _.sw_f2  [placeholder]
+// _.Uu_f2  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_ls_f2 {
   string f1 = 1;  // [placeholder] descriptor-only
   string f2 = 2;  // [placeholder] descriptor-only
 }
 
-// pw_f3  [placeholder]
+// Ru_f3  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_is_f3 {
   bool f1 = 1;  // [placeholder] descriptor-only
@@ -662,7 +690,7 @@ message M_is_f3 {
   bool f3 = 3;  // [placeholder] descriptor-only
 }
 
-// uua_f3  [placeholder]
+// gGa_f3  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Hza_f3 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -670,14 +698,14 @@ message M_Hza_f3 {
   M_Gza f3 = 3;  // [placeholder] descriptor-only
 }
 
-// wua_f5  [placeholder]
+// iGa_f5  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Kza_f5 {
   bool f1 = 1;  // [placeholder] descriptor-only
   int64 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// iwa_f101_f100  [placeholder]
+// $Ha_f101_f100  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_GBa_f101_f100 {
   M_GBa_f101_f100_f100 f100 = 100;  // [placeholder] descriptor-only
@@ -689,16 +717,17 @@ message M_GBa_f101_f100 {
     // message of unrecovered type — kept as an opaque slot
     bytes f202 = 202;  // [placeholder] descriptor-only
     M_GBa_f101_f100_f203 f203 = 203;  // [placeholder] descriptor-only
+    M__Ha_f101_f100_f204 f204 = 204;  // [placeholder] descriptor-only
   }
 }
 
-// oua_f7  [placeholder]
+// aGa_f7  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Bza_f7 {
   repeated string f1 = 1;  // [placeholder] descriptor-only
 }
 
-// Pw_f10_f4  [placeholder]
+// nv_f10_f4  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_sBa_f4 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -708,21 +737,21 @@ message M_sBa_f4 {
   string f5 = 5;  // [placeholder] descriptor-only
 }
 
-// Pw_f10_f5  [placeholder]
+// nv_f10_f5  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_sBa_f5 {
   M_oBa f1 = 1;  // [placeholder] descriptor-only
   M_pBa f2 = 2;  // [placeholder] descriptor-only
 }
 
-// Pw_f10_f6  [placeholder]
+// nv_f10_f6  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_sBa_f6 {
   string f1 = 1;  // [placeholder] descriptor-only
   int32 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// Pw_f21_f3  [placeholder]
+// nv_f21_f3  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Js_f21_f3 {
   M_Js_f21_f3_f1 f1 = 1;  // [placeholder] descriptor-only
@@ -730,7 +759,7 @@ message M_Js_f21_f3 {
   M_Js_f21_f3_f3 f3 = 3;  // [placeholder] descriptor-only
 }
 
-// lua_f1  [placeholder]
+// XFa_f1  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_mBa_f1 {
   int64 f1 = 1;  // [placeholder] descriptor-only
@@ -738,7 +767,7 @@ message M_mBa_f1 {
   string f3 = 3;  // [placeholder] descriptor-only
 }
 
-// fua_f3  [placeholder]
+// QFa_f3  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_xza_f3 {
   bool f1 = 1;  // [placeholder] descriptor-only
@@ -747,20 +776,20 @@ message M_xza_f3 {
   bool f4 = 4;  // [placeholder] descriptor-only
 }
 
-// fua_f5  [placeholder]
+// QFa_f5  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_xza_f5 {
   bool f1 = 1;  // [placeholder] descriptor-only
 }
 
-// fua_f8  [placeholder]
+// QFa_f8  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_xza_f8 {
   string f1 = 1;  // [placeholder] descriptor-only
   int64 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// Tya_f4  [placeholder]
+// QKa_f4  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_oEa_f4 {
   M_oEa_f4_f1 f1 = 1;  // [placeholder] descriptor-only
@@ -771,7 +800,7 @@ message M_oEa_f4 {
   string f6 = 6;  // [placeholder] descriptor-only
 }
 
-// WOa_f3_f2  [placeholder]
+// Ibb_f3_f2  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_eWa_f3_f2 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -780,20 +809,20 @@ message M_eWa_f3_f2 {
   string f4 = 4;  // [placeholder] descriptor-only
 }
 
-// WOa_f8_f6  [placeholder]
+// Ibb_f8_f6  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_eWa_f8_f6 {
   int32 f1 = 1;  // [placeholder] descriptor-only
 }
 
-// WOa_f9_f5  [placeholder]
+// Ibb_f9_f5  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_eWa_f9_f5 {
   int32 f1 = 1;  // [placeholder] descriptor-only
   int32 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// iwa_f101_f100_f100  [placeholder]
+// $Ha_f101_f100_f100  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_GBa_f101_f100_f100 {
   oneof value {
@@ -804,7 +833,7 @@ message M_GBa_f101_f100_f100 {
   }
 }
 
-// iwa_f101_f100_f101  [placeholder]
+// $Ha_f101_f100_f101  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_GBa_f101_f100_f101 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -816,13 +845,13 @@ message M_GBa_f101_f100_f101 {
   bytes f200 = 200;  // [placeholder] descriptor-only
 }
 
-// iwa_f101_f100_f102  [placeholder]
+// $Ha_f101_f100_f102  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_GBa_f101_f100_f102 {
   repeated M_GBa_f101_f100_f102_f1 f1 = 1;  // [placeholder] descriptor-only
 }
 
-// iwa_f101_f100_f200  [placeholder]
+// $Ha_f101_f100_f200  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_GBa_f101_f100_f200 {
   oneof value {
@@ -833,7 +862,7 @@ message M_GBa_f101_f100_f200 {
   }
 }
 
-// iwa_f101_f100_f201  [placeholder]
+// $Ha_f101_f100_f201  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_GBa_f101_f100_f201 {
   int32 f1 = 1;  // [placeholder] descriptor-only
@@ -843,7 +872,7 @@ message M_GBa_f101_f100_f201 {
   string f5 = 5;  // [placeholder] descriptor-only
 }
 
-// iwa_f101_f100_f203  [placeholder]
+// $Ha_f101_f100_f203  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_GBa_f101_f100_f203 {
   oneof value {
@@ -854,7 +883,13 @@ message M_GBa_f101_f100_f203 {
   }
 }
 
-// Zva_f15  [placeholder]
+// $Ha_f101_f100_f204  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M__Ha_f101_f100_f204 {
+  bool f1 = 1;  // [placeholder] descriptor-only
+}
+
+// NHa_f15  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_oBa_f15 {
   string f15 = 15;  // [placeholder] descriptor-only
@@ -862,7 +897,7 @@ message M_oBa_f15 {
   string f17 = 17;  // [placeholder] descriptor-only
 }
 
-// Pw_f21_f3_f1  [placeholder]
+// nv_f21_f3_f1  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Js_f21_f3_f1 {
   oneof value {
@@ -872,7 +907,7 @@ message M_Js_f21_f3_f1 {
   }
 }
 
-// Pw_f21_f3_f2  [placeholder]
+// nv_f21_f3_f2  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Js_f21_f3_f2 {
   oneof value {
@@ -882,7 +917,7 @@ message M_Js_f21_f3_f2 {
   }
 }
 
-// Pw_f21_f3_f3  [placeholder]
+// nv_f21_f3_f3  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Js_f21_f3_f3 {
   oneof value {
@@ -891,7 +926,7 @@ message M_Js_f21_f3_f3 {
   }
 }
 
-// Tya_f4_f1  [placeholder]
+// QKa_f4_f1  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_oEa_f4_f1 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -902,7 +937,7 @@ message M_oEa_f4_f1 {
   int32 f6 = 6;  // [placeholder] descriptor-only
 }
 
-// Tya_f4_f2  [placeholder]
+// QKa_f4_f2  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_oEa_f4_f2 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -913,56 +948,58 @@ message M_oEa_f4_f2 {
   bool f6 = 6;  // [placeholder] descriptor-only
   bool f7 = 7;  // [placeholder] descriptor-only
   int32 f8 = 8;  // [placeholder] descriptor-only
+  int64 f9 = 9;  // [placeholder] descriptor-only
+  M_QKa_f4_f2_f10 f10 = 10;  // [placeholder] descriptor-only
 }
 
-// iwa_f101_f100_f100_f201  [placeholder]
+// $Ha_f101_f100_f100_f201  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_GBa_f101_f100_f100_f201 {
   string f1 = 1;  // [placeholder] descriptor-only
   int32 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// iwa_f101_f100_f100_f202  [placeholder]
+// $Ha_f101_f100_f100_f202  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_GBa_f101_f100_f100_f202 {
   int32 f1 = 1;  // [placeholder] descriptor-only
 }
 
-// iwa_f101_f100_f102_f1  [placeholder]
+// $Ha_f101_f100_f102_f1  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_GBa_f101_f100_f102_f1 {
   int32 f1 = 1;  // [placeholder] descriptor-only
   string f2 = 2;  // [placeholder] descriptor-only
   string f3 = 3;  // [placeholder] descriptor-only
-  // unrecognised wire descriptor "_.Mta"
+  // unrecognised wire descriptor "_.ht"
   bytes f4 = 4;  // [placeholder] descriptor-only
   int32 f5 = 5;  // [placeholder] descriptor-only
   int32 f6 = 6;  // [placeholder] descriptor-only
   int64 f7 = 7;  // [placeholder] descriptor-only
 }
 
-// Pw_f21_f3_f1_f3  [placeholder]
+// nv_f21_f3_f1_f3  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Js_f21_f3_f1_f3 {
   string f1 = 1;  // [placeholder] descriptor-only
   string f2 = 2;  // [placeholder] descriptor-only
 }
 
-// Pw_f21_f3_f2_f3  [placeholder]
+// nv_f21_f3_f2_f3  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Js_f21_f3_f2_f3 {
   string f1 = 1;  // [placeholder] descriptor-only
   string f2 = 2;  // [placeholder] descriptor-only
 }
 
-// Pw_f21_f3_f3_f1  [placeholder]
+// nv_f21_f3_f3_f1  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Js_f21_f3_f3_f1 {
   int32 f1 = 1;  // [placeholder] descriptor-only
   M_Js_f21_f3_f3_f1_f11 f11 = 11;  // [placeholder] descriptor-only
 }
 
-// Pw_f21_f3_f3_f2  [placeholder]
+// nv_f21_f3_f3_f2  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Js_f21_f3_f3_f2 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -972,13 +1009,24 @@ message M_Js_f21_f3_f3_f2 {
   }
 }
 
-// Pw_f21_f3_f3_f1_f11  [placeholder]
+// QKa_f4_f2_f10  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_QKa_f4_f2_f10 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  int64 f5 = 5;  // [placeholder] descriptor-only
+}
+
+// nv_f21_f3_f3_f1_f11  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Js_f21_f3_f3_f1_f11 {
   string f1 = 1;  // [placeholder] descriptor-only
 }
 
-// Pw_f21_f3_f3_f2_f12  [placeholder]
+// nv_f21_f3_f3_f2_f12  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Js_f21_f3_f3_f2_f12 {
   bytes f1 = 1;  // [placeholder] descriptor-only
@@ -986,20 +1034,84 @@ message M_Js_f21_f3_f3_f2_f12 {
   int64 f3 = 3;  // [placeholder] descriptor-only
 }
 
-// _.Neb  [placeholder]
+// AckMessagesResponse_field1  [placeholder]
 // Structure from a generated descriptor bound at class definition.
-message M_Qgb {
-  int64 f1 = 1;  // [placeholder] descriptor-only
-  repeated string f2 = 2;  // [placeholder] descriptor-only
+message M_AckMessagesResponse_field1 {
+  uint64 f2 = 2;  // [placeholder] descriptor-only
+  int64 f4 = 4;  // [placeholder] descriptor-only
+  M_sD_f103 f103 = 103;  // [placeholder] descriptor-only
 }
 
-// _.bac_f5  [placeholder]
+// _.V9b_f5  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Fyc_f5 {
   repeated Id f1 = 1;  // [placeholder] descriptor-only
 }
 
-// Zic  [placeholder]
+// N9b_f103  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_sD_f103 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// nHb  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_nHb {
+  string f1 = 1;  // [placeholder] descriptor-only
+  repeated M_eXb_f2 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// LZb_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_LZb_f3 {
+  repeated M_GTb f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.SZb_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_SZb_f2 {
+  M_yTb f1 = 1;  // [placeholder] descriptor-only
+  bool f2 = 2;  // [placeholder] descriptor-only
+}
+
+// _.VZb_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_VZb_f1 {
+  M_wTb f1 = 1;  // [placeholder] descriptor-only
+}
+
+// eXb_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_eXb_f2 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// yTb_f20  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_yTb_f20 {
+  M_wTb f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// wTb_f10  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_wTb_f10 {
+  string f1 = 1;  // [placeholder] descriptor-only
+}
+
+// JT_f5  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_JT_f5 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// Fnc  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_HTc {
   M_LTc_f1 f1 = 1;  // [placeholder] descriptor-only
@@ -1008,21 +1120,49 @@ message M_HTc {
   int64 f4 = 4;  // [placeholder] descriptor-only
 }
 
-// _.wbc  [placeholder]
+// _.tac  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_FGc {
   repeated M_GGc_f1 f1 = 1;  // [placeholder] descriptor-only
   repeated M_GGc_f2 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// cjc_f1  [placeholder]
+// vlc  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_vlc {
+  repeated M_wlc_f1 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.clc_f2  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_clc_f2 {
+  repeated M_clc_f2_f1 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  repeated M_Zkc f3 = 3;  // [placeholder] descriptor-only
+  repeated M_Zkc f4 = 4;  // [placeholder] descriptor-only
+  int32 f5 = 5;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "_.it"
+  bytes f6 = 6;  // [placeholder] descriptor-only
+  int32 f7 = 7;  // [placeholder] descriptor-only
+}
+
+// _.clc_f4  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_clc_f4 {
+  M_alc f1 = 1;  // [placeholder] descriptor-only
+  M_alc f2 = 2;  // [placeholder] descriptor-only
+  repeated M_clc_f4_f3 f3 = 3;  // [placeholder] descriptor-only
+  repeated M_clc_f4_f4 f4 = 4;  // [placeholder] descriptor-only
+}
+
+// Jnc_f1  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_LTc_f1 {
   string f1 = 1;  // [placeholder] descriptor-only
   int32 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// cjc_f2  [placeholder]
+// Jnc_f2  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_LTc_f2 {
   bytes f1 = 1;  // [placeholder] descriptor-only
@@ -1034,14 +1174,14 @@ message M_LTc_f2 {
   repeated M_LTc_f2_f8 f8 = 8;  // [placeholder] descriptor-only
 }
 
-// _.xbc_f1  [placeholder]
+// _.uac_f1  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_GGc_f1 {
   string f1 = 1;  // [placeholder] descriptor-only
   bytes f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.xbc_f2  [placeholder]
+// _.uac_f2  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_GGc_f2 {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -1049,49 +1189,127 @@ message M_GGc_f2 {
   string f3 = 3;  // [placeholder] descriptor-only
 }
 
-// cjc_f2_f4  [placeholder]
+// wlc_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_wlc_f1 {
+  int64 f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.clc_f2_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_clc_f2_f1 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "_.Nhc"
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.clc_f4_f3  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_clc_f4_f3 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  M_alc f2 = 2;  // [placeholder] descriptor-only
+  M_alc f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.clc_f4_f4  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_clc_f4_f4 {
+  repeated M_clc_f4_f4_f1 f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  M_alc f4 = 4;  // [placeholder] descriptor-only
+  M_alc f5 = 5;  // [placeholder] descriptor-only
+}
+
+// Jnc_f2_f4  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_LTc_f2_f4 {
   int32 f1 = 1;  // [placeholder] descriptor-only
   bytes f2 = 2;  // [placeholder] descriptor-only
 }
 
-// cjc_f2_f8  [placeholder]
+// Jnc_f2_f8  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_LTc_f2_f8 {
   string f1 = 1;  // [placeholder] descriptor-only
   string f2 = 2;  // [placeholder] descriptor-only
 }
 
-// Tta  [placeholder]
+// _.clc_f4_f4_f1  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_clc_f4_f4_f1 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "_.E0"
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// FCa  [placeholder]
+// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_FCa_20261218 {
+  int32 f1 = 1;  // [placeholder] accessor
+}
+
+// QCa  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_x_a {
+  string value = 2;  // [accessor] accessor
+}
+
+// _.Ye  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M__D {
+  // no wire type recovered
+  bytes f2 = 2;  // [placeholder] accessor
+}
+
+// _.Pt  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_vs {
+  int64 seconds = 1;  // [accessor] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// TCa  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Y7a {
+  // enum on the wire; the compiler inlines its constants, so no value names survive
+  int32 f2 = 2;  // [placeholder] accessor
+  int64 f4 = 4;  // [placeholder] accessor
+}
+
+// CFa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Or {
   string typeName = 1;  // [accessor] accessor
   bytes f2 = 2;  // [placeholder] accessor
 }
 
-// Tv  [placeholder]
+// _.DFa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Pr {
   string f1 = 1;  // [placeholder] descriptor-only
-  // message of unrecovered type — kept as an opaque slot
   bytes f2 = 2;  // [placeholder] descriptor-only
 }
 
-// hta  [placeholder]
+// EFa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_hta {
   int32 type = 2;  // [accessor] accessor
 }
 
-// _.Uv  [placeholder]
+// _.tu  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Qr {
   int32 type = 1;  // [accessor] accessor
   string f4 = 4;  // [placeholder] accessor
 }
 
-// _.Vv  [placeholder]
+// _.uu  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Rr {
   int32 f1 = 1;  // [placeholder] descriptor-only
@@ -1102,8 +1320,7 @@ message M_Rr {
   string f6 = 6;  // [placeholder] descriptor-only
 }
 
-// _.ct  [placeholder]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// _.Vq  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_gp {
   int32 type = 1;  // [accessor] accessor
@@ -1111,14 +1328,14 @@ message M_gp {
   bytes id = 2;  // [accessor] accessor
 }
 
-// Wv  [placeholder]
+// vu  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Sr {
   int32 f1 = 1;  // [placeholder] descriptor-only
   int32 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.Wta  [placeholder]
+// _.HFa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_nza {
   string conversationId = 2;  // [accessor] both
@@ -1128,13 +1345,13 @@ message M_nza {
   bool f6 = 6;  // [placeholder] descriptor-only
 }
 
-// _.Yta  [chosen]
+// _.JFa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action20Response {
   int32 f2 = 2;  // [placeholder] both
 }
 
-// fua  [placeholder]
+// QFa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_xza {
   bool f1 = 1;  // [placeholder] descriptor-only
@@ -1147,15 +1364,32 @@ message M_xza {
   M_xza_f8 f8 = 8;  // [placeholder] descriptor-only
 }
 
-// gua  [placeholder]
-// Confirmed a message class in Google's runtime (tools/probe-classes.ts).
+// SFa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_SFa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  bool f3 = 3;  // [placeholder] descriptor-only
+}
+
+// TFa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_yza {
   int64 f1 = 1;  // [placeholder] descriptor-only
   int64 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.aw  [placeholder]
+// zu  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Vr {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  bytes f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  M_yza f5 = 5;  // [placeholder] descriptor-only
+}
+
+// _.Au  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Xr {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -1171,26 +1405,25 @@ message M_Xr {
   string f11 = 11;  // [placeholder] descriptor-only
 }
 
-// cw  [placeholder]
+// _.Cu  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_kBa {
-  int64 start = 1;  // [accessor] accessor
   int64 f2 = 2;  // [placeholder] accessor
 }
 
-// lua  [placeholder]
+// XFa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_mBa {
   repeated M_mBa_f1 f1 = 1;  // [placeholder] descriptor-only
 }
 
-// _.dw  [placeholder]
+// _.Eu  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_dw {
   int32 f2 = 2;  // [placeholder] accessor
 }
 
-// oua  [placeholder]
+// aGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Bza {
   int32 f1 = 1;  // [placeholder] descriptor-only
@@ -1203,27 +1436,27 @@ message M_Bza {
   int32 f8 = 8;  // [placeholder] descriptor-only
 }
 
-// _.pua  [placeholder]
+// _.bGa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Cza {
   int32 type = 3;  // [accessor] accessor
 }
 
-// qua  [placeholder]
+// cGa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_qua {
   // no wire type recovered
   bytes f1 = 1;  // [placeholder] accessor
 }
 
-// rua  [placeholder]
+// dGa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_rua {
   // no wire type recovered
   bytes f1 = 1;  // [placeholder] accessor
 }
 
-// tua  [placeholder]
+// fGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Gza {
   bytes f1 = 1;  // [placeholder] descriptor-only
@@ -1233,7 +1466,7 @@ message M_Gza {
   sfixed32 f5 = 5;  // [placeholder] descriptor-only
 }
 
-// uua  [placeholder]
+// gGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Hza {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -1241,7 +1474,7 @@ message M_Hza {
   M_Hza_f3 f3 = 3;  // [placeholder] descriptor-only
 }
 
-// wua  [placeholder]
+// iGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Kza {
   bool f1 = 1;  // [placeholder] descriptor-only
@@ -1252,21 +1485,21 @@ message M_Kza {
   M_Kza_f5 f5 = 5;  // [placeholder] descriptor-only
 }
 
-// _.gw  [placeholder]
+// _.Iu  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_as {
   string f1 = 1;  // [placeholder] descriptor-only
   string f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.hw  [placeholder]
+// _.Ju  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_hw {
   int32 type = 1;  // [accessor] accessor
   string id = 2;  // [accessor] accessor
 }
 
-// _.iw  [chosen]
+// _.Ku  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message ParticipantId {
   int32 type = 1;  // [chosen] descriptor-only
@@ -1274,19 +1507,20 @@ message ParticipantId {
   string participantId = 3;  // [chosen] descriptor-only
 }
 
-// _.jw  [placeholder]
+// _.Lu  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_jw {
   string f1 = 1;  // [placeholder] accessor
 }
 
-// _.lw  [placeholder]
+// _.Nu  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_lw {
-  M_Vr f4 = 4;  // [placeholder] accessor
+  // message of unrecovered type — kept as an opaque slot
+  bytes f4 = 4;  // [placeholder] accessor
 }
 
-// mw  [chosen]
+// Ou  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Participant {
   ParticipantId id = 1;  // [chosen] descriptor-only
@@ -1312,20 +1546,20 @@ message Participant {
   M_fs_f21 f21 = 21;  // [placeholder] descriptor-only
 }
 
-// Eua  [placeholder]
+// pGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Qza {
   string f1 = 1;  // [placeholder] descriptor-only
 }
 
-// _.Fua  [placeholder]
+// _.qGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Rza {
   bool f1 = 1;  // [placeholder] descriptor-only
   string f2 = 2;  // [placeholder] descriptor-only
 }
 
-// Gua  [placeholder]
+// rGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Sza {
   M_Sr f1 = 1;  // [placeholder] descriptor-only
@@ -1337,9 +1571,11 @@ message M_Sza {
   string f7 = 7;  // [placeholder] descriptor-only
   bool f8 = 8;  // [placeholder] descriptor-only
   string f9 = 9;  // [placeholder] descriptor-only
+  string f10 = 10;  // [placeholder] descriptor-only
+  string f11 = 11;  // [placeholder] descriptor-only
 }
 
-// pw  [placeholder]
+// Ru  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_is {
   M_is_f3 f3 = 3;  // [placeholder] descriptor-only
@@ -1350,7 +1586,7 @@ message M_is {
   string f9 = 9;  // [placeholder] descriptor-only
 }
 
-// _.rw  [chosen]
+// _.Tu  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Conversation {
   string conversationId = 1;  // [accessor] both
@@ -1383,7 +1619,7 @@ message Conversation {
   bool f30 = 30;  // [placeholder] descriptor-only
   M_ls f31 = 31;  // [placeholder] both
   M_is f32 = 32;  // [placeholder] descriptor-only
-  M_ms_f33 f33 = 33;  // [placeholder] descriptor-only
+  M_ms_f33 f33 = 33;  // [placeholder] both
   string f34 = 34;  // [placeholder] descriptor-only
   M_as f35 = 35;  // [placeholder] descriptor-only
   M_Hza f36 = 36;  // [placeholder] descriptor-only
@@ -1392,9 +1628,11 @@ message Conversation {
   M_ms_f38 leavingUnwantedGroupBannerSettings = 38;  // [accessor] both
   M_Kza f39 = 39;  // [placeholder] descriptor-only
   bool f40 = 40;  // [placeholder] descriptor-only
+  int32 f41 = 41;  // [placeholder] descriptor-only
+  bool f42 = 42;  // [placeholder] descriptor-only
 }
 
-// _.sw  [placeholder]
+// _.Uu  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_ls {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -1402,20 +1640,20 @@ message M_ls {
   string f3 = 3;  // [placeholder] descriptor-only
 }
 
-// _.Hua  [placeholder]
+// _.tGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Tza {
   string conversationId = 1;  // [accessor] both
   repeated Participant f2 = 2;  // [placeholder] both
 }
 
-// Qua  [placeholder]
+// CGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_eAa {
   int32 f1 = 1;  // [placeholder] descriptor-only
 }
 
-// Rua  [placeholder]
+// FGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_fAa {
   bool f1 = 1;  // [placeholder] descriptor-only
@@ -1441,9 +1679,29 @@ message M_fAa {
   repeated string f21 = 21;  // [placeholder] descriptor-only
   bool f22 = 22;  // [placeholder] descriptor-only
   int64 f23 = 23;  // [placeholder] descriptor-only
+  bool f24 = 24;  // [placeholder] descriptor-only
+  bool f25 = 25;  // [placeholder] descriptor-only
+  M_pwa f26 = 26;  // [placeholder] descriptor-only
+  M_qwa f27 = 27;  // [placeholder] descriptor-only
 }
 
-// _.Sua  [placeholder]
+// _.GGa  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_GGa {
+  // message _.Jq, which is not in the recovered graph — kept as an opaque slot
+  bytes conversationId = 1;  // [accessor] accessor
+}
+
+// HGa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_HGa {
+  M_ls f1 = 1;  // [placeholder] descriptor-only
+  repeated string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  repeated string f4 = 4;  // [placeholder] descriptor-only
+}
+
+// _.IGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_gAa {
   string f1 = 1;  // [placeholder] both
@@ -1454,14 +1712,13 @@ message M_gAa {
   string f6 = 6;  // [placeholder] both
 }
 
-// Zua  [placeholder]
+// OGa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_nAa {
-  int32 code = 1;  // [accessor] accessor
   string message_ = 3;  // [accessor] accessor
 }
 
-// _.$ua  [placeholder]
+// _.PGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_oAa {
   string f1 = 1;  // [placeholder] both
@@ -1477,7 +1734,7 @@ message M_oAa {
   bytes f11 = 11;  // [placeholder] descriptor-only
 }
 
-// _.ava  [placeholder]
+// _.QGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_pAa {
   // unrecognised wire descriptor "unknown"
@@ -1492,44 +1749,48 @@ message M_pAa {
   bytes f5 = 5;  // [placeholder] descriptor-only
 }
 
-// bva  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_qAa {
-  int32 f1 = 1;  // [placeholder] descriptor-only
-  string f2 = 2;  // [placeholder] descriptor-only
-  string f3 = 3;  // [placeholder] descriptor-only
-  M_pAa f5 = 5;  // [placeholder] descriptor-only
-  int32 f6 = 6;  // [placeholder] descriptor-only
+// _.UGa  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_UGa {
+  int32 error = 1;  // [accessor] accessor
 }
 
-// kva  [placeholder]
+// VGa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_hza_f5 {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f2 = 2;  // [placeholder] descriptor-only
+}
+
+// YGa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_zAa {
   string f1 = 1;  // [placeholder] descriptor-only
   bool f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.pva  [chosen]
+// _.cHa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action53Response {
   repeated M_Xr f2 = 2;  // [placeholder] both
 }
 
-// _.sva  [placeholder]
+// _.fHa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_sva {
-  // message _.Ps, which is not in the recovered graph — kept as an opaque slot
+  // message _.Jq, which is not in the recovered graph — kept as an opaque slot
   bytes conversationId = 1;  // [accessor] accessor
 }
 
-// yva  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_yva {
-  // message _.Ps, which is not in the recovered graph — kept as an opaque slot
-  bytes conversationId = 1;  // [accessor] accessor
+// gHa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_gHa {
+  M_ls f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.Ava  [placeholder]
+// _.oHa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_PAa {
   M_Rr f1 = 1;  // [placeholder] descriptor-only
@@ -1537,26 +1798,27 @@ message M_PAa {
   M_ls f3 = 3;  // [placeholder] both
 }
 
-// Iva  [placeholder]
+// wHa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_XAa {
-  M_Vr f2 = 2;  // [placeholder] accessor
+  // message of unrecovered type — kept as an opaque slot
+  bytes f2 = 2;  // [placeholder] accessor
 }
 
-// Mva  [placeholder]
+// AHa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_aBa {
   string conversationId = 1;  // [accessor] both
   M_ls f2 = 2;  // [placeholder] both
 }
 
-// _.Pva  [placeholder]
+// _.DHa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_dBa {
   string conversationId = 2;  // [accessor] both
 }
 
-// _.Rva  [chosen]
+// _.FHa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action21Response {
   string conversationId = 2;  // [accessor] both
@@ -1569,13 +1831,13 @@ message Action21Response {
   M_Kza f8 = 8;  // [placeholder] descriptor-only
 }
 
-// Yva  [placeholder]
+// MHa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_nBa {
   int64 duration = 13;  // [accessor] accessor
 }
 
-// Zva  [placeholder]
+// NHa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_oBa {
   int32 f1 = 1;  // [placeholder] descriptor-only
@@ -1595,19 +1857,19 @@ message M_oBa {
   M_oBa_f15 f15 = 15;  // [placeholder] descriptor-only
 }
 
-// $va  [placeholder]
+// OHa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_pBa {
   string f1 = 1;  // [placeholder] descriptor-only
 }
 
-// Aw  [placeholder]
+// RHa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Aw {
   int32 type = 2;  // [accessor] accessor
 }
 
-// gwa  [placeholder]
+// YHa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_DBa {
   string f1 = 1;  // [placeholder] both
@@ -1615,7 +1877,7 @@ message M_DBa {
   M_GBa_f101 f101 = 101;  // [placeholder] descriptor-only
 }
 
-// _.hwa  [placeholder]
+// _.ZHa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_hwa {
   M_DBa f1 = 1;  // [placeholder] accessor
@@ -1623,45 +1885,48 @@ message M_hwa {
   bytes participantInternalId = 2;  // [accessor] accessor
 }
 
-// _.Fw  [placeholder]
+// _.aIa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
-message M_vs {
-  int64 seconds = 1;  // [accessor] descriptor-only
-  int32 f2 = 2;  // [placeholder] descriptor-only
+message M_HBa {
+  M_DBa f1 = 1;  // [placeholder] descriptor-only
+  repeated string f2 = 2;  // [placeholder] descriptor-only
+  repeated ParticipantId f3 = 3;  // [placeholder] descriptor-only
 }
 
-// jwa  [placeholder]
+// bIa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_jwa {
   string f1 = 1;  // [placeholder] accessor
 }
 
-// kwa  [placeholder]
+// cIa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_kwa {
   M_jwa f3 = 3;  // [placeholder] accessor
 }
 
-// pwa  [placeholder]
+// hIa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_OBa {
   int32 type = 1;  // [accessor] accessor
 }
 
-// Iw  [placeholder]
+// gv  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Cs {
-  M_OBa f1 = 1;  // [placeholder] accessor
+  // message of unrecovered type — kept as an opaque slot
+  bytes f1 = 1;  // [placeholder] accessor
 }
 
-// rwa  [placeholder]
+// jIa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_rwa {
   M_kwa f1 = 1;  // [placeholder] accessor
-  M_Cs f3 = 3;  // [placeholder] accessor
+  // message of unrecovered type — kept as an opaque slot
+  bytes f3 = 3;  // [placeholder] accessor
 }
 
-// _.Ow  [chosen]
+// _.mv  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Message {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -1694,33 +1959,34 @@ message Message {
   string f29 = 29;  // [placeholder] descriptor-only
 }
 
-// _.Bwa  [chosen]
+// _.uIa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action9Response {
   Conversation f2 = 2;  // [placeholder] both
   int32 f3 = 3;  // [placeholder] both
 }
 
-// Fwa  [placeholder]
+// yIa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_dCa {
   repeated string participantInternalId = 1;  // [accessor] both
 }
 
-// Gwa  [placeholder]
+// zIa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_eCa {
   string participantInternalId = 1;  // [accessor] accessor
-  M_Vr f2 = 2;  // [placeholder] accessor
+  // message of unrecovered type — kept as an opaque slot
+  bytes f2 = 2;  // [placeholder] accessor
 }
 
-// Kwa  [placeholder]
+// FIa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_iCa {
   string f1 = 1;  // [placeholder] descriptor-only
 }
 
-// Lwa  [placeholder]
+// GIa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_jCa {
   bool f3 = 3;  // [placeholder] descriptor-only
@@ -1730,14 +1996,14 @@ message M_jCa {
   bool f7 = 7;  // [placeholder] descriptor-only
 }
 
-// Nwa  [placeholder]
+// HIa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_lCa {
   string f1 = 1;  // [placeholder] descriptor-only
   bool f2 = 2;  // [placeholder] descriptor-only
 }
 
-// Owa  [placeholder]
+// IIa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_mCa {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -1745,7 +2011,7 @@ message M_mCa {
   uint32 f3 = 3;  // [placeholder] descriptor-only
 }
 
-// _.Qw  [chosen]
+// _.ov  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message MessagePush {
   // UpdateEvents case 3 (the message event) carries its message batch here: reader `Wg()` L17874, shape {2: repeated Message, 3: string} (descriptor `nCa` L17813). Element type bugle.Message resolves to the recovered class _.wz (via: recovered) — it IS in the graph, named by Google's bundle. Under --derived-only _.wz emits only its recovered field, so this batches a skeleton Message; the generator flags that at the emit site (HOLLOW REFERENCE). (recovery said repeated Message)
@@ -1753,7 +2019,22 @@ message MessagePush {
   string f3 = 3;  // [placeholder] descriptor-only
 }
 
-// Swa  [placeholder]
+// KIa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_KIa {
+  string f1 = 1;  // [placeholder] descriptor-only
+  M_ls f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// LIa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_LIa {
+  repeated M_KIa f1 = 1;  // [placeholder] descriptor-only
+  int64 f2 = 2;  // [placeholder] descriptor-only
+}
+
+// OIa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_qCa {
   bool f1 = 1;  // [placeholder] descriptor-only
@@ -1766,10 +2047,10 @@ message M_qCa {
   string f8 = 8;  // [placeholder] descriptor-only
 }
 
-// _.Sw  [chosen]
+// _.qv  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message SettingsPush {
-  repeated M_is f2 = 2;  // [placeholder] both
+  repeated M_is f2 = 2;  // [placeholder] descriptor-only
   M_fAa f3 = 3;  // [placeholder] descriptor-only
   M_qCa f4 = 4;  // [placeholder] descriptor-only
   string f5 = 5;  // [placeholder] both
@@ -1781,7 +2062,7 @@ message SettingsPush {
   int32 f11 = 11;  // [placeholder] descriptor-only
 }
 
-// Uwa  [placeholder]
+// QIa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Uwa {
   string conversationId = 1;  // [accessor] accessor
@@ -1789,7 +2070,7 @@ message M_Uwa {
   bytes f4 = 4;  // [placeholder] accessor
 }
 
-// Vwa  [placeholder]
+// RIa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_tCa {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -1798,13 +2079,13 @@ message M_tCa {
   M_ls f4 = 4;  // [placeholder] descriptor-only
 }
 
-// _.Ywa  [placeholder]
+// _.UIa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Ywa {
   int32 type = 2;  // [accessor] accessor
 }
 
-// _.Uw  [chosen]
+// _.sv  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message ServerEventUnion {
   oneof event {
@@ -1828,17 +2109,18 @@ message ServerEventUnion {
     bytes unpaired = 14;  // [override] descriptor-only
     // inherited type bugle.AccountChangeEvent is not part of the derived schema — kept as an opaque slot. Original override note: UpdateEvents case 15 is the account-change event: handler `kCa` L62487-62494, payload {1: email, 2: bool}. Payload type carried as measured structure so the oneof case stays discriminated.
     bytes accountChange = 15;  // [override] descriptor-only
+    M_LIa f16 = 16;  // [placeholder] descriptor-only
   }
 }
 
-// _.kxa  [placeholder]
+// _.jJa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_JCa {
   string conversationId = 2;  // [accessor] both
   M_Sr f3 = 3;  // [placeholder] descriptor-only
 }
 
-// _.Axa  [chosen]
+// _.zJa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action6Response {
   repeated M_Xr f2 = 2;  // [placeholder] both
@@ -1847,20 +2129,20 @@ message Action6Response {
   int32 f5 = 5;  // [placeholder] descriptor-only
 }
 
-// Dxa  [placeholder]
+// CJa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_bDa {
   string conversationId = 1;  // [accessor] accessor
 }
 
-// Exa  [placeholder]
+// DJa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_cDa {
   string f1 = 1;  // [placeholder] descriptor-only
   int64 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.Hxa  [placeholder]
+// _.GJa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_fDa {
   int32 f2 = 2;  // [placeholder] descriptor-only
@@ -1869,14 +2151,14 @@ message M_fDa {
   M_cDa f5 = 5;  // [placeholder] descriptor-only
 }
 
-// Sxa  [placeholder]
+// RJa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_qDa {
   string f1 = 1;  // [placeholder] descriptor-only
   int64 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// _.Uxa  [placeholder]
+// _.TJa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_sDa {
   string conversationId = 2;  // [accessor] accessor
@@ -1884,7 +2166,7 @@ message M_sDa {
   bytes f6 = 6;  // [placeholder] accessor
 }
 
-// _.Yxa  [chosen]
+// _.XJa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action2Response {
   repeated Message f2 = 2;  // [placeholder] both
@@ -1893,47 +2175,40 @@ message Action2Response {
   M_qDa f5 = 5;  // [placeholder] descriptor-only
 }
 
-// _.dya  [chosen]
+// _.cKa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action28Response {
   repeated M_Xr f1 = 1;  // [placeholder] both
 }
 
-// _.Ww  [placeholder]
+// _.uv  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Vza {
   int32 error = 1;  // [accessor] accessor
 }
 
-// gya  [placeholder]
+// fKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Wza {
   int32 f1 = 1;  // [placeholder] descriptor-only
 }
 
-// _.hya  [placeholder]
+// _.gKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_FDa {
   string conversationId = 2;  // [accessor] both
   string f3 = 3;  // [placeholder] descriptor-only
+  int64 f4 = 4;  // [placeholder] descriptor-only
 }
 
-// jya  [placeholder]
+// jKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_HDa {
   int32 f2 = 2;  // [placeholder] both
   bool f3 = 3;  // [placeholder] descriptor-only
 }
 
-// oya  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_MDa {
-  bytes f1 = 1;  // [placeholder] descriptor-only
-  bytes f2 = 2;  // [placeholder] both
-  bytes f3 = 3;  // [placeholder] descriptor-only
-}
-
-// _.uya  [chosen]
+// _.qKa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action52Response {
   repeated M_Xr f2 = 2;  // [placeholder] both
@@ -1941,27 +2216,27 @@ message Action52Response {
   int64 f4 = 4;  // [placeholder] descriptor-only
 }
 
-// _.zya  [placeholder]
+// _.vKa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_zya_20260918 {
   // no wire type recovered
   bytes f1 = 1;  // [placeholder] accessor
 }
 
-// _.Xw  [chosen]
+// _.vv  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action54Response {
   int32 f1 = 1;  // [placeholder] both
   string f2 = 2;  // [placeholder] descriptor-only
 }
 
-// Fya  [placeholder]
+// BKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_aEa {
   string f1 = 1;  // [placeholder] descriptor-only
 }
 
-// Gya  [placeholder]
+// CKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_bEa {
   string f2 = 2;  // [placeholder] descriptor-only
@@ -1970,7 +2245,7 @@ message M_bEa {
   M_ls f5 = 5;  // [placeholder] both
 }
 
-// _.Yw  [placeholder]
+// _.DKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Qs {
   string conversationId = 2;  // [accessor] both
@@ -1982,7 +2257,7 @@ message M_Qs {
   M_aEa f8 = 8;  // [placeholder] descriptor-only
 }
 
-// _.Lya  [placeholder]
+// _.IKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_gEa {
   string f1 = 1;  // [placeholder] descriptor-only
@@ -1992,27 +2267,13 @@ message M_gEa {
   string f5 = 5;  // [placeholder] descriptor-only
 }
 
-// _.Nya  [chosen]
+// _.KKa  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action38Response {
   int32 f1 = 1;  // [placeholder] both
 }
 
-// Qya  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_lEa {
-  repeated M_is f2 = 2;  // [placeholder] both
-  M_fAa f3 = 3;  // [placeholder] descriptor-only
-  M_qCa f4 = 4;  // [placeholder] descriptor-only
-}
-
-// Zw  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_Rs {
-  int64 conversationId = 4;  // [accessor] accessor
-}
-
-// Tya  [placeholder]
+// QKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_oEa {
   Participant f1 = 1;  // [placeholder] descriptor-only
@@ -2021,7 +2282,7 @@ message M_oEa {
   M_oEa_f4 f4 = 4;  // [placeholder] descriptor-only
 }
 
-// _.Xya  [placeholder]
+// _.UKa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_rEa {
   repeated string f4 = 4;  // [placeholder] descriptor-only
@@ -2030,7 +2291,7 @@ message M_rEa {
   repeated string f7 = 7;  // [placeholder] descriptor-only
 }
 
-// _.eza  [placeholder]
+// _.bLa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_zEa {
   Conversation f1 = 1;  // [placeholder] both
@@ -2042,10 +2303,12 @@ message M_zEa {
   oneof value {
     M_oEa f5 = 5;  // [placeholder] both
     M_AEa_f7 f7 = 7;  // [placeholder] descriptor-only
+    M_cLa_f10 f10 = 10;  // [placeholder] descriptor-only
+    M_SFa f11 = 11;  // [placeholder] descriptor-only
   }
 }
 
-// _.ex  [chosen]
+// _.Dv  [chosen]
 // Structure from a generated descriptor bound at class definition.
 message Action15Response {
   bool f1 = 1;  // [placeholder] descriptor-only
@@ -2056,21 +2319,21 @@ message Action15Response {
   }
 }
 
-// tza  [placeholder]
+// pLa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_UEa {
   int32 f1 = 1;  // [placeholder] descriptor-only
   bytes f2 = 2;  // [placeholder] descriptor-only
 }
 
-// GHa  [placeholder]
+// bPa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_zQa {
   // no wire type recovered
   bytes name = 1;  // [accessor] accessor
 }
 
-// _.fp  [placeholder]
+// _.tn  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Vl {
   int32 f2 = 2;  // [placeholder] accessor
@@ -2081,27 +2344,21 @@ message M_Vl {
   string f10 = 10;  // [placeholder] accessor
 }
 
-// vKa  [placeholder]
+// MUa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_Py {
-  int32 code = 1;  // [accessor] both
+  int32 code = 1;  // [accessor] descriptor-only
   string message_ = 2;  // [accessor] both
   repeated M_Pr f3 = 3;  // [placeholder] descriptor-only
 }
 
-// _.MC  [placeholder]
+// _.zA  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_MC {
   int32 type = 1;  // [accessor] accessor
 }
 
-// EKa  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_LRa {
-  int32 node = 8;  // [accessor] accessor
-}
-
-// FKa  [placeholder]
+// _.TUa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_MRa {
   int32 f3 = 3;  // [placeholder] descriptor-only
@@ -2121,7 +2378,7 @@ message M_MRa {
   }
 }
 
-// _.QC  [recovered]
+// _.DA  [recovered]
 // Structure from a generated descriptor bound at class definition.
 message Id {
   // int64, not the int32 its accessor implies: `_.Xy.getType()` reads field 1 with the enum accessor `_.xn(this,1)`, yet setting 5758281087324383437 through Google's own int64 setter on this class reads back intact, so the accessor truncates a genuine int64. Only the WIDTH is corrected here; the NAME stays the accessor's own `type`. The prior `userId` had no bundle support. (recovery said int32)
@@ -2133,110 +2390,84 @@ message Id {
   bytes f6 = 6;  // [placeholder] descriptor-only
 }
 
-// _.TC  [recovered]
+// _.JA  [recovered]
 // Structure from accessor call sites; no generated descriptor was bound.
 message Header {
   // AuthMessage (`_.$y`) field 1 is the request-correlation id the client writes in `Xi()` — confirmed from the setters at mw_b:37652-37662 and the reader at mw_b:38254-38270. Recovered as an unnamed string. (recovery said string)
   string requestId = 1;  // [override] accessor
 }
 
-// PKa  [placeholder]
+// VUa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_WRa {
   int32 type = 1;  // [accessor] both
   string id = 2;  // [accessor] both
 }
 
-// _.RKa  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_RKa {
-  int32 type = 1;  // [accessor] accessor
-}
-
-// _.YKa  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_fSa {
-  int32 f1 = 1;  // [placeholder] descriptor-only
-}
-
-// _.mLa  [placeholder]
+// _.nVa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_mLa {
   string f1 = 1;  // [placeholder] accessor
 }
 
-// _.qD  [chosen]
+// _.eB  [chosen]
 // Structure from accessor call sites; no generated descriptor was bound.
 message TachyonEnvelope {
   bytes message_ = 12;  // [accessor] accessor
 }
 
-// yLa  [placeholder]
+// AVa  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_KSa {
   bytes f1 = 1;  // [placeholder] descriptor-only
   int64 f2 = 2;  // [placeholder] descriptor-only
 }
 
-// rr  [placeholder]
+// fta  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_nsa {
+  bytes f1 = 1;  // [placeholder] both
+}
+
+// _.eYa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_UUa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  bytes f2 = 2;  // [placeholder] descriptor-only
+  int32 f3 = 3;  // [placeholder] descriptor-only
+  bytes f4 = 4;  // [placeholder] both
+}
+
+// eta  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_msa {
   int32 type = 1;  // [accessor] both
   M_WUa_f2 f2 = 2;  // [placeholder] descriptor-only
   M_WUa_f3 f3 = 3;  // [placeholder] descriptor-only
   M_WUa_f4 f4 = 4;  // [placeholder] descriptor-only
+  M_gYa_f5 f5 = 5;  // [placeholder] descriptor-only
 }
 
-// ppa  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_gua {
-  M_gua_f1 params = 1;  // [accessor] both
-  uint32 f2 = 2;  // [placeholder] descriptor-only
-  uint32 f3 = 3;  // [placeholder] descriptor-only
-}
-
-// qpa  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_qpa {
-  bytes value = 2;  // [accessor] accessor
-}
-
-// _.QPa  [placeholder]
+// _.GZa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_JWa {
   string f2 = 2;  // [placeholder] accessor
   string f3 = 3;  // [placeholder] accessor
-  string f4 = 4;  // [placeholder] accessor
 }
 
-// bSa  [placeholder]
+// T2a  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_bSa {
   int32 type = 1;  // [accessor] accessor
 }
 
-// BXa  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_BXa {
-  M_AckMessagesResponse_field1 f1 = 1;  // [placeholder] accessor
-  // message RegisterRefreshResponse_field9, which is not in the recovered graph — kept as an opaque slot
-  bytes f2 = 2;  // [placeholder] accessor
-}
-
-// WXa  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_WXa {
-  M_AckMessagesResponse_field1 f1 = 1;  // [placeholder] accessor
-  Id conversationId = 2;  // [accessor] accessor
-}
-
-// rqa  [placeholder]
+// qxa  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_rqa {
   int32 f1 = 1;  // [placeholder] accessor
 }
 
-// Fpa  [placeholder]
+// zva  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Mta {
   // no wire type recovered
@@ -2244,33 +2475,44 @@ message M_Mta {
   string f5 = 5;  // [placeholder] accessor
 }
 
-// gZa  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_gZa {
-  string f1 = 1;  // [placeholder] accessor
-}
-
-// iZa  [placeholder]
+// k6a  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_sWa {
   string f1 = 1;  // [placeholder] accessor
   int32 f4 = 4;  // [placeholder] accessor
 }
 
-// Dpa  [placeholder]
+// n6a  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
-message M_Dpa {
+message M_Rgc {
   int32 f1 = 1;  // [placeholder] accessor
+  int32 f2 = 2;  // [placeholder] accessor
+  string f3 = 3;  // [placeholder] accessor
 }
 
-// Gpa  [placeholder]
+// q6a  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_q6a {
+  // no wire type recovered
+  bytes f5 = 5;  // [placeholder] accessor
+}
+
+// t6a  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_ERc {
+  // message s6a, which is not in the recovered graph — kept as an opaque slot
+  bytes f6 = 6;  // [placeholder] accessor
+  int64 conversationId = 27;  // [accessor] accessor
+}
+
+// Ava  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Gpa {
   string f1 = 1;  // [placeholder] accessor
   int32 f2 = 2;  // [placeholder] accessor
 }
 
-// _.ps  [placeholder]
+// _.dq  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_ps {
   // enum on the wire; the compiler inlines its constants, so no value names survive
@@ -2278,78 +2520,154 @@ message M_ps {
   int32 f2 = 2;  // [placeholder] accessor
 }
 
-// tZa  [placeholder]
+// E6a  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_tZa {
   // enum on the wire; the compiler inlines its constants, so no value names survive
   int32 f3 = 3;  // [placeholder] accessor
 }
 
-// k_a  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_k_a {
-  int32 f1 = 1;  // [placeholder] accessor
-}
-
-// x_a  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_x_a {
-  string value = 2;  // [accessor] accessor
-}
-
-// _.UG  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M__D {
-  // no wire type recovered
-  bytes f2 = 2;  // [placeholder] accessor
-  // no wire type recovered
-  bytes f3 = 3;  // [placeholder] accessor
-}
-
-// z_a  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_Y7a {
-  // enum on the wire; the compiler inlines its constants, so no value names survive
-  int32 f2 = 2;  // [placeholder] accessor
-  int64 f4 = 4;  // [placeholder] accessor
-}
-
-// P_a  [placeholder]
+// l7a  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_P_a {
   // no wire type recovered
   bytes f2 = 2;  // [placeholder] accessor
 }
 
-// Q_a  [placeholder]
+// m7a  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_n8a {
   // no wire type recovered
   bytes name = 2;  // [accessor] accessor
 }
 
-// a7a  [placeholder]
+// Z8a  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_BXa {
+  M_AckMessagesResponse_field1 f1 = 1;  // [placeholder] accessor
+  // message RegisterRefreshResponse_field9, which is not in the recovered graph — kept as an opaque slot
+  bytes f2 = 2;  // [placeholder] accessor
+}
+
+// fxa  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_gua {
+  M_gua_f1 params = 1;  // [accessor] both
+  uint32 f2 = 2;  // [placeholder] descriptor-only
+  uint32 f3 = 3;  // [placeholder] descriptor-only
+}
+
+// gxa  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_qpa {
+  bytes value = 2;  // [accessor] accessor
+}
+
+// Hcb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_WXa {
+  M_AckMessagesResponse_field1 f1 = 1;  // [placeholder] accessor
+  Id conversationId = 2;  // [accessor] accessor
+}
+
+// ieb  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Efb {
   M_nAa f2 = 2;  // [placeholder] accessor
 }
 
-// b7a  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_Ffb {
-  int32 service_ = 1;  // [accessor] accessor
-}
-
-// c7a  [placeholder]
+// keb  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Gfb {
   M_Efb context = 1;  // [accessor] accessor
 }
 
-// _.x_  [placeholder]
+// jac  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_jac {
+  bytes f1 = 1;  // [placeholder] accessor
+}
+
+// _.WY  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_WY {
+  M_jac f13 = 13;  // [placeholder] accessor
+}
+
+// Qtc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Qtc {
+  int32 type = 1;  // [accessor] accessor
+  string id = 2;  // [accessor] accessor
+}
+
+// Ttc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Ttc {
+  string value = 2;  // [accessor] accessor
+}
+
+// Vtc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Vtc {
+  int32 type = 1;  // [accessor] accessor
+}
+
+// Xtc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Xtc {
+  string f1 = 1;  // [placeholder] accessor
+}
+
+// Ytc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Ytc {
+  // message of unrecovered type — kept as an opaque slot
+  bytes f3 = 3;  // [placeholder] accessor
+}
+
+// _.sac  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_DGc {
+  bytes data = 2;  // [accessor] accessor
+}
+
+// cuc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_cuc {
+  bool enableSsEngine = 2;  // [accessor] accessor
+  bool enableAwr = 3;  // [accessor] accessor
+  bool alohaAutoGaRollout = 5;  // [accessor] accessor
+  bool enableConfigurator = 6;  // [accessor] accessor
+  bool enableMweb = 7;  // [accessor] accessor
+  bool enableCtlConsentCheckbox = 8;  // [accessor] accessor
+  bool enableIframe = 9;  // [accessor] accessor
+  bool enableScreenshotNudge = 10;  // [accessor] accessor
+  bool enableWebStartupConfigEndpoint = 11;  // [accessor] accessor
+  bool enableJunkNudge = 12;  // [accessor] accessor
+  bool enableConfiguratorLocale = 13;  // [accessor] accessor
+  bool enableTinyNoPointer = 14;  // [accessor] accessor
+  bool enableSupportSessionLogging = 15;  // [accessor] accessor
+  bool enableFileUploadForScreenshot = 16;  // [accessor] accessor
+  bool enableDirectDeflectionForSingleCategory = 17;  // [accessor] accessor
+  bool enableImageSanitization = 18;  // [accessor] accessor
+  bool enableAlohaBinarySplit = 19;  // [accessor] accessor
+  bool enableDbFeedbackIntents = 20;  // [accessor] accessor
+  bool enableMarkMandatoryFieldsWithRequired = 21;  // [accessor] accessor
+  bool enableFeedbackCategoryCustomUi = 22;  // [accessor] accessor
+  bool enableRealtimeCtl = 23;  // [accessor] accessor
+  bool enableAlohaHeadless = 24;  // [accessor] accessor
+  bool updateFeedbackConfirmationClarity = 25;  // [accessor] accessor
+  bool enableViewFeedbackReportsLink = 26;  // [accessor] accessor
+  bool disableClassicFallback = 27;  // [accessor] accessor
+}
+
+// _.XX  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_x_ {
   string id = 1;  // [accessor] accessor
+  // no wire type recovered
+  bytes lastReadMessage = 11;  // [accessor] accessor
   string name = 14;  // [accessor] accessor
   string f17 = 17;  // [placeholder] accessor
   string f19 = 19;  // [placeholder] accessor
@@ -2359,204 +2677,7 @@ message M_x_ {
   bytes f30 = 30;  // [placeholder] accessor
 }
 
-// _.vbc  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_DGc {
-  bytes data = 2;  // [accessor] accessor
-}
-
-// _.HYb  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_HYb {
-  int32 type = 1;  // [accessor] accessor
-}
-
-// _.LYb  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_LYb {
-  string f3 = 3;  // [placeholder] accessor
-  string conversationId = 8;  // [accessor] accessor
-  string f13 = 13;  // [placeholder] accessor
-}
-
-// u8  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_u8 {
-  // message s8, which is not in the recovered graph — kept as an opaque slot
-  bytes name = 1;  // [accessor] accessor
-  // no wire type recovered
-  bytes value = 2;  // [accessor] accessor
-  int32 type = 3;  // [accessor] accessor
-}
-
-// Jgc  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_Jgc {
-  // no wire type recovered
-  bytes f1 = 1;  // [placeholder] accessor
-}
-
-// Ngc  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_IRc {
-  Id id = 1;  // [accessor] accessor
-  int32 state = 2;  // [accessor] accessor
-}
-
-// Rgc  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_Rgc {
-  int32 f1 = 1;  // [placeholder] accessor
-  int32 f2 = 2;  // [placeholder] accessor
-  string f3 = 3;  // [placeholder] accessor
-}
-
-// Xgc  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_ERc {
-  // message Wgc, which is not in the recovered graph — kept as an opaque slot
-  bytes f6 = 6;  // [placeholder] accessor
-  int64 conversationId = 27;  // [accessor] accessor
-}
-
-// tZb  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_tZb {
-  string id = 1;  // [accessor] accessor
-  string f5 = 5;  // [placeholder] accessor
-  int32 type = 7;  // [accessor] accessor
-}
-
-// hhc  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_SRc {
-  string name = 1;  // [accessor] accessor
-  // message ghc, which is not in the recovered graph — kept as an opaque slot
-  bytes f12 = 12;  // [placeholder] accessor
-  // message fhc, which is not in the recovered graph — kept as an opaque slot
-  bytes f13 = 13;  // [placeholder] accessor
-}
-
-// wZb  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_wZb {
-  M_x_ f1 = 1;  // [placeholder] accessor
-  M_tZb f2 = 2;  // [placeholder] accessor
-}
-
-// v8  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_v8 {
-  string name = 2;  // [accessor] accessor
-  string value = 3;  // [accessor] accessor
-}
-
-// S$b  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_uyc {
-  string f1 = 1;  // [placeholder] descriptor-only
-  int32 f2 = 2;  // [placeholder] descriptor-only
-  M_fSa f3 = 3;  // [placeholder] descriptor-only
-  int32 f4 = 4;  // [placeholder] descriptor-only
-}
-
-// T$b  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_vyc {
-  bytes content = 1;  // [accessor] both
-  string f2 = 2;  // [placeholder] descriptor-only
-}
-
-// _.W$b  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_yyc {
-  M_uyc f1 = 1;  // [placeholder] descriptor-only
-  M_AckMessagesResponse_field1 header = 2;  // [accessor] both
-}
-
-// _.$$b  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_Dyc {
-  int32 f1 = 1;  // [placeholder] descriptor-only
-  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
-  Header header = 2;  // [accessor] both
-  M_vyc f6 = 6;  // [placeholder] both
-  oneof value {
-    Id f3 = 3;  // [placeholder] descriptor-only
-    Id f4 = 4;  // [placeholder] descriptor-only
-    M_Fyc_f5 f5 = 5;  // [placeholder] descriptor-only
-  }
-}
-
-// Fac  [placeholder]
-// Structure from a generated descriptor bound at class definition.
-message M_Fac {
-  M_uyc f1 = 1;  // [placeholder] descriptor-only
-  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
-  Header f2 = 2;  // [placeholder] both
-}
-
-// Oac  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_Oac {
-  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
-  Header f1 = 1;  // [placeholder] accessor
-}
-
-// Aic  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_kTc {
-  Id destinationId = 2;  // [accessor] accessor
-}
-
-// Pic  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_Pic {
-  int32 type = 2;  // [accessor] accessor
-}
-
-// Ric  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_Ric {
-  int32 type = 1;  // [accessor] accessor
-}
-
-// Sic  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_Sic {
-  string name = 1;  // [accessor] accessor
-  string value = 2;  // [accessor] accessor
-}
-
-// _.VVb  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_h7b {
-  // message _.UVb, which is not in the recovered graph — kept as an opaque slot
-  bytes metadata = 1;  // [accessor] accessor
-  // no wire type recovered
-  bytes f2 = 2;  // [placeholder] accessor
-  // no wire type recovered
-  bytes givenName = 4;  // [accessor] accessor
-  // no wire type recovered
-  bytes familyName = 5;  // [accessor] accessor
-  // no wire type recovered
-  bytes f21 = 21;  // [placeholder] accessor
-}
-
-// _.XVb  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_pC {
-  // message WVb, which is not in the recovered graph — kept as an opaque slot
-  bytes metadata = 2;  // [accessor] accessor
-}
-
-// _.YVb  [placeholder]
-// Structure from accessor call sites; no generated descriptor was bound.
-message M_YVb {
-  int32 f2 = 2;  // [placeholder] accessor
-}
-
-// LWb  [placeholder]
+// aic  [placeholder]
 // Structure from a generated descriptor bound at class definition.
 message M_pFa {
   string id = 1;  // [accessor] both
@@ -2571,50 +2692,577 @@ message M_pFa {
   int64 f10 = 10;  // [placeholder] descriptor-only
 }
 
-// UWb  [placeholder]
+// _.B7b  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
-message M_UWb {
+message M_B7b {
+  int64 f2 = 2;  // [placeholder] accessor
+}
+
+// _.J7b  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_J7b {
   int32 type = 1;  // [accessor] accessor
 }
 
-// pXb  [placeholder]
+// _.N7b  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_N7b {
+  int64 readUpToTimestampMs = 3;  // [accessor] accessor
+}
+
+// _.O7b  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_LYb {
+  string f3 = 3;  // [placeholder] accessor
+  string conversationId = 8;  // [accessor] accessor
+  string f13 = 13;  // [placeholder] accessor
+}
+
+// jic  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_jic {
+  int32 type = 1;  // [accessor] accessor
+}
+
+// Eic  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_pXb {
   int32 type = 1;  // [accessor] accessor
+  int32 f5 = 5;  // [placeholder] accessor
 }
 
-// qXb  [placeholder]
+// Fic  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_Yac {
   bytes conversationId = 2;  // [accessor] accessor
 }
 
-// x_b  [placeholder]
+// w8b  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_tZb {
+  string id = 1;  // [accessor] accessor
+  string f5 = 5;  // [placeholder] accessor
+  int32 type = 7;  // [accessor] accessor
+}
+
+// z8b  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_wZb {
+  M_x_ f1 = 1;  // [placeholder] accessor
+  M_tZb f2 = 2;  // [placeholder] accessor
+}
+
+// _.y9b  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_fSa {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.mY  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_uyc {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  M_fSa f3 = 3;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+}
+
+// _.z9b  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_vyc {
+  bytes content = 1;  // [accessor] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// i1  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_u8 {
+  // message $jc, which is not in the recovered graph — kept as an opaque slot
+  bytes name = 1;  // [accessor] accessor
+  // no wire type recovered
+  bytes value = 2;  // [accessor] accessor
+  int32 type = 3;  // [accessor] accessor
+}
+
+// _.P9b  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_yyc {
+  M_uyc f1 = 1;  // [placeholder] descriptor-only
+  M_AckMessagesResponse_field1 header = 2;  // [accessor] both
+}
+
+// ekc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_ekc {
+  int32 type = 1;  // [accessor] accessor
+}
+
+// hkc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Jgc {
+  // no wire type recovered
+  bytes f1 = 1;  // [placeholder] accessor
+}
+
+// _.T9b  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Dyc {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
+  Header header = 2;  // [accessor] both
+  M_vyc f6 = 6;  // [placeholder] both
+  oneof value {
+    Id f3 = 3;  // [placeholder] descriptor-only
+    Id f4 = 4;  // [placeholder] descriptor-only
+    M_Fyc_f5 f5 = 5;  // [placeholder] descriptor-only
+  }
+}
+
+// mkc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_IRc {
+  Id id = 1;  // [accessor] accessor
+  int32 state = 2;  // [accessor] accessor
+}
+
+// $0  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_SRc {
+  string name = 1;  // [accessor] accessor
+  // message l1, which is not in the recovered graph — kept as an opaque slot
+  bytes f12 = 12;  // [placeholder] accessor
+  // message Akc, which is not in the recovered graph — kept as an opaque slot
+  bytes f13 = 13;  // [placeholder] accessor
+}
+
+// m1  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_v8 {
+  string name = 2;  // [accessor] accessor
+  string value = 3;  // [accessor] accessor
+}
+
+// Pjc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Pjc {
+  string value = 1;  // [accessor] accessor
+}
+
+// jjc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_jjc {
+  M_WY f3 = 3;  // [placeholder] accessor
+}
+
+// njc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_njc {
+  M_WY f2 = 2;  // [placeholder] accessor
+}
+
+// mjc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_mjc {
+  M_WY f3 = 3;  // [placeholder] accessor
+}
+
+// Ojc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Ojc {
+  M_Pjc name = 1;  // [accessor] accessor
+  // message of unrecovered type — kept as an opaque slot
+  bytes f3 = 3;  // [placeholder] accessor
+  // message l1, which is not in the recovered graph — kept as an opaque slot
+  bytes f9 = 9;  // [placeholder] accessor
+  // message Akc, which is not in the recovered graph — kept as an opaque slot
+  bytes f10 = 10;  // [placeholder] accessor
+}
+
+// ljc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_ljc {
+  M_WY f3 = 3;  // [placeholder] accessor
+}
+
+// ijc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_ijc {
+  M_WY f3 = 3;  // [placeholder] accessor
+}
+
+// kjc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_kjc {
+  M_WY f3 = 3;  // [placeholder] accessor
+}
+
+// Zkc  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Zkc {
+  repeated string f1 = 1;  // [placeholder] descriptor-only
+  repeated string f2 = 2;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f3 = 3;  // [placeholder] descriptor-only
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f4 = 4;  // [placeholder] descriptor-only
+  repeated string f5 = 5;  // [placeholder] descriptor-only
+}
+
+// alc  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_alc {
+  repeated M_Zkc f1 = 1;  // [placeholder] descriptor-only
+}
+
+// _.blc  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_blc {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  repeated M_clc_f2 f2 = 2;  // [placeholder] descriptor-only
+  string id = 3;  // [accessor] both
+  M_clc_f4 f4 = 4;  // [placeholder] descriptor-only
+}
+
+// tlc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_tlc {
+  int64 f2 = 2;  // [placeholder] accessor
+}
+
+// D$b  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_Fac {
+  M_uyc f1 = 1;  // [placeholder] descriptor-only
+  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
+  Header f2 = 2;  // [placeholder] both
+}
+
+// N$b  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Oac {
+  // HOLLOW REFERENCE: Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full Header.
+  Header f1 = 1;  // [placeholder] accessor
+}
+
+// bnc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_kTc {
+  Id destinationId = 2;  // [accessor] accessor
+}
+
+// vnc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Pic {
+  int32 type = 2;  // [accessor] accessor
+}
+
+// xnc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Ric {
+  int32 type = 1;  // [accessor] accessor
+}
+
+// ync  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_Sic {
+  string name = 1;  // [accessor] accessor
+  string value = 2;  // [accessor] accessor
+}
+
+// hpc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_hpc {
+  M_AckMessagesResponse_field1 f1 = 1;  // [placeholder] accessor
+}
+
+// _.vAc  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_h7b {
+  // message _.uAc, which is not in the recovered graph — kept as an opaque slot
+  bytes metadata = 1;  // [accessor] accessor
+  // no wire type recovered
+  bytes f2 = 2;  // [placeholder] accessor
+  // no wire type recovered
+  bytes f21 = 21;  // [placeholder] accessor
+}
+
+// xAc  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
 message M_l7b {
-  // message _.UVb, which is not in the recovered graph — kept as an opaque slot
+  // message _.uAc, which is not in the recovered graph — kept as an opaque slot
   bytes metadata = 1;  // [accessor] accessor
   // no wire type recovered
   bytes f2 = 2;  // [placeholder] accessor
 }
 
-// gva  [placeholder]
-// Defined inline inside a response-codec wrapper, so the class has no name of its
-// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
-// message, which is why the runtime probe cannot confirm this one by name.
+// _.yAc  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
-message M_gva {
+message M_pC {
+  // message wAc, which is not in the recovered graph — kept as an opaque slot
+  bytes metadata = 2;  // [accessor] accessor
 }
 
-// zva  [chosen]
-// Defined inline inside a response-codec wrapper, so the class has no name of its
-// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
-// message, which is why the runtime probe cannot confirm this one by name.
+// _.zAc  [placeholder]
 // Structure from accessor call sites; no generated descriptor was bound.
-message Action56Response {
+message M_YVb {
+  int32 f2 = 2;  // [placeholder] accessor
 }
 
-// Nva  [chosen]
+// B5  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_B5 {
+  string f1 = 1;  // [placeholder] accessor
+  string value = 2;  // [accessor] accessor
+}
+
+// KCc  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_KCc {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+}
+
+// LCc  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_LCc {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  string f3 = 3;  // [placeholder] descriptor-only
+  repeated M_KCc f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  string name = 7;  // [accessor] both
+  repeated M_KCc f8 = 8;  // [placeholder] descriptor-only
+  string f9 = 9;  // [placeholder] descriptor-only
+  string f10 = 10;  // [placeholder] descriptor-only
+  repeated M_KCc f11 = 11;  // [placeholder] descriptor-only
+  int32 f12 = 12;  // [placeholder] descriptor-only
+  int32 f13 = 13;  // [placeholder] descriptor-only
+  string f14 = 14;  // [placeholder] descriptor-only
+  bool f15 = 15;  // [placeholder] descriptor-only
+  string f16 = 16;  // [placeholder] descriptor-only
+  bool f17 = 17;  // [placeholder] descriptor-only
+  string f18 = 18;  // [placeholder] descriptor-only
+  string f19 = 19;  // [placeholder] descriptor-only
+}
+
+// kPb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_kPb {
+  int64 seconds = 1;  // [accessor] accessor
+}
+
+// jTb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_jTb {
+  int64 seconds = 1;  // [accessor] accessor
+}
+
+// JT  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_JT {
+  string f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  int32 f4 = 4;  // [placeholder] descriptor-only
+  M_JT_f5 f5 = 5;  // [placeholder] descriptor-only
+}
+
+// vTb  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_vTb {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  string f2 = 2;  // [placeholder] descriptor-only
+  repeated string f3 = 3;  // [placeholder] descriptor-only
+}
+
+// _.mS  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_mS {
+  string name = 1;  // [accessor] accessor
+  int32 type = 2;  // [accessor] accessor
+  // message of unrecovered type — kept as an opaque slot
+  bytes f4 = 4;  // [placeholder] accessor
+}
+
+// wTb  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_wTb {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  M_JT f3 = 3;  // [placeholder] descriptor-only
+  M_JT f4 = 4;  // [placeholder] descriptor-only
+  string f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  string f7 = 7;  // [placeholder] descriptor-only
+  repeated M_vTb f8 = 8;  // [placeholder] descriptor-only
+  string f9 = 9;  // [placeholder] descriptor-only
+  M_wTb_f10 f10 = 10;  // [placeholder] descriptor-only
+  M_JT f11 = 11;  // [placeholder] descriptor-only
+}
+
+// _.xTb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_xTb {
+  string name = 1;  // [accessor] accessor
+  int32 type = 2;  // [accessor] accessor
+  // message of unrecovered type — kept as an opaque slot
+  bytes f4 = 4;  // [placeholder] accessor
+  string f6 = 6;  // [placeholder] accessor
+}
+
+// yTb  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_yTb {
+  string f1 = 1;  // [placeholder] descriptor-only
+  int32 f2 = 2;  // [placeholder] descriptor-only
+  M_JT f4 = 4;  // [placeholder] descriptor-only
+  M_JT f5 = 5;  // [placeholder] descriptor-only
+  string f6 = 6;  // [placeholder] descriptor-only
+  string f7 = 7;  // [placeholder] descriptor-only
+  string f8 = 8;  // [placeholder] descriptor-only
+  string f9 = 9;  // [placeholder] descriptor-only
+  string f10 = 10;  // [placeholder] descriptor-only
+  string f11 = 11;  // [placeholder] descriptor-only
+  M_vs f12 = 12;  // [placeholder] descriptor-only
+  M_vs f13 = 13;  // [placeholder] descriptor-only
+  repeated string f14 = 14;  // [placeholder] descriptor-only
+  repeated string f15 = 15;  // [placeholder] descriptor-only
+  int32 f16 = 16;  // [placeholder] descriptor-only
+  repeated M_wTb f17 = 17;  // [placeholder] descriptor-only
+  repeated M_vTb f18 = 18;  // [placeholder] descriptor-only
+  M_JT f19 = 19;  // [placeholder] descriptor-only
+  M_yTb_f20 f20 = 20;  // [placeholder] descriptor-only
+}
+
+// MT  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_MT {
+  string name = 8;  // [accessor] accessor
+}
+
+// GTb  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_GTb {
+  int32 f1 = 1;  // [placeholder] both
+  string f2 = 2;  // [placeholder] descriptor-only
+  repeated string f3 = 3;  // [placeholder] both
+}
+
+// ITb  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_ITb {
+  int32 f1 = 1;  // [placeholder] both
+  string f2 = 2;  // [placeholder] descriptor-only
+  repeated string f3 = 3;  // [placeholder] both
+}
+
+// gUb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_gUb {
+  // no wire type recovered
+  bytes f1 = 1;  // [placeholder] accessor
+}
+
+// jUb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_jUb {
+  // enum on the wire; the compiler inlines its constants, so no value names survive
+  int32 f2 = 2;  // [placeholder] accessor
+}
+
+// cU  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_cU {
+  string f9 = 9;  // [placeholder] accessor
+  M_jUb theme = 46;  // [accessor] accessor
+}
+
+// oUb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_oUb {
+  int32 f1 = 1;  // [placeholder] accessor
+}
+
+// pUb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_pUb {
+  string id = 1;  // [accessor] accessor
+}
+
+// qUb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_qUb {
+  M_jTb duration = 2;  // [accessor] accessor
+}
+
+// dU  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_dU {
+  M_pUb id = 1;  // [accessor] accessor
+  string name = 2;  // [accessor] accessor
+  int32 type = 6;  // [accessor] accessor
+}
+
+// eU  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_eU {
+  int32 f1 = 1;  // [placeholder] accessor
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f2 = 2;  // [placeholder] accessor
+}
+
+// gU  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_gU {
+  repeated M_MT f1 = 1;  // [placeholder] accessor
+}
+
+// sUb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_sUb {
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f1 = 1;  // [placeholder] accessor
+}
+
+// xUb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_xUb {
+  // unrecognised wire descriptor "repeated"
+  repeated bytes f7 = 7;  // [placeholder] accessor
+  M_cU f18 = 18;  // [placeholder] accessor
+  M_gU f19 = 19;  // [placeholder] accessor
+}
+
+// zUb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_zUb {
+  M_cU f1 = 1;  // [placeholder] accessor
+  repeated M_MT f2 = 2;  // [placeholder] accessor
+}
+
+// rHb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_rHb {
+  // no wire type recovered
+  bytes f2 = 2;  // [placeholder] accessor
+}
+
+// OKb  [placeholder]
+// Structure from accessor call sites; no generated descriptor was bound.
+message M_OKb {
+  string f7 = 7;  // [placeholder] accessor
+}
+
+// LZb  [placeholder]
+// Structure from a generated descriptor bound at class definition.
+message M_LZb {
+  int32 f1 = 1;  // [placeholder] descriptor-only
+  M_ITb f2 = 2;  // [placeholder] both
+  repeated M_LZb_f3 f3 = 3;  // [placeholder] descriptor-only
+  repeated M_GTb f4 = 4;  // [placeholder] both
+}
+
+// BHa  [chosen]
 // Defined inline inside a response-codec wrapper, so the class has no name of its
 // own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
 // message, which is why the runtime probe cannot confirm this one by name.
@@ -2622,7 +3270,7 @@ message Action56Response {
 message Action43Response {
 }
 
-// vwa  [chosen]
+// oIa  [chosen]
 // Defined inline inside a response-codec wrapper, so the class has no name of its
 // own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
 // message, which is why the runtime probe cannot confirm this one by name.
@@ -2631,23 +3279,7 @@ message Action36Response {
   string message_ = 1;  // [accessor] accessor
 }
 
-// Hwa  [chosen]
-// Defined inline inside a response-codec wrapper, so the class has no name of its
-// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
-// message, which is why the runtime probe cannot confirm this one by name.
-// Structure from accessor call sites; no generated descriptor was bound.
-message Action37Response {
-}
-
-// fxa  [chosen]
-// Defined inline inside a response-codec wrapper, so the class has no name of its
-// own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
-// message, which is why the runtime probe cannot confirm this one by name.
-// Structure from accessor call sites; no generated descriptor was bound.
-message Action49Response {
-}
-
-// sxa  [chosen]
+// rJa  [chosen]
 // Defined inline inside a response-codec wrapper, so the class has no name of its
 // own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
 // message, which is why the runtime probe cannot confirm this one by name.
@@ -2655,7 +3287,7 @@ message Action49Response {
 message Action50Response {
 }
 
-// yya  [chosen]
+// uKa  [chosen]
 // Defined inline inside a response-codec wrapper, so the class has no name of its
 // own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
 // message, which is why the runtime probe cannot confirm this one by name.
@@ -2663,7 +3295,7 @@ message Action50Response {
 message Action48Response {
 }
 
-// cza  [chosen]
+// $Ka  [chosen]
 // Defined inline inside a response-codec wrapper, so the class has no name of its
 // own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
 // message, which is why the runtime probe cannot confirm this one by name.
@@ -2671,7 +3303,7 @@ message Action48Response {
 message Action46Response {
 }
 
-// jza  [chosen]
+// fLa  [chosen]
 // Defined inline inside a response-codec wrapper, so the class has no name of its
 // own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
 // message, which is why the runtime probe cannot confirm this one by name.
@@ -2679,7 +3311,7 @@ message Action46Response {
 message Action47Response {
 }
 
-// Dza  [placeholder]
+// zLa  [placeholder]
 // Defined inline inside a response-codec wrapper, so the class has no name of its
 // own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
 // message, which is why the runtime probe cannot confirm this one by name.
@@ -2687,7 +3319,7 @@ message Action47Response {
 message M_Dza_20260918 {
 }
 
-// Qac  [placeholder]
+// P$b  [placeholder]
 // Defined inline inside a response-codec wrapper, so the class has no name of its
 // own — it is keyed by the codec symbol that wraps it. The wrapper is not itself a
 // message, which is why the runtime probe cannot confirm this one by name.

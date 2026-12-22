@@ -1,4 +1,4 @@
-// Verifies  offline, with an injected fetch and an injected sleep. The suite that
+// Verified offline, with an injected fetch and an injected sleep. The suite that
 // matters most is the delay ladder: it asserts the SEQUENCE of sleeps, not that a sleep happened,
 // because a "backoff" that always sleeps the base interval passes the weaker test and is not
 // backoff. The injected rng is pinned to 1 (the jitter ceiling), where the documented doubling
@@ -177,7 +177,7 @@ describe("rebinding after a stream that delivered frames", () => {
   test("the window has a floor, and it is not zero — the hammer-loop reversal", async () => {
     // rng pinned to 0: Google would sleep 0 ms here. This tree does not, deliberately: a relay that ends
     // every poll one frame in turned an instant reconnect into an unbounded hammer loop against the
-    // account (reversal record on RECONNECT_REBIND_FLOOR_MS).
+    // account (see `RECONNECT_REBIND_FLOOR_MS`).
     const h = harness([productive, productive], { random: () => 0 });
     await runReceiveLoop(h.deps);
     expect(RECONNECT_REBIND_FLOOR_MS).toBeGreaterThan(0);

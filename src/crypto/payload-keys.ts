@@ -12,9 +12,12 @@ import { PayloadCipher, type PayloadKeys } from "./payload.js";
 /**
  * Both stored keys are 32 bytes, and this module accepts nothing else.
  *
- * the cipher permits a 16-byte AES key (`yPa = [16, 32]`, the bundle) and this narrows that on
- * purpose. Both confirmed key-provisioning paths yield 32: the GAIA chain's HKDF output is fixed at
- * 32, and the QR path is `_.DPa.cM`, 32 random bytes. Nothing
+ * The cipher permits a 16-byte AES key (`rcb = [16, 32]`, the bundle) and this narrows that on
+ * purpose. Every key-provisioning path in the bundle yields 32: the GAIA chain's HKDF output is fixed
+ * at 32, and the cipher's own mint writes two 32-byte random values (`G_`, `the bundle, L61232-61245`).
+ * That mint was the QR-pairing path. QR pairing is gone since the 2026-12-18 build and the mint has no
+ * live caller: both remaining call sites pass a flag that is never true (`the bundle, L63378`,
+ * `L63497-63499`). Nothing
  * produces a 16-byte key, so a 16-byte reading here is a truncated decode wearing a valid length,
  * and the length gate is the ONLY defence this module has — see `readPayloadKey`.
  */
@@ -53,7 +56,7 @@ export interface PayloadKeyErrorDetail {
  *
  * Carries the field name, the shape and the per-candidate outcomes, never key material and never a
  * parser's own error — `JSON.parse` and `Buffer` both quote or embed their input, which is how a key
- * reaches a log line nobody meant to write (the rule 6; `keys.ts` and `persist.ts:92` drop a cause
+ * reaches a log line nobody meant to write (`keys.ts` and `persist.ts` drop a cause
  * for the same reason).
  */
 export class PayloadKeyError extends GmessagesError {
@@ -86,7 +89,7 @@ export class PayloadKeyError extends GmessagesError {
  * can never be compared against a bare `SHA-256(key)` some other tool computed, and truncating it
  * to 32 bits leaves a label rather than a compression of the key.
  */
-const FINGERPRINT_LABEL = utf8ToBytes("this library/payload-key-fingerprint/v1");
+const FINGERPRINT_LABEL = utf8ToBytes("gmessages/payload-key-fingerprint/v1");
 
 /** A short, safe handle for a payload key: preimage-resistant, domain-separated, 32 bits wide. */
 export function payloadKeyFingerprint(key: Uint8Array): string {
@@ -330,12 +333,11 @@ export interface PayloadKeyReadings {
  * Both stored keys, decoded independently and kept in their own slots.
  *
  * The assignment is the load-bearing part and it is deliberately not symmetric: `aesKey` is the
- * AES-256-CTR key and `hmacKey` is the HMAC-SHA256 key, which is `APa(encKey, hmacKey)`'s argument
- * order where `_.DPa.init` feeds it `g_crypto_msg_enc_key` then `g_crypto_msg_hmac`
- * (`the bundle, L42788`, `42791`). Swapping the two produces a cipher that
+ * AES-256-CTR key and `hmacKey` is the HMAC-SHA256 key, which is `tcb(encKey, hmacKey)`'s argument
+ * order where `_.wcb.init` feeds it `g_crypto_msg_enc_key` then `g_crypto_msg_hmac`
+ * (`the bundle, L50591`, `50594`). Swapping the two produces a cipher that
  * round-trips perfectly against itself, passes every test that only encrypts and decrypts here, and
- * is silently undecryptable by the phone — the same class of invisible defect the mutation matrix
- * found in `rev1KeyDigest`. `test/payload-crypto.test.ts` decrypts across an independently built
+ * is silently undecryptable by the phone. `test/payload-crypto.test.ts` decrypts across an independently built
  * cipher rather than trusting a round trip.
  */
 export function readPayloadKeys(stored: StoredPayloadKeys): PayloadKeyReadings {
@@ -345,7 +347,7 @@ export function readPayloadKeys(stored: StoredPayloadKeys): PayloadKeyReadings {
   };
 }
 
-/** the cipher, keyed from a stored pairing, with the encodings and handles it was keyed from. */
+/** The cipher, keyed from a stored pairing, with the encodings and handles it was keyed from. */
 export interface PayloadCrypto {
   readonly encodings: { readonly enc: PayloadKeyEncoding; readonly hmac: PayloadKeyEncoding };
   /** Safe handles, for a log line that has to say WHICH keys these were. Never the keys. */
@@ -357,11 +359,11 @@ export interface PayloadCrypto {
 }
 
 /**
- * Key the `PayloadCipher` from a stored pairing. The gap and both named.
+ * Key the `PayloadCipher` from a stored pairing.
  *
- * The stored keys are the cipher's keys directly, with no derivation in between: `O7a`
- * (the bundle) persists the chain's `{Bs, aw}` outputs and `_.DPa.init` (the bundle) loads
- * them straight into `APa`. Running `derivePayloadKeys` over them here would derive a second time
+ * The stored keys are the cipher's keys directly, with no derivation in between: `Peb`
+ * (the bundle) persists the chain's `{uv, Lz}` outputs and `_.wcb.init` (the bundle) loads
+ * them straight into `tcb`. Running `derivePayloadKeys` over them here would derive a second time
  * and produce keys the phone has never seen.
  *
  * A wrong-but-well-formed key is NOT undetectable the way `keys.ts`'s is: the first inbound

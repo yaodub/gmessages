@@ -1,15 +1,13 @@
 import { z } from "zod";
 import { narrowJar, type CookieJar } from "./cookies.js";
 
-/** Everything pairing establishes. Replaced as a unit; a jar swap leaves it untouched. */
 /**
  * The device this pairing speaks as. Field numbers are `authentication.Device`'s: userID 1,
  * sourceID 2, network 3.
  *
- * ADDED 2026-08-05. The relay wants this at the SendMessage body's field 1 for
- * data-plane actions; SUBSCRIBE is special-cased and does not need it, which is why the subscribe
- * worked and every active read returned HTTP 400 "invalid argument". had no slot for it, so the
- * client could not send it at all — the import report said as much and it was read past.
+ * The relay wants this at the SendMessage body's field 1 for
+ * data-plane actions; SUBSCRIBE is special-cased and does not need it, which is why a subscribe
+ * works without it and an active read returns HTTP 400 "invalid argument".
  */
 export interface DeviceIdentity {
   /** Decimal string, never a number: the id may exceed 2^53, same hazard as `pairingId`. */
@@ -18,7 +16,10 @@ export interface DeviceIdentity {
   readonly network: string;
 }
 
-/** The durable half of a session: the token and keys pairing established, plus the device ids. Secret. */
+/**
+ * The durable half of a session: the token and keys pairing established, plus the device ids. Secret.
+ * Replaced as a unit; a jar swap leaves it untouched.
+ */
 export interface PairingState {
   readonly tachyonToken: string;
   readonly ecdsaRefreshKey: string;
@@ -26,10 +27,16 @@ export interface PairingState {
   readonly hmacKey: string;
   /** Decimal string, never a number: may exceed 2^53. */
   readonly pairingId: string;
-  /** Absent on a session imported before; the reads that need it say so rather than guessing. */
+  /** Absent on a session that predates it; the reads that need it say so rather than guessing. */
   readonly device?: DeviceIdentity;
   /** Destination registration id, the SendMessage body's field 9. Optional for the same reason. */
   readonly destRegistrationId?: string;
+  /**
+   * The device id this client signed in as, whole: `messages-web-<uuid>`. Google's client keeps the same
+   * value beside its token and sends it on every token refresh since its 2026-12-18 build. Absent on a
+   * session written before it was kept; the refresh then goes out without one, as it always did.
+   */
+  readonly signInDeviceId?: string;
 }
 
 /** The whole of what a session file holds: the cookie jar, the pairing, and the resume cursor. */
@@ -101,6 +108,7 @@ function toPairing(parsed: {
   pairingId: string;
   device?: { userId: string; sourceId: string; network: string } | undefined;
   destRegistrationId?: string | undefined;
+  signInDeviceId?: string | undefined;
 }): PairingState {
   return {
     tachyonToken: parsed.tachyonToken,
@@ -112,6 +120,7 @@ function toPairing(parsed: {
     ...(parsed.destRegistrationId !== undefined
       ? { destRegistrationId: parsed.destRegistrationId }
       : {}),
+    ...(parsed.signInDeviceId !== undefined ? { signInDeviceId: parsed.signInDeviceId } : {}),
   };
 }
 
@@ -121,11 +130,13 @@ const PAIRING_SCHEMA = z.strictObject({
   aesKey: z.string().min(1),
   hmacKey: z.string().min(1),
   pairingId: z.string().min(1),
-  // Optional so a file written before still loads: a session that predates the device identity
+  // Optional so an older file still loads: a session that predates the device identity
   // is not corrupt, it just cannot issue active reads, and the read path names that rather than
   // failing at the wire.
   device: DEVICE_SCHEMA.optional(),
   destRegistrationId: z.string().min(1).optional(),
+  // Optional for the same reason as the two above: a file written before the id was kept still loads.
+  signInDeviceId: z.string().min(1).optional(),
 });
 
 const FILE_SCHEMA = z.strictObject({

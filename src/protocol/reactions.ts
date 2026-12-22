@@ -1,6 +1,6 @@
 /**
  * The message-reaction set: emoji → the numeric code the client keys it by in its DISPLAY table.
- * Transcribed from the bundle's own Map (`_.XJ`, `the bundle, L55811-55821`). Keys are written as escapes
+ * Transcribed from the bundle's own Map (`_.rH`, `the bundle, L57088-57097`). Keys are written as escapes
  * because several glyphs are near-identical at reading size; the glyph in the comment is for humans,
  * the escape is the identifier.
  *
@@ -22,12 +22,12 @@ export const REACTIONS: ReadonlyMap<string, number> = new Map([
 ]);
 
 /**
- * Display code → wire code, the three entries of Google's `m4a` bimap that are not identity.
+ * Display code → wire code, the three entries of Google's `$$a` bimap that are not identity.
  *
- * `m4a = new _.cC([0,0],[1,1],[2,2],[12,10],[3,3],…,[10,11],[11,12],[13,13])` (`the bundle, L55809`). `_.cC`
- * builds two maps from its pairs (`the bundle, L35234-35239`): `j` forward (`first → second`) and `o` reverse
- * (`second → first`). The reaction write `vk` (`the bundle, L59078-59090`) looks the display code up with
- * `_.bC(m4a, code)`, and `_.bC = (a, b) => a.o.get(b)` (`the bundle, L35231`) — the REVERSE map. So a pair
+ * `$$a = new _.Vz([0,0],[1,1],[2,2],[12,10],[3,3],…,[10,11],[11,12],[13,13])` (`the bundle, L57085`). `_.Vz`
+ * builds two maps from its pairs (`the bundle, L38817-38822`): `j` forward (`first → second`) and `o` reverse
+ * (`second → first`). The reaction builder `_.Yab` (`the bundle, L58465-58470`) looks the display code up with
+ * `_.Uz($$a, code)`, and `_.Uz = (a, b) => a.o.get(b)` (`the bundle, L38813`) — the REVERSE map. So a pair
  * `[wire, display]` is read display → wire: `[12,10]` sends ❤️ (display 10) as 12, `[10,11]` sends
  * 😢 (display 11) as 10, `[11,12]` sends 😡 (display 12) as 11. Every other pair is `[n,n]`.
  */
@@ -38,14 +38,14 @@ const WIRE_REMAP: ReadonlyMap<number, number> = new Map([
 ]);
 
 /**
- * `vk`'s fallback: `_.XJ.get(emoji) && _.bC(m4a, code) || 8` (`the bundle, L59085`). A glyph outside the
+ * `_.Yab`'s fallback: `_.rH.get(emoji) && _.Uz($$a, code) || 8` (`the bundle, L58468`). A glyph outside the
  * table — or one whose remap yields 0 — goes out as 8, the `CUSTOM` slot this client does not offer.
  */
 export const REACTION_WIRE_CODE_UNLISTED = 8;
 
 /**
  * The code Google writes to `ReactionData` field 2 for an emoji: the display code mapped through the
- * `m4a` bimap, or {@link REACTION_WIRE_CODE_UNLISTED} for a glyph outside {@link REACTIONS}.
+ * `$$a` bimap, or {@link REACTION_WIRE_CODE_UNLISTED} for a glyph outside {@link REACTIONS}.
  */
 export function reactionWireCode(emoji: string): number {
   const display = REACTIONS.get(emoji);

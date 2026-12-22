@@ -32,13 +32,12 @@ export class WriteError extends GmessagesError {
 /**
  * What to do with a reaction.
  *
- * The NUMBERS are a hypothesis and the only part of this file that is not derived. `M_gEa` field 3
+ * The NUMBERS are measured, and the only part of this file that is not derived. `M_gEa` field 3
  * is an int32 the bundle does not name, so its meaning comes from watching what the relay does:
- * ADD then REMOVE the same emoji and read the thread back. Until that has run, treat these as
- * labelled guesses.
+ * measured live, an ADD put the emoji on a message and a REMOVE of the same emoji took it off.
  */
 export const REACTION_ADD = 1;
-/** The remove half of the {@link REACTION_ADD} hypothesis — same evidence status, see there. */
+/** The remove half of the {@link REACTION_ADD} measurement — same evidence status, see there. */
 export const REACTION_REMOVE = 2;
 
 /** The emoji this protocol accepts, as glyphs. Anything else is refused rather than sent. */
@@ -62,10 +61,10 @@ export interface ReactionParams {
  * The shape and the emoji table corroborate each other, which is why this is worth more than a
  * transcription: `M_DBa` has a string field beside an int32 named `type` (a recovered accessor
  * name, not a placeholder), and the table is exactly a glyph→code map read out of the bundle's
- * own `_.XJ`. Two independent extractions from the same bundle agreeing on the same pairing.
+ * own `_.rH`. Two independent extractions from the same bundle agreeing on the same pairing.
  *
- * Field 2 is NOT the `_.XJ` code itself. Google's reaction write `vk` (`the bundle, L59078-59090`) maps that
- * display code through the `m4a` bimap before writing it, and ❤️/😢/😡 change under the map
+ * Field 2 is NOT the `_.rH` code itself. Google's reaction write `Jm` (`the bundle, L60856-60865`) maps that
+ * display code through the `$$a` bimap before writing it, and ❤️/😢/😡 change under the map
  * (10→12, 11→10, 12→11). `reactionWireCode` is that map.
  */
 export function buildReactionPlaintext(params: ReactionParams): Uint8Array {
@@ -90,8 +89,8 @@ export function buildReactionPlaintext(params: ReactionParams): Uint8Array {
 export interface ReactionResult {
   readonly raw: Uint8Array;
   /**
-   * Reply field 1 (`Oya = [0, _.Rv]`, an enum, not a bool). Google's caller passes 1 and 2 through
-   * and collapses everything else to 0 (`the bundle, L59099-59107`) without naming either; a live add and
+   * Reply field 1 (`LKa = [0, _.At]`, an enum, not a bool). Google's caller passes 1 and 2 through
+   * and collapses everything else to 0 (`the bundle, L60874-60882`) without naming either; a live add and
    * remove both answered 1 here. What 2 signifies is not stated by the bundle.
    */
   readonly status: number;
@@ -119,14 +118,14 @@ export const SEND_STATUS_SUCCESS = 1;
 export interface SendReply {
   readonly raw: Uint8Array;
   /**
-   * Field 2: the server-assigned message id, read as `id: _.V(b, 2)` (`the bundle, L58745`). Measured EMPTY
+   * Field 2: the server-assigned message id, read as `id: _.X(a, 2)` (`the bundle, L60544`). Measured EMPTY
    * on the only live send whose reply has been decoded (the reply was `18 01`, field 3 alone), so a
    * caller matches its send on the push stream and treats this as a bonus when present.
    */
   readonly messageId: string;
   /**
-   * Field 3, the status: {@link SEND_STATUS_SUCCESS} on the measured send. Google's `pqa`
-   * (`the bundle, L12576-12588`) passes 1, 2, 3 and 4 through and collapses anything else to 0 — four
+   * Field 3, the status: {@link SEND_STATUS_SUCCESS} on the measured send. Google's `Zwa`
+   * (`the bundle, L14123-14135`) passes 1, 2, 3 and 4 through and collapses anything else to 0 — four
    * distinct outcomes, of which only 1 has been observed here. The bundle does not name 2, 3 or 4.
    */
   readonly status: number;
@@ -173,7 +172,7 @@ export function buildMarkReadPlaintext(params: MarkReadParams): Uint8Array {
  * Mark a conversation read. The sender of an RCS message sees the read receipt this fires.
  *
  * ONE-WAY: Google issues action 10 with no response parser, so it registers no waiter and the ack is
- * the completion (`the bundle, L58684-58688`, `57683`). A zero-byte correlated reply was
+ * the completion (`the bundle, L60482-60486`, `59453`). A zero-byte correlated reply was
  * measured live; with no waiter it is reported unmatched and dropped, harmlessly.
  */
 export function markRead(
@@ -217,8 +216,8 @@ export function buildTypingPlaintext(params: TypingParams): Uint8Array {
  *
  * ONE-WAY: measured, the relay accepts this and answers nothing, so awaiting a correlated response
  * times out after the full window rather than succeeding; Google registers no waiter for it either
- * (`the bundle, L57683-57704`). The dispatcher also marks the outer envelope's ack class 2 and sets the 24 h
- * TTL for action 12, as Google does (`dH: 2`, `Ff: 864E5`, `the bundle, L59071-59075`).
+ * (`the bundle, L59453-59474`). The dispatcher also marks the outer envelope's ack class 2 and sets the 24 h
+ * TTL for action 12, as Google does (`HL: 2`, `Gg: 864E5`, `the bundle, L60849-60853`).
  */
 export function setTyping(
   dispatcher: OperationDispatcher,
@@ -329,7 +328,7 @@ export function buildConversationActionPlaintext(params: ConversationActionParam
 }
 
 /**
- * The `Tya` block an UPDATE_CONVERSATION reply carries at field 3: `{1: Participant, 2: enum, 3: enum,
+ * The `QKa` block an UPDATE_CONVERSATION reply carries at field 3: `{1: Participant, 2: enum, 3: enum,
  * 4: message}`. An ALIAS of the generated message, as `ContactRecord` is: none of
  * its fields has a surviving accessor name, so there is nothing to name inside it.
  */
@@ -337,20 +336,23 @@ export type ConversationUpdateContext = M_oEa;
 
 /**
  * What UPDATE_CONVERSATION answered (confirmed in the bundle). The reply's oneof grew a third
- * arm in the 2026-09-18 build: `_.cx = [3, 4, 5]` (`the bundle, L18164`), arm 5 being
- * `{1: enum, 2: packed repeated enum}`. Nothing in Google's client reads arm 5, so it is not named here;
- * a reply that took it reads as neither `error` nor `context`, and its bytes are in `raw`.
+ * arm in the 2026-09-18 build: `_.Bv = [3, 4, 5]` (`the bundle, L23139`), arm 5 being
+ * `{1: enum, 2: packed repeated enum}`. Since the 2026-12-18 build Google's client reads arm 5, its field 1
+ * as an error and its field 2 as a list (`PH`, `the bundle, L59632-59639`), but only on the delete and the
+ * block-family writes and only behind a gate that needs both a client flag and a capability the phone
+ * reports (`zk`, `the bundle, L61036-61038`). It is still not named here; a reply that took it reads as
+ * neither `error` nor `context`, and its bytes are in `raw`.
  */
 export interface ConversationUpdateResult {
   readonly raw: Uint8Array;
-  /** Field 1, read as `success: _.bt(d, 1)` (`the bundle, L59049`). A 200 ack means "parsed"; this means "done". */
+  /** Field 1, read as `Pe: _.Uq(d, 1)` (`the bundle, L60827`). A 200 ack means "parsed"; this means "done". */
   readonly success: boolean;
-  /** Field 4's `{1: enum}` when the oneof took that arm (`_.dv(b, _.Ww, 4, _.cx)`, `the bundle, L58609`); the bundle does not name the values. */
+  /** Field 4's `{1: enum}` when the oneof took that arm (`_.Ls(b, _.uv, 4, _.Bv)`, `the bundle, L60406`); the bundle does not name the values. */
   readonly error: number | null;
   /**
-   * Field 3's `Tya` when the oneof took that arm. Google caches it per conversation after every
+   * Field 3's `QKa` when the oneof took that arm. Google caches it per conversation after every
    * block-family action (2, 7, 8, 9) because the undo, action 13, requires it and throws without it
-   * (`the bundle, L58858-58870`). Hand it back to a later call that needs it.
+   * (`the bundle, L60636-60648`). Hand it back to a later call that needs it.
    */
   readonly context: ConversationUpdateContext | null;
 }
@@ -384,8 +386,8 @@ export async function updateConversation(
  *
  * Numbers rather than names, following `UNNAMED_BUT_EXERCISED`: an action this library has never
  * exercised has no observed name to call it by. This list once read `["RESEND_MESSAGE"]` — a name that
- * appears nowhere in `operations.ts` or `operation-names.ts`, invented rather than observed, which is
- * precisely the unfounded meaning the naming discipline exists to prevent.
+ * appears nowhere in `operations.ts` or `operation-names.ts`, invented rather than observed, and an
+ * unobserved name asserts a meaning nothing supports.
  *
  * Each of these records `direction: "WRITE"` and `request: null` in `operations.ts`, so implementing one
  * means capturing it live first. Actions 9, 15, 22 and 23 all LEFT this list once a capture settled each

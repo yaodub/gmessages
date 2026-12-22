@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names-20260918.json
-// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
+// Source: build/union-20261218.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20261218.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20261218.json --codecs=build/codecs-20261218.json --overlay=gm/overlay/names-20261218.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -22,7 +22,7 @@ package registration;
 
 import "bugle.proto";
 
-// _.ZC  [stub]
+// _.NA  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message RegisterRefreshRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
@@ -30,7 +30,7 @@ message RegisterRefreshRequest {
   bugle.Id id = 2;  // [accessor] accessor
 }
 
-// _.uD  [stub]
+// _.hB  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message RegisterRefreshResponse {
   bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor
@@ -38,7 +38,7 @@ message RegisterRefreshResponse {
   bytes f9 = 9;  // [placeholder] accessor
 }
 
-// _.iPa  [stub]
+// _.qZa  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message SignInGaiaResponse {
   bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor
@@ -46,80 +46,84 @@ message SignInGaiaResponse {
   bytes f3 = 3;  // [placeholder] accessor
 }
 
-// _.yXa  [stub]
+// _.W8a  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message DeleteAccountRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
 }
 
-// zXa  [stub]
+// X8a  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message DeleteAccountResponse {
   bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor
 }
 
-// _.DXa  [stub]
+// _.a9a  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message LinkIdentityRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
 }
 
-// EXa  [stub]
+// b9a  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message LinkIdentityResponse {
   bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor
 }
 
-// _.GXa  [stub]
+// _.d9a  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message ListIdentitiesRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
 }
 
-// _.HXa  [stub]
+// _.e9a  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message ListIdentitiesResponse {
   bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor
 }
 
-// _.JXa  [stub]
+// _.g9a  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message LookupRegisteredRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
 }
 
-// _.KXa  [stub]
+// _.h9a  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message LookupRegisteredResponse {
   bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor
 }
 
-// _.MXa  [stub]
+// _.j9a  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message RegisterRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 6;  // [accessor] accessor
   bugle.Id id = 10;  // [accessor] accessor
+  // enum on the wire; the compiler inlines its constants, so no value names survive
+  int32 f22 = 22;  // [placeholder] accessor
 }
 
-// _.NXa  [stub]
+// _.k9a  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message RegisterResponse {
   bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor
 }
 
-// QXa  [stub]
+// _.n9a  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message SignInGaiaRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
+  // enum on the wire; the compiler inlines its constants, so no value names survive
+  int32 f3 = 3;  // [placeholder] accessor
 }
 
-// _.hG  [stub]
+// _.$F  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message SignInSecondaryRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
@@ -127,20 +131,20 @@ message SignInSecondaryRequest {
   bugle.Id id = 3;  // [accessor] accessor
 }
 
-// _.iG  [stub]
+// _.aG  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message SignInSecondaryResponse {
   bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor
 }
 
-// _.TXa  [stub]
+// _.q9a  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message UnregisterRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
 }
 
-// UXa  [stub]
+// r9a  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message UnregisterResponse {
   bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor

@@ -18,7 +18,7 @@ export interface RegisterOptions {
   readonly timeoutMs?: number;
   /**
    * Order the blocks by `blockIndex` before resolving, rather than by arrival. Google does this for
-   * actions 6, 21, 49 and 53 only (`Gx: !0`, `the bundle, L58224`, `58427`, `58264`, `58339`).
+   * actions 6, 21, 49 and 53 only (`oB: !0`, `the bundle, L59989`, `60195`, `60024`, `60107`).
    */
   readonly resequence?: boolean;
 }
@@ -26,7 +26,7 @@ export interface RegisterOptions {
 /**
  * The two `RPCMessageData` fields the registry reads off a settled value to decide whether the reply is
  * complete. Their meaning is INFERRED from two confirmed uses in Google's client
- * (`the bundle, L57559`, `57543`): the correlator sets its stop count from field 7 only when field 6 is set,
+ * (`the bundle, L59164`, `59148`): the correlator sets its stop count from field 7 only when field 6 is set,
  * and the resequencer emits blocks keyed by field 7 in ascending order starting at 1. Only one reading
  * satisfies both — field 6 = "this is the final block", field 7 = 1-based index.
  */
@@ -73,8 +73,8 @@ export class CorrelationRegistry<T> {
   private readonly pending = new Map<string, Pending<T>>();
 
   /**
-   * `timeoutMs` is the per-request default. Google's is 600 000 ms (`XY` default `6E5`,
-   * `the bundle, L57572`), which is what the connect layer passes; the constructor takes it as a parameter
+   * `timeoutMs` is the per-request default. Google's is 600 000 ms (`m3` default `6E5`,
+   * `the bundle, L59177`), which is what the connect layer passes; the constructor takes it as a parameter
    * so a test can drive the deadline without waiting ten minutes.
    */
   constructor(
@@ -152,7 +152,7 @@ export class CorrelationRegistry<T> {
 }
 
 /**
- * Google's `Q5a` (`the bundle, L57543`): blocks keyed by their 1-based index, emitted in ascending order. A
+ * Google's `Ebb` (`the bundle, L59148`): blocks keyed by their 1-based index, emitted in ascending order. A
  * stable sort by index does the same for a complete set; a block with no index sorts first, as 0.
  */
 function resequenced<T>(blocks: readonly T[]): T[] {

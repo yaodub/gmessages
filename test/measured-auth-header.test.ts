@@ -1,4 +1,4 @@
-// Pins the auth header's measured shape, and the correction / forced: field 7 is a
+// Pins the auth header's measured shape: field 7 is a
 // SUBMESSAGE, not bytes.
 //
 // The four field numbers were established by marshalling a request the live relay accepted
@@ -26,8 +26,8 @@ import { pbliteEncode } from "../src/codec/pblite.js";
 import { loadOracle } from "./js-oracle.js";
 import { S } from "./oracle-symbols.js";
 
-// The client version the header carries. The triple 2026/7/30 was observed on the live wire
-//; the constants 4 and 6 are literal in the bundle at `_.ko(b, 7, 4)` and
+// The client version the header carries. The triple 2026/7/30 was observed on the live wire;
+// the constants 4 and 6 are literal in the bundle at `_.ko(b, 7, 4)` and
 // `_.ko(b, 9, 6)` (the bundle). Fed to BOTH encoders below — shared input, independent paths.
 const VERSION = { f3: 2026, f4: 7, f5: 30, f7: 4, f9: 6 } as const;
 

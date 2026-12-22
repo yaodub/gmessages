@@ -1,4 +1,4 @@
-// Verifies the framer's framing claims. The trailer suite comes first because it is the entry's
+// Verifies the framer's framing claims. The trailer suite comes first because it is the
 // falsifier: a framer that treats the first `]` as end-of-stream passes every happy-path test and
 // silently discards the gRPC-web trailer, which is where the server reports failure.
 

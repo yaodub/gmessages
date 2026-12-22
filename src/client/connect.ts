@@ -18,7 +18,7 @@ import {
   type InboundEnvelope,
 } from "../dispatch/dispatch.js";
 import { OperationDispatcher } from "../dispatch/operation-dispatch.js";
-import { buildSubscribeRequest } from "../dispatch/subscribe.js";
+import { BUGLE_ROUTE_DATA_EVENT, buildSubscribeRequest } from "../dispatch/subscribe.js";
 import {
   M_oAaSchema,
   ServerEventUnionSchema,
@@ -51,7 +51,13 @@ import {
 /** The push oneof a `ClientEvent` update carries — `ServerEventUnion.event`, straight off the schema. */
 export type ServerEventUnion_Event = ReturnType<typeof readUpdate>;
 
-/** Field 11 of an inbound block, decrypted: the relay saying which account this session now belongs to. */
+/**
+ * Field 11 of an inbound block, decrypted: the relay saying which account this session now belongs to.
+ *
+ * This library's own reading as of the 2026-12-18 build. Google's client read the field up to its
+ * 2026-09-18 build and no longer does (the push handler at `the bundle, L59287-59437` reads fields 5 and 8
+ * only), so nothing in the pinned bundle says whether the relay still sends one.
+ */
 export interface AccountNotice {
   /** The address the notice names, or `""` when it carries none. */
   readonly email: string;
@@ -70,7 +76,8 @@ export interface ClientEnvelope extends InboundEnvelope {
 /**
  * A decoded event off the read stream. Pushes and correlated responses both arrive here, and so do the
  * signals the stream carries beside them. `account-notice` is emitted BEFORE, and instead of, the
- * block's own push/response unless the action is 1 — the relay's own client stops there.
+ * block's own push/response unless the action is 1. That is where Google's client stopped while it read
+ * field 11 (through its 2026-09-18 build); see {@link AccountNotice}.
  * `subscribe-failed` is also observable as `Client.subscribed` resolving false.
  */
 export type ClientEvent =
@@ -82,22 +89,31 @@ export type ClientEvent =
    */
   | { readonly kind: "pair-event"; readonly envelope: ClientEnvelope; readonly revoked: boolean };
 
-/** Route 14 on the outer envelope: a pair event, not a data event (`the bundle, L59349`). */
+/** Route 14 on the outer envelope: a pair event, not a data event (`the bundle, L59432`). */
 const BUGLE_ROUTE_PAIR_EVENT = 14;
 
-/** Actions whose payload travels in the clear at field 5: the GAIA pairing handshake (`the bundle, L59206`). */
+/** A route that is neither the data route nor the pair route: a block Google's client does not read. */
+function isOtherRoute(route: number | undefined): boolean {
+  return route !== undefined && route !== BUGLE_ROUTE_DATA_EVENT && route !== BUGLE_ROUTE_PAIR_EVENT;
+}
+
+/** Actions whose payload travels in the clear at field 5: the GAIA pairing handshake (`the bundle, L59311`). */
 const PLAINTEXT_ACTIONS: ReadonlySet<number> = new Set([44, 45, 47]);
 
-/** The one action a field-11 notice does not pre-empt (`c !== 1`, `the bundle, L59205`). */
+/**
+ * The one action a field-11 notice does not pre-empt. `c !== 1` was the gate in the push handler of
+ * Google's 2026-09-18 build; the 2026-12-18 handler (`the bundle, L59287-59437`) has no field-11 gate at
+ * all, and this library keeps the older one.
+ */
 const ACTION_UNAFFECTED_BY_NOTICE = 1;
 
-/** `UserAlertEvent.type` values the session acts on (`the bundle, L59284-59301`). */
+/** `UserAlertEvent.type` values the session acts on (`the bundle, L59378-59395`). */
 const ALERT_BROWSER_ACTIVE = 2;
 const ALERT_PREEMPTED = 1;
 const ALERT_INACTIVE_TIMEOUT = 7;
 const ALERT_LACK_OF_ACTIVITY = 8;
 
-/** A timeout alert inside this window of the session's start is ignored (`3E4`, `the bundle, L59298`). */
+/** A timeout alert inside this window of the session's start is ignored (`3E4`, `the bundle, L59392`). */
 const RECENT_SESSION_MS = 30_000;
 
 /**
@@ -147,10 +163,10 @@ function readIntSlot(raw: JsonValue | undefined): number | undefined {
 }
 
 /**
- * The outer `TachyonEnvelope` (`_.qD`). The generated schema names only field 12, so the scalar slots
- * are read straight off the pblite array: 1 message id (`_.V(b, 1)`, `the bundle, L37214`), 2 route
- * (`_.gr(a, 2)`, `the bundle, L59183`), 3 int64 timestamp (`_.Xs(x, 3)`, `the bundle, L37353`), 5 ack class
- * (`_.gr(a, 5)`, `the bundle, L37470`). Field 3 may arrive as a number, a bigint or a decimal string.
+ * The outer `TachyonEnvelope` (`_.eB`). The generated schema names only field 12, so the scalar slots
+ * are read straight off the pblite array: 1 message id (`_.cB(b)`, `the bundle, L40527`), 2 route
+ * (`_.Po(b, 2)`, `the bundle, L59290`), 3 int64 timestamp (`_.Qq(y, 3)`, `the bundle, L40701`), 5 ack class
+ * (`_.Po(a, 5)`, `the bundle, L40819`). Field 3 may arrive as a number, a bigint or a decimal string.
  */
 function readOuterEnvelope(raw: string): OuterEnvelope {
   const slots = parseLossless(raw);
@@ -179,8 +195,10 @@ function isUnpairedUpdate(plaintext: Uint8Array): boolean {
 }
 
 /**
- * Field 11's plaintext: `gva` (`the bundle, L17054-17058`) is a oneof over fields 1 and 2, and the notice is
- * member 2, `{1: string email}` — `_.dv(d, eva, 2, fva)` then `_.V(e, 1)` in `q6a` (`the bundle, L57948`).
+ * Field 11's plaintext: a oneof over fields 1 and 2, and the notice is member 2, `{1: string email}`.
+ * Read that way by the notice handler of Google's 2026-09-18 build, which decrypted field 11, took oneof
+ * member 2 and read its field 1. The 2026-12-18 build has no such reader, so this shape rests on the older
+ * build alone; the envelope descriptor still declares the slot (`RGa`, `the bundle, L22036`).
  */
 function readAccountNotice(plaintext: Uint8Array): AccountNotice {
   let email = "";
@@ -201,7 +219,7 @@ function readAccountNotice(plaintext: Uint8Array): AccountNotice {
   return { email };
 }
 
-/** `UserAlertEvent` is `[0, 1, _.Rv]` (`the bundle, L17600`): the alert type is the enum at field 2. */
+/** `UserAlertEvent` is `[0, 1, _.At]` (`the bundle, L22593`): the alert type is the enum at field 2. */
 function readUserAlertType(payload: Uint8Array): number | undefined {
   let type: number | undefined;
   const reader = new BinaryReader(payload);
@@ -214,8 +232,8 @@ function readUserAlertType(payload: Uint8Array): number | undefined {
 }
 
 /**
- * A pair-route message revokes the pairing when its oneof member 5 is set: `_.dv(b, _.VOa, 5, _.NE)`
- * then "Revoke pairing" (`the bundle, L59349-59352`; the group `_.NE` and descriptor `WOa` at `the bundle, L40943-40946`).
+ * A pair-route message revokes the pairing when its oneof member 5 is set: `_.Ls(c, Gbb, 5, Hbb)`
+ * then "Revoke pairing" (`the bundle, L59432-59434`; the group `Hbb` and descriptor `Ibb` at `the bundle, L59202-59207`).
  */
 function pairEventRevoked(message: Uint8Array): boolean {
   const reader = new BinaryReader(message);
@@ -231,7 +249,7 @@ function pairEventRevoked(message: Uint8Array): boolean {
 interface EnvelopeHooks {
   /**
    * Every outer envelope, decodable or not. Google acks and advances its cursor off this same stream
-   * (`ij`, `the bundle, L37214`, `37353`), before any inner parse or decrypt, so a block that will not decode
+   * (`Kl`, `the bundle, L40527`, `40701`), before any inner parse or decrypt, so a block that will not decode
    * is still acknowledged and still moves the cursor.
    */
   readonly onOuter: (outer: OuterEnvelope) => void;
@@ -240,11 +258,18 @@ interface EnvelopeHooks {
 /**
  * The relay's inbound envelope, decrypted.
  *
- * Which slot carries the payload is decided by ACTION, not by which slot is non-empty (`the bundle, L59205-59231`):
+ * Which slot carries the payload is decided by ACTION, not by which slot is non-empty (`the bundle, L59311-59331`):
  * field 5 is plaintext only for actions 44/45/47, and for a push whose field 5
- * decodes to the unpaired case (the keys are gone, so it must be in the clear). Everything else decrypts
- * field 8, whatever field 5 holds. Field 11 is checked first: a block carrying one is an account-switch
- * notice, and its own payload is not read unless the action is 1.
+ * decodes to the unpaired case (the keys are gone, so it must be in the clear). Every other block carries
+ * its payload encrypted at field 8 and must arrive with field 5 EMPTY. Google's handler logs an error and
+ * returns on one that does not (`the bundle, L59316-59319`), before it decrypts anything, so such a block is
+ * never processed. This reader throws for it, which the dispatcher reports as `undecodable` at stage
+ * `envelope`: the event a failed decrypt already produces, and Google's handler stops at the same point
+ * for both. The outer envelope was acked and the cursor moved before this reader ran.
+ *
+ * Field 11 is checked first, and that order is this library's own: a block carrying one is an
+ * account-switch notice, and its own payload is not read unless the action is 1. Google's 2026-12-18
+ * handler does not read field 11; see {@link AccountNotice}.
  */
 function createEnvelopeReader(
   cipher: PayloadCrypto,
@@ -260,9 +285,18 @@ function createEnvelopeReader(
       ...(outer.ackClass !== undefined ? { ackClass: outer.ackClass } : {}),
     };
 
-    // A pair-route message is not an `RPCMessageData` at all (`XOa`, `the bundle, L40946`); it is carried whole
+    // A pair-route message is not an `RPCMessageData` at all (`Ibb`, `the bundle, L59203`); it is carried whole
     // in `payload` for the emit wrapper to classify, under no action and no request id.
     if (outer.route === BUGLE_ROUTE_PAIR_EVENT) {
+      return { ...outerSlots, requestId: "", action: 0, payload: outer.message };
+    }
+    // Only a data-route block is an `RPCMessageData`. Google's handler reads one when the route is 19, tests
+    // a route-14 block for a revoke, and does nothing with any other (`the bundle, L59290` and `L59431-59435`).
+    // A block on another route is therefore carried through unparsed and dropped by the emit wrapper: parsing
+    // it as `RPCMessageData` is what produced an `undecodable` in the backlog right after a pairing (measured
+    // 2026-12-22, "illegal tag"). A block with NO route is still read as data, which is this library's own
+    // leniency: every block seen live carries one.
+    if (isOtherRoute(outer.route)) {
       return { ...outerSlots, requestId: "", action: 0, payload: outer.message };
     }
 
@@ -279,8 +313,9 @@ function createEnvelopeReader(
 
     let accountNotice: AccountNotice | undefined;
     if (rpc.f11.length > 0) {
-      // `q6a` logs a decrypt failure and the gate still returns for every action but 1 (`the bundle, L59205`),
-      // so an undecodable notice is a notice with no address, not a block to process.
+      // The notice handler of Google's 2026-09-18 build logged a decrypt failure and its gate still returned
+      // for every action but 1, so an undecodable notice is a notice with no address, not a block to
+      // process. Kept as that build had it; the 2026-12-18 handler has no counterpart.
       try {
         accountNotice = readAccountNotice(await cipher.decrypt(rpc.f11));
       } catch {
@@ -292,6 +327,14 @@ function createEnvelopeReader(
     const plaintext =
       PLAINTEXT_ACTIONS.has(rpc.f4) ||
       (rpc.f4 === PUSH_ACTION && rpc.f5.length > 0 && isUnpairedUpdate(rpc.f5));
+    // Unconditional in Google's handler (`the bundle, L59316-59319`): it returns here without decrypting
+    // field 8, so the block settles no request and reaches no push arm.
+    if (!plaintext && rpc.f5.length > 0) {
+      throw new Error(
+        `envelope: action ${rpc.f4} carries ${rpc.f5.length} bytes in the plaintext slot (field 5), which only ` +
+          "the pairing actions and the unpaired push may use; the block is dropped",
+      );
+    }
     const payload = plaintext
       ? rpc.f5
       : rpc.f8.length > 0
@@ -492,6 +535,8 @@ export async function connect(options: ConnectOptions): Promise<Client> {
         // Read per call, never captured: the token is replaced on every refresh, and a closure would sign
         // against one the store has already superseded.
         currentToken: () => decodeAuthToken(store.state.pairing?.tachyonToken ?? ""),
+        // Absent on a session that predates it, and the refresh then carries none.
+        deviceId: () => store.state.pairing?.signInDeviceId,
       }),
       parseRefreshResponse,
       parseConfigIdentity,
@@ -509,7 +554,7 @@ export async function connect(options: ConnectOptions): Promise<Client> {
 
   /**
    * The header's own request id EQUALS the envelope's: Google mints it from the request's id
-   * (`_.kD(…, {requestId: h})` → `Di({requestId})`, `the bundle, L45196-45200`, `37219-37223`).
+   * (`_.ZA(…, {requestId: h})` → `Uk({requestId})`, `the bundle, L61351-61355`, `40532-40536`).
    * A header-only call (ack, media) mints a fresh id and passes it here.
    */
   const authFor = async (requestId: string) =>
@@ -536,9 +581,9 @@ export async function connect(options: ConnectOptions): Promise<Client> {
   const sessionStartedAtMs = now();
   // The session identity as the relay sees it — one object with verbs, not two locals mutated from the
   // event path, so "which id" and "confirmed active" cannot drift apart. The id is minted here and
-  // REPLACED by a BROWSER_ACTIVE alert (`the bundle, L59285-59288`); the same alert
-  // is the confirmation (`JN`, `the bundle, L59286`), and field-9 preemption on a response is honoured only
-  // after it (`d = a.JN`, `the bundle, L57679`, `57692`); a preemption alert only when stamped with this id
+  // REPLACED by a BROWSER_ACTIVE alert (`the bundle, L59379-59382`); the same alert
+  // is the confirmation (`bT`, `the bundle, L59380`), and field-9 preemption on a response is honoured only
+  // after it (`d = a.bT`, `the bundle, L59449`, `59462`); a preemption alert only when stamped with this id
   // (`onPush`). Read through `active.id()` on every request, never captured.
   const active = createActiveSession(newId());
   /** The session id each in-flight request went out under, so a stale preemption is not acted on. */
@@ -562,7 +607,7 @@ export async function connect(options: ConnectOptions): Promise<Client> {
   const onPush = (event: Extract<ClientEvent, { kind: "push" }>): void => {
     const update = event.update;
     if (update.case === "unpaired") {
-      // "Unpair G pairing" (`the bundle, L59328-59331`): the phone withdrew this pairing.
+      // "Unpair G pairing" (`the bundle, L59421-59422`): the phone withdrew this pairing.
       terminate({ kind: "unpaired" });
       return;
     }
@@ -574,7 +619,7 @@ export async function connect(options: ConnectOptions): Promise<Client> {
     }
     // Every other alert counts only when it is stamped with this session's id. Google's client drops a push
     // carrying any other id before its alert switch, letting only a genuine BROWSER_ACTIVE through
-    // (`the bundle, L59189`, `59233`). A restart on the same pairing shows why: the relay retires the old
+    // (`the bundle, L59296`, `59333`). A restart on the same pairing shows why: the relay retires the old
     // session with a type-1 alert stamped with the OLD id and delivers it on the new session's stream.
     if (event.envelope.requestId !== active.id()) return;
     switch (alertType) {
@@ -583,7 +628,7 @@ export async function connect(options: ConnectOptions): Promise<Client> {
         terminate({ kind: "preempted", source: "alert", alertType });
         break;
       case ALERT_INACTIVE_TIMEOUT:
-        // Ignored while the session is young (`the bundle, L59298`): the relay may still be settling which client
+        // Ignored while the session is young (`the bundle, L59392`): the relay may still be settling which client
         // is active when a new one has just claimed the session.
         if (now() - sessionStartedAtMs >= RECENT_SESSION_MS) {
           terminate({ kind: "preempted", source: "alert", alertType });
@@ -610,7 +655,7 @@ export async function connect(options: ConnectOptions): Promise<Client> {
     readEnvelope: createEnvelopeReader(payload, {
       onOuter: (outer) => {
         if (acksEnabled && outer.messageId !== undefined) acks.enqueue(outer.messageId, outer.ackClass);
-        // The cursor is the LATEST envelope's field 3, not the greatest (`wi`, `the bundle, L37353`), kept as a
+        // The cursor is the LATEST envelope's field 3, not the greatest (`Eh`, `the bundle, L40701`), kept as a
         // decimal string because the value exceeds 2^53. Persisted where Google only holds it in memory.
         if (outer.timestampMicros !== undefined && outer.timestampMicros > 0n) {
           store.setLastSeen(outer.timestampMicros.toString());
@@ -620,9 +665,11 @@ export async function connect(options: ConnectOptions): Promise<Client> {
     readUpdate,
     correlator: {
       // A pair-route block has no request id, and a block carrying a field-11 notice is not processed
-      // past the notice unless its action is 1 (`the bundle, L59205`), so neither may settle a waiter.
+      // past the notice unless its action is 1 (see `ACTION_UNAFFECTED_BY_NOTICE`), so neither may settle
+      // a waiter.
       settle: (requestId, envelope) =>
         envelope.route === BUGLE_ROUTE_PAIR_EVENT ||
+        isOtherRoute(envelope.route) ||
         (envelope.accountNotice !== undefined && envelope.action !== ACTION_UNAFFECTED_BY_NOTICE)
           ? false
           : correlation.settle(requestId, envelope),
@@ -635,6 +682,9 @@ export async function connect(options: ConnectOptions): Promise<Client> {
         return;
       }
       const envelope = event.envelope;
+      // Not this client's to read (see the envelope reader): nothing is delivered, as Google's handler
+      // does nothing. The block was acked and the cursor moved when its outer envelope was read.
+      if (isOtherRoute(envelope.route)) return;
       if (envelope.route === BUGLE_ROUTE_PAIR_EVENT) {
         const revoked = pairEventRevoked(envelope.payload);
         deliver({ kind: "pair-event", envelope, revoked });
@@ -642,8 +692,9 @@ export async function connect(options: ConnectOptions): Promise<Client> {
         return;
       }
       if (envelope.accountNotice !== undefined) {
-        // `flag` is what `q6a` hardcodes for a field-11 notice (`nN: !0`, `the bundle, L57953`); only the
-        // case-15 push carries it on the wire, at its field 2.
+        // `flag` is the constant true the notice handler of Google's 2026-09-18 build hardcoded for a
+        // field-11 notice; only the case-15 push carries one on the wire, at its field 2. The 2026-12-18
+        // push switch has no case-15 arm either (`the bundle, L59333-59423`).
         deliver({ kind: "account-notice", email: envelope.accountNotice.email, flag: true });
         if (envelope.action !== ACTION_UNAFFECTED_BY_NOTICE) return;
       }
@@ -702,7 +753,7 @@ export async function connect(options: ConnectOptions): Promise<Client> {
       kind: "relay",
       body: buildSubscribeRequest({
         // The header's request id is the envelope's, and GET_UPDATES goes out under the session id
-        // (`requestId: a.sessionId`, `the bundle, L58038`).
+        // (`requestId: a.sessionId`, `the bundle, L59822`).
         auth: await authFor(active.id()),
         sessionId: active.id(),
         ...(pairing2?.device ? { device: pairing2.device } : {}),

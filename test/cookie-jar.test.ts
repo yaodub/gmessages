@@ -1,7 +1,7 @@
 // Verifies the jar rules. Every test names a claim that could be false, and the two
 // deletion suites exist because storing a deletion as an empty string is a real bug this codebase
 // shipped once: the resulting jar authenticates as nobody while looking, to every later check,
-// exactly like a jar this client hold.
+// exactly like a jar this client holds.
 
 import { describe, expect, test } from "vitest";
 import {

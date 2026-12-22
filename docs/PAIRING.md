@@ -58,6 +58,21 @@ value the others hold — two consumers on one login is a race whose loser is re
 consumer left, which is what keeps a session coherent for weeks rather than hours. See
 [QUICKSTART.md](QUICKSTART.md#export-from-an-incognito-window-then-close-it).
 
+**The relay may refuse this call until it carries a browser attestation.** Since December 2026 some
+accounts are answered `HTTP 403` with `TachyonError 49`. `pairFromCookies` then calls
+`onAttestationRequired`, and retries sign-in once with what that returns: an attestation a person minted
+in their own browser. Without the callback, pairing ends with `AttestationRequiredError`. What the
+attestation is, the script that mints it, and what the library will not do are in
+[ATTESTATION.md](ATTESTATION.md). Decide whether you are comfortable with it before you pair.
+
+**Which phone.** The response lists the account's registrations, and an account can have more than one
+phone among them: a second handset or tablet signed in to Messages is enough. The pairing is addressed
+to the one Google's own client would choose, the enabled phone registration with the newest status
+time. Pairing to any other completes, code and all, and is withdrawn by the phone a moment later. It
+also means a session can end `unpaired` through nothing it did: when another device on the account
+signs in to Messages and becomes the primary, the phone drops its web pairings, and the fix is to pair
+again.
+
 Three things about the request:
 
 - **The device uuid must equal the session id** you use for every later request. Google's client derives one
@@ -112,6 +127,10 @@ showToUser(emojiVerificationCode(secrets.authKey, response.verificationCodeVersi
 Both forms come from the first four bytes of the handshake's auth key. Neither side can choose that number,
 which is the property the human comparison rests on: an interposed party cannot make both ends agree.
 
+Init proposes verification-code revision 2, as Google's client does, and the init reply confirms 0, 1 or 2.
+Each revision has its own emoji table (305, 308 and 307 entries), and the confirmed one selects the table.
+`checkNegotiatedVersions` refuses a revision above 2 before any code is shown.
+
 `numericVerificationCode` exists and has never been shown to a handset — every live pairing so far
 displayed an emoji. Its rendering reproduces a rounding quirk in Google's own expression, deliberately.
 
@@ -156,6 +175,8 @@ id and the cookie jar, and the session is live.
 
 ## What this rests on
 
-One account, one evening. The role marker that identifies a phone, the channel per action, and the mobile
-identity requirement were each established by a single live pairing, and a second account could contradict
-any of them. `PROVENANCE.md` collects the limits.
+One account, a handful of evenings. The channel per action and the mobile identity requirement were each
+established by a single live pairing, and a second account could contradict either. The attestation has
+been accepted four times, each minted in one Chromium-based browser. The primary-phone rule is Google's
+own, read from its client. It was found on an account with two phones and has not yet paired one. `PROVENANCE.md`
+collects the limits.

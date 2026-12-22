@@ -20,60 +20,70 @@ export class CodecError extends GmessagesError {
 // these have no descriptor to look up, and the oracle differential in test/codecs.test.ts fails
 // loudly if Google's own output ever moves.
 
-/** `m.Xc(r)` on `vLa`, the bundle -> `_.U(this, 1, a)`. */
+/** `m.Hd(p)` on `xVa`, the bundle -> `_.W(this, 1, a)`. */
 const RECEIVE_HEADER_FIELD = 1;
-/** `_.U(m, 4, v)` in `er` (`the bundle, L37416`): the resume submessage `tLa`. */
+/** `_.W(m, 4, t)` in `ow` (`the bundle, L40764`): the resume submessage `vVa`. */
 const RECEIVE_RESUME_FIELD = 4;
-/** `_.hv(b, 1, …)` in `KLa` (`the bundle, L37267-37268`): int64 start timestamp, MICROseconds. */
+/** `_.Os(b, 1, …)` in `MVa` (`the bundle, L40580-40581`): int64 start timestamp, MICROseconds. */
 const RESUME_START_FIELD = 1;
-/** `(now - 6E4) * 1E3` (`the bundle, L37268`): with no cursor, Google asks for the last minute. */
+/** `(now - 6E4) * 1E3` (`the bundle, L40581`): with no cursor, Google asks for the last minute. */
 const RESUME_FALLBACK_WINDOW_MS = 60_000;
 
-/** `kLa = _.gp(new jLa, 2, ids)` (`the bundle, L36981`): the ack request's repeated-string field. */
+/** `lVa = _.un(new kVa, 2, ids)` (`the bundle, L40291`): the ack request's repeated-string field. */
 const ACK_IDS_FIELD = 2;
-/** `c.Xc(g)` in `DLa` (`the bundle, L37222`) on `jLa.Xc = _.U(this, 1, a)` (`the bundle, L36992`). */
+/** `c.Hd(g)` in `FVa` (`the bundle, L40535`) on `kVa.Hd = _.W(this, 1, a)` (`the bundle, L40302`). */
 const ACK_HEADER_FIELD = 1;
 
-/** `c.Xc(g)` in `DLa`, the bundle; `_.ZC.Xc` is `_.U(this, 1, a)`, the bundle. */
+/** `c.Hd(g)` in `FVa`, the bundle; `_.NA.Hd` is `_.W(this, 1, a)`, the bundle. */
 const REFRESH_HEADER_FIELD = 1;
-/** `_.hv(b, 3, d)` in `iLa`, the bundle. Microseconds. */
+/** `_.Os(b, 3, d)` in `jVa`, the bundle. Microseconds. */
 const REFRESH_TIMESTAMP_FIELD = 3;
-/** `_.iv(a, 4, c)` in `Ib`, the bundle. DER ECDSA. */
+/** `_.Ps(a, 4, c)` in `Fb`, the bundle. DER ECDSA. */
 const REFRESH_SIGNATURE_FIELD = 4;
-/** `_.U(b, 13, a)` in `un`, the bundle. Three empty fields, so it serializes to `[]`. */
+/**
+ * `_.W(b, 13, a)` in `Qp` (`the bundle, L40229-40230`), which builds the inner message with three empty
+ * fields, so on its own it serializes to `[]`. Google's Gaia provider then rewrites the slot before the
+ * request is signed (`Fa`, `the bundle, L62333-62355`); see {@link RegisterRefreshOptions.deviceId}.
+ */
 const REFRESH_INNER_FIELD = 13;
-/** `_.Vr(a, 16, 2)` in `Ib`, the bundle. Unconditional on every refresh. */
+/** `_.KA = _.W(a, 1, b)` (`the bundle, L39865-39867`), called on the inner message in `Fa`: the device id. */
+const INNER_DEVICE_ID_FIELD = 1;
+/** The device id message, `_.YUa = [0, enum, string]` (`the bundle, L39862`): 1 its type, 2 the id. */
+const DEVICE_ID_TYPE_FIELD = 1;
+/** `_.WUa` sets `_.jq(a, 1, 3)` on every device id it builds (`the bundle, L39844-39847`). */
+const DEVICE_ID_TYPE = 3;
+const DEVICE_ID_VALUE_FIELD = 2;
+/** `_.jq(a, 16, 2)` in `Fb`, the bundle. Unconditional on every refresh. */
 const REFRESH_MESSAGE_TYPE_FIELD = 16;
 const REFRESH_MESSAGE_TYPE = 2;
 
-/** `_.T(d, _.lD, 2)` in `iLa`, the bundle. */
+/** `_.V(d, _.$A, 2)` in `jVa`, the bundle. */
 const REFRESH_RESPONSE_TOKEN_FIELD = 2;
 /** The server asking the client to re-sign against the server's clock. */
 const REFRESH_RESPONSE_RETRY_FIELD = 3;
-/** `_.Xs(d, 4)`, the bundle. Google's own clock, microseconds. */
+/** `_.Qq(d, 4)`, the bundle. Google's own clock, microseconds. */
 const REFRESH_RESPONSE_SERVER_TIME_FIELD = 4;
-/** `_.hr(e, 1)`, the bundle. The token bytes. */
+/** `_.Qo(e, 1)`, the bundle. The token bytes. */
 const TOKEN_PAYLOAD_FIELD = 1;
-/** `_.Xs(e, 2)`, the bundle. TTL, microseconds. */
+/** `_.Qq(e, 2)`, the bundle. TTL, microseconds. */
 const TOKEN_TTL_FIELD = 2;
 
-/** `LKa = function(a, b) { return _.U(a, 7, b) }`, the bundle — the SUBMESSAGE setter. */
+/** `_.IA = function(a, b) { return _.W(a, 7, b) }`, the bundle — the SUBMESSAGE setter. */
 const AUTH_CONFIG_VERSION_FIELD = 7;
 
 /**
  * The client version the header declares, and the relay's answer when it declares none.
  *
- * `Di` mints every header as `JKa(LKa(new _.TC, this.wb), …)` (the bundle), so field 7 is set on
- * every request Google's client makes, and `this.wb` is the `TACHYON_CLIENT_INFO` provider
- * (`_.mD`'s constructor takes it first, the bundle; `YYa` passes `_.u(_.AF)`). `_.AF`
- * (the bundle) builds it on `EKa` (the bundle):
+ * `Uk` mints every header as `_.FA(_.IA(new _.JA, this.jc), …)` (the bundle), so field 7 is set on
+ * every request Google's client makes, and `this.jc` is the `TACHYON_CLIENT_INFO` provider
+ * (`_.aB`'s constructor takes it first, the bundle; `zdb` passes `_.u(_.cG)`). `_.cG`
+ * (the bundle) builds it on `SUa` (the bundle):
  *
- *     _.us(b, 3, a.Ai[0]) _.us(b, 4, a.Ai[1]) _.us(b, 5, a.Ai[2])   // the version triple
- *     _.Vr(b, 7, 4)       _.Vr(b, 9, 6)                             // two constants
+ *     _.kq(b, 3, a.Qj[0]) _.kq(b, 4, a.Qj[1]) _.kq(b, 5, a.Qj[2])   // the version triple
+ *     _.jq(b, 7, 4)       _.jq(b, 9, 6)                             // two constants
  *
- * sent `[]` here instead, on the reasoning that an empty submessage is what Google's own
- * serializer emits and that the populated shape had never been measured. Both halves were wrong:
- * the shape is in the bundle at the lines above, and the relay does not accept the empty one.
+ * An empty `[]` here is not enough: the populated shape is in the bundle, as above, and the relay
+ * does not accept the empty one.
  *
  * MEASURED 2026-08-04, four requests inside two minutes against one live jar, one signed body and
  * one header set, moving this slot and the device slot independently:
@@ -85,19 +95,19 @@ const AUTH_CONFIG_VERSION_FIELD = 7;
  *
  * So Registration dispatches on the declared client version and answers "operation is not
  * implemented, or supported, or enabled" to a client that declares none — a status that reads as a
- * server-side gap and is in fact a missing field. The device at request field 2, which the working
- * reference sends and this codec does not, is not read at all.
+ * server-side gap and is in fact a missing field. The device slot made no
+ * difference either way.
  *
  * Version-sensitive by construction: the date is the build the page injects (`window.MW_CONFIG`
- * opens with it; the bundle parses it into the triple at `the bundle, L40042`), and the two constants
- * are literals in the builder (`the bundle, L47831-47832`), unchanged between the 2026-07-30 and
- * 2026-09-18 builds. The value below tracks the build this library was last verified against. A value a
+ * opens with it; the bundle parses it into the triple at `the bundle, L43916`), and the two constants
+ * are literals in the builder (`the bundle, L54532-54533`), unchanged from the 2026-07-30 build through
+ * the 2026-12-18 one. The value below tracks the build this library was last verified against. A value a
  * day behind the live one was accepted on 2026-08-04, so the relay's check is evidently not equality,
  * but it will rot eventually.
  */
-export const CLIENT_VERSION = { year: 2026, month: 9, day: 18, v1: 4, v2: 6 } as const;
+export const CLIENT_VERSION = { year: 2026, month: 12, day: 18, v1: 4, v2: 6 } as const;
 
-/** `_.AF`'s five field numbers, in its own order. */
+/** `_.cG`'s five field numbers, in its own order. */
 const VERSION_YEAR_FIELD = 3;
 const VERSION_MONTH_FIELD = 4;
 const VERSION_DAY_FIELD = 5;
@@ -128,7 +138,7 @@ function envelope(entries: ReadonlyArray<readonly [number, unknown]>): unknown[]
   return out;
 }
 
-/** the 64-bit rule: a number while one is exact, a decimal string past 2^53. */
+/** The 64-bit rule: a number while one is exact, a decimal string past 2^53. */
 function encodeInt64(value: bigint): number | string {
   return value <= MAX_SAFE && value >= -MAX_SAFE ? Number(value) : value.toString();
 }
@@ -140,7 +150,7 @@ function readInt64(raw: JsonValue | undefined): bigint | null {
   return null;
 }
 
-/** pblite writes bool as the number 1. `_.bt` also reads a JSON `true`, so both are accepted. */
+/** pblite writes bool as the number 1. `_.Uq` also reads a JSON `true`, so both are accepted. */
 function readBool(raw: JsonValue | undefined): boolean {
   return raw === 1 || raw === true;
 }
@@ -148,15 +158,13 @@ function readBool(raw: JsonValue | undefined): boolean {
 /**
  * The auth header as a pblite array, with field 7 rendered as the populated submessage it is.
  *
- * `gmeasured.AuthHeader` declares `config_version` as bytes, which is byte-identical to a
- * submessage in BINARY protobuf and is not in pblite: bytes serialize to a base64 string, a
- * submessage to a nested array. `LKa` is `_.U(a, 7, b)`, the submessage setter, five lines from the
- * `_.iv` used on field 6. So this slot is a nested array rather than a base64 string, and the bytes
- * a caller might carry in the message's own `configVersion` still cannot be rendered into one.
+ * `gmeasured.AuthHeader` declares `config_version` as a `ConfigVersion` submessage, not as bytes.
+ * The two are byte-identical in BINARY protobuf and are not in pblite: bytes serialize to a base64
+ * string, a submessage to a nested array. `_.IA` is `_.W(a, 7, b)`, the submessage setter (the
+ * bundle, L39827-39829). So this slot is a nested array rather than a base64 string.
  *
- * The CONTENT comes from `CLIENT_VERSION` rather than from the message, because the relay refuses
- * an empty one and `measured.proto` cannot express a populated one. See that constant for the
- * measurement and for what it costs to fix properly.
+ * When the message carries none, the CONTENT comes from `CLIENT_VERSION`, because the relay refuses
+ * an empty one. See that constant for the measurement.
  */
 export function encodeAuthHeader(auth: AuthHeader): unknown[] {
   // No guard or hand-patch here. Field 7 is declared as a real ConfigVersion submessage rather than as
@@ -175,7 +183,7 @@ export function encodeAuthHeader(auth: AuthHeader): unknown[] {
 /**
  * Where the long poll should start replaying from. `lastSeenMicros` is the outer envelope's field 3 of
  * the most recent block received (the store's `lastSeen`); `nowMs` is the host clock. Google corrects
- * `now` by a server skew fetched from `/web/timesource` (`the bundle, L46876`, `46906-46908`); that source is not
+ * `now` by a server skew fetched from `/web/timesource` (`the bundle, L59010`, `59040-59042`); that source is not
  * wired here, so the fallback window is computed on the host clock. A minute of skew widens or narrows
  * the replay window by that much and nothing else.
  */
@@ -185,8 +193,8 @@ export interface ReceiveResume {
 }
 
 /**
- * The start timestamp `KLa` computes (`the bundle, L37264-37270`): `lastSeen - 1` when a cursor is held, else
- * `(now - 60 s) * 1000`. Microseconds. A zero cursor is "none" — `KLa` tests it for truth.
+ * The start timestamp `MVa` computes (`the bundle, L40577-40583`): `lastSeen - 1` when a cursor is held, else
+ * `(now - 60 s) * 1000`. Microseconds. A zero cursor is "none" — `MVa` tests it for truth.
  */
 export function resumeStartMicros(resume: ReceiveResume): bigint {
   const cursor = resume.lastSeenMicros;
@@ -200,9 +208,9 @@ export function resumeStartMicros(resume: ReceiveResume): bigint {
  *
  * Field 4 was once left unset here, on the observation that the request the live relay accepted carried
  * the header alone — and it did; the relay then chose the replay window. Google's own client always
- * sets it (`er`, `the bundle, L37412-37417`), to `lastSeen - 1` across an in-page rebind and
- * to now−60 s after a reload. A daemon that persists the cursor resumes exactly where it left off
- * (§2.1, §7.8), which is the point.
+ * sets it (`ow`, `the bundle, L40760-40765`), to `lastSeen - 1` across an in-page rebind and
+ * to now−60 s after a reload. A daemon that persists the cursor resumes exactly where it left off,
+ * which is the point.
  */
 export function buildReceiveRequest(auth: AuthHeader, resume: ReceiveResume): string {
   return JSON.stringify(
@@ -214,9 +222,9 @@ export function buildReceiveRequest(auth: AuthHeader, resume: ReceiveResume): st
 }
 
 /**
- * The `AckMessages` body: `{1: AuthHeader, 2: repeated string ids}` (`kLa`, `the bundle, L36981`).
- * No device, no per-id submessage — `_.gp` coerces each element with `_.oc`, the strict string
- * check (`the bundle, L15834`, `1016`), so the ids ride as bare strings.
+ * The `AckMessages` body: `{1: AuthHeader, 2: repeated string ids}` (`lVa`, `the bundle, L40291`).
+ * No device, no per-id submessage — `_.un` coerces each element with `_.lc`, the strict string
+ * check (`the bundle, L16994`, `1017`), so the ids ride as bare strings.
  */
 export function buildAckMessagesRequest(auth: AuthHeader, messageIds: readonly string[]): string {
   return JSON.stringify(
@@ -227,7 +235,7 @@ export function buildAckMessagesRequest(auth: AuthHeader, messageIds: readonly s
   );
 }
 
-/** UTF-8 `` `${requestId}:${timestamp}` `` — `sKa`, the bundle. */
+/** UTF-8 `` `${requestId}:${timestamp}` `` — `JUa`, the bundle. */
 export function refreshSigningMessage(requestId: string, signedAtMicros: bigint): Uint8Array {
   return new TextEncoder().encode(`${requestId}:${signedAtMicros}`);
 }
@@ -253,24 +261,55 @@ export function signRegisterRefresh(
 
 export interface RegisterRefreshOptions {
   /**
-   * The raw 32-byte P-256 scalar. How stores it is the business; this codec takes bytes so it
+   * The raw 32-byte P-256 scalar. How it is stored is the caller's business; this codec takes bytes so it
    * asserts nothing about an at-rest encoding nothing has confirmed.
    */
   readonly privateKey: Uint8Array;
   /**
    * The token the session currently holds. Auth mode 3 puts it in the refresh header, and Google
-   * refuses to build the request without one (`Error("Gb")`, the bundle).
+   * refuses to build the request without one (`Error("bc")`, the bundle).
    */
   readonly currentToken: () => Uint8Array;
+  /**
+   * The device id this client signed in as, whole: `messages-web-<uuid>`. Read per call.
+   *
+   * Since its 2026-12-18 build Google's Gaia provider writes the device id it stored at sign-in
+   * (`bg_tachyon_auth_device_id`, `the bundle, L50573`) into the inner message's field 1 on every refresh,
+   * under no flag (`Fa`, `the bundle, L62333-62355`; the stored value is read by `xdb`,
+   * `the bundle, L62273-62279`). It is the same message sign-in sends: type 3 and the id.
+   *
+   * Absent, undefined or empty sends the inner message empty, which is what every build before that one
+   * sent and what Google's own client still sends on a first attempt when it holds no stored device (its
+   * read throws, and the slot is written back as it was). A session established before this id was kept
+   * has none.
+   *
+   * Google's provider also sets a browser attestation at the inner message's field 39 in the same step.
+   * This builder never does; a relay that demands one answers with the attestation challenge, which the
+   * session reports as the `attestation-required` death.
+   */
+  readonly deviceId?: () => string | undefined;
   readonly network?: string;
   /** Defaults to `crypto.randomUUID`. Google's own ids carry a per-session tail. */
   readonly newRequestId?: () => string;
 }
 
+/** The inner message carrying the stored device id and nothing else: `{1: {1: 3, 2: id}}`. */
+function encodeRefreshInner(deviceId: string): unknown[] {
+  return envelope([
+    [
+      INNER_DEVICE_ID_FIELD,
+      envelope([
+        [DEVICE_ID_TYPE_FIELD, DEVICE_ID_TYPE],
+        [DEVICE_ID_VALUE_FIELD, deviceId],
+      ]),
+    ],
+  ]);
+}
+
 /**
  * The `RegisterRefresh` body builder, closed over the signing key and the held token.
  *
- * A factory rather than a bare function because hands the seam only a timestamp, and the
+ * A factory rather than a bare function because the seam is handed only a timestamp, and the
  * signature needs a key while the header needs the current token.
  */
 export function createRegisterRefreshBuilder(
@@ -285,14 +324,17 @@ export function createRegisterRefreshBuilder(
       ...(options.network !== undefined ? { network: options.network } : {}),
     });
     const signature = signRegisterRefresh(options.privateKey, requestId, signedAtMicros);
+    const deviceId = options.deviceId?.();
     return JSON.stringify(
       envelope([
         [REFRESH_HEADER_FIELD, encodeAuthHeader(header)],
         [REFRESH_TIMESTAMP_FIELD, encodeInt64(signedAtMicros)],
         [REFRESH_SIGNATURE_FIELD, Buffer.from(signature).toString("base64")],
         // Google builds this inner message with three empty values, all proto3 defaults, so its own
-        // serializer drops every one and emits `[]`. Reconstructing the empty slots would differ.
-        [REFRESH_INNER_FIELD, []],
+        // serializer drops every one: with no device id the slot is `[]`, and with one it is the device
+        // message alone. Reconstructing the empty slots would differ. The signature above covers the
+        // request id and the timestamp only (`JUa`, `the bundle, L39663-39666`), so this slot is unsigned.
+        [REFRESH_INNER_FIELD, deviceId ? encodeRefreshInner(deviceId) : []],
         [REFRESH_MESSAGE_TYPE_FIELD, REFRESH_MESSAGE_TYPE],
       ]),
     );
@@ -303,7 +345,7 @@ export function createRegisterRefreshBuilder(
  * Classify a `RegisterRefresh` response into the three obligations.
  *
  * The order is Google's: token submessage first, then the clock-skew bool, then the hard error
- * (`iLa`, the bundle). There is no TTL fallback — absent token data throws upstream.
+ * (`jVa`, the bundle). There is no TTL fallback — absent token data throws upstream.
  *
  * One deliberate divergence: a token submessage that is PRESENT but carries no payload reads as
  * `no-token-data` here, where Google would install an empty credential. An empty credential
@@ -392,16 +434,14 @@ function collectEmails(root: JsonValue): ConfigEmailHit[] {
 }
 
 /**
- * Something that identifies the account, or null when the response identifies nobody — which 018
+ * Something that identifies the account, or null when the response identifies nobody — which the caller
  * reads as a dead jar.
  *
- * CORRECTED 2026-08-05, and the previous version was inverted in practice.
- * It looked only for an email, on the belief that `/web/config` carries one. It does not: the live
+ * Not an email-only check (measured 2026-08-05). `/web/config` does not carry an email: the live
  * body is a pblite array whose first elements are a date and a server build label, and it contains
  * no "@" anywhere. Meanwhile the SIGNED-OUT response is a 1.2MB HTML app shell which does contain
- * "@" and "gmail" incidentally. So an email-only check read the signed-out shell as alive and the
- * real config as DEAD — a false "dead" that refuses to connect a perfectly healthy session, exactly
- * the failure the old comment said it was avoiding.
+ * "@" and "gmail" incidentally. So an email-only check reads the signed-out shell as alive and the
+ * real config as DEAD — a false "dead" that refuses to connect a perfectly healthy session.
  *
  * The signal that actually distinguishes them is the SHAPE: the config parses as an array, the app
  * shell is HTML and does not parse at all. So:
@@ -410,7 +450,7 @@ function collectEmails(root: JsonValue): ConfigEmailHit[] {
  *     returned as the identifying string;
  *   - a body that does not parse falls back to a raw address scan, then to null.
  *
- * Still biased toward "alive": a false "alive" degrades to the real 401, which settled as the
+ * Still biased toward "alive": a false "alive" degrades to the real 401, which is the
  * better failure.
  */
 export function parseConfigIdentity(text: string): string | null {

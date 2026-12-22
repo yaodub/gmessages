@@ -14,7 +14,7 @@
 // `_.Xca(msg.Se, writer, _.dd(descriptor))` — the descriptor-DRIVEN binary writer, the same one
 // `Ctor.prototype.ha` is built from. What comes out is protobuf, so every field carries a tag
 // stating its number and wire type, from Google's compiler rather than from the reading of the
-// text. That makes it an oracle for exactly the question pass 3c raises: is this shape real?
+// text. That makes it an oracle for exactly this question: is this shape real?
 //
 // The probe is: plant one type-appropriate value in one slot of an otherwise empty message, ask
 // Google to serialize, and read the tag back.

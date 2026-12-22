@@ -1,4 +1,4 @@
-//, 033. Reactions, mark-read, typing and conversation actions, offline. The dispatcher is a
+// Reactions, mark-read, typing and conversation actions, offline. The dispatcher is a
 // spy that records whether it was reached, so nothing here can put bytes on a wire.
 
 import { describe, expect, test } from "vitest";
@@ -433,8 +433,7 @@ describe("the underived writes are declared, not guessed at", () => {
       expect(op!.request, `action ${action} request`).toBeNull();
     }
     // And it must be COMPLETE: every underived WRITE that this library does not implement is listed.
-    // An implemented one must not linger claiming to be absent, which is the stale claim that stood
-    // here for four operations at once.
+    // An implemented one must not linger claiming to be absent.
     const implemented = new Set([9, 15, 22, 23, 44, 45]);
     const shouldBeListed = OPERATIONS.filter(
       (o) => o.direction === "WRITE" && o.request === null && !implemented.has(o.action),

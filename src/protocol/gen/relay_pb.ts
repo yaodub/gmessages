@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names-20260918.json
-// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
+// Source: build/union-20261218.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20261218.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20261218.json --codecs=build/codecs-20261218.json --overlay=gm/overlay/names-20261218.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -33,7 +33,7 @@ export const file_relay: GenFile = /*@__PURE__*/
   fileDesc("CgtyZWxheS5wcm90bxIFcmVsYXkiMwoSQWNrTWVzc2FnZXNSZXF1ZXN0Eh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlciIsCgtFY2hvUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiNAoTUHVsbE1lc3NhZ2VzUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiNwoWUmVjZWl2ZU1lc3NhZ2VzUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiKQoXUmVjZWl2ZU1lc3NhZ2VzUmVzcG9uc2USDgoGaGVhZGVyGAEgASgMIkoKE0Fja01lc3NhZ2VzUmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMSJKChNTZW5kTWVzc2FnZVJlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDEiQwoMRWNob1Jlc3BvbnNlEjMKBmhlYWRlchgBIAEoCzIjLmJ1Z2xlLk1fQWNrTWVzc2FnZXNSZXNwb25zZV9maWVsZDEiNwoWUHJld2FybVJlY2VpdmVyUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiTgoXUHJld2FybVJlY2VpdmVyUmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMSJLChRQdWxsTWVzc2FnZXNSZXNwb25zZRIzCgZoZWFkZXIYASABKAsyIy5idWdsZS5NX0Fja01lc3NhZ2VzUmVzcG9uc2VfZmllbGQxIl0KElNlbmRNZXNzYWdlUmVxdWVzdBIoCghtZXNzYWdlXxgCIAEoCzIWLmJ1Z2xlLlRhY2h5b25FbnZlbG9wZRIdCgZoZWFkZXIYAyABKAsyDS5idWdsZS5IZWFkZXJiBnByb3RvMw", [file_bugle]);
 
 /**
- * jLa  [stub]
+ * kVa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.AckMessagesRequest
@@ -57,7 +57,7 @@ export const AckMessagesRequestSchema: GenMessage<AckMessagesRequest> = /*@__PUR
   messageDesc(file_relay, 0);
 
 /**
- * lLa  [stub]
+ * mVa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.EchoRequest
@@ -81,7 +81,7 @@ export const EchoRequestSchema: GenMessage<EchoRequest> = /*@__PURE__*/
   messageDesc(file_relay, 1);
 
 /**
- * uLa  [stub]
+ * wVa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.PullMessagesRequest
@@ -105,7 +105,7 @@ export const PullMessagesRequestSchema: GenMessage<PullMessagesRequest> = /*@__P
   messageDesc(file_relay, 2);
 
 /**
- * vLa  [stub]
+ * xVa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.ReceiveMessagesRequest
@@ -129,7 +129,7 @@ export const ReceiveMessagesRequestSchema: GenMessage<ReceiveMessagesRequest> = 
   messageDesc(file_relay, 3);
 
 /**
- * _.vD  [stub]
+ * _.iB  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.ReceiveMessagesResponse
@@ -153,7 +153,7 @@ export const ReceiveMessagesResponseSchema: GenMessage<ReceiveMessagesResponse> 
   messageDesc(file_relay, 4);
 
 /**
- * _.YOa  [stub]
+ * _.nZa  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.AckMessagesResponse
@@ -175,7 +175,7 @@ export const AckMessagesResponseSchema: GenMessage<AckMessagesResponse> = /*@__P
   messageDesc(file_relay, 5);
 
 /**
- * _.OE  [stub]
+ * _.OC  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.SendMessageResponse
@@ -197,7 +197,7 @@ export const SendMessageResponseSchema: GenMessage<SendMessageResponse> = /*@__P
   messageDesc(file_relay, 6);
 
 /**
- * NWa  [stub]
+ * g8a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.EchoResponse
@@ -219,7 +219,7 @@ export const EchoResponseSchema: GenMessage<EchoResponse> = /*@__PURE__*/
   messageDesc(file_relay, 7);
 
 /**
- * PWa  [stub]
+ * i8a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.PrewarmReceiverRequest
@@ -243,7 +243,7 @@ export const PrewarmReceiverRequestSchema: GenMessage<PrewarmReceiverRequest> = 
   messageDesc(file_relay, 8);
 
 /**
- * QWa  [stub]
+ * j8a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.PrewarmReceiverResponse
@@ -265,7 +265,7 @@ export const PrewarmReceiverResponseSchema: GenMessage<PrewarmReceiverResponse> 
   messageDesc(file_relay, 9);
 
 /**
- * SWa  [stub]
+ * l8a  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.PullMessagesResponse
@@ -287,7 +287,7 @@ export const PullMessagesResponseSchema: GenMessage<PullMessagesResponse> = /*@_
   messageDesc(file_relay, 10);
 
 /**
- * _.OF  [stub]
+ * _.JF  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message relay.SendMessageRequest

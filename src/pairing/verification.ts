@@ -74,9 +74,11 @@ export function pairingEmojiTable(revision: number): readonly string[] {
   // patches rather than 305. Reproducing that is the requirement: the phone compares against whatever
   // Google's client rendered, and an array here would shift every index past the duplicate.
   const table = new Set(PAIRING_EMOJI);
+  // Each patch applies to the table the one before it left, in the order Google applies its two lists.
   for (const patch of PAIRING_EMOJI_REVISIONS.slice(0, revision)) {
+    if (patch.first === "remove") for (const entry of patch.remove) table.delete(entry);
     for (const entry of patch.add) table.add(entry);
-    for (const entry of patch.remove) table.delete(entry);
+    if (patch.first === "add") for (const entry of patch.remove) table.delete(entry);
   }
   return [...table];
 }

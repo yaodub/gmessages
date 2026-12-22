@@ -1,4 +1,4 @@
-// The outbound RPC envelope and the SUBSCRIBE subscribe.
+// The outbound RPC envelope and the SUBSCRIBE request.
 //
 // Two oracle differentials plus a full-body round-trip, all offline. The differentials serialize
 // through Google's own code — the serializer factory over the `OutgoingRPCData` descriptor, and
@@ -74,8 +74,8 @@ const eq = (a: Uint8Array | undefined, b: Uint8Array | undefined): boolean =>
   a !== undefined && b !== undefined && a.length === b.length && a.every((x, i) => x === b[i]);
 
 // Fixtures. Factories, never shared literals: Google's kernel stamps its state onto an array it
-// serializes in place, so a reused backing array comes back mutated (the hazard and the
-// descriptor oracle both record).
+// serializes in place, so a reused backing array comes back mutated (the hazard the
+// descriptor oracle records).
 const SESSION_ID = "11111111-1111-4111-8111-1111abcdef00";
 const CIPHER = (): Uint8Array => new Uint8Array([9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 250, 128, 64]);
 const authHeader = () =>
@@ -86,11 +86,11 @@ const authHeader = () =>
 
 /** The binary `OutgoingRPCData` the module really emits, pulled out of the SendMessage body. */
 /**
- * this library's own `OutgoingRPCData` bytes for action 16 WITH a payload, taken from the general builder.
+ * This library's own `OutgoingRPCData` bytes for action 16 WITH a payload, taken from the general builder.
  *
- * Routed through `buildRpcRequestBody` rather than `buildSubscribeRequest` since :
- * the subscribe sends NO payload (the working client omits it, and sending one was answered HTTP
- * 400). The differential's claim is unchanged and still worth pinning — given a payload, do this client
+ * Routed through `buildRpcRequestBody` rather than `buildSubscribeRequest`, since
+ * the subscribe sends NO payload (sending one was answered HTTP
+ * 400). The differential's claim is unchanged and still worth pinning — given a payload, does this client
  * serialize it exactly as Google's own descriptor serializer does — so it now asks the builder that
  * still takes one.
  */
@@ -147,7 +147,7 @@ describe("OutgoingRPCData — the outbound RPC envelope", () => {
 
   test("the probe is sensitive: action at the wrong field changes Google's bytes", () => {
     // Non-vacuity against the live oracle. If the differential could not tell field 2 from field 4,
-    // mutation 2 would pass for free.
+    // a wrong field number would pass for free.
     const oracle = loadOracle();
     const Base = oracle.get<new (a: unknown[]) => unknown>(S.messageBase);
     const serialize = oracle.get<(d: unknown) => (m: unknown) => Uint8Array>(S.serializerFactory)(
@@ -239,8 +239,7 @@ describe("the SendMessage body", () => {
     expect(rpcData.f1).toBe(SESSION_ID); // requestId
     expect(rpcData.f6).toBe(SESSION_ID); // sessionID
     expect(rpcData.f1).toBe(rpcData.f6); // requestId === sessionId (confirmed L61249)
-    // NO payload at field 5. : the working client sends none on SUBSCRIBE, and
-    // sending one is what the relay answered HTTP 400 to for this library's whole life. Dropping it turned
+    // NO payload at field 5. Sending one is what the relay answered HTTP 400 to. Dropping it turned
     // the subscribe into a 200 against the live account.
     expect(rpcData.f5.length).toBe(0);
   });

@@ -35,9 +35,9 @@ export interface SendParams {
   /**
    * `M_Qs` field 6. Ask the relay to send over RCS.
    *
-   * this library hard-coded this FALSE from the beginning and every send it has made went out as SMS. A capture of
-   * Google's client sending to an RCS-capable number has it set TRUE, so the false was not a
-   * neutral default — it was this library quietly opting out of RCS on every message.
+   * With this false, every send measured went out as SMS. A capture of Google's client sending to an
+   * RCS-capable number has it set TRUE, so false is not a neutral default: it opts the message out
+   * of RCS.
    *
    * Defaults to false still, because forcing RCS to a number that cannot take it is unobserved and the
    * failure mode is unknown. A caller that wants RCS asks for it.
@@ -50,7 +50,7 @@ export interface SendParams {
  * there. Whether it comes BACK is an open question, not a fact either way. Measured once: a send with
  * a known id was followed by three pushes carrying its text, and 0 of the 3 carried the id — field 12
  * came back empty. Google's client, though, reads field 12 off every inbound message as its `webId`
- * (the bundle, L56654; the mw_bugle module, L66658), so the echo may depend on the id's FORM: Google's ids are UUID-shaped
+ * (the bundle, L58040; the mw_bugle module, L72177), so the echo may depend on the id's FORM: Google's ids are UUID-shaped
  * (no `tmp_` literal exists in its bundles) and this one is not. Until that is tested, correlate a
  * send by the relay's own message id and the participant id (`isOwnMessage`), not by this value.
  */
@@ -115,12 +115,12 @@ export interface MediaAttachment {
   /**
    * Field 14. Written LOWERCASED and trimmed, because that is what Google's client does on every send
    * (`f.file.mimeType.toLowerCase()` before both the format lookup and field 14, the bundle,
-   * L56927-56929) and what the upload header already did here; the two used to be able to disagree.
+   * L58352-58354) and what the upload header already did here; the two used to be able to disagree.
    */
   readonly mimeType: string;
   /**
    * Field 13, the int64 Google's client writes for audio and video only (`file.type` 1 or 3, behind a
-   * flag; the bundle, L56934) and reads back through `getDuration` (L17250). Omitted from the wire when
+   * flag; the bundle, L58358) and reads back through `getDuration` (L22233). Omitted from the wire when
    * absent or zero, as the client omits it when the file has none. The UNIT is not established — the
    * bundle copies the number without scaling it — so pass what the receiving client should read back.
    */
@@ -156,9 +156,8 @@ export function buildMediaSendPlaintext(
     conversationId: params.conversationId,
     f5: tmpId,
     // Honour `forceRcs` here too. The param type is `Omit<SendParams, "text">`, which KEEPS `forceRcs`,
-    // so hard-coding false silently discarded a caller's explicit request and sent the attachment over
-    // MMS — the same opt-out-of-RCS defect `SendParams.forceRcs` documents, fixed for text and missed
-    // for media.
+    // so hard-coding false would discard a caller's explicit request and send the attachment over
+    // MMS, the opt-out of RCS that `SendParams.forceRcs` documents.
     f6: params.forceRcs ?? false,
     f4: create(M_SrSchema, { f1: 2, f2: 1 }),
     content: create(MessageSchema, {
@@ -177,7 +176,7 @@ export function buildMediaSendPlaintext(
               f5: media.sizeBytes,
               f11: media.key,
               // Zero is proto3's absent, so an omitted or zero duration writes nothing — the client's own
-              // `f.file.ig &&` guard, without a second branch.
+              // `f.file.Ig &&` guard, without a second branch.
               f13: media.duration ?? 0n,
               f14: media.mimeType.trim().toLowerCase(),
             }),

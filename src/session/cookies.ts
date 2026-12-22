@@ -60,7 +60,8 @@ export function parseCookieJar(
 }
 
 /**
- * The cookies this client present to Google, and no others. The MEASURED minimal set — five.
+ * The cookies this client presents to Google, and no others: the MEASURED minimal set of five, plus the
+ * origin-session pair restored below.
  *
  * Every one earned its place by drop-one against the live server: remove
  * any of these and something breaks; remove anything else and nothing does. Four separate floors
@@ -77,8 +78,8 @@ export function parseCookieJar(
  *
  * `SID` / `__Secure-1PSID` were thought mandatory. Both drop cleanly from every floor.
  *
- * `OSID` / `__Secure-OSID` are a CORRECTION on a correction. said the stream needs them;
- * said the drop-one refuted that; found's config-floor measurement void,
+ * `OSID` / `__Secure-OSID` stay in. A drop-one measurement appeared to show that nothing needs
+ * them, but its config-floor result was void,
  * because the liveness check it judged by was inverted — it read the signed-OUT HTML shell as alive
  * (the shell happens to contain "@" and "gmail") and would have read the real config body as dead
  * (that body contains no email at all). The stream indeed does not need them, judged on HTTP status,
@@ -88,11 +89,12 @@ export function parseCookieJar(
  * the account, so presenting a superseded one is worse than presenting nothing. A cookie this does not
  * send cannot be stale — and this jar sends as little as the wire allows.
  *
- * Verified end to end before adoption: a 5-cookie jar listed real conversations and messages
+ * Verified end to end before adoption, and before the origin pair was restored: a 5-cookie jar listed
+ * real conversations and messages
  * (Gate 1), and sustained a live session for 130 minutes across 70 rotations with zero failures,
  * past the 105-125 minute wall (Gate 2).
  *
- * SCOPE: this library is a read-only client. Send, react and media are not built, so this set is certified
+ * SCOPE: this set is certified
  * for {config, rotation, refresh, read stream} only. Re-run the drop-one before assuming it covers
  * a write path.
  */
@@ -102,10 +104,9 @@ export const PRESENTED_COOKIES = [
   "__Secure-3PSID",
   "__Secure-3PSIDTS",
   "__Secure-1PSIDTS",
-  // The origin session. RESTORED 2026-08-05 after's drop-one was found void: it judged the
-  // config floor with a broken liveness check. `/web/config` returns the 10KB config ARRAY only when
+  // The origin session. Measured 2026-08-05: `/web/config` returns the 10KB config ARRAY only when
   // one of these is presented, and the 1.2MB HTML app shell otherwise. Either alone suffices; both
-  // are carried because's "half the origin session is a different credential" reasoning stands.
+  // are carried.
   "OSID",
   "__Secure-OSID",
 ] as const;

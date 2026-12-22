@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names-20260918.json
-// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
+// Source: build/union-20261218.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20261218.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20261218.json --codecs=build/codecs-20261218.json --overlay=gm/overlay/names-20261218.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -22,7 +22,7 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Header, M_AckMessagesResponse_field1 } from "./bugle_pb.js";
+import type { Header, M_AckMessagesResponse_field1, M_WY } from "./bugle_pb.js";
 import { file_bugle } from "./bugle_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -30,10 +30,10 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file group_.proto.
  */
 export const file_group_: GenFile = /*@__PURE__*/
-  fileDesc("Cgxncm91cF8ucHJvdG8SBmdyb3VwXyIzChJDcmVhdGVHcm91cFJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIlYKE0NyZWF0ZUdyb3VwUmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMRIKCgJmNhgGIAEoDCI0ChNHZXRHcm91cEluZm9SZXF1ZXN0Eh0KBmhlYWRlchgBIAEoCzINLmJ1Z2xlLkhlYWRlciJXChRHZXRHcm91cEluZm9SZXNwb25zZRIzCgZoZWFkZXIYASABKAsyIy5idWdsZS5NX0Fja01lc3NhZ2VzUmVzcG9uc2VfZmllbGQxEgoKAmYyGAIgASgMYgZwcm90bzM", [file_bugle]);
+  fileDesc("Cgxncm91cF8ucHJvdG8SBmdyb3VwXyIzChJDcmVhdGVHcm91cFJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyImMKE0NyZWF0ZUdyb3VwUmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMRIXCgJmNhgGIAEoCzILLmJ1Z2xlLk1fV1kiNAoTR2V0R3JvdXBJbmZvUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiZAoUR2V0R3JvdXBJbmZvUmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMRIXCgJmMhgCIAEoCzILLmJ1Z2xlLk1fV1kiMQoUR2V0R3JvdXBJbmZvc1JlcXVlc3QSGQoCZjEYASABKAsyDS5idWdsZS5IZWFkZXIiSAoVR2V0R3JvdXBJbmZvc1Jlc3BvbnNlEi8KAmYxGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMWIGcHJvdG8z", [file_bugle]);
 
 /**
- * _.pbc  [stub]
+ * _.XY  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message group_.CreateGroupRequest
@@ -57,7 +57,7 @@ export const CreateGroupRequestSchema: GenMessage<CreateGroupRequest> = /*@__PUR
   messageDesc(file_group_, 0);
 
 /**
- * _.qbc  [stub]
+ * _.YY  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message group_.CreateGroupResponse
@@ -71,13 +71,11 @@ export type CreateGroupResponse = Message<"group_.CreateGroupResponse"> & {
   header?: M_AckMessagesResponse_field1 | undefined;
 
   /**
-   * message CreateGroupResponse_field6, which is not in the recovered graph — kept as an opaque slot
-   *
    * [placeholder] accessor
    *
-   * @generated from field: bytes f6 = 6;
+   * @generated from field: bugle.M_WY f6 = 6;
    */
-  f6: Uint8Array;
+  f6?: M_WY | undefined;
 };
 
 /**
@@ -88,7 +86,7 @@ export const CreateGroupResponseSchema: GenMessage<CreateGroupResponse> = /*@__P
   messageDesc(file_group_, 1);
 
 /**
- * _.rbc  [stub]
+ * _.mac  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message group_.GetGroupInfoRequest
@@ -112,7 +110,7 @@ export const GetGroupInfoRequestSchema: GenMessage<GetGroupInfoRequest> = /*@__P
   messageDesc(file_group_, 2);
 
 /**
- * _.sbc  [stub]
+ * _.nac  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message group_.GetGroupInfoResponse
@@ -126,13 +124,11 @@ export type GetGroupInfoResponse = Message<"group_.GetGroupInfoResponse"> & {
   header?: M_AckMessagesResponse_field1 | undefined;
 
   /**
-   * message CreateGroupResponse_field6, which is not in the recovered graph — kept as an opaque slot
-   *
    * [placeholder] accessor
    *
-   * @generated from field: bytes f2 = 2;
+   * @generated from field: bugle.M_WY f2 = 2;
    */
-  f2: Uint8Array;
+  f2?: M_WY | undefined;
 };
 
 /**
@@ -141,4 +137,50 @@ export type GetGroupInfoResponse = Message<"group_.GetGroupInfoResponse"> & {
  */
 export const GetGroupInfoResponseSchema: GenMessage<GetGroupInfoResponse> = /*@__PURE__*/
   messageDesc(file_group_, 3);
+
+/**
+ * _.oac  [stub]
+ * Structure from accessor call sites; no generated descriptor was bound.
+ *
+ * @generated from message group_.GetGroupInfosRequest
+ */
+export type GetGroupInfosRequest = Message<"group_.GetGroupInfosRequest"> & {
+  /**
+   * HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
+   *
+   * [placeholder] accessor
+   *
+   * @generated from field: bugle.Header f1 = 1;
+   */
+  f1?: Header | undefined;
+};
+
+/**
+ * Describes the message group_.GetGroupInfosRequest.
+ * Use `create(GetGroupInfosRequestSchema)` to create a new message.
+ */
+export const GetGroupInfosRequestSchema: GenMessage<GetGroupInfosRequest> = /*@__PURE__*/
+  messageDesc(file_group_, 4);
+
+/**
+ * _.pac  [stub]
+ * Structure from accessor call sites; no generated descriptor was bound.
+ *
+ * @generated from message group_.GetGroupInfosResponse
+ */
+export type GetGroupInfosResponse = Message<"group_.GetGroupInfosResponse"> & {
+  /**
+   * [placeholder] accessor
+   *
+   * @generated from field: bugle.M_AckMessagesResponse_field1 f1 = 1;
+   */
+  f1?: M_AckMessagesResponse_field1 | undefined;
+};
+
+/**
+ * Describes the message group_.GetGroupInfosResponse.
+ * Use `create(GetGroupInfosResponseSchema)` to create a new message.
+ */
+export const GetGroupInfosResponseSchema: GenMessage<GetGroupInfosResponse> = /*@__PURE__*/
+  messageDesc(file_group_, 5);
 

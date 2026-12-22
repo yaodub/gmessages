@@ -13,7 +13,7 @@ import { PRESENTED_COOKIES } from "../src/session/cookies.js";
 import {
   LEGACY_PATHS,
   SessionImportError,
-  assertLoadsThrough006,
+  assertLoadsThroughStore,
   convertLegacySession,
   describeImport,
   describeShape,
@@ -132,12 +132,12 @@ function expectKind(error: SessionImportError, kind: SessionImportErrorKind, pat
 }
 
 describe("the mapping", () => {
-  test("a complete legacy file converts into 006's shape", () => {
+  test("a complete legacy file converts into the session store's shape", () => {
     const file = convertLegacySession(legacyFile());
     expect(file.version).toBe(1);
     expect(file.lastSeen).toBeNull();
     expect(Object.keys(file)).toEqual(["version", "jar", "pairing", "lastSeen"]);
-    // added the device identity and the destination registration id, both optional.
+    // The device identity and the destination registration id are both optional.
     expect(Object.keys(file.pairing).sort()).toEqual([
       "aesKey",
       "destRegistrationId",
@@ -195,7 +195,7 @@ describe("the mapping", () => {
     expect(convertLegacySession(legacy).lastSeen).toBeNull();
   });
 
-  test("the jar is narrowed to the cookies 001 presents", () => {
+  test("the jar is narrowed to the cookies the jar presents", () => {
     const legacy = legacyFile();
     (legacy["cookies"] as Record<string, string>)["NID"] = "synthetic-NID-value";
     (legacy["cookies"] as Record<string, string>)["__Secure-3PSIDCC"] = "synthetic-sidcc";
@@ -222,8 +222,8 @@ describe("refusals — a field that cannot be mapped is named, never defaulted",
     expect(error.message).toContain("already rounded");
   });
 
-  // Every required path, absent, asserted for the KIND as well as the path. Written after
-  // mutation 3 survived: an absent refresh_key defaulted to a placeholder was refused downstream as
+  // Every required path, absent, asserted for the KIND as well as the path. Without the kind,
+  // an absent refresh_key defaulted to a placeholder is refused downstream as
   // `key-refused`, which sends the reader hunting an encoding problem in a field that is not there.
   const ABSENT: Array<[string, string, (legacy: Legacy) => void]> = [
     ["cookies", LEGACY_PATHS.jar, (l) => delete l["cookies"]],
@@ -268,7 +268,7 @@ describe("refusals — a field that cannot be mapped is named, never defaulted",
     expectKind(refusal(() => convertLegacySession(legacy)), "missing", LEGACY_PATHS.aesKey);
   });
 
-  test("an empty hmac_key is refused as empty, not carried as a string 006 would reject later", () => {
+  test("an empty hmac_key is refused as empty, not carried as a string the store would reject later", () => {
     const legacy = legacyFile();
     (legacy["request_crypto"] as Record<string, unknown>)["hmac_key"] = "";
     expectKind(refusal(() => convertLegacySession(legacy)), "empty", LEGACY_PATHS.hmacKey);
@@ -396,15 +396,15 @@ describe("refusals — key material the consumers will not read", () => {
   });
 });
 
-describe("round trip through 006's real store", () => {
+describe("round trip through the real session store", () => {
   test("every field survives the write and the load, byte for byte", async () => {
     const file = convertLegacySession(legacyFile());
-    const reloaded = await assertLoadsThrough006(serializeSessionFile(file));
+    const reloaded = await assertLoadsThroughStore(serializeSessionFile(file));
     expect(reloaded).toEqual(file);
   });
 
   test("the 2^53 + 1 pairing id survives as an exact decimal string", async () => {
-    const reloaded = await assertLoadsThrough006(
+    const reloaded = await assertLoadsThroughStore(
       serializeSessionFile(convertLegacySession(legacyFile())),
     );
     expect(reloaded.pairing.pairingId).toBe(PAIRING_ID);
@@ -414,7 +414,7 @@ describe("round trip through 006's real store", () => {
   });
 
   test("the key material reloads to the same bytes it went in as", async () => {
-    const reloaded = await assertLoadsThrough006(
+    const reloaded = await assertLoadsThroughStore(
       serializeSessionFile(convertLegacySession(legacyFile())),
     );
     const refresh = readRefreshKey(reloaded.pairing.ecdsaRefreshKey);
@@ -425,7 +425,7 @@ describe("round trip through 006's real store", () => {
   });
 
   test("the jar reloads with every presented cookie intact", async () => {
-    const reloaded = await assertLoadsThrough006(
+    const reloaded = await assertLoadsThroughStore(
       serializeSessionFile(convertLegacySession(legacyFile())),
     );
     for (const name of PRESENTED_COOKIES) {
@@ -433,22 +433,22 @@ describe("round trip through 006's real store", () => {
     }
   });
 
-  test("006's own loader is the authority: a file it refuses is reported as not-loadable", async () => {
+  test("the store's own loader is the authority: a file it refuses is reported as not-loadable", async () => {
     const error = await refusalAsync(async () =>
-      assertLoadsThrough006(JSON.stringify({ version: 2, jar: {}, pairing: null, lastSeen: null })),
+      assertLoadsThroughStore(JSON.stringify({ version: 2, jar: {}, pairing: null, lastSeen: null })),
     );
     expectKind(error, "not-loadable", "$");
   });
 
   test("a converted file that lost its pairing does not pass as loadable", async () => {
     const error = await refusalAsync(async () =>
-      assertLoadsThrough006(JSON.stringify({ version: 1, jar: {}, pairing: null, lastSeen: null })),
+      assertLoadsThroughStore(JSON.stringify({ version: 1, jar: {}, pairing: null, lastSeen: null })),
     );
     expectKind(error, "not-loadable", "$");
     expect(error.message).toContain("pairing");
   });
 
-  test("the serialized form is 006's own: two-space JSON, one trailing newline", () => {
+  test("the serialized form is the store's own: two-space JSON, one trailing newline", () => {
     const text = serializeSessionFile(convertLegacySession(legacyFile()));
     expect(text.endsWith("}\n")).toBe(true);
     expect(text).toContain('\n  "version": 1');
@@ -473,10 +473,10 @@ describe("importSession", () => {
     expect(fs.files.has(`${TO}.tmp`)).toBe(false);
   });
 
-  test("what it wrote is what 006 loads", async () => {
+  test("what it wrote is what the store loads", async () => {
     const fs = withLegacy();
     await importSession({ fs, from: FROM, to: TO });
-    const reloaded = await assertLoadsThrough006(fs.files.get(TO) ?? "");
+    const reloaded = await assertLoadsThroughStore(fs.files.get(TO) ?? "");
     expect(reloaded.pairing.pairingId).toBe(PAIRING_ID);
   });
 
@@ -534,7 +534,7 @@ describe("importSession", () => {
     expect(result.file.pairing.tachyonToken).toBe(TOKEN);
   });
 
-  test("the report names the dropped cookies and the legacy fields with no 006 slot", async () => {
+  test("the report names the dropped cookies and the legacy fields with no slot in the session file", async () => {
     const fs = withLegacy();
     const legacy = JSON.parse(fs.files.get(FROM) ?? "") as Legacy;
     (legacy["cookies"] as Record<string, string>)["NID"] = "synthetic-NID-value";
@@ -542,8 +542,8 @@ describe("importSession", () => {
 
     const { report } = await importSession({ fs, from: FROM, to: TO, dryRun: true });
     expect(report.droppedCookies).toEqual(["NID"]);
-    // `mobile` and `dest_reg_id` left this list in: now has slots for both, so they are
-    // consumed rather than reported as ignored. That move is the whole point of the change.
+    // `mobile` and `dest_reg_id` are not in this list: the session file has slots for both, so they are
+    // consumed rather than reported as ignored.
     expect([...report.ignoredFields].sort()).toEqual([
       "browser",
       "session_id",
@@ -563,7 +563,7 @@ describe("importSession", () => {
 });
 
 describe("the dry run reports presence and shape, and nothing else", () => {
-  test("every field 006 needs is reported found, with a shape", () => {
+  test("every field the session file needs is reported found, with a shape", () => {
     const fields = inspectLegacySession(legacyFile());
     expect(fields.map((f) => f.path)).toEqual([
       "cookies",
@@ -692,10 +692,10 @@ describe("no error message carries key material", () => {
     });
   }
 
-  test("a file whose 006 load fails does not surface the file's contents", async () => {
+  test("a file whose store load fails does not surface the file's contents", async () => {
     const file = convertLegacySession(legacyFile());
     const text = serializeSessionFile({ ...file, version: 2 as unknown as 1 });
-    const error = await refusalAsync(async () => assertLoadsThrough006(text));
+    const error = await refusalAsync(async () => assertLoadsThroughStore(text));
     for (const secret of SECRETS) {
       expect(error.message).not.toContain(secret);
     }

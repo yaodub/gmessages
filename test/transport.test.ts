@@ -1,9 +1,9 @@
-// Verifies  offline, with an injected fetch and an injected clock. Nothing here touches
+// Verified offline, with an injected fetch and an injected clock. Nothing here touches
 // the network or the account.
 //
-// The suite that matters most is absorption. `gm/` folded Set-Cookie wherever a response happened
-// to be handled, which produced a jar that was current in memory and stale on disk: every restart
-// reloaded a dead session and the cause read as server-side expiry. So these tests count sink
+// The suite that matters most is absorption. Folding Set-Cookie wherever a response happens
+// to be handled produces a jar that is current in memory and stale on disk: every restart
+// reloads a dead session and the cause reads as server-side expiry. So these tests count sink
 // calls rather than checking that a rotation "arrived somewhere", and they fold a second response
 // into a jar the first one already advanced, which is the shape that regressed.
 
@@ -33,7 +33,7 @@ import {
 const NOW = Date.UTC(2026, 7, 4, 12, 0, 0);
 const RELAY_URL = "https://instantmessaging-pa.googleapis.com/$rpc/Messaging/ReceiveMessages";
 
-/** A live-shaped jar plus the two classes of cookie  refuses to present. */
+/** A live-shaped jar plus the two classes of cookie the transport refuses to present. */
 const fullJar: CookieJar = {
   SID: "sid-value",
   HSID: "hsid-value",
@@ -166,7 +166,7 @@ describe("presenting the jar", () => {
   });
 
   test("both halves of the origin session are transmitted", async () => {
-    // RE-INVERTED 2026-08-05:'s drop-one dropped these, then found its config-floor
+    // A drop-one measurement dropped these, and its config-floor result was then found void:
     // measurement void (an inverted liveness check). `/web/config` needs an OSID, so they are
     // presented again — and presented everywhere, because the jar is narrowed once, not per host.
     const h = harness([{}]);
@@ -386,7 +386,7 @@ describe("failure surfaces", () => {
     });
   });
 
-  test("the stream path returns the 401 rather than throwing, so 005 can classify it", async () => {
+  test("the stream path returns the 401 rather than throwing, so the stream layer can classify it", async () => {
     const h = harness([{ status: 401, body: "" }]);
     const res = await h.transport.asFetch("relay")(RELAY_URL);
     expect(res.status).toBe(401);

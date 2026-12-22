@@ -1,4 +1,4 @@
-// the verification. Wherever the shape allows, the check is a DIFFERENTIAL against
+// Wherever the shape allows, the check is a DIFFERENTIAL against
 // Google's own cipher and key derivation, running in a `node:vm` (see js-oracle.ts) — not a
 // round-trip against ourselves. A self-consistent implementation of the wrong algorithm passes
 // every round-trip test ever written, which is the failure this file exists to catch.

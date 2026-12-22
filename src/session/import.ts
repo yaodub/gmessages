@@ -14,7 +14,7 @@ import {
 import { parseSessionFile, type DeviceIdentity, type PairingState, type SessionFs, type SessionState } from "./persist.js";
 
 /**
- * the file, with the one narrowing this module is allowed to make: `pairing` is never null.
+ * The session file, with the one narrowing this module is allowed to make: `pairing` is never null.
  *
  * `SessionStore` accepts a null pairing because a first run has none. A conversion that produced
  * one would have moved nothing, so the absence of pairing material here is a refusal, not a state.
@@ -32,11 +32,11 @@ export type SessionImportErrorKind =
   | "not-json"
   /** JSON, but not an object where one is required. */
   | "not-an-object"
-  /** A path needs is absent. There is no default for any of them. */
+  /** A required path is absent. There is no default for any of them. */
   | "missing"
   /** Present, and the wrong JSON type for what it maps to. */
   | "wrong-type"
-  /** Present and empty. the schema refuses every one of these at `min(1)`. */
+  /** Present and empty. The schema refuses every one of these at `min(1)`. */
   | "empty"
   /** An identifier arrived as a JSON number: `JSON.parse` has already rounded it. */
   | "rounded-number"
@@ -44,21 +44,21 @@ export type SessionImportErrorKind =
   | "missing-cookies"
   /** The jar is DBSC device-bound (`__Secure-1PSIDRTS`) and cannot be rotated off-device. */
   | "device-bound"
-  /** `keys.ts` or `payload-crypto.ts` refused the mapped key material. */
+  /** `keys.ts` or `payload-keys.ts` refused the mapped key material. */
   | "key-refused"
-  /** The converted file does not load through the own store. */
+  /** The converted file does not load through the session store. */
   | "not-loadable"
   /** The destination already exists. Overwriting a secrets file is not this tool's call. */
   | "destination-exists";
 
 /**
- * Why a legacy session file could not be moved into the shape.
+ * Why a legacy session file could not be moved into the session-file shape.
  *
  * Carries the legacy path and the SHAPE of what sat there, never the value. The one
- * thing it does chain is another this library module's message, and only from `keys.ts`, `payload-crypto.ts`
+ * thing it does chain is another module's message, and only from `keys.ts`, `payload-keys.ts`
  * and `persist.ts` — all three are built to carry shape and never material, and that property is
  * tested in their own suites. A parser's own error is never chained: `JSON.parse` quotes its input,
- * which here is account-wide secrets (`persist.ts:92` drops a cause for the same reason).
+ * which here is account-wide secrets (`persist.ts` drops a cause for the same reason).
  */
 export class SessionImportError extends GmessagesError {
   readonly kind: SessionImportErrorKind;
@@ -91,7 +91,7 @@ const CONSUMED_TOP_LEVEL = new Set<string>(["cookies", "tachyon_token", "refresh
 export interface FieldReport {
   /** Path in the legacy file. */
   readonly path: string;
-  /** Path in the file. */
+  /** Path in the session file. */
   readonly target: string;
   readonly found: boolean;
   /** Length and alphabet class, or a container's size. Never a value. */
@@ -100,9 +100,9 @@ export interface FieldReport {
 
 export interface ImportReport {
   readonly fields: readonly FieldReport[];
-  /** Cookie names in the source that does not present, plus any that were empty. Names only. */
+  /** Cookie names in the source that are not presented, plus any that were empty. Names only. */
   readonly droppedCookies: readonly string[];
-  /** Legacy top-level keys with no slot in 006. Recorded so "this client ignored this" stays visible. */
+  /** Legacy top-level keys with no slot in the session file. Recorded so "this client ignored this" stays visible. */
   readonly ignoredFields: readonly string[];
   readonly encodings: {
     readonly refresh: RefreshKeyEncoding;
@@ -128,7 +128,7 @@ export interface ConvertOptions {
 }
 
 /**
- * Map a parsed legacy session file into the shape, refusing anything that cannot be mapped.
+ * Map a parsed legacy session file into the session-file shape, refusing anything that cannot be mapped.
  *
  * Nothing here is defaulted, coerced or guessed. Every field is either present with the type its
  * target requires, or a typed error naming the legacy path and the shape that sat there. The one
@@ -165,7 +165,7 @@ export function convertLegacySession(legacy: unknown, options: ConvertOptions = 
   // and not there would be a file this library refuses to open, produced by the tool built to produce one.
   readKeyMaterial(pairing);
 
-  // No legacy field is a stream cursor. Null is the own "no cursor" state, which is what a
+  // No legacy field is a stream cursor. Null is the store's "no cursor" state, which is what a
   // freshly opened store already holds; inventing a cursor would ask Google to resume from a point
   // this account never reached.
   return { version: 1, jar, pairing, lastSeen: null };
@@ -213,7 +213,7 @@ function attempt<T>(path: string, run: () => T): T {
  * rather than trimmed to `d`: they are the only cross-check `keys.ts` gets on a stored key,
  * and a JWK reduced to its scalar silently gives that up.
  *
- * There is deliberately no object arm for `aes_key` / `hmac_key`, though `payload-crypto.ts` would
+ * There is deliberately no object arm for `aes_key` / `hmac_key`, though `payload-keys.ts` would
  * read a stringified `jwk-oct` just as happily. Nothing has ever been observed to write one, and an
  * accepted form is a liability until something produces it.
  */
@@ -239,7 +239,7 @@ function readStoredRefreshKey(value: unknown, path: string): string {
  *
  * `userID` arrives as a JSON NUMBER in the legacy file, so it is stringified from the raw text the
  * lossless reader kept rather than from a rounded double — the same hazard `pairingId` has, and the
- * reason both are decimal strings in 006. A malformed `mobile` is dropped rather
+ * reason both are decimal strings in the session file. A malformed `mobile` is dropped rather
  * than half-mapped: a device identity missing its source id would be refused by the relay anyway,
  * and inventing a field here would be worse than not sending one.
  */
@@ -286,8 +286,8 @@ function readJar(value: unknown, path: string): CookieJar {
     );
   }
 
-  // narrows at every boundary and this is one. A cookie this does not present cannot go stale, and
-  // one this never write to disk cannot leak from it.
+  // The jar is narrowed at every boundary and this is one. A cookie that is not presented cannot go
+  // stale, and one never written to disk cannot leak from it.
   const jar = narrowJar(raw);
   const missing = missingRequired(jar);
   if (missing.length > 0) {
@@ -366,7 +366,7 @@ const ALPHABETS = {
 
 /**
  * Everything an error or a report may say about a value: its size and its alphabet
- * class. The same disclosure `keys.ts` and `payload-crypto.ts` already make, and no more.
+ * class. The same disclosure `keys.ts` and `payload-keys.ts` already make, and no more.
  */
 export function describeShape(value: unknown): string {
   if (value === undefined) return "nothing";
@@ -417,7 +417,7 @@ export function inspectLegacySession(legacy: unknown): readonly FieldReport[] {
   ];
 }
 
-/** the own on-disk rendering: two-space JSON, one trailing newline (`persist.ts:182`). */
+/** The session file's on-disk rendering: two-space JSON, one trailing newline. */
 export function serializeSessionFile(file: SessionFileV1): string {
   return `${JSON.stringify(file, null, 2)}\n`;
 }
@@ -428,7 +428,7 @@ export function serializeSessionFile(file: SessionFileV1): string {
  * `parseSessionFile` keeps its errors to issue paths and codes (never file contents), so the detail is
  * safe to chain where a raw parser's would not be.
  */
-export function assertLoadsThrough006(text: string): SessionFileV1 {
+export function assertLoadsThroughStore(text: string): SessionFileV1 {
   let state: SessionState;
   try {
     state = parseSessionFile(text);
@@ -447,7 +447,7 @@ export interface ImportOptions {
   readonly fs: SessionFs;
   /** The legacy file. Read, never written. */
   readonly from: string;
-  /** the file. Refused if it already exists. */
+  /** The session file to write. Refused if it already exists. */
   readonly to: string;
   /** Optional flat name-to-value jar, replacing the legacy file's own. */
   readonly jarPath?: string;
@@ -462,9 +462,9 @@ export interface ImportResult {
 }
 
 /**
- * Read a legacy session file, map it, prove will load the result, and write it out.
+ * Read a legacy session file, map it, prove the result loads, and write it out.
  *
- * The write is the own: a temp file and a rename, because a torn secrets file costs a manual
+ * The write is atomic: a temp file and a rename, because a torn secrets file costs a manual
  * re-auth. An existing destination is refused outright rather than overwritten behind a
  * flag: the file being replaced may hold the only copy of a pairing, and "remove it yourself" is a
  * decision that belongs to whoever owns the account.
@@ -481,7 +481,7 @@ export async function importSession(options: ImportOptions): Promise<ImportResul
   // The RESULT is what the store read back, not what this module built. That makes the
   // validation load-bearing by construction: a later edit cannot drop the check without the
   // compiler noticing, which is the lesson about constants nothing reads.
-  const file = assertLoadsThrough006(text);
+  const file = assertLoadsThroughStore(text);
 
   const source = requireObject(legacy, "$");
   const material = readKeyMaterial(file.pairing);

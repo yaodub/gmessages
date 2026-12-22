@@ -3,10 +3,8 @@
 // key material. Nothing here touches the network or the account.
 //
 // Why this file exists, in one paragraph. `RegisterRefresh` answered HTTP 401 against the same live
-// server, the same jar and the same pairing material that had refreshed successfully minutes earlier. Five
-// theories died before this one because each was reasoned from a single side. Built from both sides and
-// diffed, the body turned out to be innocent: given the same request id, timestamp
-// and key, this library's signature bytes are IDENTICAL to the working client's, and its envelope is already
+// server, the same jar and the same pairing material that had refreshed successfully minutes earlier.
+// The body turned out to be innocent: its envelope is
 // byte-identical to Google's own serializer (test/codecs.test.ts). What differed was that this library sent
 // no `Origin`. The API host authenticates by the Messages login cookie, and a cookie alone is
 // forgeable by any site, so its frontend will not treat one as a credential unless the request also
@@ -22,6 +20,7 @@
 // first is the state this library was in, where the credential was never considered at all. 
 // The measurements above are the full record.
 
+import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { p256 } from "@noble/curves/nist.js";
 import { sha256 } from "@noble/hashes/sha2.js";
@@ -34,9 +33,12 @@ import {
   createRegisterRefreshBuilder,
   encodeAuthHeader,
   encodeClientVersion,
+  signRegisterRefresh,
 } from "../src/session/codecs.js";
 import type { CookieJar } from "../src/session/cookies.js";
 import { parseLossless } from "../src/codec/json.js";
+import { loadOracle } from "./js-oracle.js";
+import { BUILD, S, readCapture } from "./oracle-symbols.js";
 import {
   MESSAGES_ORIGIN,
   PBLITE_CONTENT_TYPE,
@@ -59,7 +61,7 @@ const CONFIG_URL = "https://messages.google.com/web/config";
 const NOW = Date.UTC(2026, 7, 4, 12, 0, 0);
 const API_KEY = "AIza-test-key";
 
-/** Deterministic, so the signature bytes below are reproducible: `sha256("this library refresh differential")`. */
+/** A fixed, synthetic key, so the signature bytes below are reproducible. Never a real one. */
 const PRIVATE_KEY = hexToBytes("040079cc03d8eeb831c04fc91f7958ab02bfb8d32ae5113b1f14aca3a56e2edc");
 /** 104 bytes, the measured Tachyon token length. Contents are arbitrary. */
 const TOKEN_BYTES = Uint8Array.from({ length: 104 }, (_, i) => (i * 7) % 251);
@@ -131,15 +133,15 @@ describe("the credential the refresh presents", () => {
   test("declares the origin the login cookie is presented from", () => {
     // THE defect this file was written for. Without this header the frontend does not reject the
     // cookie, it never looks at it, and the 401 that follows says nothing about the request that
-    // caused it. One line, and the failure it prevents costs an evening to attribute.
+    // caused it. One line.
     expect(refreshRequest().headers["origin"]).toBe(MESSAGES_ORIGIN);
   });
 
-  test("presents the cookie itself, narrowed to what 001 will transmit", () => {
+  test("presents the cookie itself, narrowed to what the cookie jar presents", () => {
     const cookie = refreshRequest().headers["cookie"] ?? "";
     expect(cookie).toContain("__Secure-1PSIDTS=sidts-value");
     expect(cookie).toContain("SAPISID=sapisid-value");
-    // A counter this does not rotate must not travel;.
+    // A counter this does not rotate must not travel.
     expect(cookie).not.toContain("SIDCC");
   });
 
@@ -229,7 +231,7 @@ describe("the body the refresh carries", () => {
     expect(Array.isArray(body[0])).toBe(true); // field 1, the auth header
     expect(body[2]).toBe(Number(SIGNED_AT)); // field 3, micros
     expect(typeof body[3]).toBe("string"); // field 4, DER base64
-    expect(body[12]).toEqual([]); // field 13, three proto3 defaults
+    expect(body[12]).toEqual([]); // field 13, three proto3 defaults and no stored device id
     expect(body[15]).toBe(2); // field 16, unconditional on every refresh
   });
 
@@ -241,7 +243,7 @@ describe("the body the refresh carries", () => {
   });
 
   test("signs `requestId:timestamp` in MICROseconds, and nothing else verifies", () => {
-    // The units theory, killed offline rather than by another live call. Micros and millis both
+    // The units question, settled offline rather than by another live call. Micros and millis both
     // produce a well-formed signature; only one of them verifies over the string the server
     // rebuilds.
     const body = slots();
@@ -270,8 +272,7 @@ describe("the body the refresh carries", () => {
 
   test("is byte-stable across runs, which is what makes it diffable at all", () => {
     // RFC 6979 determinism. Google's WebCrypto nonce is random and both are valid ECDSA; what
-    // determinism buys is the ability to say "these two clients built the same bytes" instead of
-    // "these two clients built plausible bytes".
+    // determinism buys is a test that can assert the exact signature bytes.
     expect(buildRefresh(SIGNED_AT)).toBe(buildRefresh(SIGNED_AT));
   });
 });
@@ -327,24 +328,290 @@ describe("the client version, which the relay answers 501 without", () => {
   });
 
   test("still refuses bytes it cannot render as a submessage", () => {
-    // `measured.proto` declares `config_version` as bytes and pblite writes bytes as base64, which
-    // is the wrong shape at this slot. A caller that carries some is told so rather than having it
-    // silently base64'd onto the wire.
-    // Was: assigning bytes to configVersion threw. The declaration is a real submessage now
-    //, so the type system refuses the bytes at compile time instead — a stronger
-    // guarantee than a runtime throw, and the reason this assertion is gone rather than inverted.
+    // pblite writes bytes as base64, which is the wrong shape at this slot. `measured.proto` declares
+    // `config_version` as a real submessage, so the type system refuses bytes at compile time — a
+    // stronger guarantee than a runtime throw. What is left to assert is the shape on the wire.
     const header = createAuthHeader({ requestId: REQUEST_ID, tachyonAuthToken: TOKEN_BYTES });
     expect(Array.isArray(encodeAuthHeader(header)[6])).toBe(true);
   });
 });
 
-describe("what still differs from the working reference, on purpose", () => {
+describe("the advertised build", () => {
+  test("is the build this package is pinned to", () => {
+    // The page injects the date (`window.MW_CONFIG` opens with it) and the pin's manifest records it. Read
+    // from the tracked pin, not from whichever capture a run selects, so the constant cannot fall a
+    // re-pin behind without this failing.
+    const manifest = JSON.parse(
+      readFileSync(new URL("../capture/MANIFEST.json", import.meta.url), "utf8"),
+    ) as { clientVersion: string };
+    const pad = (n: number): string => String(n).padStart(2, "0");
+    expect(`${CLIENT_VERSION.year}${pad(CLIENT_VERSION.month)}${pad(CLIENT_VERSION.day)}`).toBe(
+      manifest.clientVersion,
+    );
+    expect(CLIENT_VERSION).toEqual({ year: 2026, month: 12, day: 18, v1: 4, v2: 6 });
+  });
+});
+
+// ── the stored device id ─────────────────────────────────────────────────────────────────────────────
+//
+// Through the 2026-09-18 build the Gaia provider's pre-send hook was the base class's no-op, and the
+// inner message at field 13 left as the three empty values the base builder gives it. From 2026-12-18
+// the provider overrides the hook: it clones the inner message, sets the device id it stored at sign-in
+// on field 1, asks the attestation service for a token, sets that at field 39 or clears the slot, and
+// writes the clone back, all before the request is signed.
+//
+// The hook is an async method that runs the attestation program in the middle, which cannot run here
+// and is not wanted. So, as with the sign-in attestation (pairing-signin.test.ts), its statements are
+// transcribed below, proven to be the capture's own text, and run in the bundle's scope against
+// Google's own request class: the clone, the device setter, the arm that CLEARS field 39 (what the hook
+// does when the attestation service yields nothing) and the write-back. This library sends that shape,
+// and never the token.
+
+const DEVICE_UUID = "0f9c1b2a-3d4e-5f60-7182-93a4b5c6d7e8";
+const DEVICE_ID = `messages-web-${DEVICE_UUID}`;
+
+interface RefreshDeviceStep {
+  /** A literal inside the hook that occurs once in the base: where the hook is. */
+  readonly anchor: string;
+  /** Reads `a`, the request. Declares `e`, the clone of its field-13 message. */
+  readonly cloneStatement: string;
+  /** Reads `e` and `f`, the stored device message. */
+  readonly deviceStatement: string;
+  /** The hook's `token ? set : clear` on field 39, and its write-back of `e`. Reads `c`, the token. */
+  readonly attachStatement: string;
+}
+
+/**
+ * The hook per build, `null` where the provider has none. Minified names, so they move on a rebuild; a
+ * build with no row fails the suite rather than skipping it.
+ */
+const REFRESH_DEVICE_STEPS: Readonly<Record<string, RefreshDeviceStep | null>> = {
+  "20260730": null,
+  "20260918": null,
+  "20261218": {
+    anchor: 'new Map([["deviceId", f.getId()]])', // mw_b:62340-62342
+    cloneStatement:
+      "var c, d, e = (d = (c = _.V(a, _.LA, 13)) == null ? void 0 : c.clone()) != null ? d : new _.LA;", // mw_b:62335-62336
+    deviceStatement: "_.KA(e, f);", // mw_b:62339
+    attachStatement: "? _.fq(e, 39, _.MA, c): _.As(e, 39, _.MA); _.W(a, 13, e)", // mw_b:62350-62351
+  },
+};
+
+const squash = (text: string): string => text.replace(/\s+/g, "");
+
+function refreshDeviceStep(): RefreshDeviceStep | null {
+  const step = REFRESH_DEVICE_STEPS[BUILD.clientVersion];
+  if (step === undefined) {
+    throw new Error(
+      `refresh differential: no row for build '${BUILD.clientVersion}'. Read the Gaia provider's pre-send ` +
+        "hook in the new capture and add one; `null` only if the provider does not override the hook.",
+    );
+  }
+  return step;
+}
+
+interface GoogleMessage {
+  toJSON(): unknown;
+}
+
+/** Google's own refresh request, built by its own setters, before the provider's hook has run. */
+function googleRefreshRequest(signature: Uint8Array): GoogleMessage {
+  const oracle = loadOracle();
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const get = (name: string): any => oracle.get(name);
+  const header = new (get(S.authHeader))();
+  get(S.setString)(header, 1, REQUEST_ID);
+  get(S.setString)(header, 3, RELAY_NETWORK);
+  get(S.setBytes)(header, 6, TOKEN_BYTES);
+  const clientInfo = new (oracle.local<any>(S.clientInfo))();
+  get(S.setInt32)(clientInfo, 3, CLIENT_VERSION.year);
+  get(S.setInt32)(clientInfo, 4, CLIENT_VERSION.month);
+  get(S.setInt32)(clientInfo, 5, CLIENT_VERSION.day);
+  get(S.setEnum)(clientInfo, 7, CLIENT_VERSION.v1);
+  get(S.setEnum)(clientInfo, 9, CLIENT_VERSION.v2);
+  get(S.setMessage)(header, 7, clientInfo);
+
+  const request = new (get(S.refreshRequest))();
+  request[S.setHeaderMethod](header);
+  get(S.setInt64)(request, 3, Number(SIGNED_AT));
+  get(S.setBytes)(request, 4, signature);
+  // The base builder's inner message: three empty values, every one a proto3 default.
+  const inner = new (get(S.registerInner))();
+  get(S.setString)(inner, 3, "");
+  get(S.setBytes)(inner, 4, "");
+  get(S.setString)(inner, 5, "");
+  get(S.setMessage)(request, 13, inner);
+  get(S.setEnum)(request, 16, 2);
+  /* eslint-enable @typescript-eslint/no-explicit-any */
+  return request as GoogleMessage;
+}
+
+const jsonOf = (message: GoogleMessage): string =>
+  (message as unknown as Record<string, () => string>)[S.jsonSerializeMethod]!.call(message);
+
+/** A bundle symbol that is an export, a module local, or (where Google inlined it) an expression. */
+function symbol<T>(name: string): T {
+  const oracle = loadOracle();
+  if (!/^[A-Za-z_$][\w$]*$/.test(name)) return oracle.compose<T>(name);
+  return ((oracle.exports as Record<string, unknown>)[name] ?? oracle.local<T>(name)) as T;
+}
+
+/** The device message Google's client stores at sign-in and reads back in the hook. */
+const googleStoredDevice = (): GoogleMessage =>
+  symbol<(m: GoogleMessage, id: string) => GoogleMessage>(S.deviceIdWithId)(
+    symbol<() => GoogleMessage>(S.deviceIdBlank)(),
+    DEVICE_ID,
+  );
+
+const buildRefreshWithDevice = createRegisterRefreshBuilder({
+  privateKey: PRIVATE_KEY,
+  currentToken: () => TOKEN_BYTES,
+  network: RELAY_NETWORK,
+  newRequestId: () => REQUEST_ID,
+  deviceId: () => DEVICE_ID,
+});
+
+describe("the stored device id the refresh carries", () => {
+  const step = refreshDeviceStep();
+
+  test("rides at field 13.1 as the device message sign-in sends: type 3 and the whole id", () => {
+    const body = slotsOf(buildRefreshWithDevice(SIGNED_AT));
+    expect(body).toHaveLength(16);
+    expect(body[12]).toEqual([[3, DEVICE_ID]]);
+    // Field 39, the attestation, is not sent: the inner message ends at its first slot.
+    expect(body[12] as unknown[]).toHaveLength(1);
+    // Nothing else moved.
+    const without = slotsOf(buildRefresh(SIGNED_AT));
+    expect(body.filter((_slot, i) => i !== 12)).toEqual(without.filter((_slot, i) => i !== 12));
+  });
+
+  test("a session with no stored id sends the inner message empty, exactly as before", () => {
+    for (const deviceId of [() => undefined, () => ""]) {
+      const build = createRegisterRefreshBuilder({
+        privateKey: PRIVATE_KEY,
+        currentToken: () => TOKEN_BYTES,
+        network: RELAY_NETWORK,
+        newRequestId: () => REQUEST_ID,
+        deviceId,
+      });
+      expect(build(SIGNED_AT)).toBe(buildRefresh(SIGNED_AT));
+      expect(slotsOf(build(SIGNED_AT))[12]).toEqual([]);
+    }
+  });
+
+  test("is read per call, so a session that gains one mid-run starts sending it", () => {
+    let held: string | undefined;
+    const build = createRegisterRefreshBuilder({
+      privateKey: PRIVATE_KEY,
+      currentToken: () => TOKEN_BYTES,
+      newRequestId: () => REQUEST_ID,
+      deviceId: () => held,
+    });
+    expect(slotsOf(build(SIGNED_AT))[12]).toEqual([]);
+    held = DEVICE_ID;
+    expect(slotsOf(build(SIGNED_AT))[12]).toEqual([[3, DEVICE_ID]]);
+  });
+
+  test("is outside what the signature covers", () => {
+    // Google signs `${requestId}:${timestamp}` and nothing else, so the device id neither needs nor gets
+    // a new signature: the bytes are identical with and without it, and verify over the same string.
+    const withDevice = slotsOf(buildRefreshWithDevice(SIGNED_AT));
+    const without = slotsOf(buildRefresh(SIGNED_AT));
+    expect(withDevice[3]).toBe(without[3]);
+    const signature = new Uint8Array(Buffer.from(withDevice[3] as string, "base64"));
+    expect(
+      p256.verify(signature, sha256(utf8ToBytes(`${REQUEST_ID}:${SIGNED_AT}`)), p256.getPublicKey(PRIVATE_KEY), {
+        prehash: false,
+        format: "der",
+      }),
+    ).toBe(true);
+  });
+
+  test.skipIf(step !== null)("before the hook existed, Google's own request carried no device either", () => {
+    const signature = signRegisterRefresh(PRIVATE_KEY, REQUEST_ID, SIGNED_AT);
+    expect(buildRefresh(SIGNED_AT)).toBe(jsonOf(googleRefreshRequest(signature)));
+  });
+
+  describe.skipIf(step === null)("against the Gaia provider's own pre-send hook", () => {
+    const hook = step!;
+    /**
+     * Google's hook with the attestation call cut out. The hook reuses `c` (a temporary in the clone,
+     * then `(c = await <the attestation call>) ? set : clear`), so the stand-in for that call's result
+     * is assigned in the same place, after the clone has finished with the name.
+     */
+    const runHook = (request: GoogleMessage, token: GoogleMessage | undefined): void => {
+      loadOracle().compose<(a: GoogleMessage, f: GoogleMessage, token: GoogleMessage | undefined) => void>(
+        `(a, f, token) => { ${hook.cloneStatement} ${hook.deviceStatement} (c = token) ${hook.attachStatement} }`,
+      )(request, googleStoredDevice(), token);
+    };
+
+    test("the transcribed statements are the capture's own, together, in the hook", () => {
+      const base = squash(readCapture(BUILD.base));
+      const anchor = squash(hook.anchor);
+      const at = base.indexOf(anchor);
+      expect(at, "the hook's anchor").toBeGreaterThan(0);
+      expect(base.indexOf(anchor, at + 1), "the anchor is unique").toBe(-1);
+      // One method, a few hundred characters either side of the anchor once whitespace is gone.
+      const around = base.slice(at - 300, at + 400);
+      const clone = around.indexOf(squash(hook.cloneStatement));
+      const device = around.indexOf(squash(hook.deviceStatement));
+      const attach = around.indexOf(squash(hook.attachStatement));
+      expect(clone, "the clone").toBeGreaterThanOrEqual(0);
+      expect(device, "the device setter").toBeGreaterThan(clone);
+      expect(around.indexOf(anchor), "the anchor").toBeGreaterThan(device);
+      expect(attach, "the attach and write-back").toBeGreaterThan(around.indexOf(anchor));
+    });
+
+    test("the whole request is byte-identical once the hook has set the device and cleared the token", () => {
+      const signature = signRegisterRefresh(PRIVATE_KEY, REQUEST_ID, SIGNED_AT);
+      const request = googleRefreshRequest(signature);
+      const before = jsonOf(request);
+      // Before the hook, Google's request is the device-less body this library sent until now.
+      expect(before).toBe(buildRefresh(SIGNED_AT));
+
+      runHook(request, undefined);
+      expect(buildRefreshWithDevice(SIGNED_AT)).toBe(jsonOf(request));
+      // Non-vacuousness: the hook changed the request.
+      expect(jsonOf(request)).not.toBe(before);
+    });
+
+    test("with a token the hook adds field 39, which this library deliberately does not send", () => {
+      // The divergence, asserted rather than hidden. A stand-in token (a second device message; any
+      // message will do) lands at inner field 39 on Google's side; everything before it still matches.
+      const signature = signRegisterRefresh(PRIVATE_KEY, REQUEST_ID, SIGNED_AT);
+      const request = googleRefreshRequest(signature);
+      runHook(request, googleStoredDevice());
+      const theirs = JSON.parse(jsonOf(request)) as unknown[];
+      const mine = slotsOf(buildRefreshWithDevice(SIGNED_AT));
+      const theirInner = theirs[12] as unknown[];
+      const myInner = mine[12] as unknown[];
+      expect(theirInner).toHaveLength(39);
+      expect(theirInner[38]).toEqual([3, DEVICE_ID]);
+      expect(myInner).toHaveLength(1);
+      expect(theirInner[0]).toEqual(myInner[0]);
+      expect(theirInner.slice(1, 38).every((slot) => slot === null)).toBe(true);
+      expect(mine.filter((_slot, i) => i !== 12)).toEqual(theirs.filter((_slot, i) => i !== 12));
+    });
+  });
+});
+
+describe("what still differs from Google's own request, on purpose", () => {
   test("field 2, the current browser device, stays absent", () => {
-      // Google's own GAIA path leaves it empty: its builders set fields 13, 3, 4 and 16, and the hooks
-      // that could add more are no-ops there. The bisect above settles it from the other end, since a
-      // request carrying the version and NO device is answered with a token. Filling this slot would mean
-      // inventing state to satisfy nothing.
+    // Google's own Gaia path leaves it empty: its builders set fields 13, 3, 4 and 16, and the provider's
+    // pre-send hook rewrites field 13 alone. The bisect above settles it from the other end, since a
+    // request carrying the version and NO device at field 2 is answered with a token. Filling this slot
+    // would mean inventing state to satisfy nothing.
     expect(slotsOf(buildRefresh(SIGNED_AT))[1]).toBeNull();
+    expect(slotsOf(buildRefreshWithDevice(SIGNED_AT))[1]).toBeNull();
+  });
+
+  test("inner field 39, the browser attestation, is never sent", () => {
+    // Google's provider sets one on every refresh when its attestation service yields a token. This
+    // library does not mint one; a relay that insists answers with the attestation challenge, which the
+    // session reports instead of retrying.
+    for (const body of [buildRefresh(SIGNED_AT), buildRefreshWithDevice(SIGNED_AT)]) {
+      expect((slotsOf(body)[12] as unknown[]).length).toBeLessThan(39);
+    }
   });
 });
 

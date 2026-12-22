@@ -23,6 +23,7 @@ import { EcP256PublicKeySchema, GenericPublicKeySchema } from "../src/protocol/g
 import { pbliteParse, pbliteSerialize } from "../src/codec/pblite.js";
 import { pairFromCookies, sessionFromPairing } from "../src/pairing/pair.js";
 import { PAIRING_ATTESTATION_NOTICE, PairingError, UnsupportedVerificationRevisionError } from "../src/pairing/request.js";
+import { pairingEmojiTable } from "../src/pairing/verification.js";
 import { AttestationRequiredError, MissingCookiesError } from "../src/session/session.js";
 import { readRefreshKey } from "../src/crypto/keys.js";
 
@@ -192,7 +193,7 @@ describe("pairFromCookies", () => {
   }
 
   test("a verification-code revision this build does not know is refused before any code is shown", async () => {
-    // Google's own client clamps the confirmed revision to 1 and throws if it was higher (`Xeb`), before
+    // Google's own client clamps the confirmed revision to 2 and throws if it was higher, before
     // rendering anything. This build used to continue with `emoji: null` and the numeric code instead —
     // but no handset has ever been seen to show the numeric form, so that was a pairing the person could
     // not confirm, offered as if they could. Now it is the typed refusal, and finish never goes out.
@@ -222,8 +223,55 @@ describe("pairFromCookies", () => {
     expect(h.posts).toHaveLength(1); // init only: the phone was never asked to confirm anything
   });
 
+  test("the first revision above the proposal is refused the same way", async () => {
+    // The boundary itself: 2 is rendered (below), 3 is not.
+    const h = replyingWithVersions(await serverInitEnvelope(), { f6: 3, f7: 1 });
+    let shown = false;
+    let caught: unknown;
+    try {
+      await pairFromCookies({
+        endpoints: ENDPOINTS,
+        cookies: COOKIES,
+        fetchImpl: h.fetchImpl,
+        newId: idSequence(["session-id", "receive-id", "attempt-id"]),
+        onVerification: () => {
+          shown = true;
+        },
+      });
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(UnsupportedVerificationRevisionError);
+    expect((caught as UnsupportedVerificationRevisionError).revision).toBe(3);
+    expect(shown).toBe(false);
+    expect(h.posts).toHaveLength(1);
+  });
+
+  test.each([0, 1, 2])("a confirmed verification-code revision %i shows the emoji from that revision's table", async (revision) => {
+    // Init proposes 2 and the relay may confirm any revision up to it. Whichever it confirms selects the
+    // table, by the same number modulo that table's own length.
+    const h = replyingWithVersions(await serverInitEnvelope(), { f6: revision, f7: 1 });
+    const prompts: { emoji: string | null; number: number; codeVersion: number }[] = [];
+    await pairFromCookies({
+      endpoints: ENDPOINTS,
+      cookies: COOKIES,
+      fetchImpl: h.fetchImpl,
+      newId: idSequence(["session-id", "receive-id", "attempt-id"]),
+      onVerification: (prompt) => {
+        prompts.push(prompt);
+      },
+    });
+    expect(prompts).toHaveLength(1);
+    const table = pairingEmojiTable(revision);
+    expect(table).toHaveLength([305, 308, 307][revision]!);
+    expect(prompts[0]!.codeVersion).toBe(revision);
+    expect(prompts[0]!.emoji).toBe(table[prompts[0]!.number % table.length]);
+    // The proposal went out on init only.
+    expect(h.posts.map((body) => containerOf(body).f5)).toEqual([2, 0]);
+  });
+
   test("a key-derivation version this build does not know is refused on the init reply too", async () => {
-    // Google's `Yeb`, the twin of the check above. Before this, the version was consulted only when
+    // Google's `$db`, the twin of the check above. Before this, the version was consulted only when
     // deriving keys AFTER finish — after the person had confirmed on the phone.
     const h = replyingWithVersions(await serverInitEnvelope(), { f6: 1, f7: 99 });
 
@@ -420,6 +468,8 @@ describe("pairFromCookies", () => {
     expect(file.version).toBe(1);
     expect(file.pairing.ecdsaRefreshKey).toBe(result.ecdsaRefreshKey);
     expect(file.pairing.destRegistrationId).toBe("phone-registration-id");
+    // The device id sign-in registered, kept so a token refresh can name it as Google's client does.
+    expect(file.pairing.signInDeviceId).toBe(`messages-web-${result.sessionId}`);
     expect(file.lastSeen).toBeNull();
   });
 

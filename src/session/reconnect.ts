@@ -2,32 +2,31 @@ import { StreamFramer, type RawFrame } from "../codec/framing.js";
 import { parseLossless } from "../codec/json.js";
 
 /**
- * The rebind ladder: exponential, base 2, from 1 s, capped at 30 s — `BLa = new _.AC({base: 2, kv: 1E3,
- * gC: 3E4})` (the bundle, L37139) with `_.nKa(l, a) = min(base^(a-1) * kv, gC)` (the bundle, L36139-36143). One ladder serves
- * both the stream rebind (the bundle, L37395) and the unary relay retry (the bundle, L37149).
+ * The rebind ladder: exponential, base 2, from 1 s, capped at 30 s — `DVa = new _.qA({base: 2, aw: 1E3,
+ * gC: 3E4})` (the bundle, L40452) with `_.pA(l, a) = min(base^(a-1) * aw, gC)` (the bundle, L39487-39491). One ladder serves
+ * both the stream rebind (the bundle, L40742) and the unary relay retry (the bundle, L40462).
  */
 export const RECONNECT_BASE_MS = 1000;
-/** See {@link RECONNECT_BASE_MS}. 30 s, not 60: the cap is Google's `gC` (the bundle, L37139). */
+/** See {@link RECONNECT_BASE_MS}. 30 s, not 60: the cap is Google's `gC` (the bundle, L40452). */
 export const RECONNECT_CAP_MS = 30_000;
 
 /**
  * Rebind window after an attempt that DELIVERED frames. Google sleeps `Math.random() * 1E3` — 0 to
  * 1000 ms, no ladder — whenever its attempt counter reads 1, and any received data frame resets it to 1
- * (the bundle, L37395-37399, the bundle, L37428). Only attempts that deliver nothing climb the ladder.
+ * (the bundle, L40742-40746, the bundle, L40776). Only attempts that deliver nothing climb the ladder.
  */
 export const RECONNECT_REBIND_JITTER_MS = 1000;
 
 /**
- * Floor inside that window. Google's floor is zero; ours is not, and the reversal record is why. The
- * original design reconnected instantly after a clean end — a test pinned "no sleep at all, ever" — and
- * 2026-08-07 that was reversed: a relay that ends every poll immediately turned the instant reconnect into
+ * Floor inside that window. Google's floor is zero; this one is not. With no floor, a
+ * relay that ends every poll immediately turns the instant reconnect into
  * an unbounded hammer loop against the account, which is how an account gets flagged. A poll that delivers
- * one frame and ends is exactly the case this window now covers, so the floor stays. 250 ms is invisible
+ * one frame and ends is exactly the case this window covers, so the floor stays. 250 ms is invisible
  * against a poll that normally lives for minutes and caps the pathological case at four requests a second.
  */
 export const RECONNECT_REBIND_FLOOR_MS = 250;
 
-/** The ladder's delay after `failure` consecutive failures (1-based), `_.nKa` above. */
+/** The ladder's delay after `failure` consecutive failures (1-based), `_.pA` above. */
 export function ladderDelayMs(
   failure: number,
   base = RECONNECT_BASE_MS,
@@ -36,14 +35,14 @@ export function ladderDelayMs(
   return Math.min(cap, base * 2 ** (failure - 1));
 }
 
-// The gRPC codes the rebind policy branches on (`m`, the bundle, L37437-37447). 14 and 2 send Google to a
+// The gRPC codes the rebind policy branches on (`m`, the bundle, L40785-40796). 14 and 2 send Google to a
 // connectivity probe; here they back off with everything else, so only these three are named.
 const GRPC_NOT_FOUND = 5;
 const GRPC_RESOURCE_EXHAUSTED = 8;
 const GRPC_UNAUTHENTICATED = 16;
 
 /**
- * HTTP status to gRPC code, as Google's transport classifies a failed XHR (`xpa`, the bundle, L11748-11777).
+ * HTTP status to gRPC code, as Google's transport classifies a failed XHR (`Pda`, the bundle, L2457-2486).
  * Anything unlisted is 2 (UNKNOWN), including 408.
  */
 export function grpcCodeOfHttpStatus(status: number): number {
@@ -99,14 +98,14 @@ export interface ReceiveLoopDeps {
   readonly sleep: (ms: number) => Promise<void>;
   /** Builds the receive request per attempt. Injected so this module imports no envelope types. */
   readonly buildRequest: () => StreamRequest;
-  /** Receives every frame the framer emits, data and status alike. Dispatch is /009. */
+  /** Receives every frame the framer emits, data and status alike. Dispatch is the dispatcher's. */
   readonly onFrame: (frame: RawFrame) => void;
   /** The correlation timeout sweep (the `expireOverdue`). Called per chunk and per iteration. */
   readonly sweep?: () => void;
   /**
    * With no argument: runs before each attempt, e.g. to re-sign authorization against the current jar.
    * With `"unauthorized"`: the relay just answered UNAUTHENTICATED, so force a fresh token — Google runs
-   * `RegisterRefresh` and rebinds (the bundle, L37443). A throw propagates out of the loop as the provider's
+   * `RegisterRefresh` and rebinds (the bundle, L40791-40792). A throw propagates out of the loop as the provider's
    * verdict.
    */
   readonly refresh?: (cause?: RefreshCause) => void | Promise<void>;
@@ -117,8 +116,8 @@ export interface ReceiveLoopDeps {
   readonly capMs?: number;
   /**
    * Silence watchdog: abort the poll and rebind when no data frame (heartbeats count) has arrived for
-   * this long, measured from the request going out and from every frame (the bundle, L37400-37408,
-   * the bundle, L37422-37425). OFF when undefined. Google's threshold is the page-injected `B0j7sf` and is not
+   * this long, measured from the request going out and from every frame (the bundle, L40747-40755,
+   * the bundle, L40769-40773). OFF when undefined. Google's threshold is the page-injected `B0j7sf` and is not
    * in the bundle, so there is no value to copy: set one from measurement of the heartbeat cadence.
    */
   readonly silenceTimeoutMs?: number;
@@ -130,13 +129,13 @@ export type LoopExit =
   | { readonly kind: "fatal"; readonly status: number };
 
 interface AttemptResult {
-  /** Data frames delivered, heartbeats included. Any at all resets the ladder (the bundle, L37428). */
+  /** Data frames delivered, heartbeats included. Any at all resets the ladder (the bundle, L40776). */
   readonly frames: number;
   /** The gRPC code the attempt ended with: from the HTTP status, or the trailer; 0 for a plain end. */
   readonly code: number;
 }
 
-/** The gRPC code in the status trailer — `RpcStatus` field 1 (`vKa`, the bundle, L36374-36390). 0 when unreadable. */
+/** The gRPC code in the status trailer — `RpcStatus` field 1 (`MUa`, the bundle, L39722-39734). 0 when unreadable. */
 function trailerCode(raw: string | null): number {
   if (raw === null) return 0;
   try {
@@ -217,7 +216,7 @@ async function attempt(deps: ReceiveLoopDeps, timers: LoopTimers): Promise<Attem
  * The long-poll loop: open the stream, feed the framer, reopen when it ends, back off when it fails.
  * Runs until aborted or a fatal classification; never rejects for network weather.
  *
- * The policy is Google's (`er`, the bundle, L37380-37456): an attempt that delivered any frame rebinds inside a
+ * The policy is Google's (`ow`, the bundle, L40728-40805): an attempt that delivered any frame rebinds inside a
  * short jitter window; one that delivered none climbs the ladder; the gRPC code — from the HTTP status
  * or the in-band trailer — decides the exceptions. UNAUTHENTICATED forces one refresh and rebinds;
  * NOT_FOUND means the registration is gone and is terminal; RESOURCE_EXHAUSTED goes straight to the cap.
@@ -242,10 +241,10 @@ export async function runReceiveLoop(deps: ReceiveLoopDeps): Promise<LoopExit> {
   const rebindJitterMs = (): number =>
     RECONNECT_REBIND_FLOOR_MS + (RECONNECT_REBIND_JITTER_MS - RECONNECT_REBIND_FLOOR_MS) * random();
 
-  // Consecutive attempts without a data frame: the ladder rung. Any frame resets it (the bundle, L37428).
+  // Consecutive attempts without a data frame: the ladder rung. Any frame resets it (the bundle, L40776).
   let failures = 0;
   // Whether the one forced refresh has been spent since the last frame. Google grants a refresh on
-  // every UNAUTHENTICATED (the bundle, L37443); a budget of one per frameless run is this tree's guard against
+  // every UNAUTHENTICATED (the bundle, L40791-40792); a budget of one per frameless run is this tree's guard against
   // the refresh-succeeds-relay-still-refuses loop, which would otherwise hammer both endpoints forever.
   let recovered = false;
 
@@ -266,7 +265,7 @@ export async function runReceiveLoop(deps: ReceiveLoopDeps): Promise<LoopExit> {
     }
 
     if (code === GRPC_UNAUTHENTICATED) {
-      // Refresh, then rebind after the same jitter Google applies (`g({q_: !1})`, the bundle, L37443-37444).
+      // Refresh, then rebind after the same jitter Google applies (`g({M4: !1})`, the bundle, L40792-40793).
       // With no refresh hook there is nothing to recover with, and a second refusal in one frameless run
       // is the verdict: fatal 401, which the session reads as dead credentials.
       if (!deps.refresh || recovered) return { kind: "fatal", status: 401 };
@@ -276,7 +275,7 @@ export async function runReceiveLoop(deps: ReceiveLoopDeps): Promise<LoopExit> {
       continue;
     }
     if (code === GRPC_NOT_FOUND) {
-      // "Re-registration needed" (`Zc.next()`, the bundle, L37445): the pairing is gone and no rebind fixes it.
+      // "Re-registration needed" (`kd.next()`, the bundle, L40794): the pairing is gone and no rebind fixes it.
       return { kind: "fatal", status: 404 };
     }
     if (code === 0 && frames > 0) {

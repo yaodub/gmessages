@@ -15,7 +15,7 @@ import { BUILD, CAPTURE_DIR, capturePath } from "./oracle-symbols.js";
  * The base bundle. Loaded whole; everything else layers onto it.
  *
  * It opens `this.default_mw = this.default_mw || {}` and closes `}).call(this, this.default_mw)`,
- * so it is an IIFE that publishes every `_.X` export onto the object this client expose as `default_mw`.
+ * so it is an IIFE that publishes every `_.X` export onto the object exposed as `default_mw`.
  */
 const BASE = BUILD.base;
 
@@ -24,7 +24,7 @@ const BASE = BUILD.base;
  * build's row in `oracle-symbols.ts`.
  *
  * Google serves one file per module, and every file is the same base plus that one module: the
- * first 71,lines of `mw_bugle.js` are byte-for-byte `messagesweb-mw_b.js`. Loading four whole
+ * opening lines of `mw_bugle.js` are byte-for-byte `messagesweb-mw_b.js`. Loading four whole
  * files would run the base four times — four copies of every class, four copies of every
  * module-local, and a `local` lookup that reported a collision on every symbol in the core.
  * So the base runs once and each module contributes only the bytes past the common prefix.
@@ -71,7 +71,7 @@ export interface JsOracle {
    *
    * Instead a one-line `eval` closure is injected at the TOP of the IIFE at load. Because it is
    * a closure over the module scope, calling it later resolves any local by name — `var`
-   * hoisting means bindings declared after the injection point are visible by the time this client ask.
+   * hoisting means bindings declared after the injection point are visible by the time it is asked.
    * That gives real objects from the real scope, with no reconstruction at all.
    *
    * One hook per module, asked in load order, FIRST hit wins. When more than one module declares
@@ -265,7 +265,7 @@ function makeSandbox(loadErrors: unknown[], deferred: Deferred): Record<string, 
     btoa: (s: string) => Buffer.from(s, "binary").toString("base64"),
     crypto: webcrypto,
     // Share the HOST typed-array constructors with the sandbox. A vm context otherwise gets its
-    // own intrinsics, so a Uint8Array this client build out here fails the bundle's `instanceof` checks
+    // own intrinsics, so a Uint8Array built out here fails the bundle's `instanceof` checks
     // and vice versa — every differential would drown in cross-realm noise instead of comparing
     // bytes. WebCrypto also hands back host arrays, so unifying is the only coherent choice.
     Uint8Array,
@@ -369,6 +369,9 @@ function makeSandbox(loadErrors: unknown[], deferred: Deferred): Record<string, 
     createElement: element,
     createElementNS: element,
     createTextNode: element,
+    // `mw_conversation` bundles a template library that makes one tree walker at module scope
+    // (`document.createTreeWalker(document, 129)`). Nothing walks it during the load.
+    createTreeWalker: () => ({ currentNode: null, nextNode: () => null }),
     // The bundle derives its own base URL from the last <script> tag, and REFUSES a URL that is
     // not Google-shaped: the check is `/(\/_\/js\/)|(\/_\/ss\/)/` plus `/k=/`, and failing it
     // throws `Xe` out of the single `try` that wraps the whole file. That aborted the last 1,156
@@ -381,7 +384,20 @@ function makeSandbox(loadErrors: unknown[], deferred: Deferred): Record<string, 
     getElementsByClassName: () => [],
     querySelector: () => null,
     querySelectorAll: () => [],
-    getElementById: () => null,
+    // The real page loads the bundle from `<script id="base-js" src=… crossorigin="anonymous">`
+    // (`page.html`, both captures). 20261218 builds its WASM loader from that element at module scope
+    // (`Hza`, the bundle L15494-15502) and throws out of the base's last `try` without it, which
+    // takes `_ModuleManager_initialize` and every later module's registration with it. Same URL as
+    // the last-script lookup above; every other id is still "no such element".
+    getElementById: (id: string) =>
+      String(id) === "base-js"
+        ? {
+            tagName: "SCRIPT",
+            src: capturedBundleUrl(),
+            hasAttribute: (name: string) => name === "crossorigin",
+            getAttribute: (name: string) => (name === "crossorigin" ? "anonymous" : null),
+          }
+        : null,
     addEventListener: noop,
     removeEventListener: noop,
     createEvent: () => ({ initEvent: noop }),
@@ -418,6 +434,14 @@ function deltaOffset(base: string, overlay: string): number {
   while (i < limit && base.charCodeAt(i) === overlay.charCodeAt(i)) i++;
   const newline = overlay.lastIndexOf("\n", i);
   return newline < 0 ? 0 : newline + 1;
+}
+
+/** Where a swallowed error was thrown, as ` (at module:line)`; empty when it carries no stack. */
+function firstFrame(error: unknown): string {
+  const stack = error instanceof Error || (typeof error === "object" && error !== null) ? (error as { stack?: unknown }).stack : undefined;
+  if (typeof stack !== "string") return "";
+  const frames = stack.split("\n").filter((line) => /^\s+at /.test(line)).slice(0, 4);
+  return frames.length ? "\n" + frames.map((f) => `      ${f.trim()}`).join("\n") : "";
 }
 
 let cached: JsOracle | undefined;
@@ -509,7 +533,9 @@ export function loadOracle(): JsOracle {
       `oracle: build ${BUILD.clientVersion} swallowed ${seen.length} error(s) at load where its row ` +
         `in oracle-symbols.ts expects ${expected.length}. Each is a try block that aborted and ` +
         `took its definitions with it; stub what it reached for rather than widening the list.\n` +
-        seen.map((e) => `  - ${e}`).join("\n"),
+        // With the first frame inside the bundle: the vm names each module, and its line is the
+        // pretty file's (the base's is offset by the three lines of the scope hook).
+        loadErrors.map((e, i) => `  - ${seen[i]}${firstFrame(e)}`).join("\n"),
     );
   }
 
@@ -635,7 +661,7 @@ export function extractFunction(source: string, name: string): string {
  * Index of the `}` closing the `{` at `open`, skipping strings and comments.
  *
  * Regex literals are NOT handled: `/}{/ ` would miscount. That has not bitten us because this
- * only runs over function bodies this client pick by name, but it is a real limit rather than an
+ * only runs over function bodies picked by name, but it is a real limit rather than an
  * oversight — distinguishing a regex from division needs a parser, not a scanner.
  */
 function matchBrace(src: string, open: number): number {

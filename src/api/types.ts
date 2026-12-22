@@ -10,7 +10,7 @@ import { CONVERSATION_TYPE_RCS, CONVERSATION_TYPE_SMS } from "./inbound.js";
  * What kind of thread this is, as something a caller can switch on.
  *
  * `unknown` is not defensive padding, it is the honest arm. Google declares the underlying field as
- * `int32` rather than an enum — `Conversation` carries no enum field at all, while the recovery does mark
+ * `int32` rather than an enum — `Conversation` carries no enum field at all, while the recovered schema does mark
  * enums elsewhere — and only two values have ever been observed, on one account. A union of those two
  * would assert the set is closed, and an exhaustive switch built on that assertion would mishandle a third
  * value silently the first time one arrived.
@@ -54,8 +54,8 @@ export interface ConversationSummary {
   readonly kind: ConversationKind;
 
   /**
-   * Field 2 verbatim: the thread's NAME, which is what Google's own model calls it (`name: _.V(b, 2)`,
-   * the bundle, L57221). For a 1:1 it is the other party's display string; for a group it is the group's
+   * Field 2 verbatim: the thread's NAME, which is what Google's own model calls it (`name: _.X(b, 2)`,
+   * the bundle, L58648). For a 1:1 it is the other party's display string; for a group it is the group's
    * name when one is set, or Google's rendering of the members. A display string either way, never an
    * address.
    */
@@ -66,7 +66,7 @@ export interface ConversationSummary {
    * listing record carries — it has been seen without a field-20 roster — so this is the one member-ish
    * view available without a `getConversation` round trip, and it is a rendering, not a member list: a
    * named group reads as one entry here. Google's own model never derives members from field 2 (it reads
-   * the roster, L57222), so prefer `name` for display, `isGroup` for the group test, and {@link roster} or
+   * the roster, L58649), so prefer `name` for display, `isGroup` for the group test, and {@link roster} or
    * `participantsOf` for members with ids.
    *
    * Never addresses. A saved contact appears under its address-book name rather than a number, so this is
@@ -86,8 +86,8 @@ export interface ConversationSummary {
   readonly roster: readonly ConversationParticipant[];
 
   /**
-   * Field 10, the bool Google's own model reads as its group flag (`Fb: _.bt(b, 10)`, L57212, dumped as
-   * `["group", a.Fb]`, the mw_bugle module, L66676). Not yet checked against a live listing. This does not replace `groupIdOf`
+   * Field 10, the bool Google's own model reads as its group flag (`tb: _.Uq(b, 10)`, L58638, dumped as
+   * `["group", a.tb]`, the fZRov module, L74692). Not yet checked against a live listing. This does not replace `groupIdOf`
    * (reads.ts), which digs the GROUP ID out of field 31 of a `getConversation` record — the id
    * `UPDATE_CONVERSATION` needs to act on a group — and that field was located by measurement on a
    * real group, so the two are complementary rather than in conflict: this answers "is it a group",
@@ -131,9 +131,9 @@ function rosterOf(conversation: Conversation): readonly ConversationParticipant[
  * A conversation record's id: field 1, or else the identity block's id at `f31.f1`.
  *
  * Measured 2026-12-03: the relay had stopped sending field 1 on every record, from both listings and
- * GET_CONVERSATION, and the id arrived only inside field 31 (`_.Ps`, `{1: id, 2: {1: group id}, 3: …}`).
- * Field 31 is where Google's own client takes a conversation's identity from (the "GCI" mapping, 20260918
- * L55404-55444, fed from `_.T(b, _.Ps, 31)` at L57312). Field 1 is still preferred where present, so
+ * GET_CONVERSATION, and the id arrived only inside field 31 (`_.Jq`, `{1: id, 2: {1: group id}, 3: …}`).
+ * Field 31 is where Google's own client takes a conversation's identity from (the "GCI" mapping, the bundle,
+ * L56687-56727, fed from `_.V(b, _.Jq, 31)` at L58735). Field 1 is still preferred where present, so
  * a record from before the change reads as it did.
  */
 export function conversationIdOf(conversation: Conversation): string {

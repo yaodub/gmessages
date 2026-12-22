@@ -1,6 +1,6 @@
 {
   "name": "gmessages",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "A TypeScript client for Google Messages for web, with per-field provenance verified against Google's own descriptors. The protocol layer of Cast.",
   "license": "MIT",
   "type": "module",
@@ -39,13 +39,16 @@
     "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.build.gen.json",
     "check:dist": "node scripts/check-dist-provenance.mjs",
     "check:docs": "node scripts/check-docs-provenance.mjs",
+    "check:src": "node scripts/check-src-provenance.mjs",
+    "gen:mint": "node scripts/gen-mint-script.mjs",
+    "check:mint": "node scripts/gen-mint-script.mjs --check",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "docs": "typedoc",
     "docs:verify": "typedoc --treatValidationWarningsAsErrors && pnpm run check:docs",
     "coverage": "vitest run --coverage --coverage.include='src/**' --testTimeout=60000",
     "proto": "buf generate && buf generate --template buf.gen.measured.yaml",
-    "prepublishOnly": "pnpm run typecheck && pnpm run test && pnpm run build && pnpm run check:dist && pnpm run docs:verify"
+    "prepublishOnly": "pnpm run typecheck && pnpm run test && pnpm run build && pnpm run check:mint && pnpm run check:dist && pnpm run check:src && pnpm run docs:verify"
   },
   "dependencies": {
     "@bufbuild/protobuf": "^2.10.1",

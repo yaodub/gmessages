@@ -1,7 +1,7 @@
 # Quickstart: zero to first message
 
 From a signed-in browser to a received text, in three steps. Every command here runs on Node 20+ with
-`gmessages` installed and nothing else.
+`gmessages` installed. Pairing may also ask you for one paste from that browser's console: see step 2.
 
 Before starting, read [SECURITY.md](SECURITY.md) once. Two of the files this walkthrough involves — your
 cookie export and `session.json` — hold account-wide Google credentials, and knowing what that means is
@@ -34,7 +34,8 @@ else — including this client, which then authenticates once and dies when the 
 contains `__Secure-1PSIDRTS`, `pairFromCookies` refuses it up front rather than letting you discover
 this hours later.
 
-DBSC went GA in **Chrome 146**, so Chrome is where you will meet it. Firefox or Safari sidestep it.
+DBSC went GA in **Chrome 146**, so Chrome is where you will meet it. Firefox and Safari do not create
+device-bound sessions.
 
 ### Export from an incognito window, then close it
 
@@ -45,8 +46,9 @@ that rotates it invalidates the value the others hold — two consumers is a rac
 with `SESSION_COOKIE_INVALID`. Export from the browser you keep using and that browser goes on rotating
 the login underneath this client.
 
-An incognito window is a separate cookie space: sign in there, export, and **close the window**. The
-login is then left with one consumer. It is the one-writer rule from [AGENTS.md](AGENTS.md), applied a
+An incognito window is a separate cookie space: sign in there, export, and **close the window once
+pairing has finished**. Keep it open until then: if Google asks for a browser attestation (step 2), that
+window is where you produce it. After that the login is left with one consumer. It is the one-writer rule from [AGENTS.md](AGENTS.md), applied a
 level up to the login itself.
 
 ## 2. Pair with the phone
@@ -56,6 +58,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline/promises";
 import {
   pairFromCookies, sessionFromPairing, serializeSessionFile, parseCookieJar,
+  parseBrowserAttestation, BROWSER_ATTESTATION_SCRIPT, BROWSER_ATTESTATION_PAGE_URL,
   GOOGLE_ENDPOINTS, GOOGLE_WEB_API_KEY,
 } from "gmessages";
 
@@ -67,6 +70,14 @@ const result = await pairFromCookies({
   apiKey: GOOGLE_WEB_API_KEY,
   cookies,
   fetchImpl: fetch,
+  // Google refuses some accounts' sign-in without a browser attestation. When it does, this runs once:
+  // open BROWSER_ATTESTATION_PAGE_URL in the signed-in window, paste BROWSER_ATTESTATION_SCRIPT into its
+  // console, and paste the one line it prints back here. Read docs/ATTESTATION.md before you do.
+  onAttestationRequired: async () => {
+    console.log(`\nOpen ${BROWSER_ATTESTATION_PAGE_URL}, paste this into the console, press enter:\n`);
+    console.log(BROWSER_ATTESTATION_SCRIPT);
+    return parseBrowserAttestation(await rl.question("\nPaste the JSON it printed: "));
+  },
   onVerification: async ({ emoji, numeric }) => {
     // This is your code. Press enter to continue — your phone then shows a pairing request with the
     // same code, which you approve there. (The phone can only display it after this step, by design.)

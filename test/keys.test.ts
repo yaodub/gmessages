@@ -1,11 +1,11 @@
-// Verifies, offline: no account, no network, no filesystem. Every key here is
+// Verified offline: no account, no network, no filesystem. Every key here is
 // generated in-process and thrown away.
 //
 // The suite's spine is a round trip: raw bytes → each at-rest encoding → back to the same bytes.
 // That is the only assertion that can catch a mis-decode, because a wrong 32-byte scalar is
 // indistinguishable from a right one everywhere downstream — it signs, it verifies against its own
 // public key, and only Google's relay knows it is the wrong key. The rejection arms carry the other
-// half of the entry's claim: what cannot be read is named, and what is named never contains the key.
+// half of the claim: what cannot be read is named, and what is named never contains the key.
 
 import { generateKeyPairSync, type KeyObject } from "node:crypto";
 import { p256 } from "@noble/curves/nist.js";
@@ -251,7 +251,7 @@ describe("what is refused, and how it says so", () => {
   test("a JWK whose d is the wrong length is refused, not truncated to 32", () => {
     // The one path that reaches the length gate with something other than 32 bytes: the base64
     // readings check the length before they get there, so without this a truncating decode would
-    // pass the whole suite. Found by mutation 1 surviving.
+    // pass the whole suite.
     const wide = b64url(new Uint8Array(48).fill(5));
     const error = expectRefreshKeyError(() => decodeRefreshKey(JSON.stringify({ kty: "EC", crv: "P-256", d: wide })));
     expect(error.kind).toBe("unrecognised");
@@ -351,7 +351,7 @@ describe("the ambiguity guard", () => {
   });
 
   test("the shipped forms cannot reach the ambiguous arm", () => {
-    // The entry's claim as a check: over generated keys, every accepted form resolves to exactly
+    // The claim as a check: over generated keys, every accepted form resolves to exactly
     // one reading. If a ninth encoding ever overlaps an existing one, this fails before the
     // operator's session does.
     for (let i = 0; i < 12; i += 1) {

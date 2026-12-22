@@ -37,8 +37,8 @@ describe("every name carries its evidence", () => {
 
 describe("Google-internal codenames are gone", () => {
   test("no name contains bugle, ditto or gaia", () => {
-    // These were the clearest borrowings: this library has no independent basis for Google's own project names, so a
-    // name carrying one could only have come from the reference.
+    // This library has no independent basis for Google's own project names, so a
+    // name carrying one would be unfounded.
     for (const op of NAMED_OPERATIONS) {
       const name = op.semantic ?? "";
       for (const codename of ["BUGLE", "DITTO", "GAIA"]) {

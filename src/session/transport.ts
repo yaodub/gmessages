@@ -102,9 +102,9 @@ export class TransportError extends GmessagesError {
   }
 }
 
-/** Unary relay attempts in all: `Rw: 3` in Google's retry wrapper (`_.kD`, the bundle, L37149-37153). */
+/** Unary relay attempts in all: `AA: 3` in Google's retry wrapper (`_.ZA`, the bundle, L40462-40466). */
 export const UNARY_RELAY_ATTEMPTS = 3;
-// On top of each ladder rung Google adds `floor(random() * 250) + 250` ms (the bundle, L36211-36212).
+// On top of each ladder rung Google adds `floor(random() * 250) + 250` ms (the bundle, L39559-39560).
 const UNARY_RETRY_JITTER_MIN_MS = 250;
 const UNARY_RETRY_JITTER_SPAN_MS = 250;
 /** How much of a failed body is kept on the error. Enough for Google's status JSON, never unbounded. */
@@ -126,7 +126,7 @@ export interface TransportDeps {
   readonly random?: () => number;
   /** Read on every request and again at absorption. The jar lives with the caller. */
   readonly getJar: () => CookieJar;
-  /** Where absorbed rotations go. the module owns persistence; this module never writes a file. */
+  /** Where absorbed rotations go. The caller owns persistence; this module never writes a file. */
   readonly onJarUpdate?: (update: JarUpdate) => void;
   /** `X-Goog-Api-Key`, page-injected in Google's client and therefore supplied by the caller. */
   readonly apiKey?: string;
@@ -169,7 +169,6 @@ export function isRelayApiHost(url: string): boolean {
 
 /**
  * Every HTTP request leaves through here, so every `Set-Cookie` is absorbed here and nowhere else.
- * Design decisions and their rejected alternatives are in
  */
 export class Transport {
   private readonly sleep: (ms: number) => Promise<void>;
@@ -199,7 +198,7 @@ export class Transport {
   }
 
   /**
-   * A `typeof fetch` adapter for callers that own their own response handling's
+   * A `typeof fetch` adapter for callers that own their own response handling, such as the
    * receive loop, which classifies statuses itself and reads the body as a stream.
    */
   asFetch(kind: EndpointKind = "relay"): typeof fetch {
@@ -220,11 +219,11 @@ export class Transport {
   }
 
   /**
-   * A call whose body this client read here. Non-2xx rejects with a typed error carrying the status.
+   * A call whose body this client reads here. Non-2xx rejects with a typed error carrying the status.
    *
    * Relay calls retry a 5xx or a network failure: {@link UNARY_RELAY_ATTEMPTS} in all, spaced by the
-   * rebind ladder plus 250-499 ms of jitter (`a.Ao.retry`, the bundle, L36195-36212, with `uu: BLa`,
-   * the bundle, L37149-37153). Never a 4xx — the request is wrong, not the weather — and never rotation, which
+   * rebind ladder plus 250-499 ms of jitter (`a.Is.retry`, the bundle, L39543-39560, with `mv: DVa`,
+   * the bundle, L40462-40466). Never a 4xx — the request is wrong, not the weather — and never rotation, which
    * runs on its own cadence against a host that answers a hot retry with 429.
    */
   async callUnary(request: TransportRequest): Promise<UnaryResponse> {
@@ -342,19 +341,19 @@ export class Transport {
       // succeeds; the first is the state this library was in when it could not.
       //
       // Google's own client never writes this header, and that is why no bundle mentions it:
-      // `qXa` (the bundle) sets Content-Type and X-User-Agent and leans on
-      // `withCredentials`, so the browser stamps Origin on the cross-site XHR for it. this library is not
-      // a browser, so this library has to say it out loud.
+      // `Q8a` (the bundle) sets Content-Type and X-User-Agent and leans on
+      // `withCredentials`, so the browser stamps Origin on the cross-site XHR for it. This library is not
+      // a browser, so it has to say it out loud.
       //
       // It also has to be the SAME origin the SAPISIDHASH below is computed over: that digest is
       // a claim about an origin, and a claim the request does not declare cannot be checked.
       headers.set("origin", origin);
       // The one header Google's gRPC-web transport adds to every relay call besides Content-Type
-      // (`qXa`, the bundle, L46317-46319). Scoped to this host with the key: `/web/config` is a page fetch,
+      // (`Q8a`, the bundle, L54205-54207). Scoped to this host with the key: `/web/config` is a page fetch,
       // not a gRPC-web call, and Google sends neither there.
       headers.set("x-user-agent", "grpc-web-javascript/0.1");
-      // The API key belongs to this host: Google's `Aa()` attaches it to Tachyon calls only
-      // (the bundle, L43848-43852). Whether `/web/config` minds it is UNMEASURED on a live jar — the 08-03
+      // The API key belongs to this host: Google's `o()` attaches it to Tachyon calls only
+      // (the bundle, L62305-62312). Whether `/web/config` minds it is UNMEASURED on a live jar — the 2026-08-03
       // probes varied the Authorization header, not the key, and all answered 200 on a stale jar — so
       // the key simply goes where Google sends it.
       //
@@ -515,11 +514,12 @@ interface ErrorBodyFacts {
  * The relay's "attestation required" code: gRPC PERMISSION_DENIED (7) carrying a `TachyonError` detail whose
  * field 1 is 49.
  *
- * Google's 20261201 client checks for exactly this (`oxa`, the bundle, L14206) on `Registration/SignInGaia`
- * and `Registration/RegisterRefresh`, and answers it by running BotGuard, Google's in-browser anti-abuse
- * program, and retrying with the token it produces. This library does not run BotGuard and does not retry:
- * the challenge is reported as itself, so a consumer sees "attestation required" rather than a refresh
- * that silently fails until the token expires. See {@link isAttestationChallenge}.
+ * Google's client checks for exactly this (`pxa`, the bundle, L14263) on `Registration/SignInGaia` and
+ * `Registration/RegisterRefresh`, and answers it by running BotGuard, Google's in-browser anti-abuse
+ * program, and retrying once with the token it produces. This library does not run BotGuard. The transport
+ * reports the challenge as itself and never retries it, so a consumer sees "attestation required" rather
+ * than a refresh that silently fails until the token expires. Pairing can answer it once, with an
+ * attestation a person minted in their browser. See {@link isAttestationChallenge}.
  */
 export const TACHYON_ERROR_ATTESTATION_REQUIRED = 49;
 
@@ -573,7 +573,7 @@ const JsonErrorBody = z.object({
 
 /**
  * What a failed body says, in either of its two shapes. Under `application/json+protobuf` it is a pblite
- * `RpcStatus`, `[code, message, details]` (`vKa`, the bundle, L36374-36390; measured 2026-08-03 as
+ * `RpcStatus`, `[code, message, details]` (`MUa`, the bundle, L39722-39734; measured 2026-08-03 as
  * `[16, "Request had invalid authentication credentials …", …]` with an `ErrorInfo` of
  * `SESSION_COOKIE_INVALID` among the details). A JSON request gets
  * `{"error": {"code", "message", "status", "details": [{"reason": …}]}}`. The pblite detail's own
@@ -613,8 +613,8 @@ function parseErrorBody(text: string | null): ErrorBodyFacts {
  * The `TachyonError` code among a pblite `RpcStatus`'s details, or null.
  *
  * Each detail is an `Any`, `[typeUrl, value]`. Google's client accepts the detail when the type URL's last
- * path segment is the TachyonError type and reads the code at the value's field 1 (`oxa`/`nxa`, the bundle,
- * L14206). The value arrives as a nested pblite array. A base64 string is also read (as protobuf), so a
+ * path segment is the TachyonError type and reads the code at the value's field 1 (`pxa`/`oxa`, the bundle,
+ * L14263). The value arrives as a nested pblite array. A base64 string is also read (as protobuf), so a
  * relay that sends the bytes form is not misread as "no code".
  */
 function findTachyonErrorCode(details: unknown): number | null {

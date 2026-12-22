@@ -1,4 +1,4 @@
-//. Starting a conversation, offline, against the captured bytes.
+// Starting a conversation, offline, against the captured bytes.
 
 import { describe, expect, test } from "vitest";
 import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
@@ -52,7 +52,7 @@ describe("get-or-create-conversation", () => {
     expect(back.numbers[0]!.number).toBe(NUMBER);
     expect(back.numbers[0]!.numberAgain).toBe(NUMBER);
     expect(back.numbers[0]!.f1).toBe(CONTACT_NUMBER_F1);
-    expect(back.numbers[0]!.f1).toBe(7); // the reference calls this `mysteriousInt`; 7 is what went out
+    expect(back.numbers[0]!.f1).toBe(7); // unexplained; 7 is what went out
   });
 
   test("a number that is not E.164 is refused rather than sent in a shape never observed", () => {
@@ -73,8 +73,8 @@ describe("get-or-create-conversation", () => {
       buildGetOrCreateConversationPlaintext([NUMBER, "+15550001234"]),
     );
     expect(back.numbers).toHaveLength(2);
-    // NOT a claim that this creates a group: the reference models a separate group flag that the capture
-    // never showed, so a multi-recipient request is untested.
+    // NOT a claim that this creates a group: the capture was a single recipient and showed no
+    // create-group flag, so a multi-recipient request is untested.
     expect(back.numbers.map((x) => x.number)).toEqual([NUMBER, "+15550001234"]);
   });
 });

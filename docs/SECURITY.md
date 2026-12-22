@@ -36,8 +36,24 @@ file itself: construct them from constants, never from configuration an untruste
 This is checkable rather than promised: every request the client makes passes through the single
 `fetchImpl` function you supply, so wrapping it gives you a complete audit log of every URL touched.
 
-`GOOGLE_WEB_API_KEY` is not a secret: it is the public web-client identifier every browser receives from
-messages.google.com, carries no account, and grants nothing alone.
+`GOOGLE_WEB_API_KEY` and `GOOGLE_ATTESTATION_API_KEY` are not secrets: they are the public identifiers
+every browser receives from messages.google.com, carry no account, and grant nothing alone.
+
+## The browser attestation
+
+Pairing may ask the person for a browser attestation ([ATTESTATION.md](ATTESTATION.md)). Three things
+about it, as credentials go:
+
+- **The script is run in a signed-in browser's console.** Pasting code into a console is exactly what
+  people are warned never to do, and the warning is right in general. Read this one first: it is printed
+  in full by `BROWSER_ATTESTATION_SCRIPT`. It reads no cookie itself, makes two requests of its own (to
+  `messages.google.com` with the browser's session, and to Google's attestation service without
+  cookies), and then runs the program that service names, loaded from a Google host only.
+- **Its output is not an account credential on its own, as far as is known.** It is one snapshot,
+  bound to the account and a nonce, and sign-in still needs the cookies. Treat it as you would a
+  one-time code: paste it where it is asked for and
+  nowhere else.
+- **The library sends it to the relay once** and keeps no copy.
 
 ## The kill switch
 

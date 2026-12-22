@@ -1,124 +1,217 @@
 {
-  "capturedUtc": "2026-09-22",
-  "clientVersion": "20260918",
-  "serverVersion": "comms-messages.web-server_20260918.01_p0",
-  "baseUrl": "https://www.gstatic.com/_/messagesweb/_/js/k=messagesweb.mw.en_US.p7hm3OdjVuw.O/am=CAAAYwAEAIA/d=1/rs=AIp04d9_KNasaS_C38nRsrf9iPko1xpTcg",
-  "note": "Bundle URL embeds a content hash and CHANGES every Google build. Rediscover it from the page: fetch https://messages.google.com/web/ and read the single <script src>.",
-  "modules": {
-    "messagesweb-mw_b.js": {
-      "sha256": "b5db242303a7e1e2a4a9b988689288983f0978fa6042c4db6f5b8467ada283ea",
-      "bytes": 1215809
-    },
-    "mw_authentication.js": {
-      "sha256": "7ac14eeff9012f1c8936f432845989ac7ab13de519c551362eea9506bb464cc8",
-      "bytes": 1337900
-    },
-    "mw_bootstrap.js": {
-      "sha256": "bcb19d096de82c6dfef3b2cf74b9c640e3475d81e39f649afb989e40bad72c8a",
-      "bytes": 1381801
-    },
-    "mw_bugle.js": {
-      "sha256": "752b3c1f3ba7e37c1feb354d5aac6e51e10e8e771e01a5975acf50182427e9ce",
-      "bytes": 1329209
-    },
-    "mw_conversation.js": {
-      "sha256": "281ef540fd3c6d2edccaeab9fc9be7b4507cc8752174477742e3d612ef3e9ec8",
-      "bytes": 2575357
-    },
-    "mw_dark_theme.js": {
-      "sha256": "848649f9babfd00b54175c44db0ad1accf018da637d9767100d4bf66df7f0f10",
-      "bytes": 1320499
-    },
-    "mw_emoji_metadata_loader_current_module.js": {
-      "sha256": "a7f32d689d96539533f5eac6d1d9452343269b32dc7afbd774b217fa10de4a88",
-      "bytes": 1541237
-    },
-    "mw_emoji_metadata_loader_new_module.js": {
-      "sha256": "6fdc044ce932d2ebf58b85812e8d47dd214aed5b4b30c39741b7d284c41f1403",
-      "bytes": 1541217
-    },
-    "mw_hammerjs.js": {
-      "sha256": "31fa16a78c9c45e828b9dda64fc6a0a67c275d7328147887d739e7c86eb5ef31",
-      "bytes": 1232987
-    },
-    "mw_high_contrast_theme.js": {
-      "sha256": "ab457d7495b1a6203c66a47875191bc19b892867cc34462fc05ecda27807838b",
-      "bytes": 1257047
-    },
-    "mw_intro.js": {
-      "sha256": "0602cd008de64204638e318ad1ebcc731e9ec7c9b1a4e159613bb291e3d1b161",
-      "bytes": 1550404
-    },
-    "mw_main.js": {
-      "sha256": "ddbd737721031ea01e9b192e3159e6b79e121650ec0cae351f8e57f8b5d8b006",
-      "bytes": 1972093
-    },
-    "mw_new_conversation.js": {
-      "sha256": "fe7055a90cdbeeac3c25f894d8fa0cb2da49f872f1bde88417714168bdb77962",
-      "bytes": 1544261
-    },
-    "mw_one_google_bar.js": {
-      "sha256": "9226dde500998b06c71191244dc9f4c5a148119c4c6e99e109869dbf05374a56",
-      "bytes": 1219275
-    },
-    "mw_pair.js": {
-      "sha256": "d356e4221ef65e7a14782b72ebfda0b7c2ee25cd3f99b2e3505c99329f55acf5",
-      "bytes": 1758126
-    },
-    "mw_pnl.js": {
-      "sha256": "c78eaaa755166a7ef4cfb55aacfd47c06d314010e5759186210eb812ac11b38b",
-      "bytes": 1474843
-    },
-    "mw_rcs_chat.js": {
-      "sha256": "fccf3c0dd0637ae04c812856cc0d8ce8ca26f59e21932648bd6f45020b9057ba",
-      "bytes": 1331723
-    },
-    "mw_settings.js": {
-      "sha256": "3cc1b67f2244b86e791afcdd40565e6a1052e42be5aa954b73b7b2ca8da84fb4",
-      "bytes": 1630826
-    },
-    "mw_share.js": {
-      "sha256": "141a28d52b5526ec2341d9b2fa02d5fe7ddde5c9026b4bfac2ef5c50de74a2cb",
-      "bytes": 1595896
-    },
-    "mw_web_only.js": {
-      "sha256": "41b4a4ebbb56b2dd4f7d1f74df0975292399d50fcd56d30f8ae4cafaecda6906",
-      "bytes": 1274786
-    },
-    "mw_welcome.js": {
-      "sha256": "533a22f0336a43b7920b7dec8544886d476b5e7717530a05d4109e78da4342d5",
-      "bytes": 1559165
-    }
+ "capturedUtc": "2026-12-22",
+ "clientVersion": "20261218",
+ "serverVersion": "comms-messages.web-server_20261218.01_p0",
+ "baseUrl": "https://www.gstatic.com/_/messagesweb/_/js/k=messagesweb.mw.en_US.h2f0WXfovkY.O/am=AgAAAIMABABAAg/d=1/rs=AIp04d815lCi3J0UmkNa3a-TQmQy6AXV_Q",
+ "note": "Bundle URL embeds a content hash and CHANGES every Google build. Rediscover it from the page: fetch https://messages.google.com/web/ and read the single <script src>.",
+ "moduleGraph": {
+  "modules": 163,
+  "fetchedByName": 43,
+  "notFetched": {}
+ },
+ "modules": {
+  "DuSHl.js": {
+   "sha256": "6328c3ac0a05bcad6259adeb9f5bd39e41359447c69bbafea7300aec4c15b2ea",
+   "bytes": 1292106
   },
-  "bundleUrlFile": "https://www.gstatic.com/_/messagesweb/_/js/k=messagesweb.mw.en_US.p7hm3OdjVuw.O/am=CAAAYwAEAIA/d=1/rs=AIp04d9_KNasaS_C38nRsrf9iPko1xpTcg/m=mw_b",
-  "pretty": {
-    "messagesweb-mw_b.js": {
-      "sha256": "3d803652bf0a2b89d4c69d14ffe5d1ceb50fc6f7243f5b318f7bff8de4e602d6",
-      "bytes": 2486524
-    },
-    "mw_authentication.js": {
-      "sha256": "d3097c7a01e879f32ebd4d33b4994abec68cf012fe44e768e0ff5c851b0ffa79",
-      "bytes": 2696493
-    },
-    "mw_bootstrap.js": {
-      "sha256": "53920bb8696b0f3844695103d65390c6f0a3b51193f9a8281c458f5276021ad9",
-      "bytes": 2773545
-    },
-    "mw_bugle.js": {
-      "sha256": "fac798148e00fdbd82873ef9280bd63f63883542d5acd760772f1faa05c78eac",
-      "bytes": 2696685
-    },
-    "mw_pair.js": {
-      "sha256": "35e921a87c555d0f940a43d598cca490913c1f508b4d506d73cd2bb7ceca5064",
-      "bytes": 3586261
-    },
-    "mw_pnl.js": {
-      "sha256": "71f0e65f59f1dee6ba378a462744744132198e550dfe5a43f6accbf5dd20bb4e",
-      "bytes": 2901422
-    }
+  "EEaDoe.js": {
+   "sha256": "84aa7738a9dab398293b108cadabeef696c8a0746518e038ceeae746dda747a5",
+   "bytes": 2247555
   },
-  "page": {
-    "sha256": "90a08d94674b61feb79533faadb7a91a385844dc3fe0f2925663954e29a8cd9b",
-    "bytes": 85128
+  "FjL6pd.js": {
+   "sha256": "475b201a1dd81d35d79ddac5e30ebdac479ae4ce1e99af8ad038590cf86fae74",
+   "bytes": 1711972
+  },
+  "KUe0Gd.js": {
+   "sha256": "abca685e33438f6c038803441f887082c15bca80f18f1fc91d9bb750d12fa11d",
+   "bytes": 1292225
+  },
+  "KYjYBe.js": {
+   "sha256": "c59bb5581da96e0a1956f853fabf828573f00b518900fc38d649ee209f1f7a91",
+   "bytes": 1693517
+  },
+  "Lgtfhb.js": {
+   "sha256": "7a926c63e8ae37cd9988460dffcf499c6b74946ad35a44364d8262f33cb134a9",
+   "bytes": 1292108
+  },
+  "MqwFTd.js": {
+   "sha256": "adf5c780c56a1a8febce56022ae4c38688f916e9cc8e89606b943fb901c3affd",
+   "bytes": 1894078
+  },
+  "NkL5xe.js": {
+   "sha256": "245723e8d4d5f5faba5fa37e0496656707a61fbb025527f09162caf57c1d42f2",
+   "bytes": 1292108
+  },
+  "OGXG3b.js": {
+   "sha256": "e63b29fe5d4b05f87262feb4be4324c9098fb78b36b6eead69d87356fcce7e70",
+   "bytes": 1729206
+  },
+  "OhuMNb.js": {
+   "sha256": "d34231a6bd3d9bd9bebfa0ad1000f18ac3f3a328219e852da7928c3d0e937944",
+   "bytes": 1304564
+  },
+  "PQKY2b.js": {
+   "sha256": "908d0dbd458638665d9f1d8e0ba8e813a12cdf2d823118dc3d2305db7494c1bf",
+   "bytes": 1292108
+  },
+  "PxrDIb.js": {
+   "sha256": "14b090f1daa68e31019ac573b10bbb0dbd6886b2187af53ebd6e36a4258665b7",
+   "bytes": 1293130
+  },
+  "S2QjCb.js": {
+   "sha256": "7790d109d18e56da692eb7410220ce8cabba09a8131aa7754ab104bb64f0fbd1",
+   "bytes": 1657592
+  },
+  "WMDsbd.js": {
+   "sha256": "3c2ca81c66e6039654db6e723c6cdba44c58a406fb7e3e4e34d189819994f5bd",
+   "bytes": 1295920
+  },
+  "e2QYhf.js": {
+   "sha256": "57bd4c3471c45f6376e2003df2a7241ab4614fbaa569c890c442f6762780e14f",
+   "bytes": 1292108
+  },
+  "fZRov.js": {
+   "sha256": "b9d1330a43b899df7d9e43ab48425c28d1449713b00fb4fd4c7239ceac43f684",
+   "bytes": 1451652
+  },
+  "kLTRQd.js": {
+   "sha256": "d8430fe39d02d430d68fbec639be69b63a219eec1b44a16961e2dd7f353a491b",
+   "bytes": 1763600
+  },
+  "messagesweb-mw_b.js": {
+   "sha256": "c73a8dd183db4906eba8e97fb66f5e6804c82f2a0be9a59c2e2b2da505d75492",
+   "bytes": 1292039
+  },
+  "mlEf5e.js": {
+   "sha256": "be89ef90ffc552a347b6660ff596284afd07e3fc6d5442954cf8e30b5a3936cd",
+   "bytes": 1618971
+  },
+  "mw_EBB01A26F64706F3.js": {
+   "sha256": "36ff4ea73d561278e569d404f36a4834a0f284617a41dd448eb15148f59e7be4",
+   "bytes": 1292134
+  },
+  "mw_bugle.js": {
+   "sha256": "c79887374ebd735dfa27d9e916f2455a5e509a95f9ff7ede7570614442a8533b",
+   "bytes": 1374471
+  },
+  "mw_conversation.js": {
+   "sha256": "44eb700b26ffd437fab8d1bd4655ce7971ad3774664bc39ed9a3dda8e102d80c",
+   "bytes": 2920418
+  },
+  "mw_dark_theme.js": {
+   "sha256": "e81beef353fdaa54a58a40d66e06549d74cad6a16474e8764553b118a1e8cff7",
+   "bytes": 1407649
+  },
+  "mw_emoji_metadata_loader_current_module.js": {
+   "sha256": "4c3b3c57d5f6655cda56f07b43d176fb129ca966116486a4dff4a74d953d0969",
+   "bytes": 1619380
+  },
+  "mw_emoji_metadata_loader_new_module.js": {
+   "sha256": "b7b9362b1e1bd5d8e6f6e0c98ce72f9a1530ca01b05d4dd2a7f7e71b75df4c42",
+   "bytes": 1619360
+  },
+  "mw_hammerjs.js": {
+   "sha256": "a4eb528be6629ce9783d96420be420f365a0e2f88be42c3c9fb234615f0b394e",
+   "bytes": 1309241
+  },
+  "mw_high_contrast_theme.js": {
+   "sha256": "d5501cfe5ffe845d01fb62cf28310c35e9cc26bae2484376b12561ab26a7f650",
+   "bytes": 1343153
+  },
+  "mw_lazy_loaded_service_module.js": {
+   "sha256": "4db2a666fa75e2e37f7f06e3a5a571e06046a396764c2b699a3b5b1764065dd7",
+   "bytes": 1292605
+  },
+  "mw_one_google_bar.js": {
+   "sha256": "f4393fed49d4f746f7075cc43e31d676c516f146bc74b4c23fd6ba41fe090674",
+   "bytes": 1295642
+  },
+  "mw_pnl.js": {
+   "sha256": "146f7cef558e40a7492fd953e5a7f5cf3d8537aa6b71c74835fe2068c46b1e48",
+   "bytes": 1549859
+  },
+  "mw_rcs_chat.js": {
+   "sha256": "87b19b9f2b0cfeddb966897c05aa8c8bd38fecc3c1240e13c7b51fae50d6e579",
+   "bytes": 1450121
+  },
+  "mw_sat_fg.js": {
+   "sha256": "2c712b4a2236852c36933d5fc1e82759a20d35616c12e93d5f4f4715286c9642",
+   "bytes": 1292114
+  },
+  "mw_satelliteLoader.js": {
+   "sha256": "2aad5d94eaa98aa550a4ab7b2df1c0a8c0506548290da33721b5c9e91a8cac08",
+   "bytes": 1292132
+  },
+  "mw_satellite_account_switcher.js": {
+   "sha256": "f738e869f56673a5bef0715c10a566a274012c85022f9b5c429d529e8d1e00e7",
+   "bytes": 1292154
+  },
+  "mw_web_only.js": {
+   "sha256": "c9d802ad78237e3e76a59250be8d9f49391d7b382a0687bd9268a47387f5befb",
+   "bytes": 1333428
+  },
+  "mws_lottie.js": {
+   "sha256": "ac053019d8757343a8ffe3146abd97498c4e65065009d2a37efd5fd78483495d",
+   "bytes": 1468788
+  },
+  "ogYuJ.js": {
+   "sha256": "daf8fea9cd807adc96667e01750ae0de2731d74cdfb121ebef9eb1e7b88022a2",
+   "bytes": 1643784
+  },
+  "pMnTZd.js": {
+   "sha256": "99ed9bc58e0d6ca67b206f4bc28f6aa9d0c294c2916262e89e1a7c97c80cad3d",
+   "bytes": 1297108
+  },
+  "rBgCWd.js": {
+   "sha256": "17d48530d9638b8b77803daf031c4bbdd03f7d7463e33f2a1c9b8e7693283fad",
+   "bytes": 1673572
+  },
+  "u0tFwe.js": {
+   "sha256": "d0382a69b328362df6f2fab7c8874095781f3d33313534854b44b4a76f0651e2",
+   "bytes": 1439507
+  },
+  "vFykxf.js": {
+   "sha256": "ad81c98cbce42bcf29ceb25ff40fddc6369cb06248e549459782d82c3d5c1bbe",
+   "bytes": 1372543
+  },
+  "xMgyvf.js": {
+   "sha256": "0d4b91a002eb190bf5f8e860ad95f5971716a8f9b026ab1022acd542ca8135fb",
+   "bytes": 1679064
+  },
+  "ze08tf.js": {
+   "sha256": "daff6a699aa83d73fdb7aa0d2f321ea1772c97820dd159428ca3d0d65928d982",
+   "bytes": 2053476
   }
+ },
+ "bundleUrlFile": "https://www.gstatic.com/_/messagesweb/_/js/k=messagesweb.mw.en_US.h2f0WXfovkY.O/am=AgAAAIMABABAAg/d=1/rs=AIp04d815lCi3J0UmkNa3a-TQmQy6AXV_Q/m=mw_b?wli=mw.zf-NsGxy_vI.loadPhotosC2paSummaryTranslatorWasm.O%3A%3B",
+ "pretty": {
+  "S2QjCb.js": {
+   "sha256": "e6a9c293411e4001363c8e8943bfa992914ab92879cdae2c510ef377cba9bcfd",
+   "bytes": 3412225
+  },
+  "messagesweb-mw_b.js": {
+   "sha256": "1de125b6763d82ed18cfffc18c9840ed8458e7f131620e385a724b98a2b3d15e",
+   "bytes": 2631597
+  },
+  "mlEf5e.js": {
+   "sha256": "c8b27ce07afc29454a0da4c95daf7a4d5ec42be570c4a474dc8b6dcf7ac0f1a5",
+   "bytes": 2975738
+  },
+  "mw_bugle.js": {
+   "sha256": "cd33b2d13128ff143d3f2d630d490da710d447ea75aa55d16511299ca75f9d8f",
+   "bytes": 2802580
+  },
+  "mw_rcs_chat.js": {
+   "sha256": "ad377d1264c3218abcb6c742c980f4f9063cb6d45af5fccf80cb027e42c6048e",
+   "bytes": 2988756
+  },
+  "mw_web_only.js": {
+   "sha256": "f2ec7c4d44a13845cb18dd71b42c5b33c26ed3d5c3c26ebf7f652fc61f187f64",
+   "bytes": 2710795
+  }
+ },
+ "page": {
+  "sha256": "c7e2e02c9ca07c1773bc61ec506ec39ca31984ee6152610fe5fcdc0cfa0e3753",
+  "bytes": 94472
+ }
 }

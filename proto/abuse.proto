@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names-20260918.json
-// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
+// Source: build/union-20261218.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20261218.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20261218.json --codecs=build/codecs-20261218.json --overlay=gm/overlay/names-20261218.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -22,27 +22,27 @@ package abuse;
 
 import "bugle.proto";
 
-// _.tbc  [stub]
+// _.qac  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message GetSpamStateRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
 }
 
-// _.u6  [stub]
+// _.ZY  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message GetSpamStateResponse {
   bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor
 }
 
-// _.ubc  [stub]
+// _.rac  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message GetURLStateRequest {
   // HOLLOW REFERENCE: bugle.Header keeps only 1 recovered field(s); 3 field(s) that describe it live in measured extraFields and are dropped by --derived-only. This is the recovered skeleton, NOT the full bugle.Header.
   bugle.Header header = 1;  // [accessor] accessor
 }
 
-// _.v6  [stub]
+// _.$Y  [stub]
 // Structure from accessor call sites; no generated descriptor was bound.
 message GetURLStateResponse {
   bugle.M_AckMessagesResponse_field1 header = 1;  // [accessor] accessor

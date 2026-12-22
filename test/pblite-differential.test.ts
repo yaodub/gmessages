@@ -1,4 +1,4 @@
-// the verification: encode every recovered message with the codec and compare, slot for
+// Encode every recovered message with the codec and compare, slot for
 // slot, against Google's own `toJSON()` from the bundle. Google is the authority; a disagreement
 // is the codec being wrong about the wire, not a matter of opinion. The comparison is over the
 // serialized JSON text, which is the wire body byte-for-byte and folds a sparse hole and an
@@ -6,7 +6,7 @@
 //
 // The suite also proves it is not vacuous: Google's serializer rewrites a JSON `true` in a bool
 // slot to `1`, so an encoder that emitted `true` would be caught here. Reverting the bool fix in
-// pblite.ts makes this suite fail — that mutation check is the meta-test the entry demands.
+// pblite.ts makes this suite fail — that mutation check is what shows the suite can fail.
 
 import { describe, expect, test } from "vitest";
 import { create, ScalarType } from "@bufbuild/protobuf";
@@ -17,15 +17,17 @@ import { pbliteEncode, pbliteDecode } from "../src/codec/pblite.js";
 import * as abuse from "../src/protocol/gen/abuse_pb.js";
 import * as bugle from "../src/protocol/gen/bugle_pb.js";
 import * as group_ from "../src/protocol/gen/group__pb.js";
-import * as pairing from "../src/protocol/gen/pairing_pb.js";
+import * as mls from "../src/protocol/gen/mls_pb.js";
 import * as people from "../src/protocol/gen/people_pb.js";
 import * as registration from "../src/protocol/gen/registration_pb.js";
 import * as relay from "../src/protocol/gen/relay_pb.js";
 import * as smartmessaging from "../src/protocol/gen/smartmessaging_pb.js";
+import * as sticker from "../src/protocol/gen/sticker_pb.js";
 
 const MODULES = [
-  abuse, bugle, group_, pairing,
+  abuse, bugle, group_, mls,
   people, registration, relay, smartmessaging,
+  sticker,
 ];
 
 function allSchemas(): DescMessage[] {

@@ -1,5 +1,5 @@
 // Verifies the media-cipher claims. The truncation suite comes first because it is the
-// entry's falsifier: the AAD's byte-0 last-chunk flag is what binds the chunk sequence together,
+// falsifier: the AAD's byte-0 last-chunk flag is what binds the chunk sequence together,
 // and every other property here (round-trip, chunk arithmetic, tamper detection) passes with a
 // broken flag. Drop the final chunk and decryption must fail rather than silently return a prefix.
 
@@ -174,6 +174,6 @@ describe("key generation", () => {
 });
 
 // The fail-open gates that once lived here (`encryptIfEnabled` / `decryptIfKeyed`, modelling Google's
-// `azc` / `$yc`) were deleted with their suite: unused by the shipped paths and a misuse magnet
-//. The shipped paths are tested where they live — `uploadMedia` always encrypts (media.test.ts) and
+// `azc` / `$yc`) were deleted with their suite: unused by the shipped paths and a misuse magnet.
+// The shipped paths are tested where they live — `uploadMedia` always encrypts (media.test.ts) and
 // `downloadMedia` applies the download gate's own test: 32 bytes decrypts, anything else passes through.

@@ -13,7 +13,7 @@ import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 /** The P-256 scalar the `signRegisterRefresh` requires, and refuses at any other length. */
 export const P256_SECRET_KEY_BYTES = 32;
 
-/** Every at-rest form this module is willing to read. Adding one means re-reading  */
+/** Every at-rest form this module is willing to read. */
 export type RefreshKeyEncoding =
   | "hex"
   | "base64"

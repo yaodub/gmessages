@@ -27,6 +27,7 @@ import type { SessionFileV1 } from "../session/import.js";
 import { deriveSendMessageUrl, type Endpoints } from "../client/endpoints.js";
 import { acceptServerInit, beginHandshake } from "./ukey2.js";
 import { emojiVerificationCode, numericVerificationCode, verificationNumber } from "./verification.js";
+import { attestationHeaders, type BrowserAttestation } from "./attestation.js";
 import {
   buildSignInGaiaRequest,
   mobileIdentity,
@@ -99,6 +100,16 @@ export interface PairFromCookiesOptions {
    */
   readonly onVerification: (prompt: VerificationPrompt) => void | Promise<void>;
   readonly browser?: BrowserDetails;
+  /**
+   * Called when the relay refuses sign-in until the client attests (TachyonError 49). Resolve with an
+   * attestation a person minted in their own browser, signed in to this account, and sign-in is retried
+   * ONCE with it. Resolve with null, or leave this unset, and pairing ends with
+   * `AttestationRequiredError`.
+   *
+   * This library never produces an attestation. It carries one, marks the request as answering a
+   * challenge as Google's client does, and stops if the relay still refuses.
+   */
+  readonly onAttestationRequired?: () => BrowserAttestation | null | Promise<BrowserAttestation | null>;
   readonly signal?: AbortSignal;
   /** Injection seam for tests. Defaults to the real clock. */
   readonly clock?: {
@@ -158,6 +169,9 @@ export function sessionFromPairing(result: PairResult): SessionFileV1 {
         network: result.mobile.network,
       },
       destRegistrationId: result.phoneRegistrationId,
+      // The device id sign-in registered. Google's client stores it and sends it with every token
+      // refresh (the bundle, L62333-62355); a session without it refreshes with that slot empty.
+      signInDeviceId: `messages-web-${result.sessionId}`,
     },
     lastSeen: null,
   };
@@ -219,23 +233,42 @@ export async function pairFromCookies(options: PairFromCookiesOptions): Promise<
 
   // ── sign in ────────────────────────────────────────────────────────────────────────────────────
   const signInUrl = deriveSignInUrl(options.endpoints.registerRefreshUrl);
-  let signInBody: Parameters<typeof parseSignInGaiaResponse>[0];
-  try {
-    signInBody = (
+  // One sign-in attempt. The nonce is fresh per attempt, as Google's builder makes it; the device id is
+  // not, because it is the session id and everything after sign-in is keyed on it.
+  const signInOnce = async (
+    attestation: { readonly value: BrowserAttestation; readonly retry: boolean } | undefined,
+  ): Promise<Parameters<typeof parseSignInGaiaResponse>[0]> =>
+    (
       await transport.callUnary({
         url: signInUrl,
         kind: "relay",
         body: buildSignInGaiaRequest({
           deviceUuid: sessionId,
           nonce: crypto.getRandomValues(new Uint8Array(32)),
+          ...(attestation ? { attestation } : {}),
         }),
+        // The attested request names the browser that minted the attestation, and no other request does.
+        ...(attestation ? { headers: attestationHeaders(attestation.value) } : {}),
       })
     ).body;
+
+  let signInBody: Parameters<typeof parseSignInGaiaResponse>[0];
+  try {
+    signInBody = await signInOnce(undefined);
   } catch (error) {
-    // SignInGaia is one of the two calls Google's 20261201 client attests with BotGuard. A challenge is
-    // terminal for this library: name it rather than surface a bare 403.
-    if (isAttestationChallenge(error)) throw new AttestationRequiredError();
-    throw error;
+    // The relay's challenge: gRPC 7 with TachyonError 49. Google's client answers it by running BotGuard
+    // and retrying once with the result marked as a retry (`_.dI`, flow 3). This library cannot run
+    // BotGuard, so the caller is asked for an attestation a person minted in their browser. One retry,
+    // never a loop: a second refusal is the relay's answer.
+    if (!isAttestationChallenge(error)) throw error;
+    const minted = (await options.onAttestationRequired?.()) ?? null;
+    if (minted === null) throw new AttestationRequiredError();
+    try {
+      signInBody = await signInOnce({ value: minted, retry: true });
+    } catch (retryError) {
+      if (isAttestationChallenge(retryError)) throw new AttestationRequiredError();
+      throw retryError;
+    }
   }
   const signIn = parseSignInGaiaResponse(signInBody);
 
@@ -312,7 +345,7 @@ export async function pairFromCookies(options: PairFromCookiesOptions): Promise<
     const handshake = await beginHandshake();
     const attemptId = newId();
     // ONE timestamp for the attempt, carried by both legs. Google's client computes it once when the
-    // attempt starts and reuses it on init and finish (the bundle, 59874 → 59882 and 59793). Its value
+    // attempt starts and reuses it on init and finish (the bundle, 62859 → 62866 and 62779). Its value
     // is server-corrected from `/web/timesource`; that endpoint is not consulted here, so this is the
     // host clock. Uncorrected but consistent, which is the property the two legs share.
     const startedAtMs = now();
@@ -389,7 +422,7 @@ export async function pairFromCookies(options: PairFromCookiesOptions): Promise<
     }
 
     const secrets = await acceptServerInit(handshake, init.serverInit);
-    // Versions last of the init checks, as Google reads them (the bundle, 59943-59944), and BEFORE any
+    // Versions last of the init checks, as Google reads them (the bundle, 62926-62927), and BEFORE any
     // code is shown: a revision this build cannot render is a pairing the person cannot confirm, and the
     // key-derivation version is otherwise only consulted after they have.
     checkNegotiatedVersions(init);

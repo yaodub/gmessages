@@ -73,8 +73,9 @@ export type InboundEvent<Env extends InboundEnvelope, Update extends UpdateOneof
   | { readonly kind: "subscribe-failed"; readonly cause: Error }
   /**
    * `RPCMessageData` field 11: a separately encrypted account-switch / migration notice carrying an
-   * email and a flag. The connect layer decrypts and emits it; nothing is dispatched
-   * beyond the event.
+   * email and a flag, as Google's client read it until September 2026. Its current client no longer
+   * reads the field. The connect layer still decrypts and emits it; nothing is dispatched beyond the
+   * event.
    */
   | { readonly kind: "account-notice"; readonly email: string; readonly flag: boolean }
   | { readonly kind: "heartbeat" }
@@ -123,7 +124,7 @@ function asError(cause: unknown): Error {
 /**
  * Closes the loop from a framed block to a typed event: classify, decode, correlate by request id,
  * emit. Decode failures arrive as events rather than exceptions, so one malformed payload cannot
- * take the long poll down with it. Alternatives and their evidence are in
+ * take the long poll down with it.
  */
 export function createDispatcher<Env extends InboundEnvelope, Update extends UpdateOneof>(
   deps: DispatchDeps<Env, Update>,

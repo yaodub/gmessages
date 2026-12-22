@@ -232,8 +232,34 @@ describe("verification codes", () => {
     expect(next).toContain("\u{1F432}"); // added by revision 1
   });
 
+  test("revision 2 patches revision 1's table, not the base", () => {
+    const one = pairingEmojiTable(1);
+    const two = pairingEmojiTable(2);
+    // Deletes 44 of revision 1's entries and appends 43 new ones.
+    expect(two).toHaveLength(308 - 44 + 43);
+    expect(new Set(two).size).toBe(307);
+    expect(two).not.toContain("\u{1F618}"); // first of the 44 removed by revision 2
+    expect(two).not.toContain("\u{1F319}"); // last of them
+    expect(two).not.toContain("\u{1F4BB}"); // revision 1's removals stay removed
+    expect(two).toContain("\u{1F432}"); // revision 1's additions stay
+    // The survivors keep their order and the additions follow them, in Google's order.
+    const survivors = one.filter((entry) => two.includes(entry));
+    expect(survivors).toHaveLength(308 - 44);
+    expect(two.slice(0, survivors.length)).toEqual(survivors);
+    expect(two[survivors.length]).toBe("\u{1FA89}");
+    expect(two[306]).toBe("\u{1F9FC}");
+    // Selection is the same modulo, over this revision's own length.
+    expect(emojiVerificationCode(keyFor(306), 2)).toBe("\u{1F9FC}");
+    expect(emojiVerificationCode(keyFor(306 + 307), 2)).toBe("\u{1F9FC}");
+    expect(emojiVerificationCode(keyFor(0xffffffff), 2)).toBe(two[0xffffffff % 307]);
+    // Building revision 2 leaves the lower revisions as they were.
+    expect(pairingEmojiTable(1)).toEqual(one);
+    expect(pairingEmojiTable(0)).toBe(PAIRING_EMOJI);
+  });
+
   test("an unknown revision refuses rather than guessing", () => {
-    expect(() => pairingEmojiTable(2)).toThrow(VerificationError);
+    expect(() => pairingEmojiTable(3)).toThrow(VerificationError);
+    expect(() => emojiVerificationCode(keyFor(1), 3)).toThrow(VerificationError);
     expect(() => pairingEmojiTable(-1)).toThrow(VerificationError);
   });
 

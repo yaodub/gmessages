@@ -23,10 +23,10 @@ export class DispatchError extends GmessagesError {
 /**
  * Per-call switches.
  *
- * `includeDestRegistration` puts the paired phone's registration id in the body's field 9. this library dropped
- * it globally after it produced HTTP 404 / TachyonError 29 on reads, and that was right for reads. But
- * a capture of Google's own client archiving a conversation SENDS it, and the same account's own
- * registration id is already in this library's session file. So it is neither always-wrong nor always-right:
+ * `includeDestRegistration` puts the paired phone's registration id in the body's field 9. It is left
+ * off reads, where it produced HTTP 404 / TachyonError 29. But
+ * a capture of Google's own client archiving a conversation SENDS it, and the account's own
+ * registration id is already in the session file. So it is neither always-wrong nor always-right:
  * the relay wants it for mutations it has to deliver to the handset, and rejects it where it makes no
  * sense. Hence a per-call decision rather than a global one.
  */
@@ -64,7 +64,7 @@ export interface DispatchDeps {
    * Same reasoning as `buildRegisterRefresh`'s `currentToken` in the composition root.
    *
    * Takes the request id because the header's own field-1 request id MUST equal the envelope's:
-   * Google mints one id per call and writes it to both (`requestId: h` at `the bundle, L45182`, `45201`).
+   * Google mints one id per call and writes it to both (`requestId: h` at `the bundle, L61344`, `61354`).
    */
   readonly auth: (requestId: string) => Promise<AuthHeader>;
   /**
@@ -76,7 +76,7 @@ export interface DispatchDeps {
   /** Fresh correlation id per call. For SUBSCRIBE the caller uses the sessionId instead; every
    *  other operation gets a unique id so its response is told apart from the push stream. */
   readonly newRequestId: () => string;
-  /** the cipher over the pairing keys. */
+  /** The cipher over the pairing keys. */
   readonly encrypt: (plaintext: Uint8Array) => Promise<Uint8Array>;
   /**
    * Register a correlation id; resolves with the DECRYPTED payload of EVERY block of the reply, in
@@ -94,14 +94,14 @@ export interface DispatchDeps {
   readonly destRegistrationId?: () => string | undefined;
 }
 
-/** 24 hours in microseconds: Google's `Ff: 864E5` (milliseconds) times `1E3` at `the bundle, L45193`. */
+/** 24 hours in microseconds: Google's `Gg: 864E5` (milliseconds) times `1E3` at `the bundle, L61348`. */
 export const TTL_24H_MICROS = 86_400_000n * 1000n;
 
 /**
- * The per-action TTL Google sets on the SendMessage request's field 5, read off every `_.iK` call at
- * `the bundle, L57677-59409`: `Ff: 864E5` on reads 1, 2, 6, 21, 26, 28, 29, 31, 32, 43, 49, 52, 53, 56 and on
- * 12, 17, 22 (`the bundle, L58401`, `58464`, `58229`, `58432`, `57814`, `58491`, `58300`, `58643`,
- * `59122`, `58369`, `58343`, `58252`, `58269`, `58286`, `59075`, `58002`, `58796`/`58809`). No TTL on 16,
+ * The per-action TTL Google sets on the SendMessage request's field 5, read off every `_.JH` call at
+ * `the bundle, L59447-60943`: `Gg: 864E5` on reads 1, 2, 6, 21, 26, 28, 29, 31, 32, 43, 49, 52, 53, 56 and on
+ * 12, 17, 22 (`the bundle, L60168`, `60231`, `59994`, `60200`, `59587`, `60259`, `60068`, `60439`,
+ * `60897`, `60136`, `60111`, `60011`, `60029`, `60048`, `60853`, `59780`, `60574`/`60587`). No TTL on 16,
  * on the writes 3/9/10/13/15/19/23/25/38, or on reads 27/33/36/37. Actions 44/45/47/48 pass the caller's
  * own value through and are the pairing flow's business, not this table's. Action 32 is not implemented
  * here; it is listed so the table is Google's table rather than a subset of it.
@@ -110,24 +110,24 @@ export const ACTION_TTL_MICROS: ReadonlyMap<number, bigint> = new Map(
   [1, 2, 6, 12, 17, 21, 22, 26, 28, 29, 31, 32, 43, 49, 52, 53, 56].map((action) => [action, TTL_24H_MICROS]),
 );
 
-/** The outer envelope's ack-class marker per action: 2 for typing (`dH: 2`, `the bundle, L59071`), 0 everywhere else. */
+/** The outer envelope's ack-class marker per action: 2 for typing (`HL: 2`, `the bundle, L60849`), 0 everywhere else. */
 export const ACTION_ACK_CLASS: ReadonlyMap<number, number> = new Map([[12, 2]]);
 
-/** Google's default reply timeout: `XY` falls back to `6E5` ms (`the bundle, L57572`). */
+/** Google's default reply timeout: `m3` falls back to `6E5` ms (`the bundle, L59177`). */
 export const DEFAULT_TIMEOUT_MS = 600_000;
 
 /**
  * Per-action reply timeouts that differ from Google's default. Every UPDATE_CONVERSATION caller now uses
  * the default: the rename path's 15 s timeout (`rW: 15E3` in the 2026-07-30 build) is gone from the
- * 2026-09-18 build, whose action-15 dispatch carries no timeout option at all (`the bundle, L59042-59047`).
+ * 2026-09-18 build, whose action-15 dispatch carries no timeout option at all (`the bundle, L60820-60825`).
  *
- * DIVERGENCE, on purpose: LIST_CONVERSATIONS has NO timeout in Google's client (`XY: 0`,
- * `the bundle, L58400`, and `d > 0 && …` at `the bundle, L57578` skips the timer). A request that can never fail is a
+ * DIVERGENCE, on purpose: LIST_CONVERSATIONS has NO timeout in Google's client (`m3: 0`,
+ * `the bundle, L60167`, and `d > 0 && …` at `the bundle, L59183` skips the timer). A request that can never fail is a
  * request that can hang a caller forever, so it is bounded at the default here instead.
  */
 export const ACTION_TIMEOUT_MS: ReadonlyMap<number, number> = new Map([[1, DEFAULT_TIMEOUT_MS]]);
 
-/** Actions whose reply blocks Google reorders by block index (`Gx: !0`): `the bundle, L58224`, `58427`, `58339`, `58264`. */
+/** Actions whose reply blocks Google reorders by block index (`oB: !0`): `the bundle, L59989`, `60195`, `60107`, `60024`. */
 export const RESEQUENCED_ACTIONS: ReadonlySet<number> = new Set([6, 21, 49, 53]);
 
 /** `MessageType.BUGLE_ANNOTATION`: what the first LIST_CONVERSATIONS of a session goes out as. */
@@ -140,10 +140,10 @@ export const MESSAGE_TYPE_BUGLE_ANNOTATION = 16;
  */
 export class OperationDispatcher {
   /**
-   * Action types already issued through this dispatcher: Google's `m7` (`the bundle, L57681-57682`), a
+   * Action types already issued through this dispatcher: Google's `nca` (`the bundle, L59451-59452`), a
    * per-service set. Only one decision reads it: the FIRST LIST_CONVERSATIONS of a session goes out with
-   * message type 16 (`the bundle, L61592-61598`). `_.iK` also derives a first-seen flag for every action, but
-   * feeds it only to telemetry (`Yka: f`, `the bundle, L57727`, `57741`), so nothing else changes on first use.
+   * message type 16 (`the bundle, L60151-60158`). `_.JH` also derives a first-seen flag for every action, but
+   * feeds it only to telemetry (`Zsa: f`, `the bundle, L59497`, `59511`), so nothing else changes on first use.
    */
   private readonly issuedActions = new Set<number>();
 
@@ -152,8 +152,8 @@ export class OperationDispatcher {
   /**
    * Build and POST — then return WITHOUT waiting for a correlated response.
    *
-   * Google registers no waiter for a request it passes no response parser (`b.Xd ? a.mM(…) : _.E({…})`,
-   * `the bundle, L57683-57704`), and that is actions 10, 12, 17, 22, 25 and 27:
+   * Google registers no waiter for a request it passes no response parser (`b.Ge ? _.F(a.vR(…), …) : _.D({…})`,
+   * `the bundle, L59453-59475`), and that is actions 10, 12, 17, 22, 25 and 27:
    * the POST's ack IS the completion. Typing (12) was measured here timing out after the
    * full correlation window when awaited, and MARK_READ (10) was measured answering a ZERO-byte
    * correlated reply — harmless: with no waiter registered it is simply reported
@@ -187,8 +187,8 @@ export class OperationDispatcher {
    * is the request payload before encryption (the caller encodes the operation's request message; the
    * binary-vs-pblite choice is the caller's and is what a live read confirms).
    *
-   * The last block, because that is what Google's single-answer callers keep: `_.wh` is a last-value
-   * promise (`the bundle, L3744`). A caller that must merge every block uses
+   * The last block, because that is what Google's single-answer callers keep: `_.Uh` is a last-value
+   * promise (`the bundle, L4625`). A caller that must merge every block uses
    * {@link issueRawAll}.
    */
   async issueRaw(op: NamedOperation, plaintext: Uint8Array, options: IssueOptions = {}): Promise<Uint8Array> {
@@ -200,7 +200,7 @@ export class OperationDispatcher {
   /**
    * Build, POST, and await EVERY block of the correlated response, in order. Each block is a complete
    * response message of the operation's type; Google parses them independently and the caller merges
-   * (`scan` over the repeated field, `the bundle, L58220-58237`).
+   * (`scan` over the repeated field, `the bundle, L59985-60002`).
    */
   async issueRawAll(
     op: NamedOperation,
@@ -224,8 +224,8 @@ export class OperationDispatcher {
       options.destRegistrationId ??
       (options.includeDestRegistration ? this.deps.destRegistrationId?.() : undefined);
     // The FIRST LIST_CONVERSATIONS of a session, and only that, goes out as BUGLE_ANNOTATION:
-    // `d = !this.m7.has(1); d && (…, e = 16); _.iK(this, {HL: e, …, Fc: 1})` (`the bundle, L58384-58398`),
-    // and `HL` absent falls back to 2 (`the bundle, L45190`). No other action reads the set (§5.10).
+    // `d = !this.nca.has(1); d && (…, e = 16); _.JH(this, {OQ: e, …, Pc: 1})` (`the bundle, L60151-60165`),
+    // and `OQ` absent falls back to 2 (`the bundle, L61345`). No other action reads the set.
     const firstListing = op.action === 1 && !this.issuedActions.has(1);
     const messageType =
       options.messageType ?? (firstListing ? MESSAGE_TYPE_BUGLE_ANNOTATION : undefined);

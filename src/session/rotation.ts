@@ -15,7 +15,7 @@ import {
 const ACCOUNTS_ORIGIN = "https://accounts.google.com";
 const MESSAGES_ORIGIN = "https://messages.google.com";
 
-/** Google's product id for Messages. A seed: the page echoes it back and this client trust the echo. */
+/** Google's product id for Messages. A seed: the page echoes it back and this client trusts the echo. */
 export const MESSAGES_OG_PID = 504;
 
 /**
@@ -47,12 +47,12 @@ export const FRESHNESS_COOKIE = "__Secure-1PSIDTS";
 /**
  * Chrome's request preamble, matched to ROTATION_USER_AGENT (Chrome 131 on Windows).
  *
- * A second difference: the working reproduction is `curl_cffi impersonate="chrome"`, which
+ * The request shape that rotates was measured with `curl_cffi impersonate="chrome"`, which
  * sends NO explicit headers, so the impersonation supplies Chrome's ENTIRE set (client hints,
  * Accept*, Sec-Fetch-*, upgrade-insecure-requests) in Chrome's order. An earlier GET sent exactly
  * two, `user-agent` and `cookie`, so accounts.google.com saw a request no browser would make. This
  * closes that gap for everything Node can control from userspace. It does NOT reproduce Chrome's
- * TLS/JA3 handshake (difference #1) or the exact HPACK header ORDER — both live below the fetch API
+ * TLS/JA3 handshake or the exact HPACK header ORDER — both live below the fetch API
  * and are the residual if this set proves insufficient.
  */
 const CHROME_CLIENT_HINTS = {
@@ -66,7 +66,7 @@ const CHROME_ACCEPT =
   "image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7";
 const CHROME_ACCEPT_LANGUAGE = "en-US,en;q=0.9";
 // Chrome's full list. undici (Node 25) decompresses gzip/deflate/br/zstd, so advertising them
-// cannot garble the body this client parse a token out of. Verified against a real br response.
+// cannot garble the body this client parses a token out of. Verified against a real br response.
 const CHROME_ACCEPT_ENCODING = "gzip, deflate, br, zstd";
 
 /** Headers for the RotateCookiesPage GET: a Chrome top-level navigation, the shape curl_cffi sends. */

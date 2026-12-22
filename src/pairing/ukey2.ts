@@ -221,8 +221,8 @@ export async function acceptServerInit(
   serverInitEnvelope: Uint8Array,
 ): Promise<HandshakeSecrets> {
   const envelope = fromBinary(Ukey2MessageSchema, serverInitEnvelope);
-  // Type first, before a byte of the inside is read — the first check Google's client makes (`Wna`, the
-  // bundle, 10938). An ALERT or a reflected ClientInit can carry bytes that happen to parse as a
+  // Type first, before a byte of the inside is read — the first check Google's client makes (`Ssa`, the
+  // bundle, 11889). An ALERT or a reflected ClientInit can carry bytes that happen to parse as a
   // ServerInit, and validating those fields would be validating the wrong message.
   if (envelope.messageType !== SERVER_INIT) {
     throw new HandshakeError(

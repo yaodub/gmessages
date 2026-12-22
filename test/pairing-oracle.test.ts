@@ -14,16 +14,21 @@
 // serializer method's name in 20260730; `serializeMethod` per build). Both end in protobuf bytes
 // carrying a tag per field, which is the only thing the assertions read.
 //
-// Nothing in this file implements pairing. It establishes what the shapes ARE, so that whatever
-// implements them later is checked against Google rather than against a single capture.
+// Nothing in this file implements pairing. It establishes what the shapes ARE, so that the
+// implementation in `src/pairing/` is checked against Google rather than against a single capture.
 //
 // Coordinates: every root below, the message base and the serializer factory are minified names into
 // one build and move whenever Google rebuilds; oracle-symbols.ts names them per build. A failure to
 // resolve one means re-point the name; it is not evidence the protocol changed.
 
+import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { runInNewContext } from "node:vm";
 import { describe, expect, test } from "vitest";
+import { PAIRING_EMOJI, PAIRING_EMOJI_REVISIONS } from "../src/pairing/emoji-table.js";
+import { emojiVerificationCode, pairingEmojiTable } from "../src/pairing/verification.js";
 import { loadOracle } from "./js-oracle.js";
-import { S } from "./oracle-symbols.js";
+import { BUILD, capturePath, S } from "./oracle-symbols.js";
 
 const VARINT = 0;
 const DELIMITED = 2;
@@ -112,9 +117,9 @@ interface PairingMessage {
 
 const MESSAGES: PairingMessage[] = [
   // The outer container, and the only message in this file that a request actually sends whole.
-  // Actions 44 and 45 both send it; only 44 populates fields 5 and 6, which are the two version
-  // proposals the client pins to 1. Verifying it here is the only way those two slots get checked at
-  // all, since no action the library implements carries them.
+  // Actions 44 and 45 both send it; only 44 populates fields 5 and 6, the two version
+  // proposals: the verification-code revision, which the client proposes as 2, and the key-derivation
+  // version, pinned to 1.
   {
     name: "GaiaPairingRequestContainer",
     root: S.gaiaPairingRequestContainer,
@@ -151,7 +156,13 @@ const MESSAGES: PairingMessage[] = [
   { name: "Ukey2ClientFinished", root: `class:${S.ukey2ClientFinishedClass}`, fields: { 1: "bytes" } },
 
   // The key itself. Only field 2 is ever populated here, since the handshake cipher is P-256.
-  { name: "GenericPublicKey", root: S.genericPublicKey, fields: { 1: "enum", 2: "message", 3: "message", 4: "message" } },
+  // Field 5 (a message of two bytes fields) is in the descriptor from build 20261218 on; no client code
+  // reads or writes it. On an older build it must NOT serialize, which the probe past the last field checks.
+  {
+    name: "GenericPublicKey",
+    root: S.genericPublicKey,
+    fields: { 1: "enum", 2: "message", 3: "message", 4: "message", ...(BUILD.clientVersion >= "20261218" ? { 5: "message" } : {}) },
+  },
   { name: "EcP256PublicKey", root: S.genericPublicKey, hops: [2], fields: { 1: "bytes", 2: "bytes" } },
 ];
 
@@ -321,5 +332,96 @@ describe("the pairing handshake's shapes against Google's binary serializer", ()
     expect(at(2, "s")).toBe("2:2"); // random -> length-delimited
     expect(at(2, 1)).toBe(""); // a bytes slot is not a varint
     expect(at(5, 1)).toBe(""); // field 5 is not declared
+  });
+});
+
+/**
+ * The module holding the emoji tables, as text.
+ *
+ * It is not one of the layers the suites load. It is read from the capture directory when it is
+ * there, and otherwise from the directory that holds the base bundle file.
+ */
+function readEmojiModule(): string {
+  const direct = capturePath(BUILD.pairingEmoji.file);
+  if (existsSync(direct)) return readFileSync(direct, "utf8");
+  const beside = resolve(dirname(realpathSync(capturePath(BUILD.base.replace(/^pretty\//, "")))), BUILD.pairingEmoji.file);
+  if (existsSync(beside)) return readFileSync(beside, "utf8");
+  throw new Error(`pairing-oracle: ${BUILD.pairingEmoji.file} is in neither ${direct} nor ${beside}`);
+}
+
+/** Google's tables, produced by Google's own statements: the base array and the revision map. */
+function googleEmojiTables(): { base: string[]; revisions: Map<number, string[]>; lookup: string } {
+  const source = readEmojiModule();
+  const id = String.raw`[\w$]+`;
+  // The revision tables are built at module scope, starting at a Set over the base table's first entry
+  // and ending at the map the pairing view looks a revision up in. Everything between is evaluated as
+  // Google wrote it, so the order of its adds and deletes is Google's and not this file's reading of it.
+  const start = source.search(new RegExp(String.raw`${id},${id}=new Set\("\\ud83d\\ude01 `));
+  expect(start).toBeGreaterThan(-1);
+  const map = new RegExp(String.raw`var (${id})=new Map\(\[(?:\[\d+,${id}\],?)+\]\)`).exec(source.slice(start));
+  expect(map).not.toBeNull();
+  const statements = source.slice(start, start + map!.index + map![0].length);
+  expect(statements.length).toBeLessThan(20_000); // the tables and nothing else
+  const evaluated = runInNewContext(`var ${statements}; Array.from(${map![1]})`) as [number, string[]][];
+  const revisions = new Map(evaluated.map(([revision, table]) => [revision, Array.from(table)]));
+
+  // The lookup, anchored on the two log strings either side of it: a revision of 1 or more reads the
+  // map and throws when the map has no such revision; anything else reads the base array.
+  const from = source.indexOf("Use emoji verification code revision");
+  const to = source.indexOf("Use emoji verification code original");
+  expect(from).toBeGreaterThan(-1);
+  expect(to).toBeGreaterThan(from);
+  const lookup = source.slice(from - 80, to + 120);
+
+  const baseProperty = new RegExp(String.raw`b=this\.(${id})\[b%this\.\1\.length\]`).exec(lookup);
+  expect(baseProperty).not.toBeNull();
+  const literal = new RegExp(String.raw`this\.${baseProperty![1]!.replace(/\$/g, "\\$")}=("(?:\\u[0-9a-f]{4}| )+")\.split\(" "\)`).exec(source);
+  expect(literal).not.toBeNull();
+  const base = (JSON.parse(literal![1]!) as string).split(" ");
+  return { base, revisions, lookup: lookup.replace(/\s+/g, "") };
+}
+
+// The earlier builds apply their one revision inside a function, a different shape with nothing to
+// evaluate at module scope; their tables were transcribed by hand from the coordinates in the build row.
+describe.skipIf(BUILD.pairingEmoji.revisionCount < 2)("the verification emoji against Google's own tables", () => {
+  const google = googleEmojiTables();
+  const keyFor = (n: number): Uint8Array => {
+    const key = new Uint8Array(32);
+    new DataView(key.buffer).setUint32(0, n);
+    return key;
+  };
+
+  test("the base table is Google's, entry for entry", () => {
+    expect(google.base).toHaveLength(305);
+    expect(pairingEmojiTable(0)).toEqual(google.base);
+    expect(PAIRING_EMOJI).toEqual(google.base);
+  });
+
+  test("this build carries exactly the revisions Google's map does", () => {
+    expect([...google.revisions.keys()]).toEqual(PAIRING_EMOJI_REVISIONS.map((_, index) => index + 1));
+    expect(google.revisions.size).toBe(BUILD.pairingEmoji.revisionCount);
+  });
+
+  test.each([1, 2])("revision %i is Google's table, entry for entry and in order", (revision) => {
+    const theirs = google.revisions.get(revision);
+    expect(theirs).toBeDefined();
+    expect(theirs).toHaveLength([308, 307][revision - 1]!);
+    expect(pairingEmojiTable(revision)).toEqual(theirs);
+  });
+
+  test("a code number selects the entry Google's lookup selects, at every revision", () => {
+    // `c = map.get(revision); b = c[b % c.length]` for a revision of 1 or more, `base[b % base.length]`
+    // otherwise, and a throw when the map has no such revision. Pinned as text so a change to the rule
+    // is seen, then replayed over numbers that separate the three table lengths.
+    expect(google.lookup).toMatch(
+      /\(a=a\.[\w$]+\)&&a>=1\)\{.*?letc=[\w$]+\.get\(a\);if\(!c\)throwError\(.*?\);b=c\[b%c\.length\]\}else/,
+    );
+    for (const n of [0, 1, 121, 304, 305, 306, 307, 308, 1_000_003, 0x7fffffff, 0xffffffff]) {
+      expect(emojiVerificationCode(keyFor(n), 0)).toBe(google.base[n % google.base.length]);
+      for (const [revision, table] of google.revisions) {
+        expect(emojiVerificationCode(keyFor(n), revision)).toBe(table[n % table.length]);
+      }
+    }
+    expect(() => emojiVerificationCode(keyFor(1), google.revisions.size + 1)).toThrow();
   });
 });

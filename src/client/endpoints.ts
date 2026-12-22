@@ -20,7 +20,7 @@ export class EndpointError extends GmessagesError {
  *
  * The client holds ONE injected base and appends the whole method path to it, so the URLs differ only
  * in the trailing method name. That is what makes deriving one from another a fact rather than a guess.
- * `AckMessages` is the delivery-ack stub (`the bundle, L46363`).
+ * `AckMessages` is the delivery-ack stub (`the bundle, L54251`).
  */
 const MESSAGING_SERVICE_PATH = "/$rpc/google.internal.communications.instantmessaging.v1.Messaging";
 const RECEIVE_MESSAGES_PATH = `${MESSAGING_SERVICE_PATH}/ReceiveMessages`;
@@ -69,6 +69,21 @@ export const GOOGLE_ENDPOINTS: Endpoints = {
 export const GOOGLE_WEB_API_KEY = "AIzaSyCA4RsOZUFrm9whhtGosPlJLmVPnfSHKz8";
 
 /**
+ * Google's attestation service, as the web client calls it: `Waa/Create` on `waa-pa.googleapis.com`
+ * (the bundle, L61668-61672). This library never calls it. The browser script in `pairing/mint-script.ts`
+ * does, from the person's own browser.
+ */
+export const GOOGLE_ATTESTATION_CREATE_URL =
+  "https://waa-pa.googleapis.com/$rpc/google.internal.waa.v1.Waa/Create";
+
+/**
+ * The `X-Goog-Api-Key` Google's bundle ships for the attestation service and for nothing else
+ * (the bundle, L61684). Like {@link GOOGLE_WEB_API_KEY}, an identifier every browser receives, not a
+ * credential.
+ */
+export const GOOGLE_ATTESTATION_API_KEY = "AIzaSyBGb5fGAyC-pRcRU6MUHb__b_vKha71HRE";
+
+/**
  * The `SendMessage` URL, from the injected receive URL.
  *
  * Strict rather than best-effort: a receive URL that does not carry the known method path is refused by
@@ -80,7 +95,7 @@ export function deriveSendMessageUrl(receiveUrl: string): string {
 
 /**
  * The `AckMessages` URL, from the injected receive URL — the same derivation as the send URL, since
- * Google's client appends this method path to the one base too (`the bundle, L46363`).
+ * Google's client appends this method path to the one base too (`the bundle, L54251`).
  */
 export function deriveAckMessagesUrl(receiveUrl: string): string {
   return deriveMessagingUrl(receiveUrl, ACK_MESSAGES_PATH, "ack");

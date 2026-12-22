@@ -142,6 +142,39 @@ describe("create / parse", () => {
   });
 });
 
+describe("the sign-in device id", () => {
+  const DEVICE_ID = "messages-web-0f9c1b2a-3d4e-5f60-7182-93a4b5c6d7e8";
+
+  test("a blob written before the id was kept loads, and reads as having none", () => {
+    const { store } = makeStore(blobOf(FAKE_JAR, FAKE_PAIRING, null));
+    expect(store.state.pairing).toEqual(FAKE_PAIRING);
+    // Absent, not present-and-undefined: every reader tests for the key.
+    expect(Object.hasOwn(store.state.pairing ?? {}, "signInDeviceId")).toBe(false);
+  });
+
+  test("survives a reload, and a token refresh's whole-pairing replacement", async () => {
+    const { store, sink } = makeStore(blobOf(FAKE_JAR, { ...FAKE_PAIRING, signInDeviceId: DEVICE_ID }, null));
+    expect(store.state.pairing?.signInDeviceId).toBe(DEVICE_ID);
+    // What the session does on every refresh: spread the pairing, replace the token.
+    store.setPairing({ ...store.state.pairing!, tachyonToken: "FAKE-TACHYON-TOKEN-2" });
+    await store.flush();
+    const reloaded = makeStore(sink.last);
+    expect(reloaded.store.state.pairing).toEqual({
+      ...FAKE_PAIRING,
+      tachyonToken: "FAKE-TACHYON-TOKEN-2",
+      signInDeviceId: DEVICE_ID,
+    });
+  });
+
+  test("an empty or non-string id is refused, like every other pairing slot", () => {
+    for (const bad of ["", 3, null]) {
+      expect(() => makeStore(blobOf(FAKE_JAR, { ...FAKE_PAIRING, signInDeviceId: bad }, null))).toThrow(
+        "does not match the session schema",
+      );
+    }
+  });
+});
+
 describe("mutation and separability", () => {
   test("setJar narrows at the boundary", () => {
     const { store } = makeStore();

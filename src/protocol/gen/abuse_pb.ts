@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names-20260918.json
-// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
+// Source: build/union-20261218.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20261218.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20261218.json --codecs=build/codecs-20261218.json --overlay=gm/overlay/names-20261218.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -33,7 +33,7 @@ export const file_abuse: GenFile = /*@__PURE__*/
   fileDesc("CgthYnVzZS5wcm90bxIFYWJ1c2UiNAoTR2V0U3BhbVN0YXRlUmVxdWVzdBIdCgZoZWFkZXIYASABKAsyDS5idWdsZS5IZWFkZXIiSwoUR2V0U3BhbVN0YXRlUmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMSIzChJHZXRVUkxTdGF0ZVJlcXVlc3QSHQoGaGVhZGVyGAEgASgLMg0uYnVnbGUuSGVhZGVyIkoKE0dldFVSTFN0YXRlUmVzcG9uc2USMwoGaGVhZGVyGAEgASgLMiMuYnVnbGUuTV9BY2tNZXNzYWdlc1Jlc3BvbnNlX2ZpZWxkMWIGcHJvdG8z", [file_bugle]);
 
 /**
- * _.tbc  [stub]
+ * _.qac  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message abuse.GetSpamStateRequest
@@ -57,7 +57,7 @@ export const GetSpamStateRequestSchema: GenMessage<GetSpamStateRequest> = /*@__P
   messageDesc(file_abuse, 0);
 
 /**
- * _.u6  [stub]
+ * _.ZY  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message abuse.GetSpamStateResponse
@@ -79,7 +79,7 @@ export const GetSpamStateResponseSchema: GenMessage<GetSpamStateResponse> = /*@_
   messageDesc(file_abuse, 1);
 
 /**
- * _.ubc  [stub]
+ * _.rac  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message abuse.GetURLStateRequest
@@ -103,7 +103,7 @@ export const GetURLStateRequestSchema: GenMessage<GetURLStateRequest> = /*@__PUR
   messageDesc(file_abuse, 2);
 
 /**
- * _.v6  [stub]
+ * _.$Y  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message abuse.GetURLStateResponse

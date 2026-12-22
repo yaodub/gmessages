@@ -65,6 +65,10 @@ export type { DeathReason, RotationEvent, RotationOutcome } from "./session/sess
 // that wants to drive the sequence itself.
 export { pairFromCookies, sessionFromPairing } from "./pairing/pair.js";
 export type { PairFromCookiesOptions, PairResult, VerificationPrompt } from "./pairing/pair.js";
+// What `onAttestationRequired` resolves with: an attestation a person minted in their own browser.
+export { parseBrowserAttestation, AttestationFormatError } from "./pairing/attestation.js";
+export type { BrowserAttestation, BrowserClientHints } from "./pairing/attestation.js";
+export { BROWSER_ATTESTATION_PAGE_URL, BROWSER_ATTESTATION_SCRIPT } from "./pairing/mint-script.js";
 export { PairingError, UnsupportedVerificationRevisionError } from "./pairing/request.js";
 export type { PairingErrorDetails, PairingFailureReason } from "./pairing/request.js";
 

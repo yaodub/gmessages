@@ -10,6 +10,10 @@ import { GmessagesError } from "../errors.js";
 import { encodeClientVersion } from "../session/codecs.js";
 import { RELAY_NETWORK } from "../session/transport.js";
 import type { JsonValue } from "../codec/json.js";
+import { encodeAttestation, type BrowserAttestation } from "./attestation.js";
+import { readOwnDevice, readPhoneRegistrationId, type DeviceIdentity } from "./registrations.js";
+
+export type { DeviceIdentity } from "./registrations.js";
 
 /** A `SignInGaia` response that refuses the cookies or arrives in a shape this client cannot read. */
 export class SignInError extends GmessagesError {
@@ -19,17 +23,17 @@ export class SignInError extends GmessagesError {
   }
 }
 
-// Field numbers, each from the setter Google's own client calls in `UYa`. Constants rather than
+// Field numbers, each from the setter Google's own client calls in `sdb`. Constants rather than
 // descriptor lookups because the recovered stub declares only `header` — there is nothing to look up.
 
-/** `(new QXa).Xc(b)` -> `_.U(this, 1, a)`. */
+/** `(new _.n9a).Hd(b)` -> `_.W(this, 1, a)`. */
 const REQUEST_HEADER_FIELD = 1;
-/** `_.U(b, 2, c)` — the inner message carrying the device id. */
+/** `_.W(b, 2, c)` — the inner message carrying the device id. */
 const REQUEST_INNER_FIELD = 2;
 /**
- * `_.Vr(b, 3, a.mode)` — which of two sign-ins this is.
+ * `.Qw(a.mode)` -> `_.jq(this, 3, a)` — which of two sign-ins this is.
  *
- * Two callers exist and they pass different modes. `VYa` passes 1 and gets a DEVICE LIST back with no
+ * Two callers exist and they pass different modes. `vdb` passes 1 and gets a DEVICE LIST back with no
  * token; the registration service's own method passes 0 and gets the token. Measured 2026-08-06:
  *
  *   mode 1        -> response fields [1, 3]        header + device data, NO token
@@ -39,26 +43,32 @@ const REQUEST_INNER_FIELD = 2;
  * like a request with no mode at all.
  */
 const REQUEST_MODE_FIELD = 3;
-/** `_.p(b, 4, "GDitto")` — the same network string the header carries. */
+/** `_.n(b, 4, "GDitto")` — the same network string the header carries. */
 const REQUEST_NETWORK_FIELD = 4;
 
-/** `_.SC = _.p(a, 3, b)` on the auth header — the network discriminator. */
+/** `_.GA = _.n(a, 3, b)` on the auth header — the network discriminator. */
 const AUTH_HEADER_NETWORK_FIELD = 3;
-/** `LKa = _.U(a, 7, b)` — the client version submessage the live relay requires. */
+/** `_.IA = _.W(a, 7, b)` — the client version submessage the live relay requires. */
 const AUTH_HEADER_CONFIG_VERSION_FIELD = 7;
 
-/** `_.UKa = _.U(a, 1, b)` — the device id submessage. */
+/** `_.KA = _.W(a, 1, b)` — the device id submessage. */
 const INNER_DEVICE_ID_FIELD = 1;
-/** `_.qr(c, 36, a.loa)` — bytes, so pblite renders it base64. */
+/** `_.Wo(c, 36, a.Swa)` — bytes, so pblite renders it base64. */
 const INNER_NONCE_FIELD = 36;
 
-/** `_.QKa` builds `PKa` with `_.Vr(a, 1, 3)`; the 3 is unconditional. */
+/**
+ * `_.fq(f, 39, _.MA, c)` in `tdb` (the bundle, L62267) — the browser attestation. It shares a
+ * oneof with fields 7 and 35 (`_.MA = [7, 35, 39]`), neither of which this request sets.
+ */
+const INNER_ATTESTATION_FIELD = 39;
+
+/** `_.WUa` builds `VUa` with `_.jq(a, 1, 3)`; the 3 is unconditional. */
 const DEVICE_ID_TYPE_FIELD = 1;
 const DEVICE_ID_TYPE = 3;
-/** `_.p(b, 2, a)` in `y6a` — the `messages-web-<uuid>` string. */
+/** `_.XUa = _.n(a, 2, b)`, called in `Fdb` — the `messages-web-<uuid>` string. */
 const DEVICE_ID_VALUE_FIELD = 2;
 
-/** `Er` sets `_.iv(c, 3, b)` on `yza`; the other three fields stay unset. */
+/** `Ks` sets `_.Ps(c, 3, b)` on `uLa`; the other three fields stay unset. */
 const NONCE_BYTES_FIELD = 3;
 
 /** The mode that mints a token. Zero, so it is left off the wire entirely. */
@@ -71,7 +81,7 @@ export const SIGN_IN_MODE_DEVICE_LIST = 1;
 export const SIGN_IN_NONCE_BYTES = 32;
 
 /**
- * A bytes field carrying text, called `nh` in the client.
+ * A bytes field carrying text, called `Cj` in the client.
  *
  * NOT the pairing destination, though it looks like one and the client does thread it through the
  * pairing call. Sending it as the destination was measured returning HTTP 404 "Requested entity was
@@ -79,30 +89,9 @@ export const SIGN_IN_NONCE_BYTES = 32;
  */
 const RESPONSE_BROWSER_UUID_FIELD = 2;
 
-/** `_.T(this, _.tD, 3)` via the response's `dM()` accessor. */
+/** `_.V(this, _.gB, 3)` via the response's `jR()` accessor. */
 const RESPONSE_DEVICE_DATA_FIELD = 3;
 
-/** Inside the device data: a wrapper whose field 1 is THIS client's own device record. */
-const DEVICE_DATA_SELF_FIELD = 1;
-/** Inside the device data: the registration list. One entry is the phone. */
-const DEVICE_DATA_REGISTRATIONS_FIELD = 2;
-
-/** Inside a device record: `{1: type, 2: sourceId, 3: network}`. */
-const DEVICE_TYPE_FIELD = 1;
-const DEVICE_SOURCE_ID_FIELD = 2;
-const DEVICE_NETWORK_FIELD = 3;
-
-/** Inside a registration entry: a `pblite_binary` id, and the role marker. */
-const REGISTRATION_ID_FIELD = 1;
-const REGISTRATION_ROLE_FIELD = 4;
-
-/**
- * The role marker that identifies the PHONE among the account's registrations.
- *
- * Measured 2026-08-06 on a live account: of 32 registrations, exactly one carried 1 and the other 31
- * carried 6. Pairing addressed to that one succeeded; nothing else did.
- */
-const REGISTRATION_ROLE_PHONE = 1;
 /** The response's token submessage, same shape `RegisterRefresh` returns. */
 const RESPONSE_TOKEN_FIELD = 4;
 const TOKEN_PAYLOAD_FIELD = 1;
@@ -165,6 +154,12 @@ export interface SignInRequestInit {
   readonly network?: string;
   /** Defaults to the token mode. See `REQUEST_MODE_FIELD`. */
   readonly mode?: number;
+  /**
+   * A browser attestation to carry at inner field 39, and whether this request answers a challenge.
+   * Absent, the field is left off — which is also what Google's client sends when its own BotGuard run
+   * fails.
+   */
+  readonly attestation?: { readonly value: BrowserAttestation; readonly retry: boolean };
 }
 
 /** The `SignInGaia` request body, ready to POST. */
@@ -180,7 +175,7 @@ export function buildSignInGaiaRequest(init: SignInRequestInit): string {
   //   header [network, configVersion]      -> HTTP 200
   //   header [requestId, network, version] -> HTTP 200
   //
-  // Google's own builder (`UYa`) sets NEITHER, and a differential against it therefore argued for
+  // Google's own builder (`sdb`) sets NEITHER, and a differential against it therefore argued for
   // omitting this — which is exactly what produced the 400. Something downstream of that builder
   // supplies the version before the bytes leave the browser. The lesson is narrow and worth keeping:
   // matching a builder is not the same as matching the wire, and only the wire answers.
@@ -196,6 +191,9 @@ export function buildSignInGaiaRequest(init: SignInRequestInit): string {
         envelope([
           [INNER_DEVICE_ID_FIELD, createDeviceId(init.deviceUuid)],
           [INNER_NONCE_FIELD, encodeSignInNonce(init.nonce)],
+          ...(init.attestation
+            ? [[INNER_ATTESTATION_FIELD, encodeAttestation(init.attestation.value, init.attestation.retry)] as const]
+            : []),
         ]),
       ],
       // A zero mode is a proto3 default that Google's own serializer drops, so it is left out rather
@@ -237,13 +235,6 @@ export interface SignInResult {
   readonly phoneRegistrationId: string | null;
 }
 
-/** A relay device identity: `{type, sourceId, network}`. */
-export interface DeviceIdentity {
-  readonly type: number;
-  readonly sourceId: string;
-  readonly network: string;
-}
-
 /**
  * The mobile identity a pairing request must carry, derived from this client's own device.
  *
@@ -261,55 +252,9 @@ export function mobileIdentity(own: DeviceIdentity): DeviceIdentity {
  *
  * A missing token throws rather than resolving with an empty one. An empty credential authenticates as
  * nobody while passing every later presence check, so it fails here instead of at the next request —
- * the same rule `parseRefreshResponse` applies.
+ * the same rule `parseRefreshResponse` applies. Which registration is the phone is decided in
+ * registrations.ts.
  */
-/** A pblite bytes field arrives base64; a `pblite_binary` one carries text inside those bytes. */
-function decodeBinaryText(slot: JsonValue | undefined): string | null {
-  if (typeof slot !== "string" || slot === "") return null;
-  const decoded = Buffer.from(slot, "base64").toString("utf8");
-  // A round trip proves it really was base64 rather than a value that merely survived decoding. These
-  // are opaque identifiers, so a silently mangled one would be sent and simply never arrive.
-  return Buffer.from(decoded, "utf8").toString("base64") === slot ? decoded : slot;
-}
-
-/** This client's own device record, from the wrapper at the head of the device data. */
-function readOwnDevice(deviceData: JsonValue | undefined): DeviceIdentity | null {
-  if (!Array.isArray(deviceData)) return null;
-  const wrapper = deviceData[DEVICE_DATA_SELF_FIELD - 1];
-  if (!Array.isArray(wrapper)) return null;
-  const record = wrapper[0];
-  if (!Array.isArray(record)) return null;
-  const type = record[DEVICE_TYPE_FIELD - 1];
-  const sourceId = record[DEVICE_SOURCE_ID_FIELD - 1];
-  const network = record[DEVICE_NETWORK_FIELD - 1];
-  if (typeof sourceId !== "string" || sourceId === "") return null;
-  return {
-    type: typeof type === "number" ? type : Number(type ?? 0),
-    sourceId,
-    network: typeof network === "string" ? network : "",
-  };
-}
-
-/**
- * The phone's registration id, or null when the account has none registered.
- *
- * Null is a real answer and not a failure: an account whose pairing was revoked reports no phone, and
- * the right response is to stop rather than to address a request at whatever else is in the list.
- */
-function readPhoneRegistrationId(deviceData: JsonValue | undefined): string | null {
-  if (!Array.isArray(deviceData)) return null;
-  const registrations = deviceData[DEVICE_DATA_REGISTRATIONS_FIELD - 1];
-  if (!Array.isArray(registrations)) return null;
-  for (const entry of registrations) {
-    if (!Array.isArray(entry)) continue;
-    if (Number(entry[REGISTRATION_ROLE_FIELD - 1]) !== REGISTRATION_ROLE_PHONE) continue;
-    const id = decodeBinaryText(entry[REGISTRATION_ID_FIELD - 1]);
-    if (id) return id;
-  }
-  return null;
-}
-
-/** Read a `SignInGaia` pblite body into a {@link SignInResult}, throwing {@link SignInError} on refusal. */
 export function parseSignInGaiaResponse(body: readonly JsonValue[]): SignInResult {
   const tokenSlot = body[RESPONSE_TOKEN_FIELD - 1];
   if (!Array.isArray(tokenSlot)) {

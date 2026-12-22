@@ -34,6 +34,16 @@ export {
   SIGN_IN_NONCE_BYTES,
 } from "./sign-in.js";
 export type { DeviceIdentity, SignInRequestInit, SignInResult } from "./sign-in.js";
+// The browser attestation sign-in can be challenged for. Carried, never produced: see attestation.ts.
+export {
+  attestationHeaders,
+  encodeAttestation,
+  parseBrowserAttestation,
+  AttestationFormatError,
+} from "./attestation.js";
+export type { BrowserAttestation, BrowserClientHints } from "./attestation.js";
+// The script a person runs in their own browser to mint one, and the page to run it on.
+export { BROWSER_ATTESTATION_PAGE_URL, BROWSER_ATTESTATION_SCRIPT } from "./mint-script.js";
 export { pairFromCookies, sessionFromPairing } from "./pair.js";
 export type { PairFromCookiesOptions, PairResult, VerificationPrompt } from "./pair.js";
 export {

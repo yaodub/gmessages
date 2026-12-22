@@ -73,22 +73,26 @@ export interface PairingRequestInit {
   readonly attestationRevision?: number;
 }
 
-/** The verification-code version this client proposes. Pinned to 1, like {@link PROPOSED_KEY_DERIVATION_VERSION}. */
-export const PROPOSED_VERIFICATION_CODE_VERSION = 1;
+/**
+ * The verification-code revision this client proposes on init (field 5), and the highest it accepts back.
+ * Google's client proposes a fixed 2 (`mLa`, the bundle, L23185-23187) and refuses anything higher from the
+ * init reply (`Zdb`, the bundle, L62760-62764). The relay may confirm a lower one, and 0, 1 and 2 each select
+ * their own emoji table (see `emoji-table.ts`), so this must not exceed the revisions that file carries.
+ */
+export const PROPOSED_VERIFICATION_CODE_VERSION = 2;
 /** The key-derivation version this client proposes. Pinned to 1; v1 is HKDF over the handshake's next key. */
 export const PROPOSED_KEY_DERIVATION_VERSION = 1;
 /**
  * The client-attestation revision this client proposes on init (field 7), and the highest it accepts back.
- * Google's client proposes 0 and refuses anything higher from the init reply (`U6a`, the bundle, L59784; `Teb`
- * in 20261201). A 0 is the protobuf default, so the proposal is invisible on the wire, as Google's is.
+ * Google's client proposes 0 and refuses anything higher from the init reply (`aeb`, the bundle, L62770). A 0 is the protobuf default, so the proposal is invisible on the wire, as Google's is.
  */
 export const SUPPORTED_ATTESTATION_REVISION = 0;
 
 /**
  * The client attestation for revision 0, sent at field 8 of the pairing FINISH request.
  *
- * Google's own client sends this fixed sentence (`V6a`, the bundle, L59789-59803; unchanged in 20261201, where
- * the flag gate `FUroQb` was removed and it is always sent). Since late August 2026 the relay refuses a finish
+ * Google's own client sends this fixed sentence (`beb`, the bundle, L62775-62789). It was behind a page flag until
+ * December 2026 and is now always sent. Since late August 2026 the relay refuses a finish
  * without it: status 3, detail 32. It is a notice, not a credential. Sending it means the client states, as
  * Google's own client does, that use of this undocumented API without express authorization is prohibited by
  * the Google API Terms of Service. The library sends it because pairing cannot complete without it. See
@@ -147,7 +151,7 @@ export interface PairingInitResponse {
 /**
  * Why a pairing failed, as far as the relay said.
  *
- * The named reasons are the ones Google's own client distinguishes (`R6a`, the bundle, L59756-59773):
+ * The named reasons are the ones Google's own client distinguishes (`Ydb`, the bundle, L62742-62759):
  * the phone's error detail 5 is a wrong verification code chosen on the handset, 7 is a cancel on the
  * handset, 2, 3 and 6 are all a timeout, and 32, 33 and 35 are the relay refusing the pairing over a
  * client attestation — none supplied, one that did not match, or a revision above what the client
@@ -187,8 +191,8 @@ export class PairingError extends GmessagesError {
 /**
  * The relay confirmed a verification-code table revision this build does not describe.
  *
- * Thrown BEFORE any code is shown, which is what Google's own client does (`S6a`, the bundle,
- * 59774-59778: clamp to 1, throw if it was higher). Continuing was the alternative — show the numeric
+ * Thrown BEFORE any code is shown, which is what Google's own client does (`Zdb`, the bundle,
+ * L62760-62764: clamp to 2, throw if it was higher). Continuing was the alternative — show the numeric
  * code and hope — but no handset has ever been observed showing the numeric form, so a pairing that
  * continued past this point would be one the person could not confirm. The fix is a newer build of this
  * library carrying the revision, not a retry.
@@ -204,7 +208,7 @@ export class UnsupportedVerificationRevisionError extends PairingError {
 }
 
 /**
- * Google's error-detail switch (`R6a`, the bundle, L59756-59773), applied on both legs as Google's
+ * Google's error-detail switch (`Ydb`, the bundle, L62742-62759), applied on both legs as Google's
  * client applies it to the init and the finish reply. Detail 32, 33 and 35 are new in the 2026-09-18
  * build.
  */
@@ -290,11 +294,12 @@ export function checkPairingResponse(
 /**
  * Refuse a negotiated version this build cannot honour, on the INIT reply and before any code is shown.
  *
- * Google's own client clamps both confirmed versions to 1 and throws if either was higher (`S6a`/`T6a`,
- * the bundle, 59774-59783), read straight off the init response (59943-59944). The point of doing it
- * here rather than where each version is consumed: the verification-code version is consumed when the
- * code is rendered and the key-derivation version only AFTER finish — after the person has confirmed on
- * the phone. Failing there turns a version gap into a pairing the handset believes succeeded.
+ * Google's own client clamps the confirmed verification-code revision to 2 and the key-derivation version
+ * to 1, and throws if either was higher (`Zdb`/`$db`, the bundle, L62760-62769), read straight off the init
+ * response (L62926-62927). The point of doing it here rather than where each version is consumed: the
+ * verification-code version is consumed when the code is rendered and the key-derivation version only
+ * AFTER finish — after the person has confirmed on the phone. Failing there turns a version gap into a
+ * pairing the handset believes succeeded.
  */
 export function checkNegotiatedVersions(response: {
   verificationCodeVersion: number;
@@ -313,7 +318,7 @@ export function checkNegotiatedVersions(response: {
   }
   const attestationRevision = response.attestationRevision ?? 0;
   if (attestationRevision > SUPPORTED_ATTESTATION_REVISION) {
-    // Google's `U6a` throws here too, and reports it as detail 35. There is no attestation to send for an
+    // Google's `aeb` throws here too, and reports it as detail 35. There is no attestation to send for an
     // unknown revision, and sending none earns detail 32 after the person has confirmed.
     throw new PairingError(
       `pairing init: the relay confirmed client-attestation revision ${attestationRevision}, and this ` +

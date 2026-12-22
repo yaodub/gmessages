@@ -1,4 +1,4 @@
-// Verifies. The suite opens with the end-to-end check because it is the entry's
+// The suite opens with the end-to-end check because it is the
 // falsifier: every other test could pass against a dispatcher wired to stub decoders that never
 // touch a real descriptor. Payloads here are built with Google's own generated schemas, serialized,
 // framed as a real stream body, and pushed through the framer, so what is asserted at the far end
@@ -134,7 +134,7 @@ describe("the full path: stream bytes to a typed event", () => {
     await h.stream(streamBody([dataBlock(envelopeJson({ requestId: "sess-1", action: PUSH_ACTION, payload }))]));
 
     const event = only(h.events, "push");
-    // The assertion the entry exists for: the oneof case discriminates, and the domain message
+    // The central assertion: the oneof case discriminates, and the domain message
     // inside it came back field for field, through framing, pblite, binary and the oneof.
     expect(event.update.case).toBe("message");
     if (event.update.case !== "message") throw new Error("unreachable");

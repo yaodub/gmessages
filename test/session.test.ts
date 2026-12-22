@@ -1,5 +1,5 @@
 // Offline: injected transport, clock, rotator and store, no real I/O and no
-// real timers. Three suites exist to pin facts the earlier trees got wrong. The 90% arm point and
+// real timers. Three suites pin facts that are easy to get wrong. The 90% arm point and
 // the 95% gate are asserted at exact values and on both sides of the boundary, so a fixed buffer
 // fails them; absent token data must reject and leave no lifetime behind, so a 24h default fails
 // too; and the rotator must have cycled once by the time connect resolves.
@@ -341,7 +341,7 @@ describe("connect", () => {
     expect(h.clock.pending).toBe(0);
   });
 
-  test("state without pairing is refused: pairing is 007's to establish, not ours to invent", async () => {
+  test("state without pairing is refused: pairing is established by pairing, not invented here", async () => {
     const h = harness({ pairing: null });
     await expect(Session.connect(h.options)).rejects.toBeInstanceOf(NotPairedError);
     expect(h.probeCalls).toHaveLength(0);
@@ -393,7 +393,7 @@ describe("the rotator starts with the session", () => {
 
   test("an advanced outcome is REPORTED but not persisted here — the sink owns that", async () => {
     // Inverted deliberately. This test previously asserted the session writes outcome.jar, which
-    // made the session a SECOND writer over one rotation response:  puts absorption
+    // made the session a SECOND writer over one rotation response: absorption sits
     // at the transport chokepoint, which already persists through onJarUpdate. The two converge
     // whenever one request is in flight, so the duplicate looked correct and hid a real race.
     const rotated = jar("rotated");
@@ -799,7 +799,7 @@ describe("dying mid-stream", () => {
   });
 
   test("a fatal 401 from the loop is `jar-dead`: it already survived the refresh-and-rebind", async () => {
-    // The loop spends one forced refresh on UNAUTHENTICATED before it gives up , so a
+    // The loop spends one forced refresh on UNAUTHENTICATED before it gives up, so a
     // 401 that still reaches here means the credentials are finished. Reporting it as `stream-fatal`
     // hid the one verdict a supervisor keys on to prompt a re-import.
     const h = harness();

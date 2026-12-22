@@ -1,4 +1,4 @@
-// The five seams left injected, checked against Google's own client..
+// The five seams left injected, checked against Google's own client.
 //
 // Two oracle directions, because the two halves fail differently.
 //
@@ -114,8 +114,8 @@ function bundle(): Bundle {
     setBytes(h, 6, TOKEN_BYTES);
     // `SRa` is `_.U(a, 7, b)`: field 7 is a submessage — but NOT an empty one. This builder set it
     // to `new InnerClass` (an empty `_.dz`) until the live relay refuted that: an empty version is
-    // HTTP 501, a populated one is 200. That empty submessage was
-    // an oracle fed the codec its own wrong answer — a differential is only as good as the
+    // HTTP 501, a populated one is 200. With that empty submessage
+    // the oracle fed the codec its own wrong answer — a differential is only as good as the
     // independence of the side it compares against, and both sides agreed on a shape the relay
     // rejects. `Xi` mints field 7 from `TACHYON_CLIENT_INFO`, which `_.UC` (the bundle) builds
     // on `LRa` as `_.lo(b, 3/4/5, version triple)` and `_.ko(b, 7/9, constants)`. Build it the same
@@ -141,12 +141,12 @@ function bundle(): Bundle {
       const resume = new ResumeClass();
       setInt64(resume, 1, startMicros);
       setMessage(request, 4, resume);
-      return request.serialize();
+      return request[S.jsonSerializeMethod]();
     },
     ackRequest(ids: readonly string[]): string {
       const request = buildAck([...ids]);
       setHeader(request, header());
-      return request.serialize();
+      return request[S.jsonSerializeMethod]();
     },
     refreshRequest(signature: Uint8Array): string {
       const request = new RefreshRequestClass();
@@ -161,7 +161,7 @@ function bundle(): Bundle {
       setString(inner, 5, "");
       setMessage(request, 13, inner);
       setEnum(request, 16, 2);
-      return request.serialize();
+      return request[S.jsonSerializeMethod]();
     },
     refreshResponse(array: unknown[]) {
       // Deep-cloned: Google's kernel takes ownership of a nested array it reads and stamps its own
@@ -209,15 +209,14 @@ describe("the auth header on the pblite wire", () => {
     expect((field7 as unknown[]).length).toBeGreaterThan(0);
   });
 
-  test("refuses a config version it cannot render rather than base64ing it", () => {
+  test("renders a config version as a nested array, never a base64 string", () => {
     const withVersion = create(AuthHeaderSchema, {
       requestId: REQUEST_ID,
       network: NETWORK,
       tachyonAuthToken: TOKEN_BYTES,
     });
-    // Was: a populated configVersion THREW, because measured.proto declared field 7 as bytes and a
-    // populated version could not be expressed.  fixed the declaration, so the value
-    // now rides correctly and the throw is gone. What this protects is unchanged: field 7 reaches
+    // measured.proto declares field 7 as a submessage, so a populated configVersion rides correctly
+    // and nothing throws. What this protects: field 7 reaches
     // the wire as a nested ARRAY, never a base64 string.
     expect(Array.isArray(encodeAuthHeader(withVersion)[6])).toBe(true);
   });
@@ -282,7 +281,7 @@ describe("buildReceiveRequest", () => {
 
   test("refuses to build a poll with no token", () => {
     const empty = create(AuthHeaderSchema, { requestId: REQUEST_ID, network: NETWORK });
-    // the `createAuthHeader` refuses to mint one; this is the second line, at the envelope.
+    // `createAuthHeader` refuses to mint one; this is the second line, at the envelope.
     expect(parseLossless(buildReceiveRequest(empty, { nowMs: NOW_MS }))).not.toContainEqual(
       expect.arrayContaining([TOKEN_B64]),
     );
@@ -441,7 +440,7 @@ describe("parseRefreshResponse", () => {
   });
 
   test("the TTL is microseconds, not milliseconds", () => {
-    // divides by 1000 to get milliseconds. A day is 86_400_000_000us, and reading it as ms
+    // The TTL is divided by 1000 to get milliseconds. A day is 86_400_000_000us, and reading it as ms
     // would arm the refresh timer 1000x late — invisible until the session 401s.
     const parsed = parseRefreshResponse(parseLossless(JSON.stringify(tokenResponse())) as never);
     if (parsed.kind !== "token") throw new Error("unreachable");
@@ -528,8 +527,7 @@ describe("parseConfigIdentity", () => {
   });
 
   test("a parsed ARRAY with no address is ALIVE — it is the config body", () => {
-    // INVERTED 2026-08-05. These two asserted that a config-shaped body with no email means "dead",
-    // and that belief is what made this library refuse to connect to a healthy session: the LIVE
+    // Measured 2026-08-05: a config-shaped body with no email does not mean "dead". The LIVE
     // `/web/config` body is exactly this shape — a date, a build label, flag pairs — and it contains
     // no "@" anywhere. The signed-OUT response is a 1.2MB HTML shell that does not parse at all.
     // So a parsed array is proof of a live origin session, and its label is returned as the identity.
@@ -556,8 +554,7 @@ describe("parseConfigIdentity", () => {
   });
 
   test("falls back to a raw scan when the body will not parse, biasing toward alive", () => {
-    // 017: a locally invented failure reads to as weather and walks the backoff ladder
-    // forever. A false "dead" kills a working session; a false "alive" degrades to the real 401.
+    // A false "dead" kills a working session; a false "alive" degrades to the real 401.
     expect(parseConfigIdentity('<html>account someone@example.com</html>')).toBe("someone@example.com");
     expect(parseConfigIdentity("<html>signed out</html>")).toBeNull();
   });
@@ -587,7 +584,7 @@ describe("decodeAuthToken", () => {
   });
 });
 
-describe("019's seams", () => {
+describe("the adapter's codec seams", () => {
   test("the five codecs satisfy AdapterCodecs", () => {
     // A compile-time check that outlives any assertion: if the interface moves, tsc fails here.
     const codecs: AdapterCodecs = {

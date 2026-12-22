@@ -82,7 +82,7 @@ function fakeDispatcher(replies: Uint8Array[] = [new Uint8Array([])]) {
   const sent: Uint8Array[] = [];
   const dispatcher = new OperationDispatcher({
     auth: async () => createMsg(AuthHeaderSchema, { requestId: "r", network: "GDitto" }),
-    //: a data-plane action without a device identity is refused before the wire.
+    // A data-plane action without a device identity is refused before the wire.
     device: () => ({ userId: "16", sourceId: "fake@example.com", network: "GDitto" }),
     sessionId: "s",
     newRequestId: () => "req-1",

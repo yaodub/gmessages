@@ -1,8 +1,8 @@
 // @protocol  generated from Google's client — DO NOT EDIT
 //
-// Source: build/union-20260918.json (descriptors + accessors recovered from the web bundle)
-// Names:  gm/overlay/names-20260918.json
-// Regenerate: node tools/gen-protocol.js --union=build/union-20260918.json --codecs=build/codecs-20260918.json --overlay=gm/overlay/names-20260918.json
+// Source: build/union-20261218.json (descriptors + accessors recovered from the web bundle)
+// Names:  gm/overlay/names-20261218.json
+// Regenerate: node tools/gen-protocol.js --union=build/union-20261218.json --codecs=build/codecs-20261218.json --overlay=gm/overlay/names-20261218.json
 //
 // Field numbers, wire types and oneof grouping are read off descriptor arrays Google's own
 // protobuf compiler emitted. Message and field NAMES are a separate question: each carries
@@ -31,7 +31,7 @@ export const file_people: GenFile = /*@__PURE__*/
   fileDesc("CgxwZW9wbGUucHJvdG8SBnBlb3BsZSIjChBHZXRQZW9wbGVSZXF1ZXN0Eg8KB2NvbnRleHQYBCABKAxiBnByb3RvMw");
 
 /**
- * _.bWb  [stub]
+ * PBc  [stub]
  * Structure from accessor call sites; no generated descriptor was bound.
  *
  * @generated from message people.GetPeopleRequest

@@ -136,9 +136,9 @@ describe("the two-step flow", () => {
 });
 
 describe("Chrome header set", () => {
-  // The working reproduction sends curl_cffi impersonate="chrome", which supplies Chrome's whole
+  // The measured request shape came from curl_cffi impersonate="chrome", which supplies Chrome's whole
   // header block. An earlier GET sent only two. These assert the full set is now present — the one
-  // difference Node CAN close from userspace. Order on the wire is undici's to decide, so this client assert
+  // difference Node CAN close from userspace. Order on the wire is undici's to decide, so this client asserts
   // presence, not sequence; wire order and TLS/JA3 are the residual differences below the fetch API.
   const chromeGetHeaders = [
     "sec-ch-ua",

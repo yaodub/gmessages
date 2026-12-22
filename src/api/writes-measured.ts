@@ -25,10 +25,10 @@ export function buildDeletePlaintext(messageId: string): Uint8Array {
   return toBinary(DeleteMessageRequestSchema, create(DeleteMessageRequestSchema, { messageId }));
 }
 
-/** What DELETE_MESSAGE answered: `{2: bool success}` (`Oua = [0, 1, _.Hv]`, the bundle). */
+/** What DELETE_MESSAGE answered: `{2: bool success}` (`AGa = [0, 1, _.pt]`, the bundle). */
 export interface DeleteResult {
   readonly raw: Uint8Array;
-  /** Field 2, read as `_.bt(a, 2) ? 1 : 2` (`the bundle, L58630`). */
+  /** Field 2, read as `_.Uq(a, 2) ? 1 : 2` (`the bundle, L60427`). */
   readonly success: boolean;
 }
 
@@ -62,9 +62,9 @@ export function buildFullSizeMediaPlaintext(messageId: string, partId: string): 
   );
 }
 
-/** `NotifyActivityRequest` field 2: the browser is present. `kya(1)`, `the bundle, L58790`. */
+/** `NotifyActivityRequest` field 2: the browser is present. `kKa(1)`, `the bundle, L60568`. */
 export const ACTIVITY_ACTIVE = 1;
-/** Field 2: the browser is gone. `kya(2)`, `the bundle, L58802`. */
+/** Field 2: the browser is gone. `kKa(2)`, `the bundle, L60580`. */
 export const ACTIVITY_INACTIVE = 2;
 
 /**
@@ -73,10 +73,10 @@ export const ACTIVITY_INACTIVE = 2;
  * Ten generated messages match `{2: varint}` and nothing distinguishes them, so this shape comes from a
  * capture rather than from a guess at which placeholder it is. Field 2 is an ENUM — 1 active, 2
  * inactive — not a bool: an earlier bool declaration encoded "inactive" as an EMPTY payload, because
- * proto3 drops a false. Google's builder is `_.Vr(b, 2, a)`, the enum setter (`the bundle, L17893-17896`).
+ * proto3 drops a false. Google's builder is `_.jq(b, 2, a)`, the enum setter (`the bundle, L22890-22893`).
  *
- * The inactive notice also carries a bool at field 3 (`_.vs(b, 3, a.XW)`, `the bundle, L58803`) taken from the
- * tab-close activity's `XW` flag (`the bundle, L52594`). The bundle does not name it, so it is exposed by number
+ * The inactive notice also carries a bool at field 3 (`_.lq(b, 3, a.Y0)`, `the bundle, L60581`) taken from the
+ * tab-close activity's `Y0` flag (`the bundle, L50306`). The bundle does not name it, so it is exposed by number
  * and sent only when the caller sets it — a false is dropped by proto3 exactly as Google's is.
  *
  * This is what the web client sends to say the browser is present. Harmless in itself, and it does
@@ -95,7 +95,7 @@ export function buildActivityPlaintext(active: boolean, options: { readonly f3?:
 /**
  * Tell the relay the browser is present or gone — what the web client emits on focus changes.
  *
- * ONE-WAY: Google issues action 22 with no response parser (`the bundle, L58791-58797`, `58804-58810`), so no
+ * ONE-WAY: Google issues action 22 with no response parser (`the bundle, L60569-60575`, `60582-60588`), so no
  * waiter is registered and the ack is the completion. Whether a reply ever comes back is unmeasured.
  * Google only sends this while its session is ACTIVE; that gate is the caller's.
  */

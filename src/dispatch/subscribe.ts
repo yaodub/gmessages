@@ -16,30 +16,30 @@ export class SubscribeError extends GmessagesError {
 // most of these have no descriptor to look up, and the oracle differential in test/subscribe.test.ts
 // fails loudly if Google's own output moves.
 
-/** `Fc: 16`, `the bundle`; `operations.ts` ACTION_16. SUBSCRIBE / SetActiveSession. */
+/** `Pc: 16`, `the bundle`; `operations.ts` ACTION_16. SUBSCRIBE / SetActiveSession. */
 export const GET_UPDATES_ACTION = 16;
-/** `_.pD(…, 19)`, `the bundle` — bugleRoute 19 is DataEvent. */
+/** `_.dB(…, 19)`, `the bundle` — bugleRoute 19 is DataEvent. */
 export const BUGLE_ROUTE_DATA_EVENT = 19;
 
-// `OutgoingRPCData`'s field NUMBERS are the generated `M_gAaSchema`'s (descriptor `_.Xua`,
+// `OutgoingRPCData`'s field NUMBERS are the generated `M_gAaSchema`'s (descriptor `_.NGa`,
 // `the bundle`), verified against Google by descriptor-oracle.test.ts — its `f1/f2/f5/f6` ARE fields
 // 1/2/5/6. This module owns only the SEMANTIC assignment, and cites it at the `create()` call below:
-// requestId -> f1 (`Tua = _.p(b,1,a)`, `the bundle`), action -> f2 (`Uua = _.Vr(a,2,b)`,
-// `the bundle`), encrypted payload -> f5 (`_.iv(l,5,h)`, `the bundle`), sessionID -> f6
-// (`Wua = _.p(a,6,b)`, `the bundle`). No standalone field constants here: they would restate the
+// requestId -> f1 (`JGa = _.n(b,1,a)`, `the bundle`), action -> f2 (`KGa = _.jq(a,2,b)`,
+// `the bundle`), encrypted payload -> f5 (`_.Ps(l,5,h)`, `the bundle`), sessionID -> f6
+// (`MGa = _.n(a,6,b)`, `the bundle`). No standalone field constants here: they would restate the
 // schema and, being unread, could drift from it without a test noticing.
 
-/** `_.oD = _.p(a, 1, b)`, `the bundle`. requestId string; the session id for this call. */
+/** `_.tVa = _.n(a, 1, b)`, `the bundle`. requestId string; the session id for this call. */
 const ENVELOPE_REQUEST_ID_FIELD = 1;
-/** `_.pD = _.Vr(a, 2, b)`, `the bundle`. bugleRoute enum. */
+/** `_.dB = _.jq(a, 2, b)`, `the bundle`. bugleRoute enum. */
 const ENVELOPE_ROUTE_FIELD = 2;
-/** `setMessage = _.iv(this, 12, a)`, `the bundle`. The binary OutgoingRPCData, carried as bytes. */
+/** `setMessage = _.Ps(this, 12, a)`, `the bundle`. The binary OutgoingRPCData, carried as bytes. */
 const ENVELOPE_MESSAGE_FIELD = 12;
-/** `sLa = _.U(a, 23, b)`, `the bundle`. Routing submessage `qLa`. */
+/** `uVa = _.W(a, 23, b)`, `the bundle`. Routing submessage `rVa`. */
 const ENVELOPE_ROUTING_FIELD = 23;
 /**
- * `_.Vr(d, 5, e)`, `the bundle, L45191`: the ack-class marker on the OUTER Tachyon envelope (`_.qD`), not on
- * `OutgoingRPCData`. Google writes 0 for every action and 2 for typing (`dH: 2`, `the bundle, L59071`), and its
+ * `_.jq(d, 5, e)`, `the bundle, L61346`: the ack-class marker on the OUTER Tachyon envelope (`_.eB`), not on
+ * `OutgoingRPCData`. Google writes 0 for every action and 2 for typing (`HL: 2`, `the bundle, L60849`), and its
  * inbound ack filter skips envelopes whose field 5 is 2 or 5 (confirmed in the bundle).
  */
 const ENVELOPE_ACK_CLASS_FIELD = 5;
@@ -81,12 +81,12 @@ const SEND_MESSAGE_TTL_FIELD = 5;
 /** Field 3 of `OutgoingRPCData`: the payload when it travels in the CLEAR. */
 const RPC_DATA_UNENCRYPTED_FIELD = 3;
 
-/** `setMessage = _.U(this, 2, a)`, `the bundle`. TachyonEnvelope submessage. */
+/** `setMessage = _.W(this, 2, a)`, `the bundle`. TachyonEnvelope submessage. */
 const SEND_MESSAGE_ENVELOPE_FIELD = 2;
-/** `Xc = _.U(this, 3, a)`, `the bundle`. The `_.TC` auth header, whose field 6 is the token. */
+/** `Hd = _.W(this, 3, a)`, `the bundle`. The `_.JA` auth header, whose field 6 is the token. */
 const SEND_MESSAGE_HEADER_FIELD = 3;
 
-/** `_.hv(b, 2, d)`, `the bundle`, int64; `Jwa = _.ue([0,1,_.Cv])`, `the bundle`. */
+/** `_.Os(b, 2, d)`, `the bundle`, int64; `EIa = _.de([0,1,_.kt])`, `the bundle`. */
 const PAYLOAD_TIME_FIELD = 2;
 
 /**
@@ -103,11 +103,11 @@ function pbliteEnvelope(entries: ReadonlyArray<readonly [number, unknown]>): unk
 }
 
 /**
- * The SUBSCRIBE payload plaintext, `Iwa{2: correctedNowMs}`, as binary protobuf.
+ * The SUBSCRIBE payload plaintext, `DIa{2: correctedNowMs}`, as binary protobuf.
  *
  * One int64 field at field 2 — `correctedNowMs` is server-corrected epoch MILLISECONDS
- * (`_.oG = jM + eX`, the bundle). Hand-rolled rather than routed through a schema because
- * `Iwa` recovers only as a placeholder; its byte-for-byte agreement with Google's own `Jwa`
+ * (`_.EH = pR + j1`, the bundle). Hand-rolled rather than routed through a schema because
+ * `DIa` recovers only as a placeholder; its byte-for-byte agreement with Google's own `EIa`
  * serializer is asserted in test/subscribe.test.ts.
  *
  * This is what the caller encrypts (the `PayloadCipher.encrypt`) to get the argument
@@ -130,15 +130,13 @@ export function buildGetUpdatesPlaintext(correctedNowMs: bigint): Uint8Array {
 
 export interface SubscribeInputs {
   /**
-   * The device identity, field 1. REQUIRED for the subscribe as of : the working
-   * client sends it on SUBSCRIBE too, and this library's subscribe had been answered HTTP 400 for its whole
-   * life without it. It was never noticed because the account was already subscribed by another
-   * client, so pushes arrived anyway and the failure looked like success.
+   * The device identity, field 1. Google's web client sets it on every SendMessage request, SUBSCRIBE
+   * included (`send`, the bundle, L62513-62517). Sent when the session carries one.
    */
   readonly device?: { readonly userId: string; readonly sourceId: string; readonly network: string };
   readonly destRegistrationId?: string;
   /**
-   * The relay auth header (`_.TC`), carrying the Tachyon token at field 6. Built by the caller, the
+   * The relay auth header (`_.JA`), carrying the Tachyon token at field 6. Built by the caller, the
    * same header the receive and refresh bodies carry. Its own field-1 requestId is a
    * per-request correlation id, independent of the session id.
    */
@@ -156,11 +154,11 @@ export interface SubscribeInputs {
 }
 
 /**
- * The outbound RPC envelope for SUBSCRIBE: `OutgoingRPCData` (`_.Sua`) as binary protobuf.
+ * The outbound RPC envelope: `OutgoingRPCData` (`_.IGa`) as binary protobuf.
  *
- * `requestId` (field 1) and `sessionID` (field 6) are both the session id, and the action (field 2)
- * is hard-wired to 16 — this builds one action, and OBSERVE-ONLY forbids the rest. Field 3 (`""`)
- * is a proto3 default Google's serializer drops, so it is left unset.
+ * `requestId` (field 1), the action (field 2) and `sessionID` (field 6) are the caller's. For
+ * SUBSCRIBE both ids are the session id and the action is 16. An empty payload is a proto3 default
+ * Google's serializer drops, so it is left unset.
  */
 function buildOutgoingRpcData(
   requestId: string,
@@ -171,7 +169,7 @@ function buildOutgoingRpcData(
   // Field 3 and field 5 are DIFFERENT SLOTS, and which one a payload goes in is not cosmetic: field 3 is
   // `unencryptedProtoData` and field 5 is `encryptedProtoData`. Plaintext written to field 5 is read by
   // the relay as ciphertext, so the POST is accepted, the payload decrypts to nothing, and the request
-  // silently never arrives. That failure mode cost a pairing attempt that answered 200 and did nothing.
+  // silently never arrives. Measured on a pairing attempt that answered 200 and did nothing.
   const slot = payload.encrypted ? "f5" : `f${RPC_DATA_UNENCRYPTED_FIELD}`;
   const message = create(M_gAaSchema, {
     f1: requestId, // requestId (the bundle) — the correlation id; === sessionId for SUBSCRIBE
@@ -185,9 +183,9 @@ function buildOutgoingRpcData(
 }
 
 /**
- * The `TachyonEnvelope` (`_.qD`) as a pblite array. Field 5 (ack-class) is written only when non-zero:
+ * The `TachyonEnvelope` (`_.eB`) as a pblite array. Field 5 (ack-class) is written only when non-zero:
  * Google sets it to 0 on every action but typing, and a proto3 enum default is dropped by its
- * serializer either way (`the bundle, L45191`). Field 12 carries the binary `OutgoingRPCData` as base64, the
+ * serializer either way (`the bundle, L61346`). Field 12 carries the binary `OutgoingRPCData` as base64, the
  * `binary_slot` shape one level down.
  */
 function buildTachyonEnvelope(
@@ -244,11 +242,11 @@ export interface RpcRequestInputs {
   readonly ttlMicros?: bigint;
   /**
    * The OUTER envelope's field 5, the ack-class marker. 0 (the default) is not written. Google sends 2
-   * on typing (action 12) and nothing else (`the bundle, L45191`, `59071`).
+   * on typing (action 12) and nothing else (`the bundle, L61346`, `60849`).
    */
   readonly ackClass?: number;
   /**
-   * The device identity, for the body's field 1. Optional: a session imported before has none,
+   * The device identity, for the body's field 1. Optional: a session file may carry none,
    * and the subscribe does not need one — but an active read does, and omitting it is what the relay
    * answers 400 to. A read path should refuse rather than send a body it knows is incomplete.
    */
@@ -262,7 +260,7 @@ export interface RpcRequestInputs {
  *
  * Generalises the envelope: same field layout, `action` and `requestId` now parameters rather
  * than hard-wired 16 / sessionId. The auth header rides at SendMessageRequest field 3; field 6's
- * absence is what the relay rejects (020, 013). Returns the body; it never sends, and it does not
+ * absence is what the relay rejects. Returns the body; it never sends, and it does not
  * gate — issuing a non-read action is the DISPATCHER's decision, not the builder's.
  */
 export function buildRpcRequestBody(inputs: RpcRequestInputs): string {
@@ -295,7 +293,7 @@ export function buildRpcRequestBody(inputs: RpcRequestInputs): string {
     [SEND_MESSAGE_HEADER_FIELD, encodeAuthHeader(auth)],
   ];
   if (inputs.device) {
-    // userId is a decimal STRING in because it can exceed 2^53; pblite carries an int64 as a
+    // userId is a decimal STRING in the session file because it can exceed 2^53; pblite carries an int64 as a
     // string for exactly that reason, so it goes on the wire unchanged.
     slots.unshift([
       SEND_MESSAGE_MOBILE_FIELD,
@@ -320,9 +318,9 @@ export function buildRpcRequestBody(inputs: RpcRequestInputs): string {
  * Subscribes this client’s own stream to updates, ungated.
  */
 export function buildSubscribeRequest(inputs: SubscribeInputs): string {
-  // No payload, and the device identity present: the two corrections in  The
-  // encrypted timestamp the module derived is deliberately NOT sent — the working client omits it, and
-  // this library's subscribe was answered 400 for as long as it sent one.
+  // No payload, and the device identity present when the session carries one. The encrypted
+  // timestamp is deliberately NOT sent: this library's subscribe was answered 400 for as long as it
+  // sent one (see `SubscribeInputs.encryptedPayload`).
   return buildRpcRequestBody({
     auth: inputs.auth,
     requestId: inputs.sessionId,

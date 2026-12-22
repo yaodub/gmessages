@@ -273,7 +273,7 @@ describe("registerRefresh", () => {
     });
   });
 
-  test("a 401 on refresh surfaces as a typed TransportError, so 018 can call it a death", async () => {
+  test("a 401 on refresh surfaces as a typed TransportError, so the session can call it a death", async () => {
     const h = harness({ refreshResponse: () => new Response("", { status: 401 }) });
     await expect(h.adapter.transport.registerRefresh(0n)).rejects.toMatchObject({
       name: "TransportError",
@@ -408,7 +408,7 @@ describe("the jar-persistence path (hazard 1): the sink is the only writer", () 
     expect(h.store.state.jar["__Secure-1PSIDTS"]).toBe("rotated-ts");
     expect(h.store.setJarCalls.length).toBeGreaterThanOrEqual(1);
     // And the jar advanceSession returns matches what the sink persisted, so the redundant
-    // store.setJar(outcome.jar) is a same-value re-write here — see 
+    // store.setJar(outcome.jar) is a same-value re-write here.
     if (outcome.kind === "advanced") expect(outcome.jar["__Secure-1PSIDTS"]).toBe("rotated-ts");
   });
 
@@ -421,7 +421,7 @@ describe("the jar-persistence path (hazard 1): the sink is the only writer", () 
   });
 });
 
-describe("a full simulated connect over the real 018 Session", () => {
+describe("a full simulated connect over the real Session", () => {
   async function connect(over: HarnessConfig = {}) {
     const h = harness(over);
     const session = await Session.connect({

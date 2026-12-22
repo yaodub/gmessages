@@ -35,7 +35,7 @@ function harness(overrides: Partial<DispatchDeps> = {}) {
       authIds.push(requestId);
       return create(AuthHeaderSchema, { ...auth, requestId });
     },
-    //: a data-plane action without a device identity is refused before the wire.
+    // A data-plane action without a device identity is refused before the wire.
     device: () => ({ userId: "16", sourceId: "fake@example.com", network: "GDitto" }),
     sessionId: "session-xyz",
     newRequestId: (() => {
